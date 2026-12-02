@@ -365,13 +365,25 @@ def availability_tag(p, available_is_live: bool) -> str:
     both; the next availability revalidation turns delisted ones into
     "No longer available". Only applied when the feed lookup loaded, so a
     missing lookup never tags everything.
+
+    Since 2 Dec 2026 the lookup keeps products that have dropped out of the
+    feed (so they keep their image), marked in_feed: false; those count as
+    missing from the feed here.
     """
     if not available_is_live:
         return UNAVAILABLE_TAG
     feed = feed_products()
-    if feed and str(p.get("sku") or "").strip() not in feed:
-        return NOT_IN_FEED_TAG
+    if feed:
+        entry = feed.get(str(p.get("sku") or "").strip())
+        if not entry or entry.get("in_feed", True) is False:
+            return NOT_IN_FEED_TAG
     return ""
+
+
+def in_feed(entry) -> bool:
+    """A lookup entry straight from the current feed (in stock), not a
+    carried-over image of a sold-out or delisted product."""
+    return bool(entry) and entry.get("in_feed", True) is not False
 
 
 # Brand names under products link to the brand's page (scripts/
@@ -423,8 +435,8 @@ def brand_name_html(seller_name: str, seller_slug: str) -> str:
 
 def render_product_cell(p, name_html, seller, link_url="", show_image=True, extra_html=""):
     """
-    The Product cell: thumbnail (when the feed has one and the product is
-    live) beside the name and brand. Rows without an image get an empty slot
+    The Product cell: thumbnail (whenever the lookup has one, including sold
+    out and no-longer-available products) beside the name and brand. Rows without an image get an empty slot
     of the same width so names stay aligned down the table.
 
     The image links to the same Awin URL as the name when the name is linked.
@@ -597,7 +609,7 @@ def render_products(products, limit=None, show_last_month=False):
             product_cell = render_product_cell(
                 p, name_html, seller,
                 link_url=awin_url if linked else "",
-                show_image=available is not False,
+                show_image=True,
                 extra_html=availability_tag(p, available is not False),
             )
 
@@ -775,13 +787,12 @@ def render_leaderboard_products(items, limit=100, last_month=False, link_only_if
             else:
                 name_html = display_name
 
-            # Thumbnail only for products the site believes are live. A row
-            # not known to be available gets the "No longer available" tag and
-            # no picture, even if the feed still lists it.
+            # Every row shows its picture when we have one. A row not known to
+            # be available still gets the "No longer available" tag.
             product_cell = render_product_cell(
                 p, name_html, seller,
                 link_url=awin_url if linked else "",
-                show_image=available is True,
+                show_image=True,
                 extra_html=availability_tag(p, available is True),
             )
 
@@ -1125,7 +1136,7 @@ def picks_rising(month_products) -> list:
         if p.get("available") is False:
             continue
         entry = feed.get(str(p.get("sku") or "").strip())
-        if not entry or not (entry.get("thumb") or entry.get("image")):
+        if not in_feed(entry) or not (entry.get("thumb") or entry.get("image")):
             continue
         now = p.get("review_count_month") or 0
         before = p.get("previous_reviews") or 0
@@ -1152,7 +1163,7 @@ def picks_bestsellers() -> list:
     cards = []
     for sku in order:
         entry = feed.get(sku)
-        if entry and (entry.get("thumb") or entry.get("image")) and entry.get("url"):
+        if in_feed(entry) and (entry.get("thumb") or entry.get("image")) and entry.get("url"):
             cards.append(_pick_card(entry, entry["url"], "TrendListBestsellers"))
         if len(cards) == PICKS_PER_TAB:
             break
@@ -1170,7 +1181,7 @@ def picks_ours(today=None) -> list:
     if expires and today > expires:
         print(f"ℹ️  our picks expired {expires} — tab hidden")
         return []
-    by_path = {_product_path(v.get("url")): v for v in feed_products().values() if v.get("url")}
+    by_path = {_product_path(v.get("url")): v for v in feed_products().values() if v.get("url") and in_feed(v)}
     cards = []
     for item in picks.get("items") or []:
         url = (item.get("url") or "").split("?")[0].strip()
@@ -1814,7 +1825,7 @@ def render_theme_table(rows):
 <tr>
     <td class="rank">{p["rank_display"]}</td>
     <td>
-        {render_product_cell(p, name_html, seller, link_url=awin_url, show_image=bool(p.get("in_stock", True)), extra_html=tags_html)}
+        {render_product_cell(p, name_html, seller, link_url=awin_url, show_image=True, extra_html=tags_html)}
     </td>
     <td class="reviews">{all_time_html}</td>
     <td class="reviews">{last_12_html}</td>

@@ -1,0 +1,4 @@
+merchant_product_id,aw_image_url,merchant_image_url,search_price,product_name,merchant_deep_link,in_stock
+1000540,http://t/1000540,http://i/1000540,5,Name,https://www.notonthehighstreet.com/x/product/y,1
+1001638,http://t/1001638,http://i/1001638,5,Name,https://www.notonthehighstreet.com/x/product/y,1
+999,http://t/999,http://i/999,5,Name,https://www.notonthehighstreet.com/x/product/y,1

@@ -542,6 +542,12 @@ def url_check_due(record: dict | None) -> bool:
     if not record or not clean_url(record.get("product_url")):
         return False
 
+    # A product marked unavailable that is getting reviews this month is
+    # suspect, so recheck it every run rather than every 30 days. (Choc on
+    # Choc's Chocolate Tool Kit sat as unavailable from 1 Nov while on sale.)
+    if record.get("available") is False:
+        return True
+
     last_checked = parse_iso_datetime(record.get("url_checked_at"))
     if not last_checked:
         return True
@@ -615,11 +621,20 @@ def revalidate_product_urls(cache: dict, sku_months: dict, months: list) -> set:
         return set()
 
     ts = now_iso()
-    for sku in results:
+    revived = 0
+    for sku, live in results.items():
         cache[sku]["url_checked_at"] = ts
+        # A live URL means the product is on sale. Dead ones go back through
+        # the NOTHS lookup, which sets `available` itself; live ones used to
+        # be left alone, so a product wrongly marked unavailable never
+        # recovered.
+        if live and cache[sku].get("available") is not True:
+            cache[sku]["available"] = True
+            revived += 1
 
     print(
-        f"\N{LINK SYMBOL} URL revalidation: {len(dead)} stale of {len(results)} checked."
+        f"\N{LINK SYMBOL} URL revalidation: {len(dead)} stale of {len(results)} checked"
+        f" ({revived} marked available again)."
     )
 
     return dead

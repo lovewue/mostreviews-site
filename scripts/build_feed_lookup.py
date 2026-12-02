@@ -25,9 +25,19 @@ AWIN_FEED_URL GitHub secret — never in the repo, never in logs.
 
 Safety, same idea as the rest of the pipeline: a feed that fails to download or
 comes back implausibly small (< MIN_FEED_ROWS) changes nothing — the previous
-lookup is kept and the script exits 0, so the site still builds. A product that
-drops out of a good feed loses its image, which is correct: the feed only
-lists live, in-stock products.
+lookup is kept and the script exits 0, so the site still builds.
+
+A feed that is noticeably shorter than the last good one is treated the same
+way. On 2 Dec 2026 a late scheduled build got a feed cut off at exactly
+250,000 rows (the previous day's had 256,875); it passed the < 100k check and
+63 products lost their image and picked up "Currently unavailable".
+
+Products keep their last known image when they drop out of the feed. The feed
+only lists in-stock products, so a sold-out product used to lose its picture
+too. Carried-over entries are marked in_feed: false; render_site.py uses that
+for the "Currently unavailable" tag and keeps them out of the gift picks.
+Rendered products that have never been in the feed fall back to the main image
+on their NOTHS product page (linked from NOTHS's CDN, never copied).
 """
 
 from __future__ import annotations
@@ -38,6 +48,7 @@ import gzip
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -61,6 +72,21 @@ MONTH_DEPTH = 200
 # The Default feed is ~255k rows. Anything far below that is a truncated
 # download or an error page, not a real feed.
 MIN_FEED_ROWS = 100_000
+
+# Day to day the feed moves by a percent or two. A feed under this share of
+# the last good one is a truncated download, not a smaller catalogue.
+MIN_SHARE_OF_PREVIOUS = 0.97
+# A row count that lands exactly on a round number is a cap being hit
+# (2 Dec 2026: exactly 250,000).
+SUSPECT_ROW_MULTIPLE = 50_000
+# Set FEED_ACCEPT_SHORT=1 to accept a short feed on purpose (e.g. NOTHS really
+# did shrink the catalogue).
+ACCEPT_SHORT_ENV = "FEED_ACCEPT_SHORT"
+
+# Fallback images from NOTHS product pages, for rendered products that have
+# never appeared in the feed. Capped per run; found images are kept, so the
+# list shrinks to near nothing after the first run.
+MAX_NOTHS_IMAGE_LOOKUPS = 150
 
 LEGACY_IMAGE_HOST = "assets-notonthehighstreet-com.s3.eu-west-1.amazonaws.com"
 CURRENT_IMAGE_HOST = "cdn.notonthehighstreet.com"
@@ -146,8 +172,18 @@ def wanted_pick_paths() -> set[str]:
     return {product_path(i.get("url")) for i in d.get("items") or [] if i.get("url")}
 
 
+_SKU_URLS: dict[str, str] = {}
+
+
+def _note_url(item: dict, sku: str) -> None:
+    url = (item.get("product_url") or item.get("url") or "").strip()
+    if url and "notonthehighstreet.com/" in url and "/product/" in url:
+        _SKU_URLS.setdefault(sku, url.split("?")[0])
+
+
 def wanted_skus() -> set[str]:
-    """Every SKU the site can render a row for."""
+    """Every SKU the site can render a row for. Also notes each SKU's NOTHS
+    product URL (in _SKU_URLS) for the image fallback."""
     skus: set[str] = set()
 
     for path in LEADERBOARD_DIR.glob("top_products_*.json"):
@@ -156,7 +192,9 @@ def wanted_skus() -> set[str]:
         d = _load(path) or {}
         for item in (d.get("items") or [])[:LEADERBOARD_DEPTH]:
             if item.get("sku"):
-                skus.add(str(item["sku"]).strip())
+                sku = str(item["sku"]).strip()
+                skus.add(sku)
+                _note_url(item, sku)
 
     for path in MONTHLY_DIR.glob("*/top_products.json"):
         d = _load(path) or {}
@@ -164,15 +202,103 @@ def wanted_skus() -> set[str]:
         items = sorted(items, key=lambda x: -(x.get("review_count_month") or 0))
         for item in items[:MONTH_DEPTH]:
             if item.get("sku"):
-                skus.add(str(item["sku"]).strip())
+                sku = str(item["sku"]).strip()
+                skus.add(sku)
+                _note_url(item, sku)
 
     for path in THEMES_DIR.glob("*.json"):
         d = _load(path) or {}
         for item in d.get("products") or []:
             if isinstance(item, dict) and item.get("sku"):
-                skus.add(str(item["sku"]).strip())
+                sku = str(item["sku"]).strip()
+                skus.add(sku)
+                _note_url(item, sku)
 
     return skus
+
+
+def short_feed_reason(rows: int, previous: dict) -> str | None:
+    """Why this feed looks truncated, or None if it looks complete."""
+    if os.environ.get(ACCEPT_SHORT_ENV, "").strip() in ("1", "true", "yes"):
+        return None
+    prev_rows = int(previous.get("feed_rows") or 0)
+    if prev_rows and rows < prev_rows * MIN_SHARE_OF_PREVIOUS:
+        return f"{rows:,} rows vs {prev_rows:,} last time (under {MIN_SHARE_OF_PREVIOUS:.0%})"
+    if rows % SUSPECT_ROW_MULTIPLE == 0:
+        return f"exactly {rows:,} rows — looks like a cap was hit"
+    return None
+
+
+_OG_IMAGE = re.compile(
+    r'<meta[^>]+(?:property|name)=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']'
+    r'|<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image["\']',
+    re.I,
+)
+
+
+def noths_page_image(url: str, session) -> str | None:
+    """Main product image from a NOTHS product page (og:image), or None."""
+    try:
+        r = session.get(url, timeout=15, allow_redirects=True)
+    except Exception:  # noqa: BLE001
+        return None
+    if r.status_code != 200 or "/product/" not in (r.url or "").lower():
+        return None
+    m = _OG_IMAGE.search(r.text or "")
+    img = (m.group(1) or m.group(2)) if m else ""
+    img = img.replace("&amp;", "&").strip()
+    if img.startswith("//"):
+        img = "https:" + img
+    if not img.startswith("http"):
+        return None
+    return img.replace(LEGACY_IMAGE_HOST, CURRENT_IMAGE_HOST)
+
+
+PRODUCTS_CACHE_PATH = DATA_DIR / "cache" / "products_cache.json"
+
+
+def _add_cache_urls() -> None:
+    """Month pages carry no product URL; take it from the products cache."""
+    d = _load(PRODUCTS_CACHE_PATH) or {}
+    rows = d.get("products") if isinstance(d, dict) and "products" in d else d
+    items = rows.items() if isinstance(rows, dict) else enumerate(rows or [])
+    for key, rec in items:
+        if isinstance(rec, dict) and (rec.get("sku") or isinstance(key, str)):
+            _note_url(rec, str(rec.get("sku") or key).strip())
+
+
+def noths_fallback_images(skus: list[str]) -> dict[str, dict]:
+    """Lookup entries from NOTHS product pages for SKUs never seen in the feed."""
+    _add_cache_urls()
+    todo = [s for s in skus if s in _SKU_URLS][:MAX_NOTHS_IMAGE_LOOKUPS]
+    if not todo:
+        return {}
+    try:
+        import requests
+    except ImportError:
+        return {}
+    session = requests.Session()
+    session.headers["User-Agent"] = (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    )
+    found: dict[str, dict] = {}
+    for sku in todo:
+        img = noths_page_image(_SKU_URLS[sku], session)
+        if img:
+            found[sku] = {
+                "thumb": img,
+                "image": img,
+                "price": None,
+                "currency": "GBP",
+                "name": "",
+                "url": _SKU_URLS[sku],
+                "in_feed": False,
+                "image_source": "noths",
+            }
+    print(f"   ↳ NOTHS page images: {len(found):,} found of {len(todo):,} tried "
+          f"({len(skus):,} rendered SKUs have never been in the feed)")
+    return found
 
 
 def open_feed(feed_path: str | None, url: str | None = None, label: str = "feed"):
@@ -340,6 +466,7 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
             if not entry:
                 continue
             legacy_fixed += legacy
+            entry["in_feed"] = True
             products[sku] = entry
     except Exception as e:  # noqa: BLE001
         print(f"⚠️  feed could not be parsed ({type(e).__name__}) — keeping existing lookup")
@@ -349,26 +476,56 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
         print(f"⚠️  feed has only {rows:,} rows (< {MIN_FEED_ROWS:,}) — looks truncated, keeping existing lookup")
         return 0
 
+    previous = _load(OUT_PATH) or {}
+    reason = short_feed_reason(rows, previous)
+    if reason:
+        print(f"⚠️  feed looks truncated: {reason} — keeping existing lookup "
+              f"(set {ACCEPT_SHORT_ENV}=1 to accept it)")
+        return 0
+
+    # Products that dropped out of the feed (sold out, or delisted) keep their
+    # last known image, marked in_feed: false. Entries from before this field
+    # existed were all straight from the feed.
+    prev_products = previous.get("products") or {}
+    carried = 0
+    for sku in skus:
+        if sku in products:
+            continue
+        old = prev_products.get(sku)
+        if old and (old.get("thumb") or old.get("image")):
+            entry = dict(old)
+            if entry.get("in_feed", True):
+                entry["last_in_feed"] = previous.get("generated_at")
+            entry["in_feed"] = False
+            products[sku] = entry
+            carried += 1
+
+    never_seen = sorted(s for s in skus if s not in products)
+    noths_images = noths_fallback_images(never_seen)
+    products.update(noths_images)
+
     # Bestsellers: a failed or missing download keeps the previous list (and
     # its product entries), so the tab doesn't vanish because of one bad fetch.
-    previous = _load(OUT_PATH) or {}
     bestsellers = build_bestsellers(bestsellers_path)
     if bestsellers is None:
-        prev_products = previous.get("products") or {}
         bestseller_skus = [s for s in previous.get("bestsellers") or [] if s in prev_products]
         for s in bestseller_skus:
             products.setdefault(s, prev_products[s])
     else:
         bestseller_skus = [s for s, _ in bestsellers]
         for s, entry in bestsellers:
+            entry["in_feed"] = True
             products.setdefault(s, entry)
 
+    in_feed_count = sum(1 for e in products.values() if e.get("in_feed", True))
     payload = {
         "generated_at": now_iso(),
         "source": "awin:18484:37219",
         "feed_rows": rows,
         "skus_wanted": len(skus),
-        "skus_matched": len(products),
+        "skus_matched": in_feed_count,
+        "skus_carried_over": carried,
+        "skus_noths_images": len(noths_images),
         "bestsellers": bestseller_skus,
         "products": dict(sorted(products.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0)),
     }
@@ -383,7 +540,8 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
         encoding="utf-8",
     )
 
-    print(f"🖼️  {len(products):,} of {len(skus):,} SKUs matched in a {rows:,}-row feed → {OUT_PATH.relative_to(PROJECT_ROOT)}")
+    print(f"🖼️  {in_feed_count:,} of {len(skus):,} SKUs matched in a {rows:,}-row feed → {OUT_PATH.relative_to(PROJECT_ROOT)}")
+    print(f"   ↳ {carried:,} out of the feed kept their last known image")
     print(f"   ↳ brand pages: {len(brand_thumbs):,} of {len(brand_skus):,} extra SKUs → {BRAND_THUMBS_PATH.relative_to(PROJECT_ROOT)}")
     if legacy_fixed:
         print(f"   ↳ {legacy_fixed:,} used NOTHS's retired S3 image host — switched to the CDN original")
