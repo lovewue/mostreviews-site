@@ -1,0 +1,107 @@
+{
+  "month": "2026-11",
+  "generated_at": "2026-12-02T05:24:34+00:00",
+  "cover_image": "00_cover.jpg",
+  "total_reviews_month": 2904,
+  "products": [
+    {
+      "rank": 1,
+      "sku": "1431678",
+      "image_file": "01_1431678.jpg",
+      "name": "Gift Boxed Cashmere Tree Of Life Scarf",
+      "seller_name": "My Posh Shop",
+      "review_count_month": 18,
+      "product_url": "https://www.notonthehighstreet.com/myposhshop/product/gift-boxed-cashmere-tree-of-life-scarf"
+    },
+    {
+      "rank": 2,
+      "sku": "1413835",
+      "image_file": "02_1413835.jpg",
+      "name": "A5 2026 Plantable Desk Calendar By The Rhs And Willsow",
+      "seller_name": "Willsow",
+      "review_count_month": 16,
+      "product_url": "https://www.notonthehighstreet.com/willsow/product/a5-plantable-desk-calendar-by-the-rhs-willsow"
+    },
+    {
+      "rank": 3,
+      "sku": "566057",
+      "image_file": "03_566057.jpg",
+      "name": "Personalised Girls Hair Bobble And Brush Bag",
+      "seller_name": "Red Berry Apple",
+      "review_count_month": 13,
+      "product_url": "https://www.notonthehighstreet.com/redberryapple/product/personalised-girls-hair-bobble-and-brush-bag"
+    },
+    {
+      "rank": 4,
+      "sku": "1543647",
+      "image_file": "04_1543647.jpg",
+      "name": "Chicken Wine Club Christmas Decoration",
+      "seller_name": "Alphabet Bespoke Creations",
+      "review_count_month": 10,
+      "product_url": "https://www.notonthehighstreet.com/alphabetbespokecreations/product/chicken-wine-club-christmas-decoration"
+    },
+    {
+      "rank": 4,
+      "sku": "1491899",
+      "image_file": "04_1491899.jpg",
+      "name": "Personalized Jewellery Name Box",
+      "seller_name": "Awristo",
+      "review_count_month": 10,
+      "product_url": "https://www.notonthehighstreet.com/lineamasks/product/personalized-name-box"
+    },
+    {
+      "rank": 6,
+      "sku": "545355",
+      "image_file": "06_545355.jpg",
+      "name": "Personalised Swarovski Birthstone And Initial Necklace",
+      "seller_name": "Twenty-Seven",
+      "review_count_month": 9,
+      "product_url": "https://www.notonthehighstreet.com/twentyseven/product/personalised-swarovski-birthstone-and-initial-necklace"
+    },
+    {
+      "rank": 7,
+      "sku": "1632609",
+      "image_file": "07_1632609.jpg",
+      "name": "Willsow Rhs 2027 Plantable Flower Wall Calendar",
+      "seller_name": "Willsow",
+      "review_count_month": 7,
+      "product_url": "https://www.notonthehighstreet.com/willsow/product/willsow-rhs-2027-plantable-flower-wall-calendar"
+    },
+    {
+      "rank": 7,
+      "sku": "1053070",
+      "image_file": "07_1053070.jpg",
+      "name": "Birth Flower Scarf And Card In A Gift Box",
+      "seller_name": "The Forest & Co",
+      "review_count_month": 7,
+      "product_url": "https://www.notonthehighstreet.com/theforestandco/product/birth-flower-scarf-and-card-in-a-gift-box"
+    },
+    {
+      "rank": 9,
+      "sku": "1010566",
+      "image_file": "09_1010566.jpg",
+      "name": "Chocolate F1 Cars Gift Tin",
+      "seller_name": "Me and My Car",
+      "review_count_month": 6,
+      "product_url": "https://www.notonthehighstreet.com/meandmycar/product/gift-tin-of-chocolate-formula-1-cars"
+    },
+    {
+      "rank": 9,
+      "sku": "1249874",
+      "image_file": "09_1249874.jpg",
+      "name": "Personalised Birth Year Football Club Print",
+      "seller_name": "The Word Shack",
+      "review_count_month": 6,
+      "product_url": "https://www.notonthehighstreet.com/thewordshack/product/personalised-birth-year-football-club-print"
+    },
+    {
+      "rank": 9,
+      "sku": "460660",
+      "image_file": "09_460660.jpg",
+      "name": "Special Birthday Birthstone Bangle",
+      "seller_name": "Joy by Corrine Smith",
+      "review_count_month": 6,
+      "product_url": "https://www.notonthehighstreet.com/joybycorrinesmith/product/special-birthday-birthstone-bangle"
+    }
+  ]
+}

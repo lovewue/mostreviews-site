@@ -1,0 +1,4412 @@
+[
+  {
+    "seller_slug": "myposhshop",
+    "seller_name": "My Posh Shop",
+    "product_count_month": 39,
+    "total_reviews_month": 68
+  },
+  {
+    "seller_slug": "lisaangeljewellery",
+    "seller_name": "Lisa Angel",
+    "product_count_month": 44,
+    "total_reviews_month": 63
+  },
+  {
+    "seller_slug": "silverrainsilver",
+    "seller_name": "Silver Rain Silver",
+    "product_count_month": 45,
+    "total_reviews_month": 49
+  },
+  {
+    "seller_slug": "ellieellie",
+    "seller_name": "Ellie Ellie",
+    "product_count_month": 30,
+    "total_reviews_month": 47
+  },
+  {
+    "seller_slug": "studiohop",
+    "seller_name": "Studio Hop",
+    "product_count_month": 28,
+    "total_reviews_month": 44
+  },
+  {
+    "seller_slug": "joybycorrinesmith",
+    "seller_name": "Joy by Corrine Smith",
+    "product_count_month": 22,
+    "total_reviews_month": 40
+  },
+  {
+    "seller_slug": "paperscene",
+    "seller_name": "Paper Scene",
+    "product_count_month": 37,
+    "total_reviews_month": 38
+  },
+  {
+    "seller_slug": "marthajackson",
+    "seller_name": "Martha Jackson Sterling Silver",
+    "product_count_month": 30,
+    "total_reviews_month": 34
+  },
+  {
+    "seller_slug": "oakdenedesigns",
+    "seller_name": "Oakdene Designs",
+    "product_count_month": 25,
+    "total_reviews_month": 29
+  },
+  {
+    "seller_slug": "twentyseven",
+    "seller_name": "Twenty-Seven",
+    "product_count_month": 14,
+    "total_reviews_month": 29
+  },
+  {
+    "seller_slug": "willsow",
+    "seller_name": "Willsow",
+    "product_count_month": 6,
+    "total_reviews_month": 29
+  },
+  {
+    "seller_slug": "showstoppersupplies",
+    "seller_name": "Showstopper Supplies",
+    "product_count_month": 16,
+    "total_reviews_month": 28
+  },
+  {
+    "seller_slug": "gaamaa",
+    "seller_name": "Gaamaa",
+    "product_count_month": 21,
+    "total_reviews_month": 26
+  },
+  {
+    "seller_slug": "paperhigh",
+    "seller_name": "Paper High",
+    "product_count_month": 19,
+    "total_reviews_month": 23
+  },
+  {
+    "seller_slug": "theforestandco",
+    "seller_name": "The Forest & Co",
+    "product_count_month": 12,
+    "total_reviews_month": 22
+  },
+  {
+    "seller_slug": "lineamasks",
+    "seller_name": "Awristo",
+    "product_count_month": 7,
+    "total_reviews_month": 19
+  },
+  {
+    "seller_slug": "betsybenn",
+    "seller_name": "Betsy Benn",
+    "product_count_month": 14,
+    "total_reviews_month": 19
+  },
+  {
+    "seller_slug": "looppa",
+    "seller_name": "Pomchick",
+    "product_count_month": 17,
+    "total_reviews_month": 19
+  },
+  {
+    "seller_slug": "uniqueful",
+    "seller_name": "Uniqueful",
+    "product_count_month": 18,
+    "total_reviews_month": 19
+  },
+  {
+    "seller_slug": "redberryapple",
+    "seller_name": "Red Berry Apple",
+    "product_count_month": 4,
+    "total_reviews_month": 18
+  },
+  {
+    "seller_slug": "sophiavictoriajoy",
+    "seller_name": "Sophia Victoria Joy",
+    "product_count_month": 14,
+    "total_reviews_month": 18
+  },
+  {
+    "seller_slug": "alphabetbespokecreations",
+    "seller_name": "Alphabet Bespoke Creations",
+    "product_count_month": 8,
+    "total_reviews_month": 17
+  },
+  {
+    "seller_slug": "luckandluck",
+    "seller_name": "Luck and Luck",
+    "product_count_month": 14,
+    "total_reviews_month": 17
+  },
+  {
+    "seller_slug": "abodehomeandgifts",
+    "seller_name": "Abode Home & Gifts",
+    "product_count_month": 16,
+    "total_reviews_month": 16
+  },
+  {
+    "seller_slug": "dynastylondon",
+    "seller_name": "Brand X",
+    "product_count_month": 13,
+    "total_reviews_month": 16
+  },
+  {
+    "seller_slug": "lucysworld",
+    "seller_name": "FromLucy&Co",
+    "product_count_month": 13,
+    "total_reviews_month": 16
+  },
+  {
+    "seller_slug": "lovethelinks",
+    "seller_name": "Lovethelinks",
+    "product_count_month": 15,
+    "total_reviews_month": 16
+  },
+  {
+    "seller_slug": "dibor",
+    "seller_name": "Dibor",
+    "product_count_month": 13,
+    "total_reviews_month": 15
+  },
+  {
+    "seller_slug": "meandmycar",
+    "seller_name": "Me and My Car",
+    "product_count_month": 6,
+    "total_reviews_month": 15
+  },
+  {
+    "seller_slug": "silkpursesowsear",
+    "seller_name": "Silk Purse, Sow's Ear",
+    "product_count_month": 11,
+    "total_reviews_month": 15
+  },
+  {
+    "seller_slug": "charlieboots",
+    "seller_name": "Charlie Boots",
+    "product_count_month": 10,
+    "total_reviews_month": 14
+  },
+  {
+    "seller_slug": "hallby",
+    "seller_name": "Hallby gifts",
+    "product_count_month": 10,
+    "total_reviews_month": 14
+  },
+  {
+    "seller_slug": "mamaroo",
+    "seller_name": "Mamaroo",
+    "product_count_month": 14,
+    "total_reviews_month": 14
+  },
+  {
+    "seller_slug": "pogofandango",
+    "seller_name": "Pogofandango",
+    "product_count_month": 11,
+    "total_reviews_month": 14
+  },
+  {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 14,
+    "total_reviews_month": 14
+  },
+  {
+    "seller_slug": "nappyhead",
+    "seller_name": "Yeah Boo",
+    "product_count_month": 8,
+    "total_reviews_month": 14
+  },
+  {
+    "seller_slug": "duncanstewarttextiles",
+    "seller_name": "Duncan Stewart",
+    "product_count_month": 11,
+    "total_reviews_month": 13
+  },
+  {
+    "seller_slug": "emersivebooks",
+    "seller_name": "Emersivebooks",
+    "product_count_month": 6,
+    "total_reviews_month": 13
+  },
+  {
+    "seller_slug": "letterfest",
+    "seller_name": "Letterfest",
+    "product_count_month": 10,
+    "total_reviews_month": 13
+  },
+  {
+    "seller_slug": "bankslyonbotanical",
+    "seller_name": "Banks-Lyon Botanical",
+    "product_count_month": 7,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "fragrancedhumour",
+    "seller_name": "Fragranced Humour",
+    "product_count_month": 11,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "minilunn",
+    "seller_name": "Mini Lunn",
+    "product_count_month": 9,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "secretcreation",
+    "seller_name": "Secret Creation",
+    "product_count_month": 10,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "thewordshack",
+    "seller_name": "The Word Shack",
+    "product_count_month": 7,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "giftrepublic",
+    "seller_name": "Gift Republic",
+    "product_count_month": 10,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "hurleyburley",
+    "seller_name": "Hurleyburley",
+    "product_count_month": 8,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "littlesentiments",
+    "seller_name": "Little Sentiments",
+    "product_count_month": 11,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "dreamstoreality",
+    "seller_name": "Love Lumi Ltd",
+    "product_count_month": 11,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "mijmoj",
+    "seller_name": "MijMoj Design",
+    "product_count_month": 9,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "noordinarygiftcompany",
+    "seller_name": "No Ordinary Gift",
+    "product_count_month": 9,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "songsofinkandsteel",
+    "seller_name": "Songs of Ink and Steel",
+    "product_count_month": 11,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "sweetwilliamdesigns",
+    "seller_name": "Sweet William Designs",
+    "product_count_month": 11,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "wildwarestudio",
+    "seller_name": "Wildware Studio",
+    "product_count_month": 11,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "acornandhide",
+    "seller_name": "Acorn & Hide",
+    "product_count_month": 9,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "hurleyburleyman",
+    "seller_name": "Hurleyburley man",
+    "product_count_month": 8,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "iconiccoasters",
+    "seller_name": "Iconic Coasters",
+    "product_count_month": 10,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "mymagicname",
+    "seller_name": "MY MAGIC NAME",
+    "product_count_month": 7,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "penelopetom",
+    "seller_name": "Penelopetom",
+    "product_count_month": 10,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "vintagelane",
+    "seller_name": "Vintage Lane",
+    "product_count_month": 10,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "withlovejewellerylimited",
+    "seller_name": "With Love Jewellery Limited",
+    "product_count_month": 9,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "cribstar",
+    "seller_name": "cribstar",
+    "product_count_month": 7,
+    "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "acecards",
+    "seller_name": "Ace Cards",
+    "product_count_month": 9,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "brickbybrick23",
+    "seller_name": "BrickByBrick23",
+    "product_count_month": 9,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "chocolateonchocolate",
+    "seller_name": "Choc on Choc",
+    "product_count_month": 7,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "coingiftshop",
+    "seller_name": "Coin Gift Shop",
+    "product_count_month": 9,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "giftsonline4u",
+    "seller_name": "GiftsOnline4U",
+    "product_count_month": 7,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "hopeandwilson",
+    "seller_name": "Hope & Wilson",
+    "product_count_month": 9,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "jungley",
+    "seller_name": "JUNGLEY",
+    "product_count_month": 7,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "jacksposters",
+    "seller_name": "Jack's Posters",
+    "product_count_month": 5,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "modocreative",
+    "seller_name": "Made At The Mill",
+    "product_count_month": 6,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "nameitwhatyoulike",
+    "seller_name": "Nameitwhatyoulike",
+    "product_count_month": 6,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "nest",
+    "seller_name": "Nest Gifts",
+    "product_count_month": 9,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "overandover",
+    "seller_name": "Over & Over",
+    "product_count_month": 5,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "rossandross",
+    "seller_name": "Ross & Ross Gifts",
+    "product_count_month": 5,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "spicentice",
+    "seller_name": "Spicentice",
+    "product_count_month": 5,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "spokengifts",
+    "seller_name": "Spoken Gifts LTD",
+    "product_count_month": 8,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "stagdesign",
+    "seller_name": "Stag Design",
+    "product_count_month": 7,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "thelovelygiftgroup",
+    "seller_name": "The Lovely Gift Group",
+    "product_count_month": 8,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "therusticdish",
+    "seller_name": "The Rustic Dish®",
+    "product_count_month": 5,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "alexanderthurlow",
+    "seller_name": "Alexander Thurlow",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "giftspersonalised",
+    "seller_name": "Gifts Personalised",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "helloruth",
+    "seller_name": "Hello Ruth",
+    "product_count_month": 7,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "ladedaliving",
+    "seller_name": "La de da! Living",
+    "product_count_month": 7,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "letterboxlove",
+    "seller_name": "Letterbox Love",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "lucykempjewellery",
+    "seller_name": "Lucy Kemp Silver Jewellery",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "mirrorin",
+    "seller_name": "Mirrorin",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "personalisedbee",
+    "seller_name": "Personalised Bee",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 6,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "raspberryripplejewellery",
+    "seller_name": "Raspberry Ripple Jewellery",
+    "product_count_month": 4,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "sophiejonesjewellery",
+    "seller_name": "Sophie Jones Jewellery",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "whiskytastingcompany",
+    "seller_name": "Whisky Tasting Company",
+    "product_count_month": 4,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "wickandessence",
+    "seller_name": "Wickandessence",
+    "product_count_month": 4,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "attic",
+    "seller_name": "attic",
+    "product_count_month": 7,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "clemandco",
+    "seller_name": "Clem & Co",
+    "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "creategiftlove",
+    "seller_name": "Create Gift Love",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "djcboutique",
+    "seller_name": "DJC BOUTIQUE",
+    "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "diamondrosegifts",
+    "seller_name": "Diamond Rose Gifts",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "florencelondon",
+    "seller_name": "Florence London",
+    "product_count_month": 5,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "hellolovely",
+    "seller_name": "HELLO LOVELY",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "kutuu",
+    "seller_name": "Kutuu",
+    "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "lovetreedesign",
+    "seller_name": "Lovetree Design",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "mooandsnip",
+    "seller_name": "Moo and Snip",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "oflifeandlemons",
+    "seller_name": "Of Life & Lemons",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "pinkpineapple",
+    "seller_name": "Pink Pineapple Home & Gifts",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "steepletone",
+    "seller_name": "Steepletone",
+    "product_count_month": 5,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "thebestroom",
+    "seller_name": "The Best Room",
+    "product_count_month": 3,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "carriagetrade",
+    "seller_name": "The Carriage Trade Company Ltd",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "thegluttonousgardener",
+    "seller_name": "The Gluttonous Gardener",
+    "product_count_month": 4,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "treatrepublic",
+    "seller_name": "Treatrepublic",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "vidavida",
+    "seller_name": "Vida Vida",
+    "product_count_month": 7,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "xanderkostroma",
+    "seller_name": "Xander Kostroma",
+    "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "andreafays",
+    "seller_name": "Andrea Fays",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "coachhouseforge",
+    "seller_name": "Coach House Forge",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "dustandthings",
+    "seller_name": "Dust and Things",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "loveloxlockets",
+    "seller_name": "Engravers Guild",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "feltsogood",
+    "seller_name": "Felt so good",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "francescarossidesigns",
+    "seller_name": "Francesca Rossi Designs",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "hayleyandco",
+    "seller_name": "Hayley & Co",
+    "product_count_month": 3,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "hellogiftsuk",
+    "seller_name": "Hello Gifts UK",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "jacksprattbaby",
+    "seller_name": "Jack Spratt",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "kittyandfin",
+    "seller_name": "Kitty and Fin",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "lunella",
+    "seller_name": "Lunella",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "lunity",
+    "seller_name": "Lunity",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "muchv",
+    "seller_name": "MUCHV",
+    "product_count_month": 4,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "mygivenname",
+    "seller_name": "MY GIVEN NAME",
+    "product_count_month": 4,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "meandmysport",
+    "seller_name": "Me and My Sport",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "my1styears",
+    "seller_name": "My 1st Years",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "puzzlepostuk",
+    "seller_name": "Puzzle Post UK",
+    "product_count_month": 3,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "rosiemadeathing",
+    "seller_name": "Rosie Made A Thing",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "seedball",
+    "seller_name": "Seedball",
+    "product_count_month": 3,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "socktalk",
+    "seller_name": "Sock Talk",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "stori",
+    "seller_name": "Stori",
+    "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "strikingimage",
+    "seller_name": "Striking Image",
+    "product_count_month": 2,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "taylorcutco",
+    "seller_name": "Taylor Cut Co",
+    "product_count_month": 4,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "theimageindustry",
+    "seller_name": "The Image Industry",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "unitedoddsocks",
+    "seller_name": "Unitedoddsocks",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "amandahancocks",
+    "seller_name": "Amanda Hancocks",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "beerhunter",
+    "seller_name": "Beerhunter",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "craftheaven",
+    "seller_name": "Craft Heaven Designs",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "foxinabox",
+    "seller_name": "Fox In A Box",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "giftdelivery",
+    "seller_name": "Gift Delivery",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "teetotalgifts",
+    "seller_name": "Good Time Gifts",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "greentulip",
+    "seller_name": "Green Tulip",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "heatheralsteaddesign",
+    "seller_name": "Heather Alstead Design",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "hurleyburleyjunior",
+    "seller_name": "Hurleyburley Junior",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "jonnyssister",
+    "seller_name": "Jonny's Sister",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "julietreevesdesigns",
+    "seller_name": "Juliet Reeves Designs",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "lifecharmsjewellery",
+    "seller_name": "Lifecharmsjewellery",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "lisamariedesigns",
+    "seller_name": "Lisa Marie Designs",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "makingmeadows",
+    "seller_name": "Making Meadows",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "marthabrook",
+    "seller_name": "Martha Brook",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "monstersportinggifts",
+    "seller_name": "Monster Sporting Gifts",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "outrageldn",
+    "seller_name": "Outrage Ldn",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "poshtotty",
+    "seller_name": "Posh Totty Designs",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "propergoose",
+    "seller_name": "Proper Goose",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "simonseabright",
+    "seller_name": "Seabright Designs",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "sendinglovegifts",
+    "seller_name": "Sendinglovegifts",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "alphabetinteriors",
+    "seller_name": "Solesmith",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "theboxesofjoy",
+    "seller_name": "The Boxes of Joy",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "thehappyplace",
+    "seller_name": "The Happy Place",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "thelittlepinco",
+    "seller_name": "The Little Pin Co.",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "undertherose",
+    "seller_name": "Under the Rose",
+    "product_count_month": 2,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "babymagicdress",
+    "seller_name": "baby magic dress",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "acdxlimited",
+    "seller_name": "AikaPortraits",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "amylucy",
+    "seller_name": "Amy Lucy",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "askmummyanddaddy",
+    "seller_name": "Ask Mummy & Daddy",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "bramley",
+    "seller_name": "Bramley",
+    "product_count_month": 1,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "cgbgiftware",
+    "seller_name": "CGB Giftware",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "chronosdesign",
+    "seller_name": "Chronos Design",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "clarityblendaromatherapy",
+    "seller_name": "Clarity Blend Aromatherapy",
+    "product_count_month": 1,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "crank",
+    "seller_name": "Crank",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "davidaster",
+    "seller_name": "David Aster",
+    "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "forgeandfoundry",
+    "seller_name": "FORGE & FOUNDRY",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "flossandco",
+    "seller_name": "Floss & Co.",
+    "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "giftsmith",
+    "seller_name": "GiftSmith",
+    "product_count_month": 2,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "giftedbox",
+    "seller_name": "Gifted Box",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 2,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "hamptonhomeware",
+    "seller_name": "Hampton Homeware",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "haveagander",
+    "seller_name": "Have a Gander",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "homieestudio",
+    "seller_name": "HomieeStudio",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "iconicsportinghighlights",
+    "seller_name": "Iconic Sporting Highlights",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "justbesocks",
+    "seller_name": "Just Be Socks",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "gilbertandstone",
+    "seller_name": "Kate Ceramics",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "katemoby",
+    "seller_name": "Kate Moby",
+    "product_count_month": 2,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "littlefoundry",
+    "seller_name": "Little Foundry",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "lowrytoday",
+    "seller_name": "Lowry Today",
+    "product_count_month": 2,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "myleelondon",
+    "seller_name": "Mylee London",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "nameyourkeyring",
+    "seller_name": "Name Your Keyring",
+    "product_count_month": 1,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "paperplane",
+    "seller_name": "Paper Plane",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "personalisednpretty",
+    "seller_name": "Personalisednpretty",
+    "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "rockonruby",
+    "seller_name": "Rock On Ruby",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "sascreative",
+    "seller_name": "SAS Creative",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "shareasmilegifts",
+    "seller_name": "SHARE A SMILE GIFTS",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "sandglowscents",
+    "seller_name": "SandGlow Scents",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "surreyhillsdesigns",
+    "seller_name": "Surreyhillsdesigns",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "thatsnicethat",
+    "seller_name": "That's Nice That",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "thedogscollarsuk",
+    "seller_name": "The Dogs Collars UK",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "thekitbox",
+    "seller_name": "The KitBox®",
+    "product_count_month": 2,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "thelittlekeepsakecompany",
+    "seller_name": "The Little Keepsake Company",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "theuniquechocolate",
+    "seller_name": "The Unique Chocolate",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "thebureauoffoundthingsltd",
+    "seller_name": "Thebureauoffoundthingsltd",
+    "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "tyga",
+    "seller_name": "Tyga",
+    "product_count_month": 2,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "weaselandstoat",
+    "seller_name": "Weasel and Stoat",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "wholeinthemiddle",
+    "seller_name": "Whole in the Middle",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "wue",
+    "seller_name": "Wue",
+    "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "afewhometruths",
+    "seller_name": "aFewHomeTruths",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "millyandpip",
+    "seller_name": "milly and pip gifts and cards",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "momoandboo",
+    "seller_name": "momo+boo",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "alteredchic",
+    "seller_name": "Altered Chic",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "artchocolat",
+    "seller_name": "ArtChocolat",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "ausha",
+    "seller_name": "Ausha",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "ayrshiregifts",
+    "seller_name": "Ayrshire Gifts",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "bskincare",
+    "seller_name": "B Skincare",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "beecycle",
+    "seller_name": "BEEcycle",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "blushandgold",
+    "seller_name": "Blush and Gold",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "bombus",
+    "seller_name": "Bombus",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "bottlebarandshop",
+    "seller_name": "Bottle Bar and Shop",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "celinadigby",
+    "seller_name": "Celina Digby",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "charlieandivys",
+    "seller_name": "Charlie & Ivy's",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "charlottesweb",
+    "seller_name": "Charlotte's Web Jewellery",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "clothncard",
+    "seller_name": "Cloth N Card",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "cloudsandcurrents",
+    "seller_name": "Clouds and Currents",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "cocoapod",
+    "seller_name": "Cocoapod Chocolates",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "cotswoldfudgeco",
+    "seller_name": "Cotswold Fudge Co",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "coulsonmacleod",
+    "seller_name": "Coulson Macleod",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "diamondaffair",
+    "seller_name": "Diamond Affair",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "doodlecardsboutique",
+    "seller_name": "DoodlecardsBoutique",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "evanslylane",
+    "seller_name": "Evansly Lane",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "fromyoutome",
+    "seller_name": "FROM YOU TO ME",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "feelsilkstudio",
+    "seller_name": "Feel Silk Studio",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "floppsiemoppsie",
+    "seller_name": "Floppsie Moppsie",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "funkyfeetfashions",
+    "seller_name": "Funky Feet Fashions",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "giantsparrows",
+    "seller_name": "GigglyFox",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "hendogdesigns",
+    "seller_name": "Hendog Designs",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "hoodedowls",
+    "seller_name": "Hooded Owls | Bathtime Adventures",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "hotdot",
+    "seller_name": "Hot Dot Laser",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "idyllhome",
+    "seller_name": "Idyll Home",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "inkywool",
+    "seller_name": "Inkywool Butterfly Art",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "joeandsephspopcorn",
+    "seller_name": "Joe & Seph's Popcorn",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "dcaro",
+    "seller_name": "KEEDD",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "lottieshaws",
+    "seller_name": "LOTTIE SHAW'S",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "labouroflove",
+    "seller_name": "Labouroflove",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "littlebabyboutique",
+    "seller_name": "Little Baby Boutique",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "littlecraftybees",
+    "seller_name": "Little Crafty Bees",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "livingroots",
+    "seller_name": "Living Roots",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thelondongardentradingco",
+    "seller_name": "London Garden Trading",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "lucianleathergoods",
+    "seller_name": "Lucianleathergoods",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "mapsinternational",
+    "seller_name": "Maps International",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "marquisanddawe",
+    "seller_name": "Marquis & Dawe",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "maryfellows",
+    "seller_name": "Mary Fellows",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "mermaidmarys",
+    "seller_name": "Mermaid Marys",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "mollymae",
+    "seller_name": "Molly Mae®",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "naturalnoble",
+    "seller_name": "Natural & Noble",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "nebuluxe",
+    "seller_name": "Nebuluxe®",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "nutmeg",
+    "seller_name": "Nutmeg Wall Stickers",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "pawprintfamily",
+    "seller_name": "Pawprint Family",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "pennyrosehomeandgifts",
+    "seller_name": "Penny Rose Home & Gifts",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "percyandnell",
+    "seller_name": "Percy and Nell",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "petiquette",
+    "seller_name": "Petiquette Collars",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "pinkstrawberry",
+    "seller_name": "Pink Strawberry",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "quirkablyyours",
+    "seller_name": "Quirkably Yours",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "schokolat",
+    "seller_name": "Schokolat Scotland",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "scillarose",
+    "seller_name": "Scilla Rose",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "sliceofpiedesigns",
+    "seller_name": "Slice of Pie Designs",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "smittengiftco",
+    "seller_name": "Smittengiftco",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "claireclose",
+    "seller_name": "So Close",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "sophiemacbain",
+    "seller_name": "Sophie MacBain",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "southcombegloves",
+    "seller_name": "Southcombe Gloves",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "sparksanddaughters",
+    "seller_name": "Sparks And Daughters",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "sprinkledwithmagic",
+    "seller_name": "Sprinkled with Magic",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "stabo",
+    "seller_name": "Stabo",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "statesidetreatemporium",
+    "seller_name": "Stateside Treat Emporium",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "stoptheclockdesign",
+    "seller_name": "Stop The Clock Design",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "sundaysdaughter",
+    "seller_name": "Sunday's Daughter",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "swootsy",
+    "seller_name": "Swootsy",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "2littleboys",
+    "seller_name": "The Chiswick Gift Company",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thedepartmentofgifting",
+    "seller_name": "The Department Of Gifting",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thegiftologist",
+    "seller_name": "The Giftologist",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thewiltshirechillifarm",
+    "seller_name": "The Wiltshire Chilli Farm",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thisisnessie",
+    "seller_name": "This Is Nessie",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thoughtfulkeepsakeco",
+    "seller_name": "Thoughtful Keepsake Co",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "travellingbeecompany",
+    "seller_name": "Travelling Bee Company",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "treehousejewellery",
+    "seller_name": "Treehouse Jewellery",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "tuppenceandcrumble",
+    "seller_name": "Tuppence and Crumble",
+    "product_count_month": 1,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "twistedpendant",
+    "seller_name": "Twisted Pendant",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "vinylvillage",
+    "seller_name": "Vinyl Village",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "violetsprinthouse",
+    "seller_name": "Violets Print House",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "welovetocreate",
+    "seller_name": "We Love To Create",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "wheniwasakid",
+    "seller_name": "When I Was a Kid",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "woati",
+    "seller_name": "Woati",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "thespicery",
+    "seller_name": "the spicery",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "victoriamaedesigns",
+    "seller_name": "victoria mae designs",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "ayearofdates",
+    "seller_name": "A Year of Dates",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "auraque",
+    "seller_name": "AURA QUE",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "alicepalace",
+    "seller_name": "Alice Palace",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "alisonmooredesigns",
+    "seller_name": "Alison Moore Designs",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "alphabetgifting",
+    "seller_name": "Alphabet Gifting",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "aroralondon",
+    "seller_name": "Arora London",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "aspireartglass",
+    "seller_name": "Aspire Art Glass",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "sockmonthly",
+    "seller_name": "Aspro Studios",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bakerboxx",
+    "seller_name": "Baker Boxx",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "ballpix",
+    "seller_name": "Ballpix",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "baronessa",
+    "seller_name": "Baronessa",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "begolden",
+    "seller_name": "BeGolden",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "beadlet",
+    "seller_name": "Beadlet",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bearhugs",
+    "seller_name": "BearHugs",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "beckagriffinillustration",
+    "seller_name": "Becka Griffin Illustration",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bigstitch",
+    "seller_name": "Big Stitch",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bitsbobsandgifts",
+    "seller_name": "Bits Bobs & Gifts",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "outdoorlifestyle",
+    "seller_name": "Blackdown Lifestyle",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bridetobeboxes",
+    "seller_name": "Bride To Be Boxes",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "buildyourown",
+    "seller_name": "Build Your Own",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bumblebeez",
+    "seller_name": "Bumble beez",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "butlerandgrace",
+    "seller_name": "Butler & Grace",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "carolinerees",
+    "seller_name": "Caroline Rees",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "choctilyoudrop",
+    "seller_name": "Choc Til You Drop",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "climemet",
+    "seller_name": "ClimeMET",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "cotswoldwears",
+    "seller_name": "Cotswold Wears",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "culinaryconceptslondon",
+    "seller_name": "Culinary Concepts London",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "doodlepippin",
+    "seller_name": "DoodlePippin",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "eazo",
+    "seller_name": "EAZO",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "edgeinspired",
+    "seller_name": "EdgeInspired",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "eggbertanddaisy",
+    "seller_name": "Eggbert & Daisy",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "faysstudio",
+    "seller_name": "Fay's Studio",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "footballstadiummaps",
+    "seller_name": "Football Stadium Maps",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "ceramicdoorknobs",
+    "seller_name": "G Decor",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "wishuponastring",
+    "seller_name": "Gifted",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "giftylondon",
+    "seller_name": "Gifty London",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "greenisland",
+    "seller_name": "Green Island",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "handsandhearts",
+    "seller_name": "Hands & Hearts",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "harfi",
+    "seller_name": "Harfi",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "harrowandgreen",
+    "seller_name": "Harrow & Green",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "heatherscottdesign",
+    "seller_name": "Heather Scott Design",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "herseysilversmiths",
+    "seller_name": "Hersey Silversmiths",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "historicnewspapers",
+    "seller_name": "Historic Newspapers",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "hitcreations4u",
+    "seller_name": "Hitcreations4u",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "handbagsdirect2u",
+    "seller_name": "Holly Rose",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "hoobynoo",
+    "seller_name": "Hoobynoo",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "hopeandhalcyon",
+    "seller_name": "Hope and Halcyon",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "iseeme",
+    "seller_name": "I See Me! Personalised Children's Books",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "islasilver",
+    "seller_name": "Isla Silver",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "jaamcandles",
+    "seller_name": "J.a.a.m candles",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "jamesellis",
+    "seller_name": "James Ellis",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "jolly",
+    "seller_name": "Jolly",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "justbeekids",
+    "seller_name": "Just Bee Kids",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "kflossandpop",
+    "seller_name": "K Floss and Pop",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "kirstyshaw",
+    "seller_name": "Kirsty Shaw",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "lafillecreative",
+    "seller_name": "La Fille Créative",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "legacylegends",
+    "seller_name": "Legacy Legends",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "librafinearts",
+    "seller_name": "Libra Fine Arts",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "limetreedesign",
+    "seller_name": "Lime Tree Design",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "littlebigpartyco",
+    "seller_name": "Little Big Party Co.",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "littleindia",
+    "seller_name": "Littleindia",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "littletreasurehunters",
+    "seller_name": "Littletreasurehunters",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "lizziechancellor",
+    "seller_name": "Lizzie Chancellor",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "mamissima",
+    "seller_name": "Loula and Deer",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "lovejodesigns",
+    "seller_name": "Love Jo Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "macandlilly",
+    "seller_name": "Mac and lilly",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "madeforyougifts",
+    "seller_name": "Made For You Gifts",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "madehappy",
+    "seller_name": "Made Happy",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "collardmanson",
+    "seller_name": "Maitri",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "masterofmalt",
+    "seller_name": "Master of Malt",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "miaanaisjewellery",
+    "seller_name": "Mia Anais Jewellery",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "honeywellbakes",
+    "seller_name": "My Bakes",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "crackercards",
+    "seller_name": "My Design Co.",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "newtonandtheapple",
+    "seller_name": "Newton and the Apple",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "olivindesigns",
+    "seller_name": "Olivin Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "orka",
+    "seller_name": "Orka",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "orlijewellery",
+    "seller_name": "Orlijewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "ourhands",
+    "seller_name": "OurHands",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "parsy",
+    "seller_name": "Parsy Designs",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "patternpassion",
+    "seller_name": "Pattern Passion",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "peacocksupplies",
+    "seller_name": "Peacock Supplies",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "pepperprintshop",
+    "seller_name": "Pepper Print Shop",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "griffinandsinclair",
+    "seller_name": "Pintail studios",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "popcornshed",
+    "seller_name": "Popcorn Shed",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "poppyk",
+    "seller_name": "PoppyK",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "bubblebusinessuk",
+    "seller_name": "PureCreationGifts",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "rdhouseofchocolate",
+    "seller_name": "RD House of Chocolate",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "rebelandwild",
+    "seller_name": "Rebel and Wild",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "regalo",
+    "seller_name": "Regalo",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "rolfeandwills",
+    "seller_name": "Rolfe & Wills",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "scarlettjewellery",
+    "seller_name": "Scarlett Off The Map Jewellery",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "seagirlandmagpie",
+    "seller_name": "Seagirl and Magpie",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "snapswing",
+    "seller_name": "SnapSwing",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "snoof",
+    "seller_name": "Snoof",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "snugtoes",
+    "seller_name": "SnugToes",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "spicekitchen",
+    "seller_name": "Spice Kitchen",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "stephieann",
+    "seller_name": "StephieAnn",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "storyteller",
+    "seller_name": "Storyteller",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "studio9",
+    "seller_name": "Studio 9 Ltd",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "summerlanestudio",
+    "seller_name": "Summer Lane Studio",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "sweetpeadesign",
+    "seller_name": "Sweet Pea Design",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "tinit",
+    "seller_name": "TINIT",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "talesfromtheearth",
+    "seller_name": "Tales From The Earth",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "thebigcheesemakingkit",
+    "seller_name": "The Big Cheese Making Kit",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "giftingknot",
+    "seller_name": "The Gifting Knot",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "thehummingbirdcardcompany",
+    "seller_name": "The Hummingbird Card Company",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "thenaturalspa",
+    "seller_name": "The Natural Spa",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "therealcure",
+    "seller_name": "The Real Cure",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "theweddingofmydreams",
+    "seller_name": "The Wedding of my Dreams",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "thispaperbook",
+    "seller_name": "Thispaperbook",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "toastdkits",
+    "seller_name": "Toastdkits",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "toffeemoon",
+    "seller_name": "Toffee Moon",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "topdoglondon",
+    "seller_name": "Topdog London",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "tulastrastudio",
+    "seller_name": "Tulastra Studio",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "twistedtwee",
+    "seller_name": "Twisted Twee",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "twochimpscoffee",
+    "seller_name": "Two Chimps Coffee",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "upcircle",
+    "seller_name": "UpCircle",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "urbaneccentric",
+    "seller_name": "Urban Eccentric",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "nameyourball",
+    "seller_name": "We Print Balls",
+    "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "wickandwonder",
+    "seller_name": "Wick + Wonder Candles",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "wildlifedesigns",
+    "seller_name": "Wild Life Designs",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "wildorigin",
+    "seller_name": "Wild Origin",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "wishedfor",
+    "seller_name": "Wished For",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "wishstrings",
+    "seller_name": "Wishstrings",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "yugenbonsai",
+    "seller_name": "Yugen Bonsai",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "horsfallwright",
+    "seller_name": "horsfall & wright",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "invisiblefriend",
+    "seller_name": "invisible friend",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "joclarkdesign",
+    "seller_name": "jo clark design",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "leonorahammond",
+    "seller_name": "leonora hammond",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "2greenmonkeys",
+    "seller_name": "2 Green Monkeys",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "acyclistspresents",
+    "seller_name": "A Hobbyist's Presents",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "atypeofdesign",
+    "seller_name": "A Type Of Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "anatoliacraft",
+    "seller_name": "ANATOLIACRAFT",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "amaebridal",
+    "seller_name": "Amae Bridal",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "amphoraaromatics",
+    "seller_name": "Amphora Aromatics",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "amysgiftstudio",
+    "seller_name": "Amy's Gift Studio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "anagibb",
+    "seller_name": "Anagibb",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "appletons",
+    "seller_name": "Appletons",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "arrowgiftco",
+    "seller_name": "Arrow Gift Co",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "artiqueboutique",
+    "seller_name": "Artique Boutique",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ascentbathandbody",
+    "seller_name": "Ascentbathandbody",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "augustajewellery",
+    "seller_name": "Augusta Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "barbuoycocktails",
+    "seller_name": "Bar Buoy Cocktails",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "battlegreen",
+    "seller_name": "Battle Green",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "beardedmermaid",
+    "seller_name": "Bearded Mermaid",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "bespoak",
+    "seller_name": "Bespoke & Oak Co.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "bird",
+    "seller_name": "Bird",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "bloomnotes",
+    "seller_name": "Bloomnotes",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "blueberrybookids",
+    "seller_name": "Blueberry Boo Kids",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "busybeing",
+    "seller_name": "Bold & Bright",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "boldlywhittle",
+    "seller_name": "Boldly Whittle",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "bookishly",
+    "seller_name": "Bookishly",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "breakoutunboxed",
+    "seller_name": "Breakout Unboxed",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "brunswickleather",
+    "seller_name": "Brunswick Leather",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "bugandbay",
+    "seller_name": "Bug and Bay",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "butterscotchstudio",
+    "seller_name": "Butterscotch Studio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "byheatherfilby",
+    "seller_name": "By Heather Filby",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "byhoneystudios",
+    "seller_name": "By Honey Studios",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "celiyahome",
+    "seller_name": "CELIYAHOME",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "crossipdrinks",
+    "seller_name": "CROSSIP Drinks",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chapelcards",
+    "seller_name": "Chapel Cards",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "charlottemaceytextiles",
+    "seller_name": "Charlotte Macey",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chasingthreads",
+    "seller_name": "Chasing Threads",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cherishhandmade",
+    "seller_name": "Cherish Handmade",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cherrypete",
+    "seller_name": "Cherry Pete",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chloegardner",
+    "seller_name": "Chloe Gardner",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chocolatesforchocoholicsltd",
+    "seller_name": "Chocolates for Chocoholics Ltd",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chunkichilli",
+    "seller_name": "ChunkiChilli",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "clairesowdendesign",
+    "seller_name": "Claire Sowden Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "clockworksoldier",
+    "seller_name": "Clockwork Soldier",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cloverandswift",
+    "seller_name": "Clover and Swift",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cocochemistry",
+    "seller_name": "Coco Chemistry",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cocoba",
+    "seller_name": "Cocoba",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "colliercampbell",
+    "seller_name": "Collier Campbell",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "colourchronicles",
+    "seller_name": "Colour Chronicles",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "copperrivetdistillery",
+    "seller_name": "Copper Rivet Distillery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "corinnelapierrecreations",
+    "seller_name": "Corinne Lapierre",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cot2totandbeyond",
+    "seller_name": "Cot2tot & Beyond",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cottontwist",
+    "seller_name": "Cotton Twist",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "craftyourown",
+    "seller_name": "Craft Your Own",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "crocbagg",
+    "seller_name": "CrocBagg",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "crystalandstone",
+    "seller_name": "Crystal and Stone",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cubwear",
+    "seller_name": "Cubwear",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "cupidly",
+    "seller_name": "Cupidly",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "daisyley",
+    "seller_name": "Daisyley Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "dappleanddotdesigns",
+    "seller_name": "Dappleanddotdesigns",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "habulous",
+    "seller_name": "Dartmoor Ceramics",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "deardiaryltd",
+    "seller_name": "Dear Diary",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "delightfulliving",
+    "seller_name": "Delightful Living",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "denversdesigns",
+    "seller_name": "Denvers Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "distinctlyliving",
+    "seller_name": "Distinctly Living",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "djunastudios",
+    "seller_name": "Djunastudios",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "evydesigns",
+    "seller_name": "EVY Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ellisgreyjewellery",
+    "seller_name": "Ellis Grey Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "embers",
+    "seller_name": "Embers",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "emmydesigns",
+    "seller_name": "Emmy Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "frozenfire",
+    "seller_name": "FROZEN FIRE",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "fableengland",
+    "seller_name": "Fable England",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "fungifutures",
+    "seller_name": "Fungi Futures",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gleannmorspirits",
+    "seller_name": "GM Spirits Co",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gabriellashawceramics",
+    "seller_name": "Gabriella Shaw Ceramics",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gagakidz",
+    "seller_name": "Gaga Kidz",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gapgardenproducts",
+    "seller_name": "Gap Garden Products",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gardenpack",
+    "seller_name": "Garden Pack",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gifthorseknitkits",
+    "seller_name": "Gift Horse Knit Kits",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ginamariecreations",
+    "seller_name": "Gina Marie Creations",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "giveyourselfkindness",
+    "seller_name": "Give Yourself Kindness",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "theglenstockenherbandplantcompany",
+    "seller_name": "Glenstocken Herb and Plant Co.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gloverandsmith",
+    "seller_name": "Glover and Smith",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "glowgalaxyart",
+    "seller_name": "Glow Galaxy",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "goodteamonpaper",
+    "seller_name": "Good Team On Paper",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "onceuponatuesday",
+    "seller_name": "Good Tuesday",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gowerlavender",
+    "seller_name": "Gowerlavender",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "graciecollins",
+    "seller_name": "Gracie Collins",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "greenwichpaperstudio",
+    "seller_name": "Greenwich Paper Studio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "greyfoxdesign",
+    "seller_name": "Greyfox Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "guesswhatidid",
+    "seller_name": "Guess What I Did! Experience Days",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hazeemlondon",
+    "seller_name": "H.AZEEM London",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hallofnameseurope",
+    "seller_name": "Hall of Names Europe",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hannahbasscontemporarytapestry",
+    "seller_name": "Hannah Bass Needlepoint",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hartiful",
+    "seller_name": "Hartiful",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hazeydesigns",
+    "seller_name": "Hazey Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hideandhome",
+    "seller_name": "Hide & Home",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "historymysteries",
+    "seller_name": "History Mysteries",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "holduponheart",
+    "seller_name": "Hold upon Heart Ltd",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hollyfrancesca",
+    "seller_name": "Holly Francesca",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "homeluxecointeriors",
+    "seller_name": "Home Luxe Co Interiors",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "homeysltd",
+    "seller_name": "Homeys Ltd",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hooddesignsco",
+    "seller_name": "Hood Designs Co.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "heartstringsonline",
+    "seller_name": "Hope & Eve",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hopeandlove",
+    "seller_name": "Hope and Love",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hotdogpetwear",
+    "seller_name": "Hotdog Petwear",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "houseofallumevents",
+    "seller_name": "Houseofallumevents",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "hydewares",
+    "seller_name": "Hyde Wares",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "iama",
+    "seller_name": "I AM A",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "igstudioceramics",
+    "seller_name": "IGstudio Ceramics",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "impandmaker",
+    "seller_name": "IMP & MAKER",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "illuminatedapparel",
+    "seller_name": "Illuminated Apparel",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "illustries",
+    "seller_name": "Illustries",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ingravia",
+    "seller_name": "Ingravia",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "izzyandpop",
+    "seller_name": "Izzy & Pop",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "jessicagreenaway",
+    "seller_name": "Jessica Greenaway",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "jessicaholliegifts",
+    "seller_name": "Jessica Hollie Gifts",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "jiveprints",
+    "seller_name": "Jive Prints",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "joannehawker",
+    "seller_name": "Joanne Hawker",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "jojoglassdesign",
+    "seller_name": "Jojo Glass Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "julietstallwoodcakesandbiscuits",
+    "seller_name": "Juliet Stallwood Cakes and Biscuits",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "kabinshop",
+    "seller_name": "Kabinshop",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "kabloom",
+    "seller_name": "Kabloom",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "katherineswaine",
+    "seller_name": "Katherine Swaine",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "katiebakes",
+    "seller_name": "Katie Bakes",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "kindredspirits",
+    "seller_name": "Kindred Spirits",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "kokoblossom",
+    "seller_name": "Koko Blossom",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "landmbespokedesigns",
+    "seller_name": "L&M Bespoke Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "liga",
+    "seller_name": "LIGA",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lillyandbo",
+    "seller_name": "LILLY + BO /SETTING SOL JEWELLERY",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ladidasweettreats",
+    "seller_name": "La Mira Sweet Treats",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ladykdesigns",
+    "seller_name": "Lady K Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lancasterandgibbings",
+    "seller_name": "Lancaster & Gibbings",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "laurastanleydesigns",
+    "seller_name": "Laura Stanley Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "laurenaston",
+    "seller_name": "Lauren Aston Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lawrencestudio",
+    "seller_name": "Lawrencestudio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "letterboxhamper",
+    "seller_name": "Letter Box Hamper",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "liachahlalondon",
+    "seller_name": "Lia Chahla London",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lillieandtom",
+    "seller_name": "Lillie and Tom",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "littlecakeco",
+    "seller_name": "Little Cake Co",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "littlelulubel",
+    "seller_name": "Little Lulubel",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "littletweetstationery",
+    "seller_name": "Little Tweet Stationery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lolaandgilbertlondon",
+    "seller_name": "Lola & Gilbert London Ltd.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lollylish",
+    "seller_name": "Lollylish",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lottielanedesigns",
+    "seller_name": "Lottie Lane Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "louisemarydesigns",
+    "seller_name": "Louise Mary",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lovinglyhandmadecrochet",
+    "seller_name": "Lovingly Handmade Crochet",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lucentstudios",
+    "seller_name": "Lucent Studios",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lucylovesneko",
+    "seller_name": "Lucy Loves Neko",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lulaandgray",
+    "seller_name": "Lula & Gray",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "madewithlovecardboutique",
+    "seller_name": "Luxe Cards",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "luxetones",
+    "seller_name": "Luxe Tones",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mwstudio",
+    "seller_name": "MW Studio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "maddisonballcreative",
+    "seller_name": "Maddison Ball Creative",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "madebyclare",
+    "seller_name": "Made By Clare",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "madeyours",
+    "seller_name": "Made Yours",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "malagoon",
+    "seller_name": "Malagoon",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mallo",
+    "seller_name": "Mallo",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "marbletree",
+    "seller_name": "Marbletree",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "marcopaul",
+    "seller_name": "Marco Paul",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "marigoldcharms",
+    "seller_name": "Marigold Charms",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "marthamitchelldesign",
+    "seller_name": "Martha Mitchell Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "marvlingbros",
+    "seller_name": "Marvling Bros Ltd.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "matildamoonjewellery",
+    "seller_name": "Matilda Moon Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "meganclaire",
+    "seller_name": "Megan Claire",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "melissachoroszewskaceramics",
+    "seller_name": "Melissa Choroszewska Ceramics",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "micapeet",
+    "seller_name": "Mica Peet",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mimisdaughters",
+    "seller_name": "Mimis Daughters",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "minamae",
+    "seller_name": "Minamae",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "minettajewellery",
+    "seller_name": "Minetta Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "missnella",
+    "seller_name": "Missnella",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mobrospremiumgrooming",
+    "seller_name": "Mo Bro's",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mollybrownlondon",
+    "seller_name": "Molly Brown London",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mollymoodesigns",
+    "seller_name": "Molly Moo Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "moonshineprints",
+    "seller_name": "Moonshine Prints",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "morethanwords",
+    "seller_name": "More Than Words",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mrmustardprints",
+    "seller_name": "MrMustardPrints",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "muddybootsgifts",
+    "seller_name": "Muddy Boots Gifts",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "muditabracelets",
+    "seller_name": "Mudita Bracelets",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mummymakesfudge",
+    "seller_name": "Mummy Makes Fudge",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mysticpearlsjewelry",
+    "seller_name": "Mystic Pearls Jewelry",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "nvlondoncalcutta",
+    "seller_name": "NV London Calcutta",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "nataliecassart",
+    "seller_name": "Natalie Cass Art",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "neboho",
+    "seller_name": "Neboho",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "neiaoil",
+    "seller_name": "Neiaoil",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "exechocolate",
+    "seller_name": "Nicola's Chocolate",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "nordicflowers",
+    "seller_name": "Nordic Flowers",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lottieday",
+    "seller_name": "Norfolk Napkins",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "northernlogic",
+    "seller_name": "Northern Logic",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "oakleyfinch",
+    "seller_name": "Oakley Finch",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ohemaajewellery",
+    "seller_name": "Ohemaa Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "olivelaneltd",
+    "seller_name": "Olive Lane Limited",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "oliviamorgan",
+    "seller_name": "Olivia Morgan Ltd",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "onnanokojewellery",
+    "seller_name": "Onnanoko Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ottiedesign",
+    "seller_name": "Ottie Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "oyzshop",
+    "seller_name": "OyzShop",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "peachyandwild",
+    "seller_name": "PEACHY & WILD",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "pixelpete",
+    "seller_name": "PIXELPETE",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "parkerandco",
+    "seller_name": "Parker & Co.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "peekajewellery",
+    "seller_name": "Peekajewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "perfectpersonalisedgifts",
+    "seller_name": "Perfect Personalised Gifts",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "personalisationboutique",
+    "seller_name": "Personalisation Boutique",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "personalisedtreasures",
+    "seller_name": "Personalised Treasures",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chloekmartist",
+    "seller_name": "Pet Portrait Illustration",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "pipkits",
+    "seller_name": "Pipkits",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "plumandivory",
+    "seller_name": "Plum & Ivory",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "popsanddudes",
+    "seller_name": "Pops and Dudes",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "poshtottydesignscreates",
+    "seller_name": "Posh Totty Designs Creates",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "putanameonitltd",
+    "seller_name": "Put A Name On It",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "qwertybeerbox",
+    "seller_name": "QWERTY Beer Box",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "queenbeewishes",
+    "seller_name": "Queen Bee Wishes",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rarebirdsbookclub",
+    "seller_name": "Rare Birds Books",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "regencyhampers",
+    "seller_name": "Regency Hampers",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "risecoffeebox",
+    "seller_name": "RiSE coffee box",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "robertsrugs",
+    "seller_name": "Robert's Rugs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rocknrose",
+    "seller_name": "Rock N Rose",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rodocreative",
+    "seller_name": "Rodo Creative",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "royalmilesilver",
+    "seller_name": "Royal Mile Silver",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rubythecakeartist",
+    "seller_name": "Ruby The Cake Artist",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "srcollection",
+    "seller_name": "SRCOLLECTION",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "summerandsilver",
+    "seller_name": "SUMMER AND SILVER",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "saabunsoap",
+    "seller_name": "Saabuni",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sabahdesigns",
+    "seller_name": "Sabah Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "safanajewellery",
+    "seller_name": "Safana Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "salcombedistillingcompany",
+    "seller_name": "Salcombe Distilling Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sarahmanovskiart",
+    "seller_name": "Sarah Manovski Art",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "seedsticks",
+    "seller_name": "Seedsticks",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sendasmilegifting",
+    "seller_name": "Send a Smile Gifting",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "shantinaturals",
+    "seller_name": "Shanti naturals",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "oikku",
+    "seller_name": "Shelf Life",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "simplycakeco",
+    "seller_name": "Simply Cake Co.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sipsyrup",
+    "seller_name": "Sipsyrup",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sistir",
+    "seller_name": "Sistir",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "skullandcrossbuns",
+    "seller_name": "Skull and Cross Buns Rubber Stamps",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "smartyplants",
+    "seller_name": "Smartyplants",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sosilver",
+    "seller_name": "So Silver",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sparkledrops",
+    "seller_name": "Sparkle Drops",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "storkmail",
+    "seller_name": "Stork Mail",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "stubbsmugs",
+    "seller_name": "Stubbs Mugs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "studiolowen",
+    "seller_name": "Studio Lowen",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "styledtosparkle",
+    "seller_name": "Styled to Sparkle",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gentslab",
+    "seller_name": "THE GENTS LAB",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "tattybogle",
+    "seller_name": "Tattybogle",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "tenthmuse",
+    "seller_name": "Tenth Muse",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "handmadebytessagalloway",
+    "seller_name": "Tessa Galloway Illustration",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thealcoholfreedrinkscompany",
+    "seller_name": "The Alcohol Free Drinks Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thechucklingcheesecompany",
+    "seller_name": "The Chuckling Cheese Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thecookiecollaboration",
+    "seller_name": "The Cookie Collaboration",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thecornishcompany",
+    "seller_name": "The Cornish Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thecornishlarder",
+    "seller_name": "The Cornish Larder",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thecottonbuntingcompany",
+    "seller_name": "The Cotton Bunting Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thecraftykitcompany",
+    "seller_name": "The Crafty Kit Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thedeck747",
+    "seller_name": "The Deck 747",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thedesignparlour",
+    "seller_name": "The Design Parlour",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thefizzbizz",
+    "seller_name": "The Fizz Bizz",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "theglassyard",
+    "seller_name": "The Glass Yard",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "chapterful",
+    "seller_name": "The Handmade Christmas Co.",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "snugglefeet",
+    "seller_name": "The Laser Engraving Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "theleatherstore",
+    "seller_name": "The Leather Store",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thelittleboathouse",
+    "seller_name": "The Little Boathouse",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "poshpawspettags",
+    "seller_name": "The Little Engraving Company",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thelondonsockexchange",
+    "seller_name": "The London Sock Exchange",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "themousehousecheeseco",
+    "seller_name": "The Mouse House Cheese Co",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "theportlandco",
+    "seller_name": "The Portland Co",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "therightlines",
+    "seller_name": "The Right Lines",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thestamfordstudio",
+    "seller_name": "The Stamford Studio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thetypecastgallery",
+    "seller_name": "The Typecast Gallery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thechandelierco",
+    "seller_name": "TheChandelierCo",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thebigwoof",
+    "seller_name": "Thebigwoof",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thenurseryshelfieco",
+    "seller_name": "Thenurseryshelfieco",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "tigerlilyjewellery",
+    "seller_name": "TigerLily Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "tilliemint",
+    "seller_name": "TillieMint",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "tillyanna",
+    "seller_name": "Tillyanna",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "tototale",
+    "seller_name": "Tototale",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "treatbox",
+    "seller_name": "TreatBox",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "twentytwokisses",
+    "seller_name": "TwentyTwoKisses",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "twigs",
+    "seller_name": "Twigs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "twistedrebeldesigns",
+    "seller_name": "Twisted Rebel Designs",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "vachanajewelry",
+    "seller_name": "Vachana Jewelry",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "velea",
+    "seller_name": "Velea",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "victoryandinnsbruck",
+    "seller_name": "Victory and Innsbruck",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "vintagedesignsreborn",
+    "seller_name": "Vintage Designs Reborn",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "walnuttreegifts",
+    "seller_name": "Walnut Tree Gifts",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "netalternative",
+    "seller_name": "Warner's End",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "wearehedgy",
+    "seller_name": "We Are Hedgy",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "wendoverwood",
+    "seller_name": "Wendover Wood",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "whiskywithus",
+    "seller_name": "Whisky With Us",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "wildprintstudios",
+    "seller_name": "Wild Print Studios",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "littlecub",
+    "seller_name": "Wildartbycarrie",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "willowcottageflowers",
+    "seller_name": "Willow Cottage Flowers",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "windowcards",
+    "seller_name": "Window Cards",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "withpuns",
+    "seller_name": "Withpuns",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "wombat",
+    "seller_name": "Wombat",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "woolcouture",
+    "seller_name": "Wool Couture",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "wuddl",
+    "seller_name": "Wuddl",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "yorkshiredalesdistillery",
+    "seller_name": "Yorkshire Dales Distillery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "zazahomes",
+    "seller_name": "Za Za Homes",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "zamsoe",
+    "seller_name": "Zamsoe",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "zedigdesign",
+    "seller_name": "Zedig Design",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "aringaday",
+    "seller_name": "a ring a day",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "ditsychic",
+    "seller_name": "ditsy chic",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "drawtheline",
+    "seller_name": "draw the line",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "fromseoul",
+    "seller_name": "from Seoul",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "gingerrose",
+    "seller_name": "ginger rose",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "imogenmelissa",
+    "seller_name": "imogen melissa",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "jewellerybox",
+    "seller_name": "jewellerybox",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "justtoppers",
+    "seller_name": "just toppers",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "littlebirdydesigns",
+    "seller_name": "littlebirdydesigns",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "lukedrewthis",
+    "seller_name": "lukedrewthis",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "maxmademedoit",
+    "seller_name": "max made me do it",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "mrslcards",
+    "seller_name": "mrs L cards",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "paper-and-string",
+    "seller_name": "paper-and-string",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rucomfybeanbags",
+    "seller_name": "rucomfy Beanbags",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sarahjonesmorrisceramics",
+    "seller_name": "sarah jones-morris ceramics",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sweetsinthepost",
+    "seller_name": "sweets in the post",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thegreengables",
+    "seller_name": "the green gables",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  }
+]

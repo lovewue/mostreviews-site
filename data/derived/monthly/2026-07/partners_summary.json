@@ -1440,6 +1440,12 @@
     "total_reviews_month": 3
   },
   {
+    "seller_slug": "sendinglovegifts",
+    "seller_name": "Sendinglovegifts",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
     "seller_slug": "taylorcutco",
     "seller_name": "Taylor Cut Co",
     "product_count_month": 3,
@@ -2007,12 +2013,6 @@
     "seller_slug": "seedball",
     "seller_name": "Seedball",
     "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "bysamjewellery",
-    "seller_name": "Sending Love",
-    "product_count_month": 1,
     "total_reviews_month": 2
   },
   {
@@ -3734,12 +3734,6 @@
   {
     "seller_slug": "sendasmilegifting",
     "seller_name": "Send a Smile Gifting",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "sendinglovegifts",
-    "seller_name": "Sendinglovegifts",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

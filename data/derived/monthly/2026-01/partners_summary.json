@@ -1536,6 +1536,12 @@
     "total_reviews_month": 4
   },
   {
+    "seller_slug": "sendinglovegifts",
+    "seller_name": "Sendinglovegifts",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
     "seller_slug": "sliceofpiedesigns",
     "seller_name": "Slice of Pie Designs",
     "product_count_month": 4,
@@ -1916,12 +1922,6 @@
   {
     "seller_slug": "scaramanga",
     "seller_name": "Scaramanga",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
-    "seller_slug": "sendinglovegifts",
-    "seller_name": "Sendinglovegifts",
     "product_count_month": 3,
     "total_reviews_month": 3
   },
@@ -4460,12 +4460,6 @@
   {
     "seller_slug": "sendasmilegifting",
     "seller_name": "Send a Smile Gifting",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "bysamjewellery",
-    "seller_name": "Sending Love",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
