@@ -7235,7 +7235,7 @@
     "seller_slug": "chocolateonchocolate",
     "seller_name": "Choc on Choc",
     "product_url": "https://www.notonthehighstreet.com/chocolateonchocolate/product/chocolate-tool-kit",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

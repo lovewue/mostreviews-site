@@ -1,6 +1,6 @@
 {
   "leaderboard": "all_time",
-  "generated_at": "2026-12-02T08:17:55+00:00",
+  "generated_at": "2026-12-02T08:36:55+00:00",
   "product_count": 342048,
   "total_products_reviewed": 342048,
   "total_reviews": 2269488,
@@ -49898,7 +49898,7 @@
       "seller_slug": "bskincare",
       "seller_name": "B Skincare",
       "product_url": "https://www.notonthehighstreet.com/bskincare/product/runners-gift-pack",
-      "available": false,
+      "available": true,
       "reviews": 70,
       "rating": 4.8,
       "metadata_source": "cache"
@@ -73514,7 +73514,7 @@
       "seller_slug": "bskincare",
       "seller_name": "B Skincare",
       "product_url": "https://www.notonthehighstreet.com/bskincare/product/gardeners-gift-box",
-      "available": false,
+      "available": true,
       "reviews": 50,
       "rating": 4.8,
       "metadata_source": "cache"
@@ -85802,7 +85802,7 @@
       "seller_slug": "spicentice",
       "seller_name": "Spicentice",
       "product_url": "https://www.notonthehighstreet.com/spicentice/product/world-explorer-gift-box",
-      "available": false,
+      "available": true,
       "reviews": 44,
       "rating": 4.7,
       "metadata_source": "cache"
@@ -87602,7 +87602,7 @@
       "seller_slug": "lisaangeljewellery",
       "seller_name": "Lisa Angel",
       "product_url": "https://www.notonthehighstreet.com/lisaangeljewellery/product/customise-your-lisa-angel-order",
-      "available": false,
+      "available": true,
       "reviews": 43,
       "rating": 4.8,
       "metadata_source": "cache"
@@ -88334,7 +88334,7 @@
       "seller_slug": "thebigcheesemakingkit",
       "seller_name": "The Big Cheese Making Kit",
       "product_url": "https://www.notonthehighstreet.com/thebigcheesemakingkit/product/make-your-own-mediterranean-cheese-making-kit",
-      "available": false,
+      "available": true,
       "reviews": 43,
       "rating": 4.7,
       "metadata_source": "cache"
@@ -149390,7 +149390,7 @@
       "seller_slug": "chocolateonchocolate",
       "seller_name": "Choc on Choc",
       "product_url": "https://www.notonthehighstreet.com/chocolateonchocolate/product/chocolate-tool-kit",
-      "available": false,
+      "available": true,
       "reviews": 27,
       "rating": 4.6,
       "metadata_source": "cache"
@@ -238634,7 +238634,7 @@
       "seller_slug": "lovejodesigns",
       "seller_name": "Love Jo Designs",
       "product_url": "https://www.notonthehighstreet.com/lovejodesigns/product/personalised-velvet-embroidered-floral-make-up-bag",
-      "available": false,
+      "available": true,
       "reviews": 17,
       "rating": 4.9,
       "metadata_source": "cache"
@@ -328430,7 +328430,7 @@
       "seller_slug": "gardenpack",
       "seller_name": "Garden Pack",
       "product_url": "https://www.notonthehighstreet.com/gardenpack/product/grand-growing-kit-30-vegetable-seed-varieties",
-      "available": false,
+      "available": true,
       "reviews": 13,
       "rating": 4.5,
       "metadata_source": "cache"
@@ -369830,7 +369830,7 @@
       "seller_slug": "myposhshop",
       "seller_name": "My Posh Shop",
       "product_url": "https://www.notonthehighstreet.com/myposhshop/product/70th-birthday-rings-necklace",
-      "available": false,
+      "available": true,
       "reviews": 11,
       "rating": 4.9,
       "metadata_source": "cache"
@@ -579218,7 +579218,7 @@
       "seller_slug": "dibor",
       "seller_name": "Dibor",
       "product_url": "https://www.notonthehighstreet.com/dibor/product/summer-garden-flowers-door-wreath",
-      "available": false,
+      "available": true,
       "reviews": 7,
       "rating": 4.9,
       "metadata_source": "cache"
@@ -635246,7 +635246,7 @@
       "seller_slug": "joeandsephspopcorn",
       "seller_name": "Joe & Seph's Popcorn",
       "product_url": "https://www.notonthehighstreet.com/joeandsephspopcorn/product/blue-classic-gourmet-advent-calendar",
-      "available": false,
+      "available": true,
       "reviews": 7,
       "rating": 3.7,
       "metadata_source": "cache"
@@ -752774,7 +752774,7 @@
       "seller_slug": "cotswoldwears",
       "seller_name": "Cotswold Wears",
       "product_url": "https://www.notonthehighstreet.com/cotswoldwears/product/personalised-dark-brown-genuine-leather-watch-case",
-      "available": false,
+      "available": true,
       "reviews": 5,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -863666,7 +863666,7 @@
       "seller_slug": "secretcreation",
       "seller_name": "Secret Creation",
       "product_url": "https://www.notonthehighstreet.com/secretcreation/product/our-first-christmas-engaged-ornament-gift-for-couples",
-      "available": false,
+      "available": true,
       "reviews": 5,
       "rating": 4.4,
       "metadata_source": "cache"
@@ -875294,7 +875294,7 @@
       "seller_slug": "silkpursesowsear",
       "seller_name": "Silk Purse, Sow's Ear",
       "product_url": "https://www.notonthehighstreet.com/silkpursesowsear/product/victorian-sterling-silver-personalised-engraved-locket",
-      "available": false,
+      "available": true,
       "reviews": 5,
       "rating": 4.2,
       "metadata_source": "cache"
@@ -909566,7 +909566,7 @@
       "seller_slug": "stoptheclockdesign",
       "seller_name": "Stop The Clock Design",
       "product_url": "https://www.notonthehighstreet.com/stoptheclockdesign/product/from-our-house",
-      "available": false,
+      "available": true,
       "reviews": 4,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -998954,7 +998954,7 @@
       "seller_slug": "myposhshop",
       "seller_name": "My Posh Shop",
       "product_url": "https://www.notonthehighstreet.com/myposhshop/product/watercolour-dragonfly-print-scarf",
-      "available": false,
+      "available": true,
       "reviews": 4,
       "rating": 4.8,
       "metadata_source": "cache"
@@ -1143350,7 +1143350,7 @@
       "seller_slug": "exechocolate",
       "seller_name": "Nicola's Chocolate",
       "product_url": "https://www.notonthehighstreet.com/exechocolate/product/cacao-husk-loose-leaf-tea",
-      "available": false,
+      "available": true,
       "reviews": 3,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -1547690,7 +1547690,7 @@
       "seller_slug": "nest",
       "seller_name": "Nest Gifts",
       "product_url": "https://www.notonthehighstreet.com/nest/product/hanging-glass-8-point-star-christmas-tree-decoration",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -1570250,7 +1570250,7 @@
       "seller_slug": "topdoglondon",
       "seller_name": "Topdog London",
       "product_url": "https://www.notonthehighstreet.com/topdoglondon/product/nordic-wool-socks-winter-boots-socks",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -1972538,7 +1972538,7 @@
       "seller_slug": "thegiftedit",
       "seller_name": "The Gift Edit",
       "product_url": "https://www.notonthehighstreet.com/thegiftedit/product/make-your-own-lancaster-bomber-metal-construction-set",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 4.5,
       "metadata_source": "cache"
@@ -2166158,7 +2166158,7 @@
       "seller_slug": "srcollection",
       "seller_name": "SRCOLLECTION",
       "product_url": "https://www.notonthehighstreet.com/srcollection/product/adina-black-clover-bracelet",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 3.0,
       "metadata_source": "cache"

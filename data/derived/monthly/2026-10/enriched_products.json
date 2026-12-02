@@ -3065,7 +3065,7 @@
     "seller_slug": "bskincare",
     "seller_name": "B Skincare",
     "product_url": "https://www.notonthehighstreet.com/bskincare/product/gardeners-gift-box",
-    "available": false,
+    "available": true,
     "review_count_month": 2,
     "rating_month": 4.5
   },
@@ -9555,7 +9555,7 @@
     "seller_slug": "chocolateonchocolate",
     "seller_name": "Choc on Choc",
     "product_url": "https://www.notonthehighstreet.com/chocolateonchocolate/product/chocolate-tool-kit",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
@@ -13965,7 +13965,7 @@
     "seller_slug": "silkpursesowsear",
     "seller_name": "Silk Purse, Sow's Ear",
     "product_url": "https://www.notonthehighstreet.com/silkpursesowsear/product/victorian-sterling-silver-personalised-engraved-locket",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
