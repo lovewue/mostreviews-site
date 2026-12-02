@@ -942,6 +942,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "sendinglovegifts",
+    "seller_name": "Sendinglovegifts",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "alphabetinteriors",
     "seller_name": "Solesmith",
     "product_count_month": 5,
@@ -1160,12 +1166,6 @@
   {
     "seller_slug": "sandglowscents",
     "seller_name": "SandGlow Scents",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
-    "seller_slug": "sendinglovegifts",
-    "seller_name": "Sendinglovegifts",
     "product_count_month": 4,
     "total_reviews_month": 4
   },
@@ -3882,18 +3882,6 @@
     "total_reviews_month": 1
   },
   {
-    "seller_slug": "bysamjewellery",
-    "seller_name": "Sending Love",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "sewveryenglish",
-    "seller_name": "Sew Very English",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
     "seller_slug": "shantinaturals",
     "seller_name": "Shanti naturals",
     "product_count_month": 1,
@@ -4130,6 +4118,12 @@
   {
     "seller_slug": "thechandelierco",
     "seller_name": "TheChandelierCo",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "thebigwoof",
+    "seller_name": "Thebigwoof",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

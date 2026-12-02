@@ -2100,12 +2100,6 @@
     "total_reviews_month": 8
   },
   {
-    "seller_slug": "bysamjewellery",
-    "seller_name": "Sending Love",
-    "product_count_month": 5,
-    "total_reviews_month": 8
-  },
-  {
     "seller_slug": "sistir",
     "seller_name": "Sistir",
     "product_count_month": 8,
@@ -2664,12 +2658,6 @@
     "total_reviews_month": 6
   },
   {
-    "seller_slug": "sewveryenglish",
-    "seller_name": "Sew Very English",
-    "product_count_month": 5,
-    "total_reviews_month": 6
-  },
-  {
     "seller_slug": "stephaniedavies",
     "seller_name": "Stephanie Davies",
     "product_count_month": 4,
@@ -3098,6 +3086,12 @@
   {
     "seller_slug": "sarahhickeyjewellery",
     "seller_name": "Sarah Hickey",
+    "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "bysamjewellery",
+    "seller_name": "Sending Love",
     "product_count_month": 4,
     "total_reviews_month": 5
   },
@@ -3603,6 +3597,12 @@
     "seller_slug": "sevenandsixgifts",
     "seller_name": "Seven and Six Gifts",
     "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "sewveryenglish",
+    "seller_name": "Sew Very English",
+    "product_count_month": 4,
     "total_reviews_month": 4
   },
   {
@@ -4401,6 +4401,12 @@
     "seller_slug": "scandaloalsole",
     "seller_name": "SCANDALO AL SOLE",
     "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "sendinglovegifts",
+    "seller_name": "Sendinglovegifts",
+    "product_count_month": 1,
     "total_reviews_month": 3
   },
   {
@@ -5865,6 +5871,12 @@
     "seller_slug": "thevintagelist",
     "seller_name": "The Vintage List",
     "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "thebigwoof",
+    "seller_name": "Thebigwoof",
+    "product_count_month": 1,
     "total_reviews_month": 2
   },
   {
