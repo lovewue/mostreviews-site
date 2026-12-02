@@ -1,13 +1,13 @@
 {
   "leaderboard": "brands_last_12_months",
-  "generated_at": "2026-12-01T05:53:17+00:00",
+  "generated_at": "2026-12-02T01:45:45+00:00",
   "brand_count": 2304,
-  "total_reviews": 50464,
-  "unresolved_product_rows": 240,
-  "unresolved_reviews": 242,
-  "brands_with_100_plus_reviews": 117,
-  "average_reviews_per_brand": 21.9,
-  "top_100_share_of_reviews": 0.4981,
+  "total_reviews": 50493,
+  "unresolved_product_rows": 249,
+  "unresolved_reviews": 251,
+  "brands_with_100_plus_reviews": 118,
+  "average_reviews_per_brand": 21.92,
+  "top_100_share_of_reviews": 0.4982,
   "items": [
     {
       "seller_slug": "silverrainsilver",
@@ -45,7 +45,7 @@
     {
       "seller_slug": "myposhshop",
       "seller_name": "My Posh Shop",
-      "total_reviews": 807,
+      "total_reviews": 808,
       "product_count": 200,
       "reviewed_product_count": 200,
       "top_product_reviews": 134,
@@ -56,7 +56,7 @@
     {
       "seller_slug": "joybycorrinesmith",
       "seller_name": "Joy by Corrine Smith",
-      "total_reviews": 745,
+      "total_reviews": 746,
       "product_count": 135,
       "reviewed_product_count": 135,
       "top_product_reviews": 183,
@@ -78,7 +78,7 @@
     {
       "seller_slug": "dibor",
       "seller_name": "Dibor",
-      "total_reviews": 569,
+      "total_reviews": 570,
       "product_count": 194,
       "reviewed_product_count": 194,
       "top_product_reviews": 55,
@@ -89,9 +89,9 @@
     {
       "seller_slug": "marthajackson",
       "seller_name": "Martha Jackson Sterling Silver",
-      "total_reviews": 503,
-      "product_count": 225,
-      "reviewed_product_count": 225,
+      "total_reviews": 504,
+      "product_count": 226,
+      "reviewed_product_count": 226,
       "top_product_reviews": 47,
       "average_rating": 4.79,
       "rank": 8,
@@ -100,7 +100,7 @@
     {
       "seller_slug": "sophiavictoriajoy",
       "seller_name": "Sophia Victoria Joy",
-      "total_reviews": 495,
+      "total_reviews": 497,
       "product_count": 184,
       "reviewed_product_count": 184,
       "top_product_reviews": 25,
@@ -122,18 +122,18 @@
     {
       "seller_slug": "looppa",
       "seller_name": "Pomchick",
-      "total_reviews": 449,
+      "total_reviews": 451,
       "product_count": 143,
       "reviewed_product_count": 143,
       "top_product_reviews": 54,
-      "average_rating": 4.56,
+      "average_rating": 4.55,
       "rank": 11,
       "brand_url": "https://www.notonthehighstreet.com/looppa"
     },
     {
       "seller_slug": "ellieellie",
       "seller_name": "Ellie Ellie",
-      "total_reviews": 418,
+      "total_reviews": 419,
       "product_count": 160,
       "reviewed_product_count": 160,
       "top_product_reviews": 36,
@@ -331,10 +331,10 @@
     {
       "seller_slug": "twentyseven",
       "seller_name": "Twenty-Seven",
-      "total_reviews": 278,
+      "total_reviews": 279,
       "product_count": 75,
       "reviewed_product_count": 75,
-      "top_product_reviews": 86,
+      "top_product_reviews": 87,
       "average_rating": 4.53,
       "rank": 30,
       "brand_url": "https://www.notonthehighstreet.com/twentyseven"
@@ -342,10 +342,10 @@
     {
       "seller_slug": "duncanstewarttextiles",
       "seller_name": "Duncan Stewart",
-      "total_reviews": 273,
+      "total_reviews": 274,
       "product_count": 95,
       "reviewed_product_count": 95,
-      "top_product_reviews": 30,
+      "top_product_reviews": 31,
       "average_rating": 4.73,
       "rank": 31,
       "brand_url": "https://www.notonthehighstreet.com/duncanstewarttextiles"
@@ -439,6 +439,17 @@
       "brand_url": "https://www.notonthehighstreet.com/hurleyburleyman"
     },
     {
+      "seller_slug": "therusticdish",
+      "seller_name": "The Rustic Dish®",
+      "total_reviews": 212,
+      "product_count": 56,
+      "reviewed_product_count": 56,
+      "top_product_reviews": 61,
+      "average_rating": 4.88,
+      "rank": 40,
+      "brand_url": "https://www.notonthehighstreet.com/therusticdish"
+    },
+    {
       "seller_slug": "lucysworld",
       "seller_name": "FromLucy&Co",
       "total_reviews": 211,
@@ -446,19 +457,8 @@
       "reviewed_product_count": 60,
       "top_product_reviews": 21,
       "average_rating": 4.76,
-      "rank": 40,
+      "rank": 41,
       "brand_url": "https://www.notonthehighstreet.com/lucysworld"
-    },
-    {
-      "seller_slug": "therusticdish",
-      "seller_name": "The Rustic Dish®",
-      "total_reviews": 211,
-      "product_count": 56,
-      "reviewed_product_count": 56,
-      "top_product_reviews": 61,
-      "average_rating": 4.88,
-      "rank": 40,
-      "brand_url": "https://www.notonthehighstreet.com/therusticdish"
     },
     {
       "seller_slug": "wholeinthemiddle",
@@ -507,12 +507,12 @@
     {
       "seller_slug": "giftrepublic",
       "seller_name": "Gift Republic",
-      "total_reviews": 196,
+      "total_reviews": 197,
       "product_count": 68,
       "reviewed_product_count": 68,
-      "top_product_reviews": 37,
-      "average_rating": 4.37,
-      "rank": 46,
+      "top_product_reviews": 38,
+      "average_rating": 4.36,
+      "rank": 45,
       "brand_url": "https://www.notonthehighstreet.com/giftrepublic"
     },
     {
@@ -606,11 +606,11 @@
     {
       "seller_slug": "showstoppersupplies",
       "seller_name": "Showstopper Supplies",
-      "total_reviews": 166,
+      "total_reviews": 165,
       "product_count": 57,
       "reviewed_product_count": 57,
       "top_product_reviews": 24,
-      "average_rating": 4.8,
+      "average_rating": 4.82,
       "rank": 55,
       "brand_url": "https://www.notonthehighstreet.com/showstoppersupplies"
     },
@@ -694,12 +694,12 @@
     {
       "seller_slug": "lineamasks",
       "seller_name": "Awristo",
-      "total_reviews": 152,
+      "total_reviews": 153,
       "product_count": 14,
       "reviewed_product_count": 14,
       "top_product_reviews": 49,
-      "average_rating": 4.53,
-      "rank": 63,
+      "average_rating": 4.52,
+      "rank": 62,
       "brand_url": "https://www.notonthehighstreet.com/lineamasks"
     },
     {
@@ -725,6 +725,17 @@
       "brand_url": "https://www.notonthehighstreet.com/oflifeandlemons"
     },
     {
+      "seller_slug": "dustandthings",
+      "seller_name": "Dust and Things",
+      "total_reviews": 149,
+      "product_count": 97,
+      "reviewed_product_count": 97,
+      "top_product_reviews": 15,
+      "average_rating": 4.68,
+      "rank": 66,
+      "brand_url": "https://www.notonthehighstreet.com/dustandthings"
+    },
+    {
       "seller_slug": "nameitwhatyoulike",
       "seller_name": "Nameitwhatyoulike",
       "total_reviews": 149,
@@ -736,17 +747,6 @@
       "brand_url": "https://www.notonthehighstreet.com/nameitwhatyoulike"
     },
     {
-      "seller_slug": "dustandthings",
-      "seller_name": "Dust and Things",
-      "total_reviews": 148,
-      "product_count": 97,
-      "reviewed_product_count": 97,
-      "top_product_reviews": 15,
-      "average_rating": 4.68,
-      "rank": 67,
-      "brand_url": "https://www.notonthehighstreet.com/dustandthings"
-    },
-    {
       "seller_slug": "modocreative",
       "seller_name": "Made At The Mill",
       "total_reviews": 148,
@@ -754,7 +754,7 @@
       "reviewed_product_count": 40,
       "top_product_reviews": 34,
       "average_rating": 4.74,
-      "rank": 67,
+      "rank": 68,
       "brand_url": "https://www.notonthehighstreet.com/modocreative"
     },
     {
@@ -765,7 +765,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 87,
       "average_rating": 4.44,
-      "rank": 67,
+      "rank": 68,
       "brand_url": "https://www.notonthehighstreet.com/spicentice"
     },
     {
@@ -802,6 +802,17 @@
       "brand_url": "https://www.notonthehighstreet.com/kutuu"
     },
     {
+      "seller_slug": "mygivenname",
+      "seller_name": "MY GIVEN NAME",
+      "total_reviews": 143,
+      "product_count": 21,
+      "reviewed_product_count": 21,
+      "top_product_reviews": 25,
+      "average_rating": 4.89,
+      "rank": 73,
+      "brand_url": "https://www.notonthehighstreet.com/mygivenname"
+    },
+    {
       "seller_slug": "diamondrosegifts",
       "seller_name": "Diamond Rose Gifts",
       "total_reviews": 142,
@@ -809,7 +820,7 @@
       "reviewed_product_count": 94,
       "top_product_reviews": 7,
       "average_rating": 4.75,
-      "rank": 73,
+      "rank": 74,
       "brand_url": "https://www.notonthehighstreet.com/diamondrosegifts"
     },
     {
@@ -820,19 +831,8 @@
       "reviewed_product_count": 54,
       "top_product_reviews": 18,
       "average_rating": 4.84,
-      "rank": 73,
+      "rank": 74,
       "brand_url": "https://www.notonthehighstreet.com/letterboxlove"
-    },
-    {
-      "seller_slug": "mygivenname",
-      "seller_name": "MY GIVEN NAME",
-      "total_reviews": 142,
-      "product_count": 21,
-      "reviewed_product_count": 21,
-      "top_product_reviews": 25,
-      "average_rating": 4.89,
-      "rank": 73,
-      "brand_url": "https://www.notonthehighstreet.com/mygivenname"
     },
     {
       "seller_slug": "dynastylondon",
@@ -848,18 +848,18 @@
     {
       "seller_slug": "iconiccoasters",
       "seller_name": "Iconic Coasters",
-      "total_reviews": 137,
+      "total_reviews": 138,
       "product_count": 43,
       "reviewed_product_count": 43,
       "top_product_reviews": 15,
       "average_rating": 4.86,
-      "rank": 77,
+      "rank": 76,
       "brand_url": "https://www.notonthehighstreet.com/iconiccoasters"
     },
     {
       "seller_slug": "meandmycar",
       "seller_name": "Me and My Car",
-      "total_reviews": 136,
+      "total_reviews": 137,
       "product_count": 47,
       "reviewed_product_count": 47,
       "top_product_reviews": 20,
@@ -1024,11 +1024,11 @@
     {
       "seller_slug": "emersivebooks",
       "seller_name": "Emersivebooks",
-      "total_reviews": 122,
+      "total_reviews": 123,
       "product_count": 6,
       "reviewed_product_count": 6,
       "top_product_reviews": 44,
-      "average_rating": 4.94,
+      "average_rating": 4.93,
       "rank": 93,
       "brand_url": "https://www.notonthehighstreet.com/emersivebooks"
     },
@@ -1178,12 +1178,12 @@
     {
       "seller_slug": "wildwarestudio",
       "seller_name": "Wildware Studio",
-      "total_reviews": 109,
+      "total_reviews": 110,
       "product_count": 44,
       "reviewed_product_count": 44,
       "top_product_reviews": 22,
       "average_rating": 4.82,
-      "rank": 107,
+      "rank": 106,
       "brand_url": "https://www.notonthehighstreet.com/wildwarestudio"
     },
     {
@@ -1286,6 +1286,17 @@
       "brand_url": "https://www.notonthehighstreet.com/secretcreation"
     },
     {
+      "seller_slug": "alexanderthurlow",
+      "seller_name": "Alexander Thurlow",
+      "total_reviews": 100,
+      "product_count": 62,
+      "reviewed_product_count": 62,
+      "top_product_reviews": 7,
+      "average_rating": 4.83,
+      "rank": 117,
+      "brand_url": "https://www.notonthehighstreet.com/alexanderthurlow"
+    },
+    {
       "seller_slug": "stagdesign",
       "seller_name": "Stag Design",
       "total_reviews": 100,
@@ -1297,17 +1308,6 @@
       "brand_url": "https://www.notonthehighstreet.com/stagdesign"
     },
     {
-      "seller_slug": "alexanderthurlow",
-      "seller_name": "Alexander Thurlow",
-      "total_reviews": 99,
-      "product_count": 61,
-      "reviewed_product_count": 61,
-      "top_product_reviews": 7,
-      "average_rating": 4.83,
-      "rank": 118,
-      "brand_url": "https://www.notonthehighstreet.com/alexanderthurlow"
-    },
-    {
       "seller_slug": "thelovelygiftgroup",
       "seller_name": "The Lovely Gift Group",
       "total_reviews": 99,
@@ -1315,7 +1315,7 @@
       "reviewed_product_count": 59,
       "top_product_reviews": 6,
       "average_rating": 4.8,
-      "rank": 118,
+      "rank": 119,
       "brand_url": "https://www.notonthehighstreet.com/thelovelygiftgroup"
     },
     {
@@ -1326,7 +1326,7 @@
       "reviewed_product_count": 45,
       "top_product_reviews": 18,
       "average_rating": 4.81,
-      "rank": 118,
+      "rank": 119,
       "brand_url": "https://www.notonthehighstreet.com/hotdot"
     },
     {
@@ -1337,7 +1337,7 @@
       "reviewed_product_count": 30,
       "top_product_reviews": 18,
       "average_rating": 4.65,
-      "rank": 118,
+      "rank": 119,
       "brand_url": "https://www.notonthehighstreet.com/wue"
     },
     {
@@ -1418,6 +1418,17 @@
       "brand_url": "https://www.notonthehighstreet.com/spokengifts"
     },
     {
+      "seller_slug": "littlefoundry",
+      "seller_name": "Little Foundry",
+      "total_reviews": 93,
+      "product_count": 50,
+      "reviewed_product_count": 50,
+      "top_product_reviews": 7,
+      "average_rating": 4.77,
+      "rank": 127,
+      "brand_url": "https://www.notonthehighstreet.com/littlefoundry"
+    },
+    {
       "seller_slug": "thegluttonousgardener",
       "seller_name": "The Gluttonous Gardener",
       "total_reviews": 93,
@@ -1447,19 +1458,8 @@
       "reviewed_product_count": 85,
       "top_product_reviews": 3,
       "average_rating": 4.26,
-      "rank": 131,
+      "rank": 132,
       "brand_url": "https://www.notonthehighstreet.com/hellolovely"
-    },
-    {
-      "seller_slug": "littlefoundry",
-      "seller_name": "Little Foundry",
-      "total_reviews": 92,
-      "product_count": 50,
-      "reviewed_product_count": 50,
-      "top_product_reviews": 7,
-      "average_rating": 4.8,
-      "rank": 131,
-      "brand_url": "https://www.notonthehighstreet.com/littlefoundry"
     },
     {
       "seller_slug": "hayleyandco",
@@ -1469,7 +1469,7 @@
       "reviewed_product_count": 37,
       "top_product_reviews": 48,
       "average_rating": 4.63,
-      "rank": 131,
+      "rank": 132,
       "brand_url": "https://www.notonthehighstreet.com/hayleyandco"
     },
     {
@@ -1482,6 +1482,17 @@
       "average_rating": 4.92,
       "rank": 134,
       "brand_url": "https://www.notonthehighstreet.com/amandahancocks"
+    },
+    {
+      "seller_slug": "chocolateonchocolate",
+      "seller_name": "Choc on Choc",
+      "total_reviews": 89,
+      "product_count": 43,
+      "reviewed_product_count": 43,
+      "top_product_reviews": 19,
+      "average_rating": 4.39,
+      "rank": 135,
+      "brand_url": "https://www.notonthehighstreet.com/chocolateonchocolate"
     },
     {
       "seller_slug": "withlovejewellerylimited",
@@ -1504,17 +1515,6 @@
       "average_rating": 4.92,
       "rank": 135,
       "brand_url": "https://www.notonthehighstreet.com/tinit"
-    },
-    {
-      "seller_slug": "chocolateonchocolate",
-      "seller_name": "Choc on Choc",
-      "total_reviews": 88,
-      "product_count": 43,
-      "reviewed_product_count": 43,
-      "top_product_reviews": 19,
-      "average_rating": 4.38,
-      "rank": 137,
-      "brand_url": "https://www.notonthehighstreet.com/chocolateonchocolate"
     },
     {
       "seller_slug": "uniques",
@@ -1563,12 +1563,12 @@
     {
       "seller_slug": "redberryapple",
       "seller_name": "Red Berry Apple",
-      "total_reviews": 83,
+      "total_reviews": 84,
       "product_count": 39,
       "reviewed_product_count": 39,
       "top_product_reviews": 29,
       "average_rating": 4.79,
-      "rank": 142,
+      "rank": 141,
       "brand_url": "https://www.notonthehighstreet.com/redberryapple"
     },
     {
@@ -1605,17 +1605,6 @@
       "brand_url": "https://www.notonthehighstreet.com/julietreevesdesigns"
     },
     {
-      "seller_slug": "willsow",
-      "seller_name": "Willsow",
-      "total_reviews": 82,
-      "product_count": 10,
-      "reviewed_product_count": 10,
-      "top_product_reviews": 61,
-      "average_rating": 4.69,
-      "rank": 143,
-      "brand_url": "https://www.notonthehighstreet.com/willsow"
-    },
-    {
       "seller_slug": "deardiaryltd",
       "seller_name": "Dear Diary",
       "total_reviews": 81,
@@ -1623,7 +1612,7 @@
       "reviewed_product_count": 57,
       "top_product_reviews": 6,
       "average_rating": 4.84,
-      "rank": 147,
+      "rank": 146,
       "brand_url": "https://www.notonthehighstreet.com/deardiaryltd"
     },
     {
@@ -1634,8 +1623,19 @@
       "reviewed_product_count": 20,
       "top_product_reviews": 21,
       "average_rating": 4.7,
-      "rank": 147,
+      "rank": 146,
       "brand_url": "https://www.notonthehighstreet.com/poshtottydesignscreates"
+    },
+    {
+      "seller_slug": "willsow",
+      "seller_name": "Willsow",
+      "total_reviews": 81,
+      "product_count": 10,
+      "reviewed_product_count": 10,
+      "top_product_reviews": 61,
+      "average_rating": 4.72,
+      "rank": 146,
+      "brand_url": "https://www.notonthehighstreet.com/willsow"
     },
     {
       "seller_slug": "djcboutique",
@@ -1647,6 +1647,17 @@
       "average_rating": 4.78,
       "rank": 149,
       "brand_url": "https://www.notonthehighstreet.com/djcboutique"
+    },
+    {
+      "seller_slug": "doodlecardsboutique",
+      "seller_name": "DoodlecardsBoutique",
+      "total_reviews": 79,
+      "product_count": 51,
+      "reviewed_product_count": 51,
+      "top_product_reviews": 5,
+      "average_rating": 4.8,
+      "rank": 150,
+      "brand_url": "https://www.notonthehighstreet.com/doodlecardsboutique"
     },
     {
       "seller_slug": "acornandhide",
@@ -1671,28 +1682,6 @@
       "brand_url": "https://www.notonthehighstreet.com/jacksposters"
     },
     {
-      "seller_slug": "personalisedbee",
-      "seller_name": "Personalised Bee",
-      "total_reviews": 78,
-      "product_count": 56,
-      "reviewed_product_count": 56,
-      "top_product_reviews": 4,
-      "average_rating": 4.82,
-      "rank": 152,
-      "brand_url": "https://www.notonthehighstreet.com/personalisedbee"
-    },
-    {
-      "seller_slug": "doodlecardsboutique",
-      "seller_name": "DoodlecardsBoutique",
-      "total_reviews": 78,
-      "product_count": 51,
-      "reviewed_product_count": 51,
-      "top_product_reviews": 5,
-      "average_rating": 4.8,
-      "rank": 152,
-      "brand_url": "https://www.notonthehighstreet.com/doodlecardsboutique"
-    },
-    {
       "seller_slug": "beadlet",
       "seller_name": "Beadlet",
       "total_reviews": 78,
@@ -1700,8 +1689,19 @@
       "reviewed_product_count": 32,
       "top_product_reviews": 6,
       "average_rating": 4.46,
-      "rank": 152,
+      "rank": 153,
       "brand_url": "https://www.notonthehighstreet.com/beadlet"
+    },
+    {
+      "seller_slug": "personalisedbee",
+      "seller_name": "Personalised Bee",
+      "total_reviews": 77,
+      "product_count": 55,
+      "reviewed_product_count": 55,
+      "top_product_reviews": 4,
+      "average_rating": 4.87,
+      "rank": 154,
+      "brand_url": "https://www.notonthehighstreet.com/personalisedbee"
     },
     {
       "seller_slug": "swootsy",
@@ -1711,7 +1711,7 @@
       "reviewed_product_count": 50,
       "top_product_reviews": 12,
       "average_rating": 4.69,
-      "rank": 155,
+      "rank": 154,
       "brand_url": "https://www.notonthehighstreet.com/swootsy"
     },
     {
@@ -1722,7 +1722,7 @@
       "reviewed_product_count": 47,
       "top_product_reviews": 7,
       "average_rating": 4.72,
-      "rank": 155,
+      "rank": 154,
       "brand_url": "https://www.notonthehighstreet.com/marthabrook"
     },
     {
@@ -1733,7 +1733,7 @@
       "reviewed_product_count": 41,
       "top_product_reviews": 9,
       "average_rating": 4.91,
-      "rank": 155,
+      "rank": 154,
       "brand_url": "https://www.notonthehighstreet.com/stephieann"
     },
     {
@@ -1744,7 +1744,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 23,
       "average_rating": 4.81,
-      "rank": 155,
+      "rank": 154,
       "brand_url": "https://www.notonthehighstreet.com/hooddesignsco"
     },
     {
@@ -1781,6 +1781,17 @@
       "brand_url": "https://www.notonthehighstreet.com/helloruth"
     },
     {
+      "seller_slug": "historicnewspapers",
+      "seller_name": "Historic Newspapers",
+      "total_reviews": 73,
+      "product_count": 40,
+      "reviewed_product_count": 40,
+      "top_product_reviews": 6,
+      "average_rating": 4.65,
+      "rank": 161,
+      "brand_url": "https://www.notonthehighstreet.com/historicnewspapers"
+    },
+    {
       "seller_slug": "thisisnessie",
       "seller_name": "This Is Nessie",
       "total_reviews": 73,
@@ -1810,19 +1821,8 @@
       "reviewed_product_count": 55,
       "top_product_reviews": 4,
       "average_rating": 4.78,
-      "rank": 164,
+      "rank": 165,
       "brand_url": "https://www.notonthehighstreet.com/rosiemadeathing"
-    },
-    {
-      "seller_slug": "historicnewspapers",
-      "seller_name": "Historic Newspapers",
-      "total_reviews": 72,
-      "product_count": 40,
-      "reviewed_product_count": 40,
-      "top_product_reviews": 6,
-      "average_rating": 4.64,
-      "rank": 164,
-      "brand_url": "https://www.notonthehighstreet.com/historicnewspapers"
     },
     {
       "seller_slug": "eazo",
@@ -1832,7 +1832,7 @@
       "reviewed_product_count": 32,
       "top_product_reviews": 11,
       "average_rating": 4.72,
-      "rank": 164,
+      "rank": 165,
       "brand_url": "https://www.notonthehighstreet.com/eazo"
     },
     {
@@ -1893,11 +1893,11 @@
     {
       "seller_slug": "thegiftologist",
       "seller_name": "The Giftologist",
-      "total_reviews": 68,
+      "total_reviews": 69,
       "product_count": 50,
       "reviewed_product_count": 50,
       "top_product_reviews": 6,
-      "average_rating": 4.47,
+      "average_rating": 4.48,
       "rank": 172,
       "brand_url": "https://www.notonthehighstreet.com/thegiftologist"
     },
@@ -1909,7 +1909,7 @@
       "reviewed_product_count": 48,
       "top_product_reviews": 6,
       "average_rating": 4.72,
-      "rank": 172,
+      "rank": 173,
       "brand_url": "https://www.notonthehighstreet.com/sundaysdaughter"
     },
     {
@@ -1920,7 +1920,7 @@
       "reviewed_product_count": 36,
       "top_product_reviews": 14,
       "average_rating": 4.75,
-      "rank": 172,
+      "rank": 173,
       "brand_url": "https://www.notonthehighstreet.com/wishedfor"
     },
     {
@@ -1968,6 +1968,17 @@
       "brand_url": "https://www.notonthehighstreet.com/clothncard"
     },
     {
+      "seller_slug": "rockonruby",
+      "seller_name": "Rock On Ruby",
+      "total_reviews": 66,
+      "product_count": 33,
+      "reviewed_product_count": 33,
+      "top_product_reviews": 13,
+      "average_rating": 4.84,
+      "rank": 177,
+      "brand_url": "https://www.notonthehighstreet.com/rockonruby"
+    },
+    {
       "seller_slug": "mollymae",
       "seller_name": "Molly Mae®",
       "total_reviews": 65,
@@ -1975,19 +1986,8 @@
       "reviewed_product_count": 59,
       "top_product_reviews": 3,
       "average_rating": 4.85,
-      "rank": 179,
+      "rank": 180,
       "brand_url": "https://www.notonthehighstreet.com/mollymae"
-    },
-    {
-      "seller_slug": "rockonruby",
-      "seller_name": "Rock On Ruby",
-      "total_reviews": 65,
-      "product_count": 33,
-      "reviewed_product_count": 33,
-      "top_product_reviews": 13,
-      "average_rating": 4.83,
-      "rank": 179,
-      "brand_url": "https://www.notonthehighstreet.com/rockonruby"
     },
     {
       "seller_slug": "scillarose",
@@ -1997,7 +1997,7 @@
       "reviewed_product_count": 26,
       "top_product_reviews": 12,
       "average_rating": 4.86,
-      "rank": 179,
+      "rank": 180,
       "brand_url": "https://www.notonthehighstreet.com/scillarose"
     },
     {
@@ -2008,7 +2008,7 @@
       "reviewed_product_count": 18,
       "top_product_reviews": 17,
       "average_rating": 4.54,
-      "rank": 179,
+      "rank": 180,
       "brand_url": "https://www.notonthehighstreet.com/beecycle"
     },
     {
@@ -2036,12 +2036,12 @@
     {
       "seller_slug": "herseysilversmiths",
       "seller_name": "Hersey Silversmiths",
-      "total_reviews": 62,
+      "total_reviews": 63,
       "product_count": 36,
       "reviewed_product_count": 36,
       "top_product_reviews": 5,
-      "average_rating": 4.82,
-      "rank": 185,
+      "average_rating": 4.83,
+      "rank": 184,
       "brand_url": "https://www.notonthehighstreet.com/herseysilversmiths"
     },
     {
@@ -2052,7 +2052,7 @@
       "reviewed_product_count": 30,
       "top_product_reviews": 23,
       "average_rating": 4.75,
-      "rank": 185,
+      "rank": 186,
       "brand_url": "https://www.notonthehighstreet.com/my1styears"
     },
     {
@@ -2342,17 +2342,6 @@
       "brand_url": "https://www.notonthehighstreet.com/thedepartmentofgifting"
     },
     {
-      "seller_slug": "beerhunter",
-      "seller_name": "Beerhunter",
-      "total_reviews": 54,
-      "product_count": 41,
-      "reviewed_product_count": 41,
-      "top_product_reviews": 3,
-      "average_rating": 4.15,
-      "rank": 212,
-      "brand_url": "https://www.notonthehighstreet.com/beerhunter"
-    },
-    {
       "seller_slug": "handmadebyhelle",
       "seller_name": "Handmade by Helle",
       "total_reviews": 54,
@@ -2382,7 +2371,7 @@
       "reviewed_product_count": 43,
       "top_product_reviews": 3,
       "average_rating": 4.89,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/lunella"
     },
     {
@@ -2393,8 +2382,19 @@
       "reviewed_product_count": 42,
       "top_product_reviews": 3,
       "average_rating": 3.87,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/chronosdesign"
+    },
+    {
+      "seller_slug": "beerhunter",
+      "seller_name": "Beerhunter",
+      "total_reviews": 53,
+      "product_count": 41,
+      "reviewed_product_count": 41,
+      "top_product_reviews": 3,
+      "average_rating": 4.21,
+      "rank": 215,
+      "brand_url": "https://www.notonthehighstreet.com/beerhunter"
     },
     {
       "seller_slug": "twistedpendant",
@@ -2404,7 +2404,7 @@
       "reviewed_product_count": 40,
       "top_product_reviews": 5,
       "average_rating": 4.57,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/twistedpendant"
     },
     {
@@ -2415,7 +2415,7 @@
       "reviewed_product_count": 29,
       "top_product_reviews": 8,
       "average_rating": 4.82,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/livingroots"
     },
     {
@@ -2426,7 +2426,7 @@
       "reviewed_product_count": 26,
       "top_product_reviews": 12,
       "average_rating": 4.55,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/personalisednpretty"
     },
     {
@@ -2437,7 +2437,7 @@
       "reviewed_product_count": 26,
       "top_product_reviews": 13,
       "average_rating": 4.9,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/weaselandstoat"
     },
     {
@@ -2448,7 +2448,7 @@
       "reviewed_product_count": 24,
       "top_product_reviews": 14,
       "average_rating": 4.48,
-      "rank": 216,
+      "rank": 215,
       "brand_url": "https://www.notonthehighstreet.com/mapsinternational"
     },
     {
@@ -3013,6 +3013,17 @@
       "brand_url": "https://www.notonthehighstreet.com/bigstitch"
     },
     {
+      "seller_slug": "maryfellows",
+      "seller_name": "Mary Fellows",
+      "total_reviews": 39,
+      "product_count": 18,
+      "reviewed_product_count": 18,
+      "top_product_reviews": 13,
+      "average_rating": 4.97,
+      "rank": 268,
+      "brand_url": "https://www.notonthehighstreet.com/maryfellows"
+    },
+    {
       "seller_slug": "lucysheeran",
       "seller_name": "Lucy Sheeran",
       "total_reviews": 39,
@@ -3031,7 +3042,7 @@
       "reviewed_product_count": 22,
       "top_product_reviews": 8,
       "average_rating": 4.59,
-      "rank": 275,
+      "rank": 276,
       "brand_url": "https://www.notonthehighstreet.com/oskarandcatie"
     },
     {
@@ -3042,19 +3053,8 @@
       "reviewed_product_count": 20,
       "top_product_reviews": 8,
       "average_rating": 4.74,
-      "rank": 275,
+      "rank": 276,
       "brand_url": "https://www.notonthehighstreet.com/ayrshiregifts"
-    },
-    {
-      "seller_slug": "maryfellows",
-      "seller_name": "Mary Fellows",
-      "total_reviews": 38,
-      "product_count": 18,
-      "reviewed_product_count": 18,
-      "top_product_reviews": 13,
-      "average_rating": 4.97,
-      "rank": 275,
-      "brand_url": "https://www.notonthehighstreet.com/maryfellows"
     },
     {
       "seller_slug": "shareasmilegifts",
@@ -3064,7 +3064,7 @@
       "reviewed_product_count": 18,
       "top_product_reviews": 14,
       "average_rating": 4.71,
-      "rank": 275,
+      "rank": 276,
       "brand_url": "https://www.notonthehighstreet.com/shareasmilegifts"
     },
     {
@@ -3075,7 +3075,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 18,
       "average_rating": 4.86,
-      "rank": 275,
+      "rank": 276,
       "brand_url": "https://www.notonthehighstreet.com/jamesellis"
     },
     {
@@ -3086,7 +3086,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 10,
       "average_rating": 3.92,
-      "rank": 275,
+      "rank": 276,
       "brand_url": "https://www.notonthehighstreet.com/indulgenthampersuk"
     },
     {
@@ -3097,7 +3097,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 12,
       "average_rating": 4.89,
-      "rank": 275,
+      "rank": 276,
       "brand_url": "https://www.notonthehighstreet.com/lowrytoday"
     },
     {
@@ -3959,6 +3959,17 @@
       "brand_url": "https://www.notonthehighstreet.com/collardmanson"
     },
     {
+      "seller_slug": "culinaryconceptslondon",
+      "seller_name": "Culinary Concepts London",
+      "total_reviews": 27,
+      "product_count": 19,
+      "reviewed_product_count": 19,
+      "top_product_reviews": 5,
+      "average_rating": 5.0,
+      "rank": 358,
+      "brand_url": "https://www.notonthehighstreet.com/culinaryconceptslondon"
+    },
+    {
       "seller_slug": "bobandolive",
       "seller_name": "Bob + Olive",
       "total_reviews": 27,
@@ -4065,7 +4076,7 @@
       "reviewed_product_count": 24,
       "top_product_reviews": 2,
       "average_rating": 4.35,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/theweddingofmydreams"
     },
     {
@@ -4076,7 +4087,7 @@
       "reviewed_product_count": 23,
       "top_product_reviews": 2,
       "average_rating": 4.5,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/meganclaire"
     },
     {
@@ -4087,7 +4098,7 @@
       "reviewed_product_count": 21,
       "top_product_reviews": 2,
       "average_rating": 4.19,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/withpuns"
     },
     {
@@ -4098,7 +4109,7 @@
       "reviewed_product_count": 19,
       "top_product_reviews": 3,
       "average_rating": 4.92,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/bubbleboohandmade"
     },
     {
@@ -4109,19 +4120,8 @@
       "reviewed_product_count": 18,
       "top_product_reviews": 4,
       "average_rating": 4.15,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/alexiaclaire"
-    },
-    {
-      "seller_slug": "culinaryconceptslondon",
-      "seller_name": "Culinary Concepts London",
-      "total_reviews": 26,
-      "product_count": 18,
-      "reviewed_product_count": 18,
-      "top_product_reviews": 5,
-      "average_rating": 5.0,
-      "rank": 369,
-      "brand_url": "https://www.notonthehighstreet.com/culinaryconceptslondon"
     },
     {
       "seller_slug": "thecraftykitcompany",
@@ -4131,7 +4131,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 5,
       "average_rating": 4.77,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/thecraftykitcompany"
     },
     {
@@ -4142,7 +4142,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 8,
       "average_rating": 4.65,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/marvlingbros"
     },
     {
@@ -4153,7 +4153,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 10,
       "average_rating": 4.88,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/ejgolfgloves"
     },
     {
@@ -4164,7 +4164,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 14,
       "average_rating": 4.35,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/gapgardenproducts"
     },
     {
@@ -4175,7 +4175,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 18,
       "average_rating": 4.78,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/flossandco"
     },
     {
@@ -4186,7 +4186,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 16,
       "average_rating": 4.3,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/thekitbox"
     },
     {
@@ -4197,7 +4197,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 12,
       "average_rating": 4.74,
-      "rank": 369,
+      "rank": 370,
       "brand_url": "https://www.notonthehighstreet.com/turffootballart"
     },
     {
@@ -4784,6 +4784,17 @@
       "brand_url": "https://www.notonthehighstreet.com/sweetpeadesign"
     },
     {
+      "seller_slug": "joclarkdesign",
+      "seller_name": "jo clark design",
+      "total_reviews": 22,
+      "product_count": 16,
+      "reviewed_product_count": 16,
+      "top_product_reviews": 5,
+      "average_rating": 4.18,
+      "rank": 430,
+      "brand_url": "https://www.notonthehighstreet.com/joclarkdesign"
+    },
+    {
       "seller_slug": "bumblebeez",
       "seller_name": "Bumble beez",
       "total_reviews": 22,
@@ -4901,19 +4912,8 @@
       "reviewed_product_count": 21,
       "top_product_reviews": 1,
       "average_rating": 4.29,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/otisjaxonsilverjewellery"
-    },
-    {
-      "seller_slug": "joclarkdesign",
-      "seller_name": "jo clark design",
-      "total_reviews": 21,
-      "product_count": 16,
-      "reviewed_product_count": 16,
-      "top_product_reviews": 4,
-      "average_rating": 4.14,
-      "rank": 445,
-      "brand_url": "https://www.notonthehighstreet.com/joclarkdesign"
     },
     {
       "seller_slug": "seagirlandmagpie",
@@ -4923,7 +4923,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 3,
       "average_rating": 4.57,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/seagirlandmagpie"
     },
     {
@@ -4934,7 +4934,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 4,
       "average_rating": 4.9,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/agiftofhappiness"
     },
     {
@@ -4945,7 +4945,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 6,
       "average_rating": 4.86,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/gifthorseknitkits"
     },
     {
@@ -4956,7 +4956,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 4,
       "average_rating": 4.71,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/ginamariecreations"
     },
     {
@@ -4967,7 +4967,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 7,
       "average_rating": 4.54,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/bottleinabox"
     },
     {
@@ -4978,7 +4978,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 4,
       "average_rating": 4.82,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/nvlondoncalcutta"
     },
     {
@@ -4989,7 +4989,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 4,
       "average_rating": 4.77,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/thelondonsockexchange"
     },
     {
@@ -5000,7 +5000,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 6,
       "average_rating": 4.35,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/fromthepapermill"
     },
     {
@@ -5011,7 +5011,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 14,
       "average_rating": 4.66,
-      "rank": 445,
+      "rank": 446,
       "brand_url": "https://www.notonthehighstreet.com/sandyleaffarm"
     },
     {
@@ -5301,17 +5301,6 @@
       "brand_url": "https://www.notonthehighstreet.com/pixelstopaper"
     },
     {
-      "seller_slug": "greyfoxdesign",
-      "seller_name": "Greyfox Design",
-      "total_reviews": 19,
-      "product_count": 3,
-      "reviewed_product_count": 3,
-      "top_product_reviews": 15,
-      "average_rating": 4.34,
-      "rank": 467,
-      "brand_url": "https://www.notonthehighstreet.com/greyfoxdesign"
-    },
-    {
       "seller_slug": "fungifutures",
       "seller_name": "Fungi Futures",
       "total_reviews": 19,
@@ -5341,7 +5330,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 2,
       "average_rating": 4.44,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/jewellerybox"
     },
     {
@@ -5352,7 +5341,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 3,
       "average_rating": 4.94,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/poppyk"
     },
     {
@@ -5363,7 +5352,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 3,
       "average_rating": 4.55,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/sixstarscreations"
     },
     {
@@ -5374,7 +5363,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 2,
       "average_rating": 4.22,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/srcollection"
     },
     {
@@ -5385,7 +5374,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 3,
       "average_rating": 4.84,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/stoptheclockdesign"
     },
     {
@@ -5396,7 +5385,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 3,
       "average_rating": 4.83,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/tigerlilyjewellery"
     },
     {
@@ -5407,7 +5396,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 5,
       "average_rating": 4.72,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/ladidasweettreats"
     },
     {
@@ -5418,7 +5407,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 4,
       "average_rating": 4.67,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/mimiandthomas"
     },
     {
@@ -5429,7 +5418,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 3,
       "average_rating": 4.67,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/thehandmadesigncompany"
     },
     {
@@ -5440,7 +5429,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 6,
       "average_rating": 4.89,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/donnacrainaccessories"
     },
     {
@@ -5451,7 +5440,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 6,
       "average_rating": 4.38,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/themetalfoundry"
     },
     {
@@ -5462,7 +5451,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 7,
       "average_rating": 3.84,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/warmpixie"
     },
     {
@@ -5473,7 +5462,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 5,
       "average_rating": 2.9,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/fleurdeluxe"
     },
     {
@@ -5484,7 +5473,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 7,
       "average_rating": 4.67,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/lostinmusicprints"
     },
     {
@@ -5495,7 +5484,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 7,
       "average_rating": 4.89,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/wonderlandboutique"
     },
     {
@@ -5506,7 +5495,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 6,
       "average_rating": 4.71,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/cotswoldwears"
     },
     {
@@ -5517,7 +5506,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 16,
       "average_rating": 4.71,
-      "rank": 485,
+      "rank": 484,
       "brand_url": "https://www.notonthehighstreet.com/elizabethjane"
     },
     {
@@ -5528,7 +5517,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 2,
       "average_rating": 4.41,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/abiza"
     },
     {
@@ -5539,7 +5528,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 2,
       "average_rating": 4.59,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/evydesigns"
     },
     {
@@ -5550,7 +5539,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 2,
       "average_rating": 4.35,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/feltsogood"
     },
     {
@@ -5561,7 +5550,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 2,
       "average_rating": 3.94,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/littlelulubel"
     },
     {
@@ -5572,7 +5561,7 @@
       "reviewed_product_count": 16,
       "top_product_reviews": 2,
       "average_rating": 4.94,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/patternpassion"
     },
     {
@@ -5583,7 +5572,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 2,
       "average_rating": 4.82,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/moonshineprints"
     },
     {
@@ -5594,7 +5583,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 2,
       "average_rating": 4.41,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/pawprintfamily"
     },
     {
@@ -5605,7 +5594,7 @@
       "reviewed_product_count": 15,
       "top_product_reviews": 2,
       "average_rating": 4.53,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/sendasmilegifting"
     },
     {
@@ -5616,7 +5605,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 3,
       "average_rating": 4.54,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/bellapersonalisedgiftsltd"
     },
     {
@@ -5627,7 +5616,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 2,
       "average_rating": 4.88,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/dukecraft"
     },
     {
@@ -5638,7 +5627,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 4,
       "average_rating": 4.24,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/katherineswaine"
     },
     {
@@ -5649,7 +5638,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 4,
       "average_rating": 4.72,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/paperplane"
     },
     {
@@ -5660,7 +5649,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 3,
       "average_rating": 3.94,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/thebababee"
     },
     {
@@ -5671,7 +5660,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 5,
       "average_rating": 4.35,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/hotwax"
     },
     {
@@ -5682,7 +5671,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 4,
       "average_rating": 4.94,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/mollymoodesigns"
     },
     {
@@ -5693,7 +5682,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 4,
       "average_rating": 5.0,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/statesidetreatemporium"
     },
     {
@@ -5704,7 +5693,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 4,
       "average_rating": 4.94,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/thelittleboathouse"
     },
     {
@@ -5715,7 +5704,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 3,
       "average_rating": 4.59,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/mimiandmae"
     },
     {
@@ -5726,7 +5715,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 8,
       "average_rating": 5.0,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/elizabethfrances"
     },
     {
@@ -5737,7 +5726,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 5,
       "average_rating": 4.47,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/ingravia"
     },
     {
@@ -5748,7 +5737,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 4,
       "average_rating": 3.95,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/regalo"
     },
     {
@@ -5759,7 +5748,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 7,
       "average_rating": 5.0,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/chrissymoon"
     },
     {
@@ -5770,8 +5759,19 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 6,
       "average_rating": 3.7,
-      "rank": 502,
+      "rank": 501,
       "brand_url": "https://www.notonthehighstreet.com/boarandsew"
+    },
+    {
+      "seller_slug": "greyfoxdesign",
+      "seller_name": "Greyfox Design",
+      "total_reviews": 17,
+      "product_count": 3,
+      "reviewed_product_count": 3,
+      "top_product_reviews": 15,
+      "average_rating": 4.74,
+      "rank": 501,
+      "brand_url": "https://www.notonthehighstreet.com/greyfoxdesign"
     },
     {
       "seller_slug": "librafinearts",
@@ -5884,6 +5884,17 @@
       "brand_url": "https://www.notonthehighstreet.com/giantsparrows"
     },
     {
+      "seller_slug": "celinadigby",
+      "seller_name": "Celina Digby",
+      "total_reviews": 16,
+      "product_count": 12,
+      "reviewed_product_count": 12,
+      "top_product_reviews": 3,
+      "average_rating": 4.88,
+      "rank": 525,
+      "brand_url": "https://www.notonthehighstreet.com/celinadigby"
+    },
+    {
       "seller_slug": "hazeydesigns",
       "seller_name": "Hazey Designs",
       "total_reviews": 16,
@@ -5950,6 +5961,17 @@
       "brand_url": "https://www.notonthehighstreet.com/notesandclips"
     },
     {
+      "seller_slug": "artchocolat",
+      "seller_name": "ArtChocolat",
+      "total_reviews": 16,
+      "product_count": 7,
+      "reviewed_product_count": 7,
+      "top_product_reviews": 8,
+      "average_rating": 4.42,
+      "rank": 525,
+      "brand_url": "https://www.notonthehighstreet.com/artchocolat"
+    },
+    {
       "seller_slug": "clarityblendaromatherapy",
       "seller_name": "Clarity Blend Aromatherapy",
       "total_reviews": 16,
@@ -6012,7 +6034,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 2,
       "average_rating": 4.87,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/david-louisdesign"
     },
     {
@@ -6023,7 +6045,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 2,
       "average_rating": 4.6,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/joannaemily"
     },
     {
@@ -6034,7 +6056,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 2,
       "average_rating": 4.27,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/shellseekersjewellery"
     },
     {
@@ -6045,7 +6067,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 2,
       "average_rating": 4.07,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/sosilver"
     },
     {
@@ -6056,7 +6078,7 @@
       "reviewed_product_count": 14,
       "top_product_reviews": 2,
       "average_rating": 4.67,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/sydandco"
     },
     {
@@ -6067,7 +6089,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 2,
       "average_rating": 4.53,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/littlebigpartyco"
     },
     {
@@ -6078,7 +6100,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 2,
       "average_rating": 4.53,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/macandlilly"
     },
     {
@@ -6089,7 +6111,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 2,
       "average_rating": 4.33,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/momentum"
     },
     {
@@ -6100,7 +6122,7 @@
       "reviewed_product_count": 13,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/outofthebox"
     },
     {
@@ -6111,7 +6133,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 2,
       "average_rating": 4.87,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/carolinerees"
     },
     {
@@ -6122,7 +6144,7 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/graciecollins"
     },
     {
@@ -6133,19 +6155,8 @@
       "reviewed_product_count": 12,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/thecaratshop"
-    },
-    {
-      "seller_slug": "celinadigby",
-      "seller_name": "Celina Digby",
-      "total_reviews": 15,
-      "product_count": 11,
-      "reviewed_product_count": 11,
-      "top_product_reviews": 3,
-      "average_rating": 4.93,
-      "rank": 546,
-      "brand_url": "https://www.notonthehighstreet.com/celinadigby"
     },
     {
       "seller_slug": "hannahshelbournedesigns",
@@ -6155,7 +6166,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/hannahshelbournedesigns"
     },
     {
@@ -6166,7 +6177,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 4,
       "average_rating": 4.88,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/legacylegends"
     },
     {
@@ -6177,7 +6188,7 @@
       "reviewed_product_count": 11,
       "top_product_reviews": 5,
       "average_rating": 4.33,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/thenorthernline"
     },
     {
@@ -6188,7 +6199,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/sabahdesigns"
     },
     {
@@ -6199,7 +6210,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 4,
       "average_rating": 4.87,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/sewheartfelt"
     },
     {
@@ -6210,7 +6221,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 6,
       "average_rating": 4.19,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/wildprintstudios"
     },
     {
@@ -6221,7 +6232,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 4,
       "average_rating": 4.67,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/yvonnehendersonjewellery"
     },
     {
@@ -6232,7 +6243,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 5,
       "average_rating": 3.73,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/thenaturalspa"
     },
     {
@@ -6243,7 +6254,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 4,
       "average_rating": 4.35,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/bysamjewellery"
     },
     {
@@ -6254,19 +6265,8 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 8,
       "average_rating": 4.83,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/handsandhearts"
-    },
-    {
-      "seller_slug": "artchocolat",
-      "seller_name": "ArtChocolat",
-      "total_reviews": 15,
-      "product_count": 7,
-      "reviewed_product_count": 7,
-      "top_product_reviews": 8,
-      "average_rating": 4.39,
-      "rank": 546,
-      "brand_url": "https://www.notonthehighstreet.com/artchocolat"
     },
     {
       "seller_slug": "horsfallwright",
@@ -6276,7 +6276,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 6,
       "average_rating": 4.79,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/horsfallwright"
     },
     {
@@ -6287,7 +6287,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 9,
       "average_rating": 4.76,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/petpoochboutique"
     },
     {
@@ -6298,7 +6298,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 6,
       "average_rating": 4.74,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/paperfiction"
     },
     {
@@ -6309,7 +6309,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 7,
       "average_rating": 4.49,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/thebigcheesemakingkit"
     },
     {
@@ -6320,7 +6320,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 9,
       "average_rating": 5.0,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/travellingbeecompany"
     },
     {
@@ -6331,7 +6331,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 10,
       "average_rating": 4.67,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/southcombegloves"
     },
     {
@@ -6342,7 +6342,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 7,
       "average_rating": 4.29,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/butlersfarmhousecheeses"
     },
     {
@@ -6353,7 +6353,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 13,
       "average_rating": 4.91,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/cot2totandbeyond"
     },
     {
@@ -6364,7 +6364,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 13,
       "average_rating": 4.57,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/kabloom"
     },
     {
@@ -6375,7 +6375,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 9,
       "average_rating": 4.62,
-      "rank": 546,
+      "rank": 548,
       "brand_url": "https://www.notonthehighstreet.com/crumbsourdough"
     },
     {
@@ -7556,17 +7556,6 @@
       "brand_url": "https://www.notonthehighstreet.com/bymysidebracelets"
     },
     {
-      "seller_slug": "cocoba",
-      "seller_name": "Cocoba",
-      "total_reviews": 11,
-      "product_count": 7,
-      "reviewed_product_count": 7,
-      "top_product_reviews": 4,
-      "average_rating": 4.55,
-      "rank": 669,
-      "brand_url": "https://www.notonthehighstreet.com/cocoba"
-    },
-    {
       "seller_slug": "cocochemistry",
       "seller_name": "Coco Chemistry",
       "total_reviews": 11,
@@ -7717,7 +7706,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/bearhugs"
     },
     {
@@ -7728,7 +7717,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.9,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/islasilver"
     },
     {
@@ -7739,7 +7728,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/myselflovebox"
     },
     {
@@ -7750,7 +7739,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/outdoorlifestyle"
     },
     {
@@ -7761,7 +7750,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/scarlettjewellery"
     },
     {
@@ -7772,7 +7761,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.9,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/seedtube"
     },
     {
@@ -7783,7 +7772,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.4,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/sendinglovegifts"
     },
     {
@@ -7794,7 +7783,7 @@
       "reviewed_product_count": 10,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/vachanajewelry"
     },
     {
@@ -7805,7 +7794,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 2,
       "average_rating": 3.9,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/ausha"
     },
     {
@@ -7816,7 +7805,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 2,
       "average_rating": 4.9,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/bettycassiedjango"
     },
     {
@@ -7827,7 +7816,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 2,
       "average_rating": 4.2,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/orangeblossomdesign"
     },
     {
@@ -7838,7 +7827,7 @@
       "reviewed_product_count": 9,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/thewrappingpapershop"
     },
     {
@@ -7849,7 +7838,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 2,
       "average_rating": 4.6,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/bigwavebrands"
     },
     {
@@ -7860,7 +7849,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 2,
       "average_rating": 4.3,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/huiyitan"
     },
     {
@@ -7871,7 +7860,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/madewithlovecardboutique"
     },
     {
@@ -7882,7 +7871,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/rolfeandwills"
     },
     {
@@ -7893,7 +7882,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 2,
       "average_rating": 4.5,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/wildivy"
     },
     {
@@ -7904,7 +7893,7 @@
       "reviewed_product_count": 8,
       "top_product_reviews": 2,
       "average_rating": 1.8,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/wishuponastring"
     },
     {
@@ -7915,8 +7904,19 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 3,
       "average_rating": 4.31,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/askmummyanddaddy"
+    },
+    {
+      "seller_slug": "cocoba",
+      "seller_name": "Cocoba",
+      "total_reviews": 10,
+      "product_count": 7,
+      "reviewed_product_count": 7,
+      "top_product_reviews": 4,
+      "average_rating": 4.9,
+      "rank": 700,
+      "brand_url": "https://www.notonthehighstreet.com/cocoba"
     },
     {
       "seller_slug": "gagakidz",
@@ -7926,7 +7926,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 2,
       "average_rating": 4.5,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/gagakidz"
     },
     {
@@ -7937,7 +7937,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 3,
       "average_rating": 4.31,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/hemstudios"
     },
     {
@@ -7948,7 +7948,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 3,
       "average_rating": 4.81,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/nutmeg"
     },
     {
@@ -7959,7 +7959,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 3,
       "average_rating": 4.1,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/sarahmanovskiart"
     },
     {
@@ -7970,7 +7970,7 @@
       "reviewed_product_count": 7,
       "top_product_reviews": 2,
       "average_rating": 4.4,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/zoesblooms"
     },
     {
@@ -7981,7 +7981,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 5,
       "average_rating": 5.0,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/ceramicdoorknobs"
     },
     {
@@ -7992,7 +7992,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 3,
       "average_rating": 4.71,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/melanieporter"
     },
     {
@@ -8003,7 +8003,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 3,
       "average_rating": 4.7,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/theglassyard"
     },
     {
@@ -8014,7 +8014,7 @@
       "reviewed_product_count": 6,
       "top_product_reviews": 4,
       "average_rating": 5.0,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/therusticwarehouse"
     },
     {
@@ -8025,7 +8025,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 5,
       "average_rating": 4.6,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/mummymakesfudge"
     },
     {
@@ -8036,7 +8036,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 4,
       "average_rating": 4.8,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/sevenandsixgifts"
     },
     {
@@ -8047,7 +8047,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 4,
       "average_rating": 4.82,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/craftyourown"
     },
     {
@@ -8058,7 +8058,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 6,
       "average_rating": 4.88,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/lottieandgil"
     },
     {
@@ -8069,7 +8069,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 5,
       "average_rating": 4.31,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/sweetcecilys"
     },
     {
@@ -8080,7 +8080,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 8,
       "average_rating": 4.9,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/pixelpete"
     },
     {
@@ -8091,7 +8091,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 10,
       "average_rating": 4.6,
-      "rank": 701,
+      "rank": 700,
       "brand_url": "https://www.notonthehighstreet.com/thechocolatelibrary"
     },
     {
@@ -10383,6 +10383,17 @@
       "brand_url": "https://www.notonthehighstreet.com/laurenaston"
     },
     {
+      "seller_slug": "leonorahammond",
+      "seller_name": "leonora hammond",
+      "total_reviews": 6,
+      "product_count": 5,
+      "reviewed_product_count": 5,
+      "top_product_reviews": 2,
+      "average_rating": 4.5,
+      "rank": 905,
+      "brand_url": "https://www.notonthehighstreet.com/leonorahammond"
+    },
+    {
       "seller_slug": "loladesign",
       "seller_name": "Lola Design Ltd",
       "total_reviews": 6,
@@ -10951,7 +10962,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/amphoraaromatics"
     },
     {
@@ -10962,7 +10973,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/biscuiteers"
     },
     {
@@ -10973,7 +10984,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/borderinabox"
     },
     {
@@ -10984,7 +10995,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/broughtonandco"
     },
     {
@@ -10995,7 +11006,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/bunnyandbearstudio"
     },
     {
@@ -11006,7 +11017,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/candybows"
     },
     {
@@ -11017,7 +11028,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/cardinky"
     },
     {
@@ -11028,7 +11039,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/cassiopi"
     },
     {
@@ -11039,7 +11050,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/charlottemaceytextiles"
     },
     {
@@ -11050,7 +11061,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/cloverandswift"
     },
     {
@@ -11061,7 +11072,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.2,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/digidoggo"
     },
     {
@@ -11072,7 +11083,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/easterninspiration"
     },
     {
@@ -11083,7 +11094,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 3.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/flowersbyflourish"
     },
     {
@@ -11094,7 +11105,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/francesbradley"
     },
     {
@@ -11105,7 +11116,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/graceandfavourhome"
     },
     {
@@ -11116,7 +11127,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/greenwichpaperstudio"
     },
     {
@@ -11127,7 +11138,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/heartstringsonline"
     },
     {
@@ -11138,7 +11149,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/hollyblake"
     },
     {
@@ -11149,7 +11160,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/houseofhetty"
     },
     {
@@ -11160,7 +11171,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/iama"
     },
     {
@@ -11171,7 +11182,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.2,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/itsbrewinggifts"
     },
     {
@@ -11182,7 +11193,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lantherblack"
     },
     {
@@ -11193,19 +11204,8 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lauradanby"
-    },
-    {
-      "seller_slug": "leonorahammond",
-      "seller_name": "leonora hammond",
-      "total_reviews": 5,
-      "product_count": 5,
-      "reviewed_product_count": 5,
-      "top_product_reviews": 1,
-      "average_rating": 4.4,
-      "rank": 995,
-      "brand_url": "https://www.notonthehighstreet.com/leonorahammond"
     },
     {
       "seller_slug": "lottielanedesigns",
@@ -11215,7 +11215,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.2,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lottielanedesigns"
     },
     {
@@ -11226,7 +11226,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/louisarussell"
     },
     {
@@ -11237,7 +11237,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/loveydovey"
     },
     {
@@ -11248,7 +11248,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/mabeliciousbridal"
     },
     {
@@ -11259,7 +11259,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/nicolacrawford"
     },
     {
@@ -11270,7 +11270,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/orka"
     },
     {
@@ -11281,7 +11281,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/paperandinc"
     },
     {
@@ -11292,7 +11292,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/pushka"
     },
     {
@@ -11303,7 +11303,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.2,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/resinartbylaurajayne"
     },
     {
@@ -11314,7 +11314,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/rusticgardenartshop"
     },
     {
@@ -11325,7 +11325,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/ruthspringerdesign"
     },
     {
@@ -11336,7 +11336,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/safanajewellery"
     },
     {
@@ -11347,7 +11347,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/shindigg"
     },
     {
@@ -11358,7 +11358,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 2.4,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/thelampshadejungle"
     },
     {
@@ -11369,7 +11369,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 3.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/thepersonalisedmum"
     },
     {
@@ -11380,7 +11380,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/thepillowdrop"
     },
     {
@@ -11391,7 +11391,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/therightlines"
     },
     {
@@ -11402,7 +11402,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/trashybagsafrica"
     },
     {
@@ -11413,7 +11413,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/trouvailleglobal"
     },
     {
@@ -11424,7 +11424,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/victoryandinnsbruck"
     },
     {
@@ -11435,7 +11435,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 4.2,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/weartheworld"
     },
     {
@@ -11446,7 +11446,7 @@
       "reviewed_product_count": 5,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/weddinginateacup"
     },
     {
@@ -11457,7 +11457,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/alisonmooredesigns"
     },
     {
@@ -11468,7 +11468,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 3.4,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/arloandjude"
     },
     {
@@ -11479,7 +11479,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/beespokedstudio"
     },
     {
@@ -11490,7 +11490,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/chikai"
     },
     {
@@ -11501,7 +11501,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/cocoaandpaper"
     },
     {
@@ -11512,7 +11512,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/dirtbag"
     },
     {
@@ -11523,7 +11523,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/gabriellashawceramics"
     },
     {
@@ -11534,7 +11534,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/gripandflow"
     },
     {
@@ -11545,7 +11545,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.4,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/hellomelody"
     },
     {
@@ -11556,7 +11556,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/hideandhome"
     },
     {
@@ -11567,7 +11567,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/isabellelangloistheperfumestylist"
     },
     {
@@ -11578,7 +11578,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/jwldesigns"
     },
     {
@@ -11589,7 +11589,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lauracrow"
     },
     {
@@ -11600,7 +11600,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/letsmakeanddo"
     },
     {
@@ -11611,7 +11611,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lifeofspice"
     },
     {
@@ -11622,7 +11622,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lollylish"
     },
     {
@@ -11633,7 +11633,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/louisemarydesigns"
     },
     {
@@ -11644,7 +11644,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/mamabearandcubs"
     },
     {
@@ -11655,7 +11655,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/memorology"
     },
     {
@@ -11666,7 +11666,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/nikitabyniki"
     },
     {
@@ -11677,7 +11677,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/obahome"
     },
     {
@@ -11688,7 +11688,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/skullandcrossbuns"
     },
     {
@@ -11699,7 +11699,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/stitchme"
     },
     {
@@ -11710,7 +11710,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/tediworkshop"
     },
     {
@@ -11721,7 +11721,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/thebespokeworkshop"
     },
     {
@@ -11732,7 +11732,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/thebureauoffoundthingsltd"
     },
     {
@@ -11743,7 +11743,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 3.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/twilightlondon"
     },
     {
@@ -11754,7 +11754,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/unhingedgifts"
     },
     {
@@ -11765,7 +11765,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 2,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/virginiahayward"
     },
     {
@@ -11776,7 +11776,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 4.62,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/azuspirits"
     },
     {
@@ -11787,7 +11787,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 4.22,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/beardedmermaid"
     },
     {
@@ -11798,7 +11798,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/foragerstable"
     },
     {
@@ -11809,7 +11809,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/getlabelled"
     },
     {
@@ -11820,7 +11820,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/holmeandmoss"
     },
     {
@@ -11831,7 +11831,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/jodiebyrne"
     },
     {
@@ -11842,7 +11842,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/littletreasurehunters"
     },
     {
@@ -11853,7 +11853,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 3.42,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/makingthingshappen"
     },
     {
@@ -11864,7 +11864,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/mcmurchieandmcmurchie"
     },
     {
@@ -11875,7 +11875,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/microbarbox"
     },
     {
@@ -11886,7 +11886,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 3.42,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/mrmustardprints"
     },
     {
@@ -11897,7 +11897,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 3.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/pinkpositive"
     },
     {
@@ -11908,7 +11908,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/plumandivory"
     },
     {
@@ -11919,8 +11919,19 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 3,
       "average_rating": 3.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/uniquelylocalexperiences"
+    },
+    {
+      "seller_slug": "velveteenrabbit",
+      "seller_name": "Velveteen Rabbit Confections",
+      "total_reviews": 5,
+      "product_count": 3,
+      "reviewed_product_count": 3,
+      "top_product_reviews": 2,
+      "average_rating": 4.8,
+      "rank": 996,
+      "brand_url": "https://www.notonthehighstreet.com/velveteenrabbit"
     },
     {
       "seller_slug": "yasamiin",
@@ -11930,7 +11941,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.2,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/yasamiin"
     },
     {
@@ -11941,7 +11952,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 4,
       "average_rating": 4.44,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/avocadoandspice"
     },
     {
@@ -11952,7 +11963,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 4,
       "average_rating": 4.84,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/britishhoneycompany"
     },
     {
@@ -11963,7 +11974,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 4,
       "average_rating": 4.64,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/eggnogg"
     },
     {
@@ -11974,7 +11985,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 4,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/emilymackenzie"
     },
     {
@@ -11985,7 +11996,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 4,
       "average_rating": 4.84,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/thebiskery"
     },
     {
@@ -11996,7 +12007,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 4,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/theorigamiboutique"
     },
     {
@@ -12007,7 +12018,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 3.98,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/theposhpig"
     },
     {
@@ -12018,7 +12029,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 5,
       "average_rating": 4.6,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/edmundsbottledcocktails"
     },
     {
@@ -12029,7 +12040,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 5,
       "average_rating": 4.8,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/islandfallshome"
     },
     {
@@ -12040,7 +12051,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 5,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/lukedrewthis"
     },
     {
@@ -12051,7 +12062,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 5,
       "average_rating": 5.0,
-      "rank": 995,
+      "rank": 996,
       "brand_url": "https://www.notonthehighstreet.com/retroetch"
     },
     {
@@ -12062,7 +12073,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/adamregesterartandillustration"
     },
     {
@@ -12073,7 +12084,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/amberdavenport"
     },
     {
@@ -12084,7 +12095,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/arfandwin"
     },
     {
@@ -12095,7 +12106,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/artcardscornwall"
     },
     {
@@ -12106,7 +12117,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/asunsti"
     },
     {
@@ -12117,7 +12128,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/beatriceandbarley"
     },
     {
@@ -12128,7 +12139,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/bordersundials"
     },
     {
@@ -12139,7 +12150,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/boucle"
     },
     {
@@ -12150,7 +12161,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/buttonbean"
     },
     {
@@ -12161,7 +12172,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/byheatherfilby"
     },
     {
@@ -12172,7 +12183,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/cajuu"
     },
     {
@@ -12183,7 +12194,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/carringtonfoods"
     },
     {
@@ -12194,7 +12205,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/celiyahome"
     },
     {
@@ -12205,7 +12216,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/charlottefilshie"
     },
     {
@@ -12216,7 +12227,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/chocolatesubmarine"
     },
     {
@@ -12227,7 +12238,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/chukkabelts"
     },
     {
@@ -12238,7 +12249,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/cloudsandcurrents"
     },
     {
@@ -12249,7 +12260,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/cocoaloco"
     },
     {
@@ -12260,7 +12271,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/cottonandgrey"
     },
     {
@@ -12271,7 +12282,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/cottonclara"
     },
     {
@@ -12282,7 +12293,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/deliciousmonstertea"
     },
     {
@@ -12293,7 +12304,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/dingadingterrariums"
     },
     {
@@ -12304,7 +12315,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/ecokitty"
     },
     {
@@ -12315,7 +12326,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 1.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/embos"
     },
     {
@@ -12326,7 +12337,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/englandsigns"
     },
     {
@@ -12337,7 +12348,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/feelgoodinvites"
     },
     {
@@ -12348,7 +12359,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/forgetmenotbyjade"
     },
     {
@@ -12359,7 +12370,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/frecklesandfern"
     },
     {
@@ -12370,7 +12381,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/giftylondon"
     },
     {
@@ -12381,7 +12392,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/hanmadeuk"
     },
     {
@@ -12392,7 +12403,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/happyvanillacrochet"
     },
     {
@@ -12403,7 +12414,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/hattieandgeorge"
     },
     {
@@ -12414,7 +12425,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.25,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/heatherscottdesign"
     },
     {
@@ -12425,7 +12436,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/heatherscottjewellery"
     },
     {
@@ -12436,7 +12447,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 2.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/hogsbackbrewery"
     },
     {
@@ -12447,7 +12458,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/hollyfrancesca"
     },
     {
@@ -12458,7 +12469,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/imogenmelissa"
     },
     {
@@ -12469,7 +12480,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/intothewanderness"
     },
     {
@@ -12480,7 +12491,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/leamingtoncollective"
     },
     {
@@ -12491,7 +12502,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/luneclub"
     },
     {
@@ -12502,7 +12513,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/luxetones"
     },
     {
@@ -12513,7 +12524,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/madisonhoneyvintage"
     },
     {
@@ -12524,7 +12535,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/mamajewels"
     },
     {
@@ -12535,7 +12546,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/manuscriptmaps"
     },
     {
@@ -12546,7 +12557,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/marionbarclay"
     },
     {
@@ -12557,7 +12568,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.25,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/mayahjewellery"
     },
     {
@@ -12568,7 +12579,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/meslin"
     },
     {
@@ -12579,7 +12590,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.25,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/misscecilia"
     },
     {
@@ -12590,7 +12601,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/oikku"
     },
     {
@@ -12601,7 +12612,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/petalandpearlaccessories"
     },
     {
@@ -12612,7 +12623,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/pinkandturquoise"
     },
     {
@@ -12623,7 +12634,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/pocketfulofjoy"
     },
     {
@@ -12634,7 +12645,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/pulpcider"
     },
     {
@@ -12645,7 +12656,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/scrufts"
     },
     {
@@ -12656,7 +12667,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/seahorse"
     },
     {
@@ -12667,7 +12678,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/southdownsdesigns"
     },
     {
@@ -12678,7 +12689,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/sprinklehappiness"
     },
     {
@@ -12689,7 +12700,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/stitchandsmile"
     },
     {
@@ -12700,7 +12711,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/tache"
     },
     {
@@ -12711,7 +12722,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/theartistssocks"
     },
     {
@@ -12722,7 +12733,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/thegoodnessproject"
     },
     {
@@ -12733,7 +12744,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/thekraftpackage"
     },
     {
@@ -12744,7 +12755,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/theleatherstore"
     },
     {
@@ -12755,7 +12766,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/theletterologists"
     },
     {
@@ -12766,7 +12777,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/themakearcade"
     },
     {
@@ -12777,7 +12788,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/therecycledglasswareco"
     },
     {
@@ -12788,7 +12799,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/therosepressgarden"
     },
     {
@@ -12799,7 +12810,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.25,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/thesolarcentre"
     },
     {
@@ -12810,7 +12821,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 4.25,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/thicketmemorials"
     },
     {
@@ -12821,7 +12832,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/typaprint"
     },
     {
@@ -12832,7 +12843,7 @@
       "reviewed_product_count": 4,
       "top_product_reviews": 1,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/vintagenotebook"
     },
     {
@@ -12843,7 +12854,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/2greenmonkeys"
     },
     {
@@ -12854,7 +12865,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/albatreesonline"
     },
     {
@@ -12865,7 +12876,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/baloolahbunting"
     },
     {
@@ -12876,7 +12887,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/bigbobblehats"
     },
     {
@@ -12887,7 +12898,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/blueberrybookids"
     },
     {
@@ -12898,7 +12909,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/bluebirdteaco"
     },
     {
@@ -12909,7 +12920,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/cardbee"
     },
     {
@@ -12920,7 +12931,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/fionaclabonillustration"
     },
     {
@@ -12931,7 +12942,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/helloheartstring"
     },
     {
@@ -12942,7 +12953,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/homeluxecointeriors"
     },
     {
@@ -12953,7 +12964,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/jgartwork"
     },
     {
@@ -12964,7 +12975,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/kathyjobsonjewellery"
     },
     {
@@ -12975,7 +12986,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/lilwabbit"
     },
     {
@@ -12986,7 +12997,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 1.5,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/lolaandgilbertlondon"
     },
     {
@@ -12997,7 +13008,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/meminio"
     },
     {
@@ -13008,7 +13019,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/muddybootsgifts"
     },
     {
@@ -13019,7 +13030,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/oopsadoodle"
     },
     {
@@ -13030,7 +13041,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/printedwoodphoto"
     },
     {
@@ -13041,7 +13052,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/rappu"
     },
     {
@@ -13052,7 +13063,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/scandaloalsole"
     },
     {
@@ -13063,7 +13074,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/showlerandshowler"
     },
     {
@@ -13074,7 +13085,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 3.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/silvercloud"
     },
     {
@@ -13085,7 +13096,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/silverstuffjewellery"
     },
     {
@@ -13096,7 +13107,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/sketchbookdesign"
     },
     {
@@ -13107,7 +13118,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/studiolowen"
     },
     {
@@ -13118,7 +13129,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/theblueberrypatch"
     },
     {
@@ -13129,7 +13140,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/thepuzzledtree"
     },
     {
@@ -13140,7 +13151,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/tuppennyhousedesigns"
     },
     {
@@ -13151,19 +13162,8 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/twistedtwee"
-    },
-    {
-      "seller_slug": "velveteenrabbit",
-      "seller_name": "Velveteen Rabbit Confections",
-      "total_reviews": 4,
-      "product_count": 3,
-      "reviewed_product_count": 3,
-      "top_product_reviews": 2,
-      "average_rating": 4.75,
-      "rank": 1096,
-      "brand_url": "https://www.notonthehighstreet.com/velveteenrabbit"
     },
     {
       "seller_slug": "vinococo",
@@ -13173,7 +13173,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/vinococo"
     },
     {
@@ -13184,7 +13184,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/watchesforweddings"
     },
     {
@@ -13195,7 +13195,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/wedocheesecakes"
     },
     {
@@ -13206,7 +13206,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/whiskywithus"
     },
     {
@@ -13217,7 +13217,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/wmpersonaliseddesigns"
     },
     {
@@ -13228,7 +13228,7 @@
       "reviewed_product_count": 3,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/wyldjewellery"
     },
     {
@@ -13239,7 +13239,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/bathingbunnies"
     },
     {
@@ -13250,7 +13250,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/camellios"
     },
     {
@@ -13261,7 +13261,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/daughtersoftherevolution"
     },
     {
@@ -13272,7 +13272,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 1.52,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/foodigital"
     },
     {
@@ -13283,7 +13283,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/garudiostudiage"
     },
     {
@@ -13294,7 +13294,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/honestlytasty"
     },
     {
@@ -13305,7 +13305,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 4.78,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/houseofhooray"
     },
     {
@@ -13316,7 +13316,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/laurajeanpaperandparty"
     },
     {
@@ -13327,7 +13327,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 3.03,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/maxmademedoit"
     },
     {
@@ -13338,7 +13338,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/oldfieldforge"
     },
     {
@@ -13349,7 +13349,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 4.03,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/phome"
     },
     {
@@ -13360,7 +13360,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/pigletandchestnut"
     },
     {
@@ -13371,7 +13371,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/sarahedmondsillustration"
     },
     {
@@ -13382,7 +13382,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 4.75,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/stickyartuk"
     },
     {
@@ -13393,7 +13393,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 2,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/theovertureco"
     },
     {
@@ -13404,7 +13404,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 4.78,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/tyga"
     },
     {
@@ -13415,7 +13415,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 4.47,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/urbanfarmit"
     },
     {
@@ -13426,7 +13426,7 @@
       "reviewed_product_count": 2,
       "top_product_reviews": 3,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/wrshandmade"
     },
     {
@@ -13437,7 +13437,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 4,
       "average_rating": 3.3,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/billyfranks"
     },
     {
@@ -13448,7 +13448,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 4,
       "average_rating": 4.8,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/blumeandbrave"
     },
     {
@@ -13459,7 +13459,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 4,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/footballstadiummaps"
     },
     {
@@ -13470,7 +13470,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 4,
       "average_rating": 4.8,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/journeysmade"
     },
     {
@@ -13481,7 +13481,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 4,
       "average_rating": 5.0,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/smartyplants"
     },
     {
@@ -13492,7 +13492,7 @@
       "reviewed_product_count": 1,
       "top_product_reviews": 4,
       "average_rating": 4.8,
-      "rank": 1096,
+      "rank": 1097,
       "brand_url": "https://www.notonthehighstreet.com/vandcdesigns"
     },
     {
