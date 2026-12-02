@@ -2415,7 +2415,7 @@
     "seller_slug": "dibor",
     "seller_name": "Dibor",
     "product_url": "https://www.notonthehighstreet.com/dibor/product/summer-garden-flowers-door-wreath",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
@@ -5595,7 +5595,7 @@
     "seller_slug": "exechocolate",
     "seller_name": "Nicola's Chocolate",
     "product_url": "https://www.notonthehighstreet.com/exechocolate/product/cacao-husk-loose-leaf-tea",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
@@ -13725,7 +13725,7 @@
     "seller_slug": "bskincare",
     "seller_name": "B Skincare",
     "product_url": "https://www.notonthehighstreet.com/bskincare/product/gardeners-gift-box",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

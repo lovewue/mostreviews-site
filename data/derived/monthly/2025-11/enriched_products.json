@@ -555,7 +555,7 @@
     "seller_slug": "spicentice",
     "seller_name": "Spicentice",
     "product_url": "https://www.notonthehighstreet.com/spicentice/product/world-explorer-gift-box",
-    "available": false,
+    "available": true,
     "review_count_month": 7,
     "rating_month": 4.9
   },
@@ -2475,7 +2475,7 @@
     "seller_slug": "chocolateonchocolate",
     "seller_name": "Choc on Choc",
     "product_url": "https://www.notonthehighstreet.com/chocolateonchocolate/product/chocolate-tool-kit",
-    "available": false,
+    "available": true,
     "review_count_month": 3,
     "rating_month": 5.0
   },
@@ -28945,7 +28945,7 @@
     "seller_slug": "cotswoldwears",
     "seller_name": "Cotswold Wears",
     "product_url": "https://www.notonthehighstreet.com/cotswoldwears/product/personalised-dark-brown-genuine-leather-watch-case",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
@@ -33395,7 +33395,7 @@
     "seller_slug": "lisaangeljewellery",
     "seller_name": "Lisa Angel",
     "product_url": "https://www.notonthehighstreet.com/lisaangeljewellery/product/customise-your-lisa-angel-order",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
