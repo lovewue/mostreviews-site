@@ -86,7 +86,7 @@ ACCEPT_SHORT_ENV = "FEED_ACCEPT_SHORT"
 # Fallback images from NOTHS product pages, for rendered products that have
 # never appeared in the feed. Capped per run; found images are kept, so the
 # list shrinks to near nothing after the first run.
-MAX_NOTHS_IMAGE_LOOKUPS = 150
+MAX_NOTHS_IMAGE_LOOKUPS = 200
 
 LEGACY_IMAGE_HOST = "assets-notonthehighstreet-com.s3.eu-west-1.amazonaws.com"
 CURRENT_IMAGE_HOST = "cdn.notonthehighstreet.com"
@@ -500,7 +500,13 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
             products[sku] = entry
             carried += 1
 
-    never_seen = sorted(s for s in skus if s not in products)
+    # Newest SKUs first: they're the ones on this month's page. Oldest-first
+    # spent the whole cap on long-delisted products from old months and never
+    # reached November's (2 Dec 2026: cufflinks 1570628, jigsaw 1625828).
+    never_seen = sorted(
+        (s for s in skus if s not in products),
+        key=lambda s: -int(s) if s.isdigit() else 0,
+    )
     noths_images = noths_fallback_images(never_seen)
     products.update(noths_images)
 
