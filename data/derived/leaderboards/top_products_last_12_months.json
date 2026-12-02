@@ -1,6 +1,6 @@
 {
   "leaderboard": "last_12_months",
-  "generated_at": "2026-12-02T08:36:58+00:00",
+  "generated_at": "2026-12-02T08:53:00+00:00",
   "product_count": 25573,
   "total_products_reviewed": 25573,
   "total_reviews": 50744,
@@ -13699,7 +13699,7 @@
       "seller_slug": "dibor",
       "seller_name": "Dibor",
       "product_url": "https://www.notonthehighstreet.com/dibor/product/personalised-classic-decanter-gift-with-tag",
-      "available": false,
+      "available": true,
       "reviews": 6,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -37615,7 +37615,7 @@
       "seller_slug": "eazo",
       "seller_name": "EAZO",
       "product_url": "https://www.notonthehighstreet.com/eazo/product/zip-detail-genuine-leather-holdall",
-      "available": false,
+      "available": true,
       "reviews": 3,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -40051,7 +40051,7 @@
       "seller_slug": "dibor",
       "seller_name": "Dibor",
       "product_url": "https://www.notonthehighstreet.com/dibor/product/personalised-christmas-advent-calendar-decanter-gift",
-      "available": false,
+      "available": true,
       "reviews": 3,
       "rating": 4.7,
       "metadata_source": "cache"
@@ -73603,7 +73603,7 @@
       "seller_slug": "culinaryconceptslondon",
       "seller_name": "Culinary Concepts London",
       "product_url": "https://www.notonthehighstreet.com/culinaryconceptslondon/product/olive-bowl-and-polished-knot-olive-spoon",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 5.0,
       "metadata_source": "cache"

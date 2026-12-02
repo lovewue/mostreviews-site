@@ -1116,6 +1116,12 @@
     "total_reviews_month": 3
   },
   {
+    "seller_slug": "labouroflove",
+    "seller_name": "Labouroflove",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
     "seller_slug": "letterboxhamper",
     "seller_name": "Letter Box Hamper",
     "product_count_month": 3,
@@ -1268,12 +1274,6 @@
   {
     "seller_slug": "plantsbypost",
     "seller_name": "Plants By Post",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
-    "seller_slug": "poshtottydesignscreates",
-    "seller_name": "Posh Totty Designs Creates",
     "product_count_month": 3,
     "total_reviews_month": 3
   },
@@ -1752,12 +1752,6 @@
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "labouroflove",
-    "seller_name": "Labouroflove",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
     "seller_slug": "littlesilverleaf",
     "seller_name": "Little Silverleaf",
     "product_count_month": 2,
@@ -1928,6 +1922,12 @@
   {
     "seller_slug": "poshtotty",
     "seller_name": "Posh Totty Designs",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "poshtottydesignscreates",
+    "seller_name": "Posh Totty Designs Creates",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
