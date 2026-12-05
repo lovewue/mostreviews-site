@@ -941,6 +941,50 @@ Product cards reuse .picks-grid / .pick-card from Gift picks.
 }
 
 /* Brand directory (docs/brands.html) */
+.brand-search {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fafafa;
+  padding: 10px 0 4px;
+  margin: 8px 0 6px;
+}
+
+.brand-search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.brand-search input {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  font-size: 1rem;
+  border: 1px solid #cfc6d4;
+  border-radius: 10px;
+}
+
+.brand-search input:focus {
+  outline: 2px solid #51285f;
+  outline-offset: 1px;
+  border-color: #51285f;
+}
+
+.brand-jump[hidden],
+.brand-dir[hidden],
+#brand-dir-all h2[hidden] {
+  display: none;
+}
+
+.brand-search-status {
+  min-height: 1.2em;
+  margin: 4px 0 0;
+  color: #666;
+  font-size: 0.85rem;
+}
+
 .brand-jump {
   display: flex;
   flex-wrap: wrap;

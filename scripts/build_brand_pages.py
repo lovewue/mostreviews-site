@@ -355,6 +355,61 @@ rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.
     return html, indexable
 
 
+# Filters the A–Z as you type. Matching ignores case, accents and punctuation
+# ("Bloom & Co" finds "bloom co"), also matches the URL slug, hides letters with
+# no matches, and Enter opens the first match. Without JS the page is unchanged.
+SEARCH_SCRIPT = """<script>
+(function () {
+  var input = document.getElementById("brand-search-input");
+  var status = document.getElementById("brand-search-status");
+  var jump = document.getElementById("brand-jump");
+  if (!input) return;
+  function norm(s) {
+    return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, "");
+  }
+  var sections = [].map.call(document.querySelectorAll("#brand-dir-all h2"), function (h) {
+    var list = h.nextElementSibling;
+    var items = [].map.call(list.querySelectorAll("li"), function (li) {
+      var a = li.querySelector("a");
+      var slug = (a.getAttribute("href") || "").replace(/^brands\\/|\\/$/g, "");
+      return { li: li, a: a, key: norm(a.textContent) + " " + norm(slug) };
+    });
+    return { h: h, list: list, items: items };
+  });
+  var total = sections.reduce(function (n, s) { return n + s.items.length; }, 0);
+  var first = null;
+  function run() {
+    var q = norm(input.value);
+    first = null;
+    var shown = 0;
+    sections.forEach(function (s) {
+      var any = false;
+      s.items.forEach(function (it) {
+        var hit = !q || it.key.indexOf(q) !== -1;
+        it.li.hidden = !hit;
+        if (hit) { any = true; shown++; if (!first) first = it.a; }
+      });
+      s.h.hidden = !any;
+      s.list.hidden = !any;
+    });
+    jump.hidden = !!q;
+    status.textContent = !q ? "" :
+      shown === 0 ? "No brands match \\u201c" + input.value.trim() + "\\u201d." :
+      shown === 1 ? "1 brand \\u2014 press Enter to open it." :
+      shown.toLocaleString() + " of " + total.toLocaleString() +
+      " brands \\u2014 press Enter to open the first.";
+  }
+  input.addEventListener("input", run);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && first && input.value.trim()) { window.location.href = first.href; }
+    if (e.key === "Escape") { input.value = ""; run(); }
+  });
+  if (input.value) run();
+})();
+</script>"""
+
+
 def build_directory(pages: list) -> None:
     """A–Z of every trading brand: docs/brands.html (brand-index.html is kept
     as a copy so old links still land somewhere current)."""
@@ -381,8 +436,17 @@ def build_directory(pages: list) -> None:
 <p>Every independent brand currently selling on NOTHS — {len(pages):,} of them —
 with their most-reviewed products. Figures after a name are lifetime orders
 from the brand's NOTHS page.</p>
-<p class="brand-jump">{jump}</p>
+<div class="brand-search">
+  <label for="brand-search-input">Find a brand</label>
+  <input type="search" id="brand-search-input" placeholder="Start typing a brand name…"
+         autocomplete="off" spellcheck="false">
+  <p class="brand-search-status" id="brand-search-status" aria-live="polite"></p>
+</div>
+<p class="brand-jump" id="brand-jump">{jump}</p>
+<div id="brand-dir-all">
 {"".join(sections)}
+</div>
+{SEARCH_SCRIPT}
 """
     html = rs.render_page(
         "All Brands on Not On The High Street",
