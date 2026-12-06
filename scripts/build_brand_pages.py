@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import shutil
@@ -48,6 +49,10 @@ DATA = rs.DATA_DIR
 LB = DATA / "derived" / "leaderboards"
 OUT_ROOT = rs.OUTPUT_ROOT / "brands"
 SITE = "https://trendlist.co.uk"
+# Hand-kept website / Instagram links, exported from the "Trendlist Brand Links"
+# sheet. Columns: seller_slug, display_name, website, instagram, source, added,
+# last_checked, notes. Only seller_slug, website and instagram are used here.
+BRAND_LINKS = DATA / "brand_links.csv"
 
 INDEX_MIN_REVIEWED_12M = 3
 INDEX_MIN_ORDERS = 1000
@@ -83,10 +88,45 @@ def is_trading(b: dict) -> bool:
 
 # -----------------------------------------------------------------------------
 # Data, loaded once
+def load_brand_links(path: Path = BRAND_LINKS) -> dict:
+    """{slug: {"website": url, "instagram": url}} — only full http(s) links."""
+    links = {}
+    if not path.exists():
+        return links
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            slug = (row.get("seller_slug") or "").strip().lower()
+            if not slug:
+                continue
+            entry = {}
+            for key in ("website", "instagram"):
+                url = (row.get(key) or "").strip()
+                if url.lower().startswith(("https://", "http://")):
+                    entry[key] = url
+                elif url:
+                    print(f"  ⚠️  brand_links.csv: {slug} {key} is not a full link, skipped: {url}")
+            if entry:
+                links[slug] = entry
+    return links
+
+
+def online_links(slug: str, name_html: str, d: "Data") -> str:
+    entry = d.links.get(slug) or {}
+    parts = []
+    if entry.get("website"):
+        parts.append(f'<a href="{rs.html_attr(entry["website"])}" rel="noopener" target="_blank">Website</a>')
+    if entry.get("instagram"):
+        parts.append(f'<a href="{rs.html_attr(entry["instagram"])}" rel="noopener" target="_blank">Instagram</a>')
+    if not parts:
+        return ""
+    return f'<p class="brand-online"><span>Find {name_html} online:</span> {"".join(parts)}</p>'
+
+
 # -----------------------------------------------------------------------------
 class Data:
     def __init__(self):
         self.stats = (load(DATA / "cache" / "brand_stats.json", {}) or {}).get("brands") or {}
+        self.links = load_brand_links()
 
         self.products_12m = defaultdict(list)
         for i in (load(LB / "top_products_last_12_months.json", {}) or {}).get("items") or []:
@@ -328,6 +368,7 @@ def build_page(slug: str, d: Data) -> tuple[str, bool] | None:
 <div class="brand-facts">{"".join(facts)}</div>
 {hl_html}
 <p><a class="brand-shop" href="{shop_href}" rel="sponsored noopener" target="_blank">Shop {name_html} on NOTHS &rarr;</a></p>
+{online_links(slug, name_html, d)}
 {"".join(sections)}
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
@@ -393,12 +434,12 @@ SEARCH_SCRIPT = """<script>
       s.h.hidden = !any;
       s.list.hidden = !any;
     });
-    jump.hidden = !!q;
+    jump.style.visibility = q ? "hidden" : "";
     status.textContent = !q ? "" :
       shown === 0 ? "No brands match \\u201c" + input.value.trim() + "\\u201d." :
-      shown === 1 ? "1 brand \\u2014 press Enter to open it." :
+      shown === 1 ? "1 brand. Press Enter to open it." :
       shown.toLocaleString() + " of " + total.toLocaleString() +
-      " brands \\u2014 press Enter to open the first.";
+      " brands. Press Enter to open the first.";
   }
   input.addEventListener("input", run);
   input.addEventListener("keydown", function (e) {
@@ -495,6 +536,8 @@ def main() -> int:
     args = ap.parse_args()
 
     d = Data()
+    for slug in sorted(set(d.links) - {s for s, b in d.stats.items() if is_trading(b)}):
+        print(f"  ⚠️  brand_links.csv: {slug} is not a trading brand, so it has no page")
     slugs = args.only or sorted(s for s, b in d.stats.items() if is_trading(b))
     pages = []
     for slug in slugs:

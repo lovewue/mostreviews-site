@@ -929,6 +929,30 @@ Product cards reuse .picks-grid / .pick-card from Gift picks.
   background: #3d1e48;
 }
 
+.brand-online {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 8px 0 4px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.brand-online a {
+  padding: 5px 12px;
+  border: 1px solid #cfc6d4;
+  border-radius: 999px;
+  color: #51285f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand-online a:hover {
+  border-color: #51285f;
+  background: #f6f4f7;
+}
+
 .pick-card-static {
   cursor: default;
 }
@@ -941,6 +965,16 @@ Product cards reuse .picks-grid / .pick-card from Gift picks.
 }
 
 /* Brand directory (docs/brands.html) */
+/* Keep the scrollbar's space reserved and the page at least a screen tall,
+   so filtering to a few brands doesn't shift the layout sideways or up. */
+html:has(#brand-dir-all) {
+  scrollbar-gutter: stable;
+}
+
+#brand-dir-all {
+  min-height: 100vh;
+}
+
 .brand-search {
   position: sticky;
   top: 0;
@@ -972,14 +1006,17 @@ Product cards reuse .picks-grid / .pick-card from Gift picks.
   border-color: #51285f;
 }
 
-.brand-jump[hidden],
 .brand-dir[hidden],
 #brand-dir-all h2[hidden] {
   display: none;
 }
 
 .brand-search-status {
-  min-height: 1.2em;
+  height: 1.4em;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   margin: 4px 0 0;
   color: #666;
   font-size: 0.85rem;
