@@ -116,12 +116,12 @@ from the brand's NOTHS page.</p>
       s.h.hidden = !any;
       s.list.hidden = !any;
     });
-    jump.hidden = !!q;
+    jump.style.visibility = q ? "hidden" : "";
     status.textContent = !q ? "" :
       shown === 0 ? "No brands match \u201c" + input.value.trim() + "\u201d." :
-      shown === 1 ? "1 brand \u2014 press Enter to open it." :
+      shown === 1 ? "1 brand. Press Enter to open it." :
       shown.toLocaleString() + " of " + total.toLocaleString() +
-      " brands \u2014 press Enter to open the first.";
+      " brands. Press Enter to open the first.";
   }
   input.addEventListener("input", run);
   input.addEventListener("keydown", function (e) {
