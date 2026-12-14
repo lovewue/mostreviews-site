@@ -1,17 +1,18 @@
 {
   "theme": "lottie-lauras-christmas-picks",
-  "generated_at": "2026-12-07T17:19:59+00:00",
-  "product_list_checked_at": "2026-12-07T17:19:47+00:00",
+  "generated_at": "2026-12-14T23:00:38+00:00",
+  "product_list_checked_at": "2026-12-14T23:00:26+00:00",
   "slides": [
     "00_cover.jpg",
     "01_175347.jpg",
     "02_717918.jpg",
-    "03_564911.jpg",
-    "04_722986.jpg",
-    "05_980283.jpg",
-    "06_full_list.jpg"
+    "03_722986.jpg",
+    "04_980283.jpg",
+    "05_1031068.jpg",
+    "06_1072054.jpg",
+    "07_full_list.jpg"
   ],
-  "caption": "Lottie & Laura picked 22 Christmas gifts for Not On The High Street. We ranked every one by real customer reviews.\n\nThe most reviewed:\n1. Personalised Pet Portrait by Lucy Sheeran (206 reviews)\n2. Personalised Family Door Bauble by No Ordinary Gift (172 reviews)\n3. Chocolate Cheese And Crackers by Choc on Choc (134 reviews)\n4. Dear Dad, Luxury Hardback Guided Life Story Journal by FROM YOU TO ME (33 reviews)\n5. Personalised Velvet Christmas Stocking by By Alex (20 reviews)\n\nAll 22 picks, ranked: link in bio (trendlist.co.uk)\n\n@notonthehighstreet\n\n#notonthehighstreet #christmasgifts #christmasgiftideas #giftideas #giftguide #shopsmall #smallbusinessuk",
+  "caption": "Lottie & Laura picked 21 Christmas gifts for Not On The High Street. We ranked every one by real customer reviews.\n\nThe most reviewed:\n1. Personalised Pet Portrait by Lucy Sheeran (206 reviews)\n2. Personalised Family Door Bauble by No Ordinary Gift (172 reviews)\n3. Dear Dad, Luxury Hardback Guided Life Story Journal by FROM YOU TO ME (33 reviews)\n4. Personalised Velvet Christmas Stocking by By Alex (20 reviews)\n5=. 18ct Gold Plated Or Silver Heart Link Slider Bracelet by Hurleyburley (5 reviews)\n5=. Set Of Two Gold Rimmed Champagne Coupes by The Best Room (5 reviews)\n\nAll 21 picks, ranked: link in bio (trendlist.co.uk)\n\n@notonthehighstreet\n\n#notonthehighstreet #christmasgifts #christmasgiftideas #giftideas #giftguide #shopsmall #smallbusinessuk",
   "products": [
     {
       "rank_display": "1",
@@ -37,17 +38,6 @@
     },
     {
       "rank_display": "3",
-      "sku": "564911",
-      "name": "Chocolate Cheese And Crackers",
-      "seller_name": "Choc on Choc",
-      "seller_slug": "chocolateonchocolate",
-      "reviews_all_time": 134,
-      "reviews_last_12": 1,
-      "rating": 4.5,
-      "product_url": "https://www.notonthehighstreet.com/chocolateonchocolate/product/chocolate-cheese-and-crackers"
-    },
-    {
-      "rank_display": "4",
       "sku": "722986",
       "name": "Dear Dad, Luxury Hardback Guided Life Story Journal",
       "seller_name": "FROM YOU TO ME",
@@ -58,7 +48,7 @@
       "product_url": "https://www.notonthehighstreet.com/fromyoutome/product/timeless-collection-dear-dad-memory-journal"
     },
     {
-      "rank_display": "5",
+      "rank_display": "4",
       "sku": "980283",
       "name": "Personalised Velvet Christmas Stocking",
       "seller_name": "By Alex",
@@ -67,6 +57,28 @@
       "reviews_last_12": 2,
       "rating": 5.0,
       "product_url": "https://www.notonthehighstreet.com/byalex/product/personalised-velvet-christmas-stocking"
+    },
+    {
+      "rank_display": "5=",
+      "sku": "1031068",
+      "name": "18ct Gold Plated Or Silver Heart Link Slider Bracelet",
+      "seller_name": "Hurleyburley",
+      "seller_slug": "hurleyburley",
+      "reviews_all_time": 5,
+      "reviews_last_12": 1,
+      "rating": 4.8,
+      "product_url": "https://www.notonthehighstreet.com/hurleyburley/product/18ct-gold-or-sterling-silver-heart-link-slider-bracelet"
+    },
+    {
+      "rank_display": "5=",
+      "sku": "1072054",
+      "name": "Set Of Two Gold Rimmed Champagne Coupes",
+      "seller_name": "The Best Room",
+      "seller_slug": "thebestroom",
+      "reviews_all_time": 5,
+      "reviews_last_12": 0,
+      "rating": 4.6,
+      "product_url": "https://www.notonthehighstreet.com/thebestroom/product/set-of-two-gold-rimmed-champagne-coupes"
     }
   ],
   "this_year": [],
@@ -80,16 +92,20 @@
       "seller_name": "No Ordinary Gift"
     },
     {
-      "seller_slug": "chocolateonchocolate",
-      "seller_name": "Choc on Choc"
-    },
-    {
       "seller_slug": "fromyoutome",
       "seller_name": "FROM YOU TO ME"
     },
     {
       "seller_slug": "byalex",
       "seller_name": "By Alex"
+    },
+    {
+      "seller_slug": "hurleyburley",
+      "seller_name": "Hurleyburley"
+    },
+    {
+      "seller_slug": "thebestroom",
+      "seller_name": "The Best Room"
     }
   ]
 }

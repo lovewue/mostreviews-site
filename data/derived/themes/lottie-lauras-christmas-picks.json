@@ -1,10 +1,12 @@
 {
   "slug": "lottie-lauras-christmas-picks",
   "theme_url": "https://www.notonthehighstreet.com/themes/lifestyle/lottie-lauras-top-christmas-picks",
-  "checked_at": "2026-12-07T17:19:47+00:00",
-  "product_count": 22,
+  "checked_at": "2026-12-14T23:00:26+00:00",
+  "product_count": 21,
   "added_since_last_check": [],
-  "removed_since_last_check": [],
+  "removed_since_last_check": [
+    "564911"
+  ],
   "products": [
     {
       "position": 1,
@@ -34,45 +36,6 @@
     },
     {
       "position": 3,
-      "sku": "1072054",
-      "name": "Set Of Two Gold Rimmed Champagne Coupes",
-      "seller_name": "The Best Room",
-      "seller_slug": "thebestroom",
-      "product_url": "https://www.notonthehighstreet.com/thebestroom/product/set-of-two-gold-rimmed-champagne-coupes",
-      "is_new": false,
-      "in_stock": true,
-      "noths_rating": 4.6,
-      "price_gbp": 34.95,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/f3/24/964b-dd7f-4db5-bb0a-c7782789ebc4/normal_set-of-two-gold-rimmed-champagne-coupes.jpg"
-    },
-    {
-      "position": 4,
-      "sku": "175347",
-      "name": "Personalised Pet Portrait",
-      "seller_name": "Lucy Sheeran",
-      "seller_slug": "lucysheeran",
-      "product_url": "https://www.notonthehighstreet.com/lucysheeran/product/your-pet-illustrated",
-      "is_new": false,
-      "in_stock": true,
-      "noths_rating": 5,
-      "price_gbp": 32.4,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/2c/cb/1cec-e171-4ec7-af95-55cc6e2a6a0b/original_your-pet-illustrated.jpg"
-    },
-    {
-      "position": 5,
-      "sku": "1356574",
-      "name": "Oversize Bow Earrings",
-      "seller_name": "Wynter Studio",
-      "seller_slug": "wynterstudio",
-      "product_url": "https://www.notonthehighstreet.com/wynterstudio/product/oversize-bow-earrings",
-      "is_new": false,
-      "in_stock": true,
-      "noths_rating": null,
-      "price_gbp": 14.4,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/42/48/8a4c-c149-461b-a0ae-44888ba37fc8/original_oversize-bow-earrings.jpg"
-    },
-    {
-      "position": 6,
       "sku": "980283",
       "name": "Personalised Velvet Christmas Stocking",
       "seller_name": "'By Alex'",
@@ -85,20 +48,7 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/3a/77/6ba1-2860-4e7d-8e17-9d1503ce7f0d/original_personalised-velvet-christmas-stocking.jpg"
     },
     {
-      "position": 7,
-      "sku": "1428111",
-      "name": "Luxurious Christmas Wreath Making Kit",
-      "seller_name": "Florence and Flowers",
-      "seller_slug": "florenceandflowers",
-      "product_url": "https://www.notonthehighstreet.com/florenceandflowers/product/luxurious-christmas-wreath-making-kit",
-      "is_new": false,
-      "in_stock": true,
-      "noths_rating": 5,
-      "price_gbp": 68.0,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/12/db/3d55-988f-4c73-a4e8-257c6f48eb58/original_luxurious-christmas-wreath-making-kit.jpg"
-    },
-    {
-      "position": 8,
+      "position": 4,
       "sku": "1369578",
       "name": "Personalised Mens Holdall Weekend Bag For Travelling",
       "seller_name": "Jessica Hollie Gifts",
@@ -111,20 +61,33 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/6f/a4/1d7e-0a97-4dfa-a029-16890e5a89f1/original_personalised-mens-holdall-weekend-bag-for-travelling.jpg"
     },
     {
-      "position": 9,
-      "sku": "564911",
-      "name": "Chocolate Cheese And Crackers",
-      "seller_name": "Choc on Choc",
-      "seller_slug": "chocolateonchocolate",
-      "product_url": "https://www.notonthehighstreet.com/chocolateonchocolate/product/chocolate-cheese-and-crackers",
+      "position": 5,
+      "sku": "1428111",
+      "name": "Luxurious Christmas Wreath Making Kit",
+      "seller_name": "Florence and Flowers",
+      "seller_slug": "florenceandflowers",
+      "product_url": "https://www.notonthehighstreet.com/florenceandflowers/product/luxurious-christmas-wreath-making-kit",
       "is_new": false,
       "in_stock": true,
-      "noths_rating": 4.5,
-      "price_gbp": 20.0,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/78/fb/578e-f2fe-4e75-90fc-9462c83f20ff/original_chocolate-cheese-and-crackers.jpg"
+      "noths_rating": 5,
+      "price_gbp": 68.0,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/12/db/3d55-988f-4c73-a4e8-257c6f48eb58/original_luxurious-christmas-wreath-making-kit.jpg"
     },
     {
-      "position": 10,
+      "position": 6,
+      "sku": "1072054",
+      "name": "Set Of Two Gold Rimmed Champagne Coupes",
+      "seller_name": "The Best Room",
+      "seller_slug": "thebestroom",
+      "product_url": "https://www.notonthehighstreet.com/thebestroom/product/set-of-two-gold-rimmed-champagne-coupes",
+      "is_new": false,
+      "in_stock": true,
+      "noths_rating": 4.6,
+      "price_gbp": 34.95,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/f3/24/964b-dd7f-4db5-bb0a-c7782789ebc4/original_set-of-two-gold-rimmed-champagne-coupes.jpg"
+    },
+    {
+      "position": 7,
       "sku": "737621",
       "name": "Christmas Personalised Wooden Chopping Board",
       "seller_name": "Sophia Victoria Joy",
@@ -133,8 +96,47 @@
       "is_new": false,
       "in_stock": true,
       "noths_rating": 4.8,
-      "price_gbp": 32.0,
+      "price_gbp": 28.8,
       "image_url": "https://cdn.notonthehighstreet.com/fs/bf/f3/332c-7e7f-48e8-9122-8d96721d6940/original_christmas-personalised-wooden-chopping-board.jpg"
+    },
+    {
+      "position": 8,
+      "sku": "175347",
+      "name": "Personalised Pet Portrait",
+      "seller_name": "Lucy Sheeran",
+      "seller_slug": "lucysheeran",
+      "product_url": "https://www.notonthehighstreet.com/lucysheeran/product/your-pet-illustrated",
+      "is_new": false,
+      "in_stock": true,
+      "noths_rating": 5,
+      "price_gbp": 32.4,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/2c/cb/1cec-e171-4ec7-af95-55cc6e2a6a0b/original_your-pet-illustrated.jpg"
+    },
+    {
+      "position": 9,
+      "sku": "1374285",
+      "name": "Decorative Hanging Fabric Door Bow",
+      "seller_name": "'By Alex'",
+      "seller_slug": "byalex",
+      "product_url": "https://www.notonthehighstreet.com/byalex/product/the-bow-collection",
+      "is_new": false,
+      "in_stock": true,
+      "noths_rating": 5,
+      "price_gbp": 42.99,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/f1/a0/711a-f0be-4ae5-a185-c6225c5da587/original_the-bow-collection.jpg"
+    },
+    {
+      "position": 10,
+      "sku": "1352996",
+      "name": "Christmas Wreath Macaron Box",
+      "seller_name": "Anna Cake Couture",
+      "seller_slug": "annacakecouture",
+      "product_url": "https://www.notonthehighstreet.com/annacakecouture/product/christmas-wreath-macaron-box",
+      "is_new": false,
+      "in_stock": true,
+      "noths_rating": null,
+      "price_gbp": 49.5,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/2a/6c/ffac-973c-47c2-8bc1-d635e15d1775/original_christmas-wreath-macaron-box.jpg"
     },
     {
       "position": 11,
@@ -151,16 +153,16 @@
     },
     {
       "position": 12,
-      "sku": "1352996",
-      "name": "Christmas Wreath Macaron Box",
-      "seller_name": "Anna Cake Couture",
-      "seller_slug": "annacakecouture",
-      "product_url": "https://www.notonthehighstreet.com/annacakecouture/product/christmas-wreath-macaron-box",
+      "sku": "1321256",
+      "name": "Pistachio Crisp Christmas Tree",
+      "seller_name": "RD House of Chocolate",
+      "seller_slug": "rdhouseofchocolate",
+      "product_url": "https://www.notonthehighstreet.com/rdhouseofchocolate/product/pistachio-crisp-christmas-tree",
       "is_new": false,
       "in_stock": true,
       "noths_rating": null,
-      "price_gbp": 49.5,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/2a/6c/ffac-973c-47c2-8bc1-d635e15d1775/original_christmas-wreath-macaron-box.jpg"
+      "price_gbp": 30.0,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/cb/b5/5919-2ea1-4e5f-b745-3dbf7ec6eade/original_pistachio-crisp-christmas-tree.jpg"
     },
     {
       "position": 13,
@@ -177,32 +179,6 @@
     },
     {
       "position": 14,
-      "sku": "1321256",
-      "name": "Pistachio Crisp Christmas Tree",
-      "seller_name": "RD House of Chocolate",
-      "seller_slug": "rdhouseofchocolate",
-      "product_url": "https://www.notonthehighstreet.com/rdhouseofchocolate/product/pistachio-crisp-christmas-tree",
-      "is_new": false,
-      "in_stock": true,
-      "noths_rating": null,
-      "price_gbp": 30.0,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/cb/b5/5919-2ea1-4e5f-b745-3dbf7ec6eade/original_pistachio-crisp-christmas-tree.jpg"
-    },
-    {
-      "position": 15,
-      "sku": "1374285",
-      "name": "Decorative Hanging Fabric Door Bow",
-      "seller_name": "'By Alex'",
-      "seller_slug": "byalex",
-      "product_url": "https://www.notonthehighstreet.com/byalex/product/the-bow-collection",
-      "is_new": false,
-      "in_stock": true,
-      "noths_rating": 5,
-      "price_gbp": 42.99,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/f1/a0/711a-f0be-4ae5-a185-c6225c5da587/original_the-bow-collection.jpg"
-    },
-    {
-      "position": 16,
       "sku": "1404130",
       "name": "Design Your Own Lovey Dovey Classic Seven Charm Necklace",
       "seller_name": "Lovey Dovey",
@@ -215,7 +191,7 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/b7/70/3b33-b53a-4398-bc2a-187fe7895e46/original_lovey-dovey-classic-charm-necklace.jpg"
     },
     {
-      "position": 17,
+      "position": 15,
       "sku": "1213905",
       "name": "Handmade Beaded Pearl Huggie Hoop Earrings",
       "seller_name": "Joy by Corrine Smith",
@@ -228,7 +204,7 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/0d/f2/041a-ddff-4f0f-8f52-1974117d51c2/original_handmade-beaded-pearl-huggie-hoop-earrings.jpg"
     },
     {
-      "position": 18,
+      "position": 16,
       "sku": "1438038",
       "name": "Pink And Red 3D Bow Garland Two.5m",
       "seller_name": "Little Big Party Co.",
@@ -241,20 +217,20 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/b6/dd/f4e6-e3da-42da-be85-9fba70178bc0/original_pink-red-3d-bow-christmas-garland-two-5m.jpg"
     },
     {
-      "position": 19,
-      "sku": "1353974",
-      "name": "Bows Embroidered Sweatshirt",
-      "seller_name": "Limpet Store",
-      "seller_slug": "limpet",
-      "product_url": "https://www.notonthehighstreet.com/limpet/product/bows-embroidered-sweatshirt",
+      "position": 17,
+      "sku": "1356574",
+      "name": "Oversize Bow Earrings",
+      "seller_name": "Wynter Studio",
+      "seller_slug": "wynterstudio",
+      "product_url": "https://www.notonthehighstreet.com/wynterstudio/product/oversize-bow-earrings",
       "is_new": false,
       "in_stock": true,
       "noths_rating": null,
-      "price_gbp": 42.0,
-      "image_url": "https://cdn.notonthehighstreet.com/fs/8b/5e/ba5d-b6e6-409b-be92-232742dc223d/original_bows-embroidered-sweatshirt.jpg"
+      "price_gbp": 14.4,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/42/48/8a4c-c149-461b-a0ae-44888ba37fc8/original_oversize-bow-earrings.jpg"
     },
     {
-      "position": 20,
+      "position": 18,
       "sku": "1417393",
       "name": "Pearl Bow Heart Earrings",
       "seller_name": "Joy by Corrine Smith",
@@ -267,7 +243,7 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/dc/91/a761-2682-4c8a-b49c-1061163688e2/original_pearl-bow-heart-earrings.jpg"
     },
     {
-      "position": 21,
+      "position": 19,
       "sku": "1294411",
       "name": "Pud Sticky Toffee Vodka Liqueur 70cl",
       "seller_name": "Pud Drinks",
@@ -280,7 +256,20 @@
       "image_url": "https://cdn.notonthehighstreet.com/fs/64/d4/88a1-e721-4814-a0bd-d652a7c88b8c/original_pud-sticky-toffee-vodka-liqueur-70cl.jpg"
     },
     {
-      "position": 22,
+      "position": 20,
+      "sku": "1353974",
+      "name": "Bows Embroidered Sweatshirt",
+      "seller_name": "Limpet Store",
+      "seller_slug": "limpet",
+      "product_url": "https://www.notonthehighstreet.com/limpet/product/bows-embroidered-sweatshirt",
+      "is_new": false,
+      "in_stock": false,
+      "noths_rating": null,
+      "price_gbp": 42.0,
+      "image_url": "https://cdn.notonthehighstreet.com/fs/8b/5e/ba5d-b6e6-409b-be92-232742dc223d/original_bows-embroidered-sweatshirt.jpg"
+    },
+    {
+      "position": 21,
       "sku": "1300156",
       "name": "Bespoke Animal/ Pet Portrait Iced Biscuit",
       "seller_name": "Coy Biscuit",
