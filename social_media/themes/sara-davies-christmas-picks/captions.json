@@ -1,18 +1,18 @@
 {
   "theme": "sara-davies-christmas-picks",
-  "generated_at": "2026-12-14T23:00:33+00:00",
-  "product_list_checked_at": "2026-12-14T23:00:21+00:00",
+  "generated_at": "2026-12-21T13:19:29+00:00",
+  "product_list_checked_at": "2026-12-21T13:19:20+00:00",
   "slides": [
     "00_cover.jpg",
     "01_148725.jpg",
     "02_663976.jpg",
-    "03_799432.jpg",
-    "04_1152259.jpg",
-    "05_739910.jpg",
+    "03_1152259.jpg",
+    "04_739910.jpg",
+    "05_895147.jpg",
     "06_this_year.jpg",
     "07_full_list.jpg"
   ],
-  "caption": "Sara Davies picked 50 Christmas gifts for Not On The High Street. We ranked every one by real customer reviews.\n\nThe most reviewed:\n1. Personalised Christmas Sack by Harrow & Green (1,501 reviews)\n2. Personalised Metal Photo Keyring With Leather Case by Create Gift Love (776 reviews)\n3. Personalised Football Ball, Customise With Any Name by We Print Balls (236 reviews)\n4. Personalised Stainless Steel Pizza Cutter by Oakdene Designs (219 reviews)\n5. Personalised Christmas Eve Children's Book by FromLucy&Co (164 reviews)\n\nMost reviewed in the last 12 months: Steak Lover's Gift Set, Steak And Chips Cooking Kit by Ross & Ross Gifts (83).\n\nAll 50 picks, ranked: link in bio (trendlist.co.uk)\n\n@notonthehighstreet\n\n#notonthehighstreet #christmasgifts #christmasgiftideas #giftideas #giftguide #shopsmall #smallbusinessuk",
+  "caption": "Sara Davies picked 48 Christmas gifts for Not On The High Street. We ranked every one by real customer reviews.\n\nThe most reviewed:\n1. Personalised Christmas Sack by Harrow & Green (1,501 reviews)\n2. Personalised Metal Photo Keyring With Leather Case by Create Gift Love (776 reviews)\n3. Personalised Stainless Steel Pizza Cutter by Oakdene Designs (219 reviews)\n4. Personalised Christmas Eve Children's Book by FromLucy&Co (164 reviews)\n5. Personalised Silky Women's Christmas Embroidered Luxury Pyjama by Mini Lunn (151 reviews)\n\nMost reviewed in the last 12 months: Steak Lover's Gift Set, Steak And Chips Cooking Kit by Ross & Ross Gifts (83).\n\nAll 48 picks, ranked: link in bio (trendlist.co.uk)\n\n@notonthehighstreet\n\n#notonthehighstreet #christmasgifts #christmasgiftideas #giftideas #giftguide #shopsmall #smallbusinessuk",
   "products": [
     {
       "rank_display": "1",
@@ -38,17 +38,6 @@
     },
     {
       "rank_display": "3",
-      "sku": "799432",
-      "name": "Personalised Football Ball, Customise With Any Name",
-      "seller_name": "We Print Balls",
-      "seller_slug": "nameyourball",
-      "reviews_all_time": 236,
-      "reviews_last_12": 49,
-      "rating": 4.7,
-      "product_url": "https://www.notonthehighstreet.com/nameyourball/product/personalised-football-ball-style-v4"
-    },
-    {
-      "rank_display": "4",
       "sku": "1152259",
       "name": "Personalised Stainless Steel Pizza Cutter",
       "seller_name": "Oakdene Designs",
@@ -59,7 +48,7 @@
       "product_url": "https://www.notonthehighstreet.com/oakdenedesigns/product/personalised-stainless-steel-pizza-cutter"
     },
     {
-      "rank_display": "5",
+      "rank_display": "4",
       "sku": "739910",
       "name": "Personalised Christmas Eve Children's Book",
       "seller_name": "FromLucy&Co",
@@ -68,6 +57,17 @@
       "reviews_last_12": 11,
       "rating": 4.8,
       "product_url": "https://www.notonthehighstreet.com/lucysworld/product/personalised-christmas-eve-children-s-book"
+    },
+    {
+      "rank_display": "5",
+      "sku": "895147",
+      "name": "Personalised Silky Women's Christmas Embroidered Luxury Pyjama",
+      "seller_name": "Mini Lunn",
+      "seller_slug": "minilunn",
+      "reviews_all_time": 151,
+      "reviews_last_12": 64,
+      "rating": 4.6,
+      "product_url": "https://www.notonthehighstreet.com/minilunn/product/navy-satin-embroidered-personalised-women-s-pyjama"
     }
   ],
   "this_year": [
@@ -84,12 +84,6 @@
       "reviews_last_12": 64
     },
     {
-      "sku": "799432",
-      "name": "Personalised Football Ball, Customise With Any Name",
-      "seller_name": "We Print Balls",
-      "reviews_last_12": 49
-    },
-    {
       "sku": "1152259",
       "name": "Personalised Stainless Steel Pizza Cutter",
       "seller_name": "Oakdene Designs",
@@ -100,6 +94,12 @@
       "name": "Personalised Metal Photo Keyring With Leather Case",
       "seller_name": "Create Gift Love",
       "reviews_last_12": 16
+    },
+    {
+      "sku": "1062124",
+      "name": "Colour Block Chunky Squares Check Blanket Scarf",
+      "seller_name": "Studio Hop",
+      "reviews_last_12": 15
     }
   ],
   "missing_handles": [
@@ -112,10 +112,6 @@
       "seller_name": "Create Gift Love"
     },
     {
-      "seller_slug": "nameyourball",
-      "seller_name": "We Print Balls"
-    },
-    {
       "seller_slug": "oakdenedesigns",
       "seller_name": "Oakdene Designs"
     },
@@ -124,12 +120,16 @@
       "seller_name": "FromLucy&Co"
     },
     {
+      "seller_slug": "minilunn",
+      "seller_name": "Mini Lunn"
+    },
+    {
       "seller_slug": "rossandross",
       "seller_name": "Ross & Ross Gifts"
     },
     {
-      "seller_slug": "minilunn",
-      "seller_name": "Mini Lunn"
+      "seller_slug": "studiohop",
+      "seller_name": "Studio Hop"
     }
   ]
 }
