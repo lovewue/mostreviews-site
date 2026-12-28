@@ -1,0 +1,36 @@
+name: Find Brand Links
+
+on:
+  workflow_dispatch:
+    inputs:
+      all_brands:
+        description: 'Check every brand (leave unticked for the 100-brand test)'
+        type: boolean
+        default: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Find links
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "${{ inputs.all_brands }}" = "true" ]; then
+            python find_brand_links.py --all
+          else
+            python find_brand_links.py
+          fi
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-links
+          path: results.csv
