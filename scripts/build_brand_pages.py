@@ -179,6 +179,11 @@ class Data:
 
         # Main lookup plus the compact brand-page thumbnails (build_feed_lookup.py).
         self.feed = dict(rs.feed_products())
+        # Set when the last feed looked cut off: a product missing from it may
+        # still be on sale, so cards don't claim it is unavailable.
+        self.feed_is_short = bool(
+            (load(DATA / "cache" / "feed_products.json", {}) or {}).get("short_feed")
+        )
         for sku, (kind, part, price) in (load(DATA / "cache" / "feed_brand_thumbs.json", {}) or {}).items():
             if sku in self.feed:
                 continue
@@ -219,20 +224,34 @@ def review_note(sku, d: "Data") -> str:
     return " · ".join(parts)
 
 
-def product_card(p: dict, feed: dict, note: str) -> str:
+def in_stock(p: dict, feed: dict) -> bool:
+    """On sale at NOTHS and in the Awin feed, which only lists what's in stock."""
+    return p.get("available") is True and rs.in_feed(feed.get(str(p.get("sku") or "").strip()))
+
+
+def product_card(p: dict, d: "Data", note: str) -> str:
+    """Delisted products lose their link. Ones missing from the feed are usually
+    just sold out, so they keep it, as on the rest of the site."""
+    feed = d.feed
     entry = feed.get(str(p.get("sku") or "").strip()) or {}
-    live = p.get("available") is True and bool(entry)
+    listed = p.get("available") is True
+    live = in_stock(p, feed)
     url = p.get("product_url") or entry.get("url") or ""
-    href = rs.build_awin_product_link(url, clickref="TrendListBrand") if (url and live) else ""
+    href = rs.build_awin_product_link(url, clickref="TrendListBrand") if (url and listed) else ""
     img = entry.get("thumb") or entry.get("image") or ""
     name = rs.html_attr(p.get("name") or entry.get("name") or "")
     price = entry.get("price")
     price_html = f'<div class="pick-price">£{price:,.2f}</div>' if (live and isinstance(price, (int, float))) else ""
     img_html = (
         f'<img src="{rs.html_attr(img)}" alt="{name}" width="200" height="200" loading="lazy" decoding="async">'
-        if (img and live) else '<div class="brand-card-noimg"></div>'
+        if img else '<div class="brand-card-noimg"></div>'
     )
-    status = "" if live else '<p class="pick-blurb">No longer available</p>'
+    if not listed:
+        status = '<p class="pick-blurb">No longer available</p>'
+    elif live or entry.get("in_feed", True) is None or (not entry and d.feed_is_short):
+        status = ""
+    else:
+        status = '<p class="pick-blurb">Currently unavailable</p>'
     inner = f"""
     {img_html}
     <div class="pick-name">{name}</div>
@@ -313,16 +332,17 @@ def build_page(slug: str, d: Data) -> tuple[str, bool] | None:
 
     def live_first(items):
         """Products people can buy first; unavailable ones only to fill in."""
-        live = [p for p in items if p.get("available") is True and str(p.get("sku")) in d.feed]
-        gone = [p for p in items if p not in live]
-        return live + (gone if len(live) < 2 else [])
+        live = [p for p in items if in_stock(p, d.feed)]
+        sold_out = [p for p in items if p not in live and p.get("available") is True]
+        gone = [p for p in items if p.get("available") is not True]
+        return live + (sold_out + gone if len(live) < 2 else [])
 
     top12 = live_first(top12)
 
     sections = []
     if top12:
         cards = "".join(
-            product_card(p, d.feed, review_note(p.get("sku"), d))
+            product_card(p, d, review_note(p.get("sku"), d))
             for p in top12[:TOP_12M]
         )
         sections.append(f"""
@@ -335,7 +355,7 @@ def build_page(slug: str, d: Data) -> tuple[str, bool] | None:
     all_rest = live_first([p for p in topall if str(p.get("sku")) not in shown])[:TOP_ALL_TIME]
     if all_rest:
         cards = "".join(
-            product_card(p, d.feed, review_note(p.get("sku"), d))
+            product_card(p, d, review_note(p.get("sku"), d))
             for p in all_rest
         )
         sections.append(f"""

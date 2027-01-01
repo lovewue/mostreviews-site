@@ -82,6 +82,11 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 DATA_DIR = PROJECT_ROOT / "data"
 CACHE_FILE = DATA_DIR / "cache" / "brand_stats.json"
 
+# The cache only holds the latest figures. This keeps every check, one row per
+# brand per day, so orders can be compared over time.
+HISTORY_CSV = DATA_DIR / "history" / "brand_stats_history.csv"
+HISTORY_FIELDS = ["date", "slug", "orders_exact", "orders", "products", "active"]
+
 SLUGS_CSV = DATA_DIR / "source" / "unique_seller_slugs_latest.csv"
 SLUGS_ARCHIVE_DIR = DATA_DIR / "archive" / "slugs"
 
@@ -216,6 +221,10 @@ _PRODUCTS_TEXT_RES = (
     re.compile(r"VIEWED\s+[0-9,]+\s+OF\s+([0-9,]+)\s+PRODUCTS?\b"),
     re.compile(r"SHOWING\s+([0-9,]+)\s+PRODUCTS?\b"),
 )
+# Exact lifetime orders, from partnerInsights in __NEXT_DATA__. The page itself
+# only shows a rounded figure (1 Jan 2027: 276134 shown as "280K+").
+_NEXT_ORDERS_EXACT_RE = re.compile(r'"numberOfSales"\s*:\s*([0-9]+)')
+
 _H1_RE = re.compile(r"<h1\b[^>]*>(.*?)</h1>", re.IGNORECASE | re.DOTALL)
 
 
@@ -318,8 +327,12 @@ def parse_partner_page(html: str) -> dict:
                 product_count = int(m.group(1).replace(",", ""))
                 break
 
+    m = _NEXT_ORDERS_EXACT_RE.search(html or "")
+    orders_exact = int(m.group(1)) if m else None
+
     return {
         "name": name,
+        "orders_exact": orders_exact,
         "orders_label": orders_label,
         "orders": orders,
         "orders_tier": order_volume_tier(orders),
@@ -610,6 +623,38 @@ def save_cache(brands: dict):
     tmp.replace(CACHE_FILE)
 
 
+def append_history(results: dict, unread: set = frozenset()) -> None:
+    """Add this run's checks to the history. A second check of a brand on the
+    same day replaces the first. Brands whose page could not be read (unread)
+    get blanks, not the older figures the cache keeps for them."""
+    rows = {}
+    if HISTORY_CSV.exists():
+        with open(HISTORY_CSV, "r", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                rows[(r["date"], r["slug"])] = r
+
+    for slug, r in results.items():
+        date = (r.get("checked_at") or "")[:10]
+        if not date:
+            continue
+        row = {"date": date, "slug": slug, "active": int(bool(r.get("active")))}
+        if slug not in unread:
+            row["orders_exact"] = r.get("orders_exact")
+            row["orders"] = r.get("orders")
+            if r.get("product_count_checked_at") == r.get("checked_at"):
+                row["products"] = r.get("product_count")
+        rows[(date, slug)] = row
+
+    HISTORY_CSV.parent.mkdir(parents=True, exist_ok=True)
+    tmp = HISTORY_CSV.with_suffix(".csv.tmp")
+    with open(tmp, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, HISTORY_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows[k] for k in sorted(rows))
+    tmp.replace(HISTORY_CSV)
+    print(f"📈 {HISTORY_CSV.relative_to(PROJECT_ROOT)}: {len(results):,} checks added, {len(rows):,} rows")
+
+
 def is_due(row: dict, refresh_days: int) -> bool:
     checked = (row.get("checked_at") or "").strip()
     if not checked:
@@ -656,6 +701,7 @@ def check_brand(slug: str, row: dict):
         updated["name"] = slug
 
     for key in (
+        "orders_exact",
         "orders_label",
         "orders",
         "orders_tier",
@@ -721,6 +767,7 @@ def main() -> int:
     print(f"🔎 {len(due):,} due (workers={args.workers})")
 
     results = {}
+    unread = set()
     dead = 0
     checked = 0
 
@@ -737,6 +784,7 @@ def main() -> int:
             checked += 1
             if updated.pop("_dead", False):
                 dead += 1
+                unread.add(s)
             updated.pop("_note", None)
             results[s] = updated
 
@@ -760,6 +808,10 @@ def main() -> int:
 
     brands.update(results)
     save_cache(brands)
+    try:
+        append_history(results, unread)
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️  history not updated ({type(e).__name__}: {e}); the cache is saved")
 
     with_orders = sum(1 for r in brands.values() if (r.get("orders") or 0) > 0)
     print(f"✅ {CACHE_FILE.relative_to(PROJECT_ROOT)} — {len(brands):,} brands, {with_orders:,} with orders")
