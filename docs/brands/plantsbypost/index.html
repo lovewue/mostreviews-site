@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -88,37 +109,37 @@
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplantsbypost%2Fproduct%2Frose-golden-wedding-50th-anniversary-celebration-rose" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Rose Golden Wedding 50th Anniversary Celebration Rose</div>
     
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplantsbypost%2Fproduct%2Fgolden-wedding-rose-vibrant-yellow-anniversary-rose-bush" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Golden Wedding Rose – Vibrant Yellow Anniversary Rose Bush</div>
     
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplantsbypost%2Fproduct%2Flavender-angustifolia-in-milk-churn-planter" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Lavender Angustifolia In Milk Churn Planter – Free Standard Gift Wrap</div>
     
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplantsbypost%2Fproduct%2Fhyacinth-planted-trough-5fragrant-spring-bulbs-in-metal" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Hyacinth Planted Trough – 5 Fragrant Spring Bulbs In Metal – Free Standard Gift Wrap</div>
     
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplantsbypost%2Fproduct%2Fcoffee-arabica-indoor-coffee-plant-for-home-office-12cm-pot" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Coffee Arabica – Indoor Coffee Plant For Home And Office 12cm Pot – Free Standard Gift Wrap</div>
     
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplantsbypost%2Fproduct%2Folive-tree-50-60cm-mediterranean-garden-plant-gift" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Olive Tree 50 60cm – Mediterranean Garden Plant Gift</div>
     
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">2 reviews all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

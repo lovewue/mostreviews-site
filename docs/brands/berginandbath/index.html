@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,49 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felted-polar-bear-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe2%2F20%2F20e5-ca0e-4965-ad6f-289787745a51%2Foriginal_needle-felted-polar-bear-kit.jpg&amp;feedId=37219&amp;k=f379e70a1b31ca671e7116d2a5fea5d50b8c77da" alt="Needle Felting Kit, Polar Bear" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit, Polar Bear</div>
-    <div class="pick-price">£19.80</div>
+    <div class="pick-price">£22.00</div>
     <p class="pick-blurb">3 reviews in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fcrepe-paper-peony-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3c%2F93%2F1250-78d5-4043-bedb-0d7a2610924a%2Foriginal_crepe-paper-peony-kit.jpg&amp;feedId=37219&amp;k=00ca61ff5014350cffa98562c622066c6327680a" alt="Paper Flower Kit Peony" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Paper Flower Kit Peony</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£20.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fmacrame-coaster-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa1%2F7f%2F9ec5-a82b-47eb-b1af-b5bdd049c08e%2Foriginal_macrame-coaster-kit.jpg&amp;feedId=37219&amp;k=0dbaffa02b5724b081851d30ab43beff8cb27509" alt="Macrame Kit Coasters" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Macrame Kit Coasters</div>
+    <div class="pick-price">£25.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felting-kit-baby-penguins" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb7%2F79%2F77f2-b00d-4f33-aff3-c2b976b1e40f%2Foriginal_needle-felting-kit-baby-penguins.jpg&amp;feedId=37219&amp;k=5544d4b9de2b87c21141147b61f818026f0bb997" alt="Needle Felting Kit Baby Penguins" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Needle Felting Kit Baby Penguins</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felting-kit-baby-birds" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2F72%2F3e5a-2b68-4bbf-a63f-7ddb0b9828c3%2Foriginal_needle-felting-kit-baby-birds.jpg&amp;feedId=37219&amp;k=2ceda146e63a4d20b44f05548b7765513b1c3359" alt="Needle Felting Kit, Baby Birds" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Needle Felting Kit, Baby Birds</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felting-kit-toadstools" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa9%2Fd1%2F0510-7cad-4559-ac03-61f30aad415c%2Foriginal_needle-felting-kit%252C-toadstools.jpg&amp;feedId=37219&amp;k=02d9d29144a9ae9b88877be359d83ae3af581ab4" alt="Needle Felting Kit, Toadstools" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit, Toadstools</div>
-    <div class="pick-price">£22.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felting-kit-guinea-pigs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1b%2Fcf%2F8809-7369-447a-941a-8f7a4748cc63%2Foriginal_needle-felting-kit-guinea-pigs.jpg&amp;feedId=37219&amp;k=ed3a068eeef4c983445d28ca94edb3407572bba4" alt="Needle Felting Kit Guinea Pigs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit Guinea Pigs</div>
-    <div class="pick-price">£19.80</div>
+    <div class="pick-price">£22.00</div>
     <p class="pick-blurb">13 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felted-mice-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2F3b%2F27f7-8fdf-44e2-9cf8-d03265b51fe3%2Foriginal_needle-felted-mice-kit.jpg&amp;feedId=37219&amp;k=85b1aca8fb5bc1fe875b0dbb8d724239f62c2822" alt="Needle Felting Kit Mice" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit Mice</div>
-    <div class="pick-price">£16.20</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">4 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felted-scandi-gnomes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3b%2Fce%2Ffd06-b0f7-4936-bdc9-f6bb52c65dc3%2Foriginal_needle-felted-scandi-gnomes.jpg&amp;feedId=37219&amp;k=f7b51a44bfaaccc12390fb97e9a3054e79c02d31" alt="Needle Felting Kit Scandi Gnomes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit Scandi Gnomes</div>
-    <div class="pick-price">£16.20</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fmacrame-kit-christmas-snowflake-decorations" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2Fcb%2F7009-4a10-4c36-a485-39139bee9eb1%2Foriginal_macrame-kit-christmas-snowflake-decorations.jpg&amp;feedId=37219&amp;k=e247e840cf66c9388938018d60d23f2e7251e8d2" alt="Macramé Kit Christmas Snowflake Decorations" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Macramé Kit Christmas Snowflake Decorations</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£20.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felting-kit-pigs-in-blankets" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8b%2F63%2Fb299-16b0-4128-9a57-e5081a221e46%2Foriginal_needle-felting-kit-pigs-in-blankets.jpg&amp;feedId=37219&amp;k=145061a022f3e7533df24b559a6249aa4e4eeaae" alt="Needle Felting Kit, Pigs In Blankets" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit, Pigs In Blankets</div>
-    <div class="pick-price">£19.80</div>
+    <div class="pick-price">£22.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fberginandbath%2Fproduct%2Fneedle-felted-frogs-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2F7a%2F1446-5103-4f79-9c1a-6a21f12a8ea3%2Foriginal_needle-felted-frogs-kit.jpg&amp;feedId=37219&amp;k=2f8a8a198b93be63cacf9cd0ac721aa0480dfda6" alt="Needle Felting Kit, Frogs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Needle Felting Kit, Frogs</div>
-    <div class="pick-price">£16.20</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

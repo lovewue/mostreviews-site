@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,13 +105,18 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fninedesigns%2Fproduct%2Fpersonalised-christmas-dog-bandana" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F65%2F20%2Fa711-83f7-4e96-aa9f-0e62519e1f54%2Foriginal_personalised-christmas-dog-bandana.jpg&amp;feedId=37219&amp;k=9e8cfb3e4c2e36217f0b90f573df78f636d9208c" alt="Personalised Christmas Dog Bandana" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Christmas Dog Bandana</div>
-    <div class="pick-price">£9.90</div>
+    <div class="pick-price">£10.45</div>
     <p class="pick-blurb">1 review in 12 months · 19 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fninedesigns%2Fproduct%2Fliberty-london-print-skinny-alice-band" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc1%2F37%2Fa0c4-9efe-4587-ab6e-9d64269982d1%2Foriginal_liberty-london-print-skinny-alice-band.jpg&amp;feedId=37219&amp;k=40973e4cbfc3e6a899cc293f520138d74d3dd147" alt="Liberty London Print Skinny Alice Band" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Liberty London Print Skinny Alice Band</div>
     <div class="pick-price">£10.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fninedesigns%2Fproduct%2Fdark-green-velvet-knot-headband" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb5%2Fe5%2Fbf75-3510-49f9-9235-54415ec6834a%2Foriginal_dark-green-velvet-knot-headband.jpg&amp;feedId=37219&amp;k=f6e5c36798ca411b85fbd8ddd0b6f185b4592eb3" alt="Dark Green Velvet Knot Headband" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Dark Green Velvet Knot Headband</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fninedesigns%2Fproduct%2Fgingham-birthday-dog-bandana" rel="sponsored noopener" target="_blank">
@@ -99,20 +125,15 @@
     <div class="pick-price">£8.50</div>
     <p class="pick-blurb">1 review all time</p>
 </a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2Fab%2F9cdc-8b1e-4c7d-bd9e-15af1c09672f%2Foriginal_personalised-christmas-puppy-bandana.jpg&amp;feedId=37219&amp;k=56563f55f44aa6be2139907f074702d714b277d0" alt="Personalised Christmas Puppy Bandana" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Christmas Puppy Bandana</div>
     
     <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F29%2F80%2Fd37c-df84-448e-97a1-fe0ffedb2cd2%2Foriginal_on-the-naughty-list-dog-bandana.jpg&amp;feedId=37219&amp;k=7e359da363ffb58e391dabc1a1f73512ed13442a" alt="On The Naughty List Dog Bandana" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">On The Naughty List Dog Bandana</div>
     
     <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Dark Green Velvet Knot Headband</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
 </div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

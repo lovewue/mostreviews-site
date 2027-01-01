@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,9 +98,9 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatbox%2Fproduct%2Fmight-be-books-might-be-snacks-green-tote-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F0e%2F151a-95c7-49fc-b9b6-2883edad5757%2Foriginal_might-be-books-might-be-snacks-green-tote-bag.jpg&amp;feedId=37219&amp;k=ef590975ee1af4128b34267d3f80d6aea8d2996f" alt="Might Be Books, Might Be Snacks Green Tote Bag" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe8%2Fa7%2F6e59-08c2-488c-bee0-d1603c8b937d%2Foriginal_might-be-books-might-be-snacks-green-tote-bag.jpg&amp;feedId=37219&amp;k=4a914ad450674cc0a3375eb037082fec98ffb573" alt="Might Be Books, Might Be Snacks Green Tote Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Might Be Books, Might Be Snacks Green Tote Bag</div>
-    <div class="pick-price">£14.95</div>
+    <div class="pick-price">£18.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 34 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatbox%2Fproduct%2Fmini-sympathy-ready-to-go-treat-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2Fed%2Ff3f9-b0f8-43c4-8efa-63b589f8b563%2Foriginal_mini-sympathy-ready-to-go-treat-box.jpg&amp;feedId=37219&amp;k=5b02acf57a149451ce44720435d49dab7a4ae07c" alt="Mini Sympathy Ready To Go Treat Box" width="200" height="200" loading="lazy" decoding="async">

@@ -7481,10 +7481,10 @@
   },
   {
     "sku": "1239171",
-    "name": "Layered Letter/Initial Star Necklace",
-    "seller_slug": "indymoonjewellery",
-    "seller_name": "Peeka Jewellery",
-    "product_url": "https://www.notonthehighstreet.com/indymoonjewellery/product/layered-letter-initial-necklace",
+    "name": "Layered Letter/Initial Gold Star Necklace",
+    "seller_slug": "peekajewellery",
+    "seller_name": "Peekajewellery",
+    "product_url": "https://www.notonthehighstreet.com/peekajewellery/product/layered-letter-initial-necklace",
     "available": true,
     "review_count_month": 3,
     "rating_month": 5.0
@@ -30185,7 +30185,7 @@
     "seller_slug": "secretcreation",
     "seller_name": "Secret Creation",
     "product_url": "https://www.notonthehighstreet.com/secretcreation/product/personalised-first-christmas-married-photo-decoration",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

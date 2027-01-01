@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblock%2Fproduct%2Fpablo-glass-jug-small" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblock%2Fproduct%2Fgradient-newton-s-cradle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F32%2F6c7b-cf7f-4d69-b1b7-e5e05f7bfff9%2Foriginal_gradient-newton-s-cradle.jpg&amp;feedId=37219&amp;k=fee5080ba14c4bc6c11f6319a17c11fdf2a6baf4" alt="Gradient Newton's Cradle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Gradient Newton's Cradle</div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblock%2Fproduct%2Fpablo-glass-jug-small" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F40%2F16%2F071e-8158-48cb-a989-9bf21fc9582d%2Foriginal_pablo-glass-jug-small.jpg&amp;feedId=37219&amp;k=ef2055902fd9dc185538ec436cac92ba953b62d2" alt="Pablo Glass Jug Small" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pablo Glass Jug Small</div>
     <div class="pick-price">£30.00</div>
@@ -96,6 +122,11 @@
     <div class="pick-name">Four In A Row Rainbow</div>
     <div class="pick-price">£35.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblock%2Fproduct%2Fmini-reversible-glass-vase" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2Fd3%2Fb69e-a6a5-40ba-9b1b-6a81f6067715%2Foriginal_mini-reversible-glass-vase.jpg&amp;feedId=37219&amp;k=b41a6c6d0574d88665b25543534c0181385e789d" alt="Small Reversible Glass Vase" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Small Reversible Glass Vase</div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblock%2Fproduct%2Ftile-soap-dish" rel="sponsored noopener" target="_blank">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhollyfrancesca%2Fproduct%2Fnotre-dame-art-print-paris-city-scene" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhollyfrancesca%2Fproduct%2Fsouth-west-coast-path-art-print-map-walking-route" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff5%2F51%2F3090-827a-4c0c-8c71-005e7e8b5ef0%2Foriginal_south-west-coast-path-art-print-map-walking-route.jpg&amp;feedId=37219&amp;k=35e152b0c123913a7c28da65aee94199d0a675b9" alt="South West Coast Path Art Print Map Walking Route" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">South West Coast Path Art Print Map Walking Route</div>
+    <div class="pick-price">£28.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhollyfrancesca%2Fproduct%2Fnotre-dame-art-print-paris-city-scene" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4e%2F74%2Fadc6-0907-4a5f-9b10-f4429af01630%2Foriginal_notre-dame-art-print-paris-city-scene.jpg&amp;feedId=37219&amp;k=4675dbf974264b4632876ffa46061a3e2ed7c789" alt="Notre Dame Art Print, Paris City Scene" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Notre Dame Art Print, Paris City Scene</div>
     <div class="pick-price">£20.00</div>

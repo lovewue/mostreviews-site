@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -99,12 +120,12 @@
     <div class="pick-price">£5.40</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeardedmermaid%2Fproduct%2Ffootball-stadium-golden-foil-ticket" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd4%2Fe6%2F83e2-b0c2-45f6-8a09-a389c27a1cd7%2Foriginal_football-stadium-golden-foil-ticket.jpg&amp;feedId=37219&amp;k=6f6026931455b7a4a19e8a64fed2f08245abd680" alt="Personalised Football Stadium Golden Foil Ticket" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4a%2F19%2F7462-fd49-4287-9821-28e57b19ac7e%2Foriginal_football-stadium-golden-foil-ticket.jpg&amp;feedId=37219&amp;k=673ad077a544dc438ee9d989310d040d97790974" alt="Personalised Football Stadium Golden Foil Ticket" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Football Stadium Golden Foil Ticket</div>
     <div class="pick-price">£8.55</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeardedmermaid%2Fproduct%2Fpersonalised-golden-cruise-boarding-pass" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F03%2Fb1%2F65cd-af82-47f2-ad29-89e9039b4c05%2Foriginal_personalised-golden-cruise-boarding-pass.jpg&amp;feedId=37219&amp;k=ea23c1e17da2b3ebee30dd2ca50c9f2baa8588df" alt="Personalised Golden Cruise Boarding Pass" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa9%2F08%2F1699-2fc8-499d-9513-817233863dfe%2Foriginal_personalised-golden-cruise-boarding-pass.jpg&amp;feedId=37219&amp;k=07261c07672a2def4e00244c1a7e9d0a286d9a33" alt="Personalised Golden Cruise Boarding Pass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Golden Cruise Boarding Pass</div>
     <div class="pick-price">£8.55</div>
     <p class="pick-blurb">1 review all time</p>
@@ -114,7 +135,7 @@
     <div class="pick-price">£10.80</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeardedmermaid%2Fproduct%2Ffoiled-football-match-ticket" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2F3d%2Fc1be-d822-4780-a7ab-cd8000892abb%2Foriginal_foiled-football-match-ticket.jpg&amp;feedId=37219&amp;k=8a5c08cc9f9f339846e6722bdf8fa5151819fcbb" alt="Foiled Football Match Ticket" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2Fcb%2Fda3e-58e1-4023-8c65-9f815c9aabbf%2Foriginal_foiled-football-match-ticket.jpg&amp;feedId=37219&amp;k=adf70ea42e404e8716777af2048b4307c3189bc0" alt="Foiled Football Match Ticket" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Foiled Football Match Ticket</div>
     <div class="pick-price">£8.55</div>
     <p class="pick-blurb">1 review all time</p>

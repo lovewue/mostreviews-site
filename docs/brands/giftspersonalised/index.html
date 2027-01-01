@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -89,23 +110,23 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fdaddy-s-grandad-s-tea-biscuit-personalised-wooden-tray-board" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5f%2F03%2F3611-12f3-45d3-97fa-4a08cb46a4c9%2Foriginal_daddy-s-grandad-s-tea-biscuit-personalised-wooden-tray-board.jpg&amp;feedId=37219&amp;k=aa9a68aa7a8ef2724decbcd5eb43fb2ff3e29dcf" alt="Daddy’s / Grandad’s Tea And Biscuit Personalised Wooden Tray Board" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Daddy’s / Grandad’s Tea And Biscuit Personalised Wooden Tray Board</div>
-    <div class="pick-price">£15.29</div>
+    <div class="pick-price">£17.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-round-cake-storage-bake-tin" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc4%2Ff8%2Fa559-7e64-4dde-906e-f392cd453a6d%2Foriginal_personalised-round-cake-storage-bake-tin.jpg&amp;feedId=37219&amp;k=e3e2f4d2fab6eceda5c4fdb1e08edf44640e902e" alt="Personalised Round Cake Storage Bake Tin" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Round Cake Storage Bake Tin</div>
+    <div class="pick-price">£21.99</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-engraved-bbq-cooking-tool-set-with-carry-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F41%2F0d%2F6c21-62c5-4f2b-8254-8e553e4c7859%2Foriginal_personalised-engraved-bbq-cooking-tool-set-with-carry-bag.jpg&amp;feedId=37219&amp;k=5f1fd47e8af28e87e9c064d80e274d1b9bab5f7c" alt="Personalised Engraved BBQ Cooking Tool Set With Carry Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Engraved BBQ Cooking Tool Set With Carry Bag</div>
+    <div class="pick-price">£24.99</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-white-wooden-bridal-wedding-day-hanger" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9e%2Fae%2Fa192-3f09-4f3c-bf7d-8f56b28a5ca9%2Foriginal_personalised-white-wooden-bridal-wedding-day-hanger.jpg&amp;feedId=37219&amp;k=7475310103bedf6586db704f87d18a33859e36d4" alt="Personalised White/Wooden Bridal Wedding Day Hanger" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised White/Wooden Bridal Wedding Day Hanger</div>
     <div class="pick-price">£9.59</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-world-s-best-mummy-tea-biscuit-wooden-tray-board" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2F3a%2F5c57-af1a-4de9-bb11-05d57c8f376a%2Foriginal_personalised-world-s-best-mummy-tea-biscuit-wooden-tray-board.jpg&amp;feedId=37219&amp;k=7fd219e4d8fb1e81395d2e3325ed5f7976d33d85" alt="Personalised World’s Best Mummy Tea And Biscuit Wooden Tray Board" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised World’s Best Mummy Tea And Biscuit Wooden Tray Board</div>
-    <div class="pick-price">£15.29</div>
-    <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-daddy-bear-and-baby-bear-t-shirt-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F41%2Fda%2F275e-8a4b-4c3d-a894-dc50f1aabbe2%2Foriginal_personalised-daddy-bear-and-baby-bear-t-shirt-set.jpg&amp;feedId=37219&amp;k=f945fa62b34639a2187bfc2f63122ba252ac8805" alt="Personalised Daddy Bear And Baby Bear T Shirt Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Daddy Bear And Baby Bear T Shirt Set</div>
-    <div class="pick-price">£25.99</div>
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-wooden-safari-jeep-toy-with-trailer-and-animals" rel="sponsored noopener" target="_blank">
@@ -121,22 +142,22 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-biscuit-tin" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0b%2F30%2F8d54-3e2c-495f-9f56-7f7d65b48662%2Foriginal_personalised-biscuit-tin.jpg&amp;feedId=37219&amp;k=29acb160d7b61263ff0ccc2b533156f69690551f" alt="Personalised Biscuit Tin" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Biscuit Tin</div>
-    <div class="pick-price">£19.99</div>
+    <div class="pick-price">£21.99</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-daddy-bear-and-baby-bear-t-shirt-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F41%2Fda%2F275e-8a4b-4c3d-a894-dc50f1aabbe2%2Foriginal_personalised-daddy-bear-and-baby-bear-t-shirt-set.jpg&amp;feedId=37219&amp;k=f945fa62b34639a2187bfc2f63122ba252ac8805" alt="Personalised Daddy Bear And Baby Bear T Shirt Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Daddy Bear And Baby Bear T Shirt Set</div>
+    <div class="pick-price">£25.99</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-mr-and-mrs-matching-mugs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2F35%2F1dc2-6cf7-49f7-b3f4-2919d66fcb02%2Foriginal_personalised-mr-and-mrs-matching-mugs.jpg&amp;feedId=37219&amp;k=458f38f52e8eb43a685634fca0d6e76e738432c0" alt="Personalised Mr And Mrs Matching Mugs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Mr And Mrs Matching Mugs</div>
     <div class="pick-price">£14.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-premium-wood-bbq-cooking-set-with-carry-case" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F54%2F03%2Fa65b-3df9-4a67-9058-93d213f29371%2Foriginal_personalised-premium-wood-bbq-cooking-set-with-carry-case.jpg&amp;feedId=37219&amp;k=30e96b96123f18559e4bf0bc3a62d8fa0c1e7d4d" alt="Personalised Premium Wood BBQ Cooking Set With Carry Case" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Premium Wood BBQ Cooking Set With Carry Case</div>
-    <div class="pick-price">£44.99</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftspersonalised%2Fproduct%2Fpersonalised-pruners-multi-tool" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F81%2F49%2F44f5-15c7-40f5-af83-01e9a2eccfeb%2Foriginal_personalised-pruners-multi-tool.jpg&amp;feedId=37219&amp;k=cec49c1083bfb09e20d119c2964d29703ebb113e" alt="Personalised Gardening Pruners Foldable Multi Tool" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Gardening Pruners Foldable Multi Tool</div>
-    <div class="pick-price">£24.99</div>
+    <div class="pick-price">£19.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">

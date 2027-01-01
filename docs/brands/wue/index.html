@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,17 +100,17 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Ffriendship-knot-silver-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F29%2F29b3-0658-4445-8a5e-e28a43358c64%2Foriginal_friendship-knot-silver-earrings.jpg&amp;feedId=37219&amp;k=4dc5cbdfa699ecedf05916c58f07a4f67f746aca" alt="Friendship Knot Earrings - Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Friendship Knot Earrings - Sterling Silver</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">15 reviews in 12 months · 3,419 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2F60th-birthday-silver-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6f%2F93%2F0e12-0f9a-49d5-9e9a-27ba23900ee6%2Foriginal_60th-birthday-silver-necklace.jpg&amp;feedId=37219&amp;k=ac2165fd00a173c9e063a7c83f86ac63536c7bec" alt="60th Birthday Gift Silver Rings Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">60th Birthday Gift Silver Rings Necklace</div>
-    <div class="pick-price">£35.20</div>
+    <div class="pick-price">£39.60</div>
     <p class="pick-blurb">10 reviews in 12 months · 29 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2F70th-birthday-silver-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2F2f%2F97b0-c4ca-492a-8d0c-17fa922243ef%2Foriginal_70th-birthday-silver-necklace.jpg&amp;feedId=37219&amp;k=8129c3bac43aff60141fb8b5942062a56c16fb09" alt="70th Birthday Sterling Silver Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">70th Birthday Sterling Silver Necklace</div>
-    <div class="pick-price">£35.20</div>
+    <div class="pick-price">£39.60</div>
     <p class="pick-blurb">7 reviews in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Frobins-appear-silver-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F98%2F68%2Ffe46-98dd-46a8-bfc0-2d712e97b81a%2Foriginal_robins-appear-silver-earrings.jpg&amp;feedId=37219&amp;k=5e10511de74e3a604f9ac7b57b2eef7364b4472d" alt="Robins Appear Earrings In Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
@@ -99,44 +120,44 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2F50th-birthday-silver-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F07%2Ffb%2F5c75-5915-41cd-8a95-3c7880c98359%2Foriginal_50th-birthday-silver-necklace.jpg&amp;feedId=37219&amp;k=669e48c2f1bd7dc2c41b685f6a0cafadbf9abbd8" alt="50th Birthday Gift Silver Rings Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">50th Birthday Gift Silver Rings Necklace</div>
-    <div class="pick-price">£32.00</div>
+    <div class="pick-price">£36.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 24 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fsilver-friendship-knot-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F8b%2F5035-e9b6-4352-ba24-06c81ae059a1%2Foriginal_silver-friendship-knot-necklace.jpg&amp;feedId=37219&amp;k=e9f35352ca17a339f48df51878d4792a01c31f52" alt="Friendship Knot Necklace - Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Friendship Knot Necklace - Sterling Silver</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£36.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 218 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fbees-knees-silver-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2Fee%2Fab2e-87b8-44f9-a426-f0cd036f8709%2Foriginal_bees-knees-silver-earrings.jpg&amp;feedId=37219&amp;k=67e52a6695878bf5679be9ea10c3faf74ec6b37b" alt="Bees Knees Earrings In Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bees Knees Earrings In Sterling Silver</div>
-    <div class="pick-price">£17.60</div>
+    <div class="pick-price">£19.80</div>
     <p class="pick-blurb">2 reviews in 12 months · 343 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fkeep-on-shining-silver-star-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5e%2Fa2%2Ff9bf-94db-46d3-a7ae-748fe7b0b546%2Foriginal_keep-on-shining-silver-star-earrings.jpg&amp;feedId=37219&amp;k=3a79d921ce1c087cc9425b39722b59ea22388871" alt="Keep On Shining Sterling Silver Star Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Keep On Shining Sterling Silver Star Earrings</div>
-    <div class="pick-price">£17.60</div>
+    <div class="pick-price">£19.80</div>
     <p class="pick-blurb">5 reviews in 12 months · 219 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fsilver-mother-and-daughter-message-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2F0e%2F92e7-a690-410d-9357-2c039e61553f%2Foriginal_silver-mother-and-daughter-message-earrings.jpg&amp;feedId=37219&amp;k=6b48e8048cd324f8bb24fcfe519b460fcbb95e35" alt="Mother And Daughter Gift Silver Heart Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mother And Daughter Gift Silver Heart Earrings</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">154 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fsilver-best-friend-gift-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F79%2Fb4%2F9d11-3e5e-4602-9bec-e9ce142eee4e%2Foriginal_silver-best-friend-gift-earrings.jpg&amp;feedId=37219&amp;k=0ac929c980256673054f0907ec21e1be5a1bc256" alt="Love You Bestie Silver Heart Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Love You Bestie Silver Heart Earrings</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">129 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fsister-gift-silver-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4e%2F67%2Fa5e4-a301-49da-80e6-a6fd447d757e%2Foriginal_sister-gift-silver-earrings.jpg&amp;feedId=37219&amp;k=ff9dbf07c09f2cac5ecb52c0a3a725c12efbe535" alt="Sisters Sterling Silver Heart Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sisters Sterling Silver Heart Earrings</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">118 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwue%2Fproduct%2Fmoon-and-back-silver-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F98%2F1a%2F34e7-b964-4fdd-bac3-8c8df39f13d3%2Foriginal_moon-and-back-silver-earrings.jpg&amp;feedId=37219&amp;k=efeccb29d2a9ca7d1c2d7a0fcc93d0edee918331" alt="Moon And Back Silver Earrings With Choice Of Message Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Moon And Back Silver Earrings With Choice Of Message Card</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">93 reviews all time</p>
 </a></div>
 <p class="table-note">

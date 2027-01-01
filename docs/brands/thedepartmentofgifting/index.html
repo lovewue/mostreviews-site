@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,28 +112,38 @@
     <div class="pick-name">Personalised Brewery Style Pint Glass</div>
     <div class="pick-price">£24.95</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-cosy-family-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F20%2F11%2Ff2cc-e478-49c6-8f02-326058e34e54%2Foriginal_personalised-cosy-family-decoration.jpg&amp;feedId=37219&amp;k=3bcd1f3784dd18fd5179cae86c9b12c27cfab4f4" alt="Personalised Cosy Family Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Cosy Family Decoration</div>
+    <div class="pick-price">£8.98</div>
+    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpack-of-eight-mixed-sprouting-seed-pencils" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F29%2F36%2Fd375-080f-494e-b577-fe1e835f20cf%2Foriginal_pack-of-eight-mixed-sprout-pencils.jpg&amp;feedId=37219&amp;k=5722360f45dcae4548eb1607dd47b92764ec8a16" alt="Pack Of Eight Mixed Sprouting Seed Pencils" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Pack Of Eight Mixed Sprouting Seed Pencils</div>
+    <div class="pick-price">£14.98</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-name-train" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F25%2Fd2%2Fab23-b68f-4887-be11-901b74abb770%2Foriginal_personalised-name-train.jpg&amp;feedId=37219&amp;k=14e8fce739574d57b34e37fab6d98e35d97c386d" alt="Personalised Childrens Wooden Name Train Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Childrens Wooden Name Train Set</div>
     <div class="pick-price">£8.00</div>
     <p class="pick-blurb">1 review in 12 months · 1,934 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-passport-holder-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc3%2Fba%2F4011-f9d6-40d1-b426-60fe4138109b%2Foriginal_personalised-passport-holder-set.jpg&amp;feedId=37219&amp;k=d41b278565edf9f5d5f2cb9fc8e5d3821e89247f" alt="Personalised Passport Holder Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Passport Holder Set</div>
-    <div class="pick-price">£19.95</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-disney-cars-three-colouring-book" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F13%2F29%2F9a51-a3e9-418f-acba-dd7e78aa5f2c%2Foriginal_personalised-disney-cars-three-colouring-book.jpg&amp;feedId=37219&amp;k=91bbe69a06bee62832eb733ae895a010e9095ff4" alt="Personalised Fishing Log Book" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Fishing Log Book</div>
-    <div class="pick-price">£24.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-man-cave-wooden-sign" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fwine-bottle-stoppers" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F151%2F742%2Foriginal_wine-bottle-stoppers.jpg&amp;feedId=37219&amp;k=5ddd380875a4bf83e474f339f90e8c6f495ef96e" alt="Alphabet Wine Bottle Stopper" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Alphabet Wine Bottle Stopper</div>
+    <div class="pick-price">£18.71</div>
+    <p class="pick-blurb">1 review in 12 months · 415 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-man-cave-wooden-sign" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2F4c%2Fba4e-f94c-4d85-89e3-25a8c3f93a12%2Foriginal_personalised-man-cave-wooden-sign.jpg&amp;feedId=37219&amp;k=1164a77cb7871972fbb191e492e13cc3647aae5b" alt="Personalised 'Man Cave' Wooden Sign" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 'Man Cave' Wooden Sign</div>
     <div class="pick-price">£24.95</div>
     <p class="pick-blurb">1 review in 12 months · 339 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-christmas-china-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2F20%2Fbf05-f15b-4b1d-b93d-490c72fabf89%2Foriginal_personalised-christmas-china-bauble.jpg&amp;feedId=37219&amp;k=86eccfa0401c99ce9a3f5742a59c26bf74c142c5" alt="Family Personalised Christmas Decoration With Shovel" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Family Personalised Christmas Decoration With Shovel</div>
+    <div class="pick-price">£18.95</div>
+    <p class="pick-blurb">1 review in 12 months · 81 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-grow-your-own-birth-flower" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F3b%2Fd5dd-ae2e-4b6f-9c4c-62ad123ff568%2Foriginal_personalised-grow-your-own-birth-flower.jpg&amp;feedId=37219&amp;k=7da7f03f117547cb3aca247714becdd46322430d" alt="Grow Your Own Birth Flower" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Grow Your Own Birth Flower</div>
@@ -128,16 +159,6 @@
     <div class="pick-name">Personalised Secret Message Tie</div>
     <div class="pick-price">£32.95</div>
     <p class="pick-blurb">56 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-couple-with-dog-christmas-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2F58%2F7aa1-6085-4f4e-aafb-c1cce370ab70%2Foriginal_personalised-couple-with-dog-christmas-decoration.jpg&amp;feedId=37219&amp;k=9b07f585f0ae32b35ae8dca0620a228deb40ccc5" alt="Personalised Couple With Dog Christmas Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Couple With Dog Christmas Decoration</div>
-    <div class="pick-price">£21.21</div>
-    <p class="pick-blurb">1 review in 12 months · 52 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedepartmentofgifting%2Fproduct%2Fpersonalised-family-selfie-hanging-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2F19%2F8273-aac0-4315-8a48-be3e343a7ea1%2Foriginal_personalised-family-selfie-hanging-decoration.jpg&amp;feedId=37219&amp;k=98dbcb4c3fc00c1bce36b656c47891fadc20c39d" alt="Personalised Family Selfie Hanging Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Family Selfie Hanging Decoration</div>
-    <div class="pick-price">£15.96</div>
-    <p class="pick-blurb">1 review in 12 months · 36 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

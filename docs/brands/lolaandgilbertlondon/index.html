@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">'I Work Hard So My Horse Can Have A Better Life' Mug</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flolaandgilbertlondon%2Fproduct%2Fmake-a-wish-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2Fdc%2F30da-83c6-4092-a20f-9202e9fac667%2Foriginal_make-a-wish-card.jpg&amp;feedId=37219&amp;k=16c869c1b837e66efeb383bff36aeed24eddcf60" alt="'Make A Wish' Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">'Make A Wish' Card</div>
+    <div class="pick-price">£3.40</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flolaandgilbertlondon%2Fproduct%2Faunt-like-a-mum-only-cooler-pouch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2F42%2Fd85e-af4d-48a7-96fb-f01e17e0c7cc%2Foriginal_aunt-like-a-mum-only-cooler-pouch.jpg&amp;feedId=37219&amp;k=6aa1b4787b15a469078a927e6ffdaa5472c567d7" alt="Aunt, Like A Mum Only Cooler Pouch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Aunt, Like A Mum Only Cooler Pouch</div>

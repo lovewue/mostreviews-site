@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,27 +105,27 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fleather-anniversary-couples-coasters" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F74%2Ffe%2F0ff6-00df-4dd8-a988-b581817ab00f%2Foriginal_leather-anniversary-couples-coasters.jpg&amp;feedId=37219&amp;k=002e4b2614636bda547a5df06f459207bacd8134" alt="Third Leather Anniversary Couples Coasters" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Third Leather Anniversary Couples Coasters</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£9.35</div>
     <p class="pick-blurb">3 reviews in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fretro-couple-wedding-leather-anniversary-coaster" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F43%2F93%2F4c5f-a73b-4c10-b345-649787baf5b7%2Foriginal_retro-couple-wedding-leather-anniversary-coaster.jpg&amp;feedId=37219&amp;k=38b3d4d96eb119fa57068c0bb9be8841341839ce" alt="Leather Wedding 3rd Anniversary Coaster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Leather Wedding 3rd Anniversary Coaster</div>
     <div class="pick-price">£11.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fcustom-italian-leather-bookmark" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F92%2Fd3%2F0f5a-1b1f-4146-97e6-0fe296d7d88b%2Foriginal_custom-italian-leather-bookmark.jpg&amp;feedId=37219&amp;k=c78de6ad4c7f2022609045a74594b18b0d4ec024" alt="Custom Italian Leather Bookmark" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Custom Italian Leather Bookmark</div>
+    <div class="pick-price">£18.75</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fsimple-personalised-pueblo-leather-bookmark" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa7%2F7b%2F36e4-ac63-443a-a893-6986b41564ab%2Foriginal_simple-personalised-pueblo-leather-bookmark.jpg&amp;feedId=37219&amp;k=3be8e63e2c0f6285b1825294634ac590cdb864fc" alt="Simple Personalised Pueblo Leather Bookmark" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Simple Personalised Pueblo Leather Bookmark</div>
+    <div class="pick-price">£18.75</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fmini-leather-wedding-ring-pouch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2Faa%2Fb79b-1df3-4d77-8cd7-f09d5b54185c%2Foriginal_mini-leather-wedding-ring-pouch.jpg&amp;feedId=37219&amp;k=0c175cd886ff2077657b248dbee91db036da2e8a" alt="Mini Leather Wedding Ring Pouch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mini Leather Wedding Ring Pouch</div>
     <div class="pick-price">£18.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Froman-numeral-3rd-anniversary-couple-coasters" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2Fed%2F967a-bc25-4972-9357-dfe3b2b12cf1%2Foriginal_roman-numeral-3rd-anniversary-couple-coasters.jpg&amp;feedId=37219&amp;k=d5facade43f7e5b4e31497a1797384c7bf4e4281" alt="Roman Numeral 3rd Anniversary Couple Coasters" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Roman Numeral 3rd Anniversary Couple Coasters</div>
-    <div class="pick-price">£11.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fwooden-5th-anniversary-personalised-coasters" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F45%2F65c5-b36c-4782-aacf-591c742fec6e%2Foriginal_wooden-5th-anniversary-personalised-coasters.jpg&amp;feedId=37219&amp;k=4a0de5f7cbbb94a349009322d3beef7e329e9462" alt="Wooden 5th Anniversary Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Wooden 5th Anniversary Gift For Couples</div>
-    <div class="pick-price">£10.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -123,21 +144,21 @@
     <div class="pick-name">Personalised Star Wine Glass Charm</div>
     <div class="pick-price">£4.00</div>
     <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fwooden-5th-anniversary-personalised-coasters" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F45%2F65c5-b36c-4782-aacf-591c742fec6e%2Foriginal_wooden-5th-anniversary-personalised-coasters.jpg&amp;feedId=37219&amp;k=4a0de5f7cbbb94a349009322d3beef7e329e9462" alt="Wooden 5th Anniversary Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Wooden 5th Anniversary Gift For Couples</div>
+    <div class="pick-price">£10.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2F3rd-anniversary-initial-leather-coasters" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd2%2Fa7%2F62f1-7fe7-44e7-a709-9cfdce552463%2Foriginal_3rd-anniversary-initial-leather-coasters.jpg&amp;feedId=37219&amp;k=0c9db8cbe0d242f116dd250c660a22150524c992" alt="3rd Anniversary Initial Laser Engraved Leather Coasters" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">3rd Anniversary Initial Laser Engraved Leather Coasters</div>
     <div class="pick-price">£11.00</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fmonogram-detailed-wooden-initial-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F62%2Fb7%2Ffbb4-402b-489a-894e-f8d8ec7f34c3%2Foriginal_monogram-detailed-wooden-initial-decoration.jpg&amp;feedId=37219&amp;k=019b86638748823b46c93d046f9d9f30bb45afd1" alt="Monogram Detailed Wooden Initial Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Monogram Detailed Wooden Initial Decoration</div>
-    <div class="pick-price">£12.00</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fglitter-glass-charm-set-perfect-for-dinner-parties" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F08%2F82%2F983d-ed95-4089-911b-1401a2d88d9e%2Foriginal_glitter-glass-charm-set-perfect-for-dinner-parties.jpg&amp;feedId=37219&amp;k=e046a25c3aadcea1970f4666bae5dc8bca37d1d0" alt="Glitter Glass Charm Set, Perfect For Dinner Parties" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Glitter Glass Charm Set, Perfect For Dinner Parties</div>
-    <div class="pick-price">£8.00</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwigs%2Fproduct%2Fpersonalised-leather-loop-keyring" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2Fbd%2F3d18-06b5-4665-b295-ca12d6cb25ca%2Foriginal_personalised-leather-loop-keyring.jpg&amp;feedId=37219&amp;k=2a3907f4ff219cb59f4793a4100e7f4f10392fc5" alt="Personalised Leather Loop Keyring" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Leather Loop Keyring</div>
+    <div class="pick-price">£17.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

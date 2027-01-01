@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -83,16 +104,26 @@
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthespiritco%2Fproduct%2Fgreat-british-gin-advent-calendar" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/a7/39/432c-ade4-4994-8e5f-ff38576cd5ed/original_great-british-gin-advent-calendar.jpg" alt="Great British Gin Advent Calendar" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Great British Gin Advent Calendar</div>
-    
-    <p class="pick-blurb">14 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthespiritco%2Fproduct%2Fthe-tequila-and-mezcal-tasting-set" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthespiritco%2Fproduct%2Fthe-tequila-and-mezcal-tasting-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2F30%2Fef2b-40d0-4e33-88d2-ddc20cba831b%2Foriginal_the-tequila-and-mezcal-tasting-set.jpg&amp;feedId=37219&amp;k=ccacc774a0c991df605fb595748fba1c4cc08cbf" alt="The Tequila And Mezcal Tasting Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Tequila And Mezcal Tasting Set</div>
     <div class="pick-price">£31.99</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthespiritco%2Fproduct%2Fgreat-british-gin-advent-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://cdn.notonthehighstreet.com/fs/a7/39/432c-ade4-4994-8e5f-ff38576cd5ed/original_great-british-gin-advent-calendar.jpg" alt="Great British Gin Advent Calendar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Great British Gin Advent Calendar</div>
+    
+    <p class="pick-blurb">14 reviews all time</p><p class="pick-blurb">Currently unavailable</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthespiritco%2Fproduct%2Fcognac-advent-calendar" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Cognac Advent Calendar</div>
+    
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthespiritco%2Fproduct%2Farriba-tequila" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Arriba Tequila Advent Calendar</div>
+    
+    <p class="pick-blurb">2 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

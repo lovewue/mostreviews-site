@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,59 +97,59 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fpersonalised-birthday-gift-cake-slice" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Birthday Gift Cake Slice</div>
     
-    <p class="pick-blurb">2 reviews in 12 months · 7 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fpersonalised-ceramic-money-box-new-baby-gift" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Ceramic Money Box New Baby Gift</div>
     
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fhandmade-flower-bud-butter-dish" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Handmade Flower Bud Butter Dish</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fpersonalised-engagement-ring-dish" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Engagement Ring Dish Gift</div>
     
-    <p class="pick-blurb">1 review in 12 months · 41 all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months · 41 all time</p>
+</a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fceramic-photo-keepsake-box" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Ceramic Photo Keepsake Box</div>
     
-    <p class="pick-blurb">21 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">21 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fpersonalised-ceramic-book-vase" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Book Vase</div>
     
-    <p class="pick-blurb">16 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">16 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fpersonalised-christening-gift-money-box" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Christening Gift Money Box</div>
     
-    <p class="pick-blurb">13 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">13 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fchristening-gift-keepsake-box" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Girl's/Boy's Personalised Christening Keepsake Box</div>
     
-    <p class="pick-blurb">13 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">13 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fset-of-three-handmade-plant-markers" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Ceramic Plant Labels</div>
     
-    <p class="pick-blurb">5 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">5 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatecharltonceramics%2Fproduct%2Fceramic-ring-dish" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Wedding Gift Ring Dish</div>
     
-    <p class="pick-blurb">3 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">3 reviews all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

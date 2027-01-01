@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,6 +112,11 @@
     <div class="pick-name">Birdie, Eagle And Albatross Golf Organic T Shirt</div>
     <div class="pick-price">£30.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 93 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Flord-s-cricket-ground-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffd%2Ffb%2Ff836-fc63-4dc0-9a34-a4c7d5c9a404%2Foriginal_lord-s-cricket-ground-t-shirt.jpg&amp;feedId=37219&amp;k=7913f68ef2ef740db47e4e4f4099e44d0dbba203" alt="Lord's Cricket Ground Organic Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Lord's Cricket Ground Organic Cotton T Shirt</div>
+    <div class="pick-price">£30.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Fbirdie-eagle-and-albatross-golf-side-motif-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2Fca%2F6d05-0189-4511-91ea-a65e79cbbfb8%2Foriginal_birdie-eagle-and-albatross-golf-motif-organic-t-shirt.jpg&amp;feedId=37219&amp;k=2704104e1dd6b3474d424319981fd887a16b0a73" alt="Birdie, Eagle And Albatross Golf Side Motif T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Birdie, Eagle And Albatross Golf Side Motif T Shirt</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Organic Cotton Embroidered Cricket Ball Polo Shirt</div>
     <div class="pick-price">£40.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Fcricket-fielding-positions-t-shirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2Ff6%2F4c3c-b492-4a13-8938-8d4782462d81%2Foriginal_cricket-fielding-positions-t-shirt.jpg&amp;feedId=37219&amp;k=fc9ed858fa124f63fdaa08dd4fb73962542ca6da" alt="Cricket Fielding Positions Organic Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Cricket Fielding Positions Organic Cotton T Shirt</div>
-    <div class="pick-price">£30.00</div>
-    <p class="pick-blurb">1 review in 12 months · 90 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Ficonic-guitars-t-shirt" rel="sponsored noopener" target="_blank">
@@ -118,6 +139,11 @@
     <div class="pick-name">Personalised Birth Year And Nickname Organic T Shirt</div>
     <div class="pick-price">£30.00</div>
     <p class="pick-blurb">128 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Fcricket-fielding-positions-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2Ff6%2F4c3c-b492-4a13-8938-8d4782462d81%2Foriginal_cricket-fielding-positions-t-shirt.jpg&amp;feedId=37219&amp;k=fc9ed858fa124f63fdaa08dd4fb73962542ca6da" alt="Cricket Fielding Positions Organic Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cricket Fielding Positions Organic Cotton T Shirt</div>
+    <div class="pick-price">£30.00</div>
+    <p class="pick-blurb">1 review in 12 months · 90 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Fband-line-up-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F20%2F2d6d-c135-4fe6-afa9-15df9d803bf8%2Foriginal_band-line-up-t-shirt.jpg&amp;feedId=37219&amp;k=2dd6a07c20d0f6939bfbf7a936e434b9e25be64c" alt="Rock Band Equipment Organic Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rock Band Equipment Organic Cotton T Shirt</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Personalised Bass Guitar Organic T Shirt</div>
     <div class="pick-price">£30.00</div>
     <p class="pick-blurb">11 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finvisiblefriend%2Fproduct%2Frugby-try-t-shirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F86%2F03%2F1fbb-be5c-4cd9-9d91-74ea4d97adb2%2Foriginal_rugby-try-t-shirt.jpg&amp;feedId=37219&amp;k=dee2d6af116326581fd195cdbacac7a1349c90f6" alt="Rugby Try Organic Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Rugby Try Organic Cotton T Shirt</div>
-    <div class="pick-price">£30.00</div>
-    <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -89,23 +110,23 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fpersonalised-christening-trinket-box-and-cross-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F53%2F57%2Fca8f-cee5-47ae-90fe-f1cb33ee3f1a%2Foriginal_personalised-christening-trinket-box-cross.jpg&amp;feedId=37219&amp;k=a4125589ba7074bfabff46acec69fcf8882d5d2e" alt="Personalised Christening Heart Trinket Box And Cross Necklace Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Christening Heart Trinket Box And Cross Necklace Set</div>
-    <div class="pick-price">£44.95</div>
+    <div class="pick-price">£47.95</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fpersonalised-first-holy-communion-compass" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2Fa1%2F8ddd-30db-44fd-91fc-84fa3409bd61%2Foriginal_personalised-first-holy-communion-compass.jpg&amp;feedId=37219&amp;k=f0a6929067c23bb54806932959761bfe4cf10478" alt="Personalised First Holy Communion Compass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised First Holy Communion Compass</div>
     <div class="pick-price">£24.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fpersonalised-irish-rugby-ball-whisky-glass" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2F74%2F1fff-7905-47f8-838f-ca7fb373c8dd%2Foriginal_personalised-irish-rugby-ball-whisky-glass.jpg&amp;feedId=37219&amp;k=23dfa148edff979233cd917b966d6409db903617" alt="Personalised Irish Rugby Ball Whisky Glass" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Irish Rugby Ball Whisky Glass</div>
+    <div class="pick-price">£29.95</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fwhy-we-re-friends-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2Fab%2F6f4a-0ab8-4cd3-bdea-79147ce30983%2Foriginal_why-we-re-friends-book.jpg&amp;feedId=37219&amp;k=b4910c2ca368d275b945cd0ed49cd1b1071b0f9f" alt="'Why We're Friends' Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Why We're Friends' Book</div>
     <div class="pick-price">£19.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fpersonalised-rugby-ball-whisky-glass" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc3%2F22%2Fcfec-cc36-4317-8c9e-8d3983e13cb3%2Foriginal_personalised-rugby-ball-whisky-glass.jpg&amp;feedId=37219&amp;k=f20c2a16184eb626752616dcc0b6461f886556a9" alt="Personalised Rugby Ball Whisky Glass" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Rugby Ball Whisky Glass</div>
-    <div class="pick-price">£29.95</div>
-    <p class="pick-blurb">2 reviews in 12 months · 35 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fcricket-bat-photo-frame" rel="sponsored noopener" target="_blank">
@@ -116,13 +137,18 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fchocolate-stag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F89%2F72%2Fe810-7bc9-41a3-b42f-ba17dfa19acf%2Foriginal_chocolate-stag.jpg&amp;feedId=37219&amp;k=20dcc79ee272b6fcbdde9b0e33d8ab6dfc25f68a" alt="Chocolate Boobs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Chocolate Boobs</div>
-    <div class="pick-price">£14.96</div>
+    <div class="pick-price">£19.95</div>
     <p class="pick-blurb">65 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fpersonalised-engraved-pewter-christening-tankard" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6d%2Fa4%2F04e4-8736-4943-90d4-157c751d3cdb%2Foriginal_personalised-engraved-pewter-christening-tankard.jpg&amp;feedId=37219&amp;k=bff14270e8dcc2de7749851195b7747e14b9ca3f" alt="Personalised Engraved Pewter Tankard" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Engraved Pewter Tankard</div>
     <div class="pick-price">£69.95</div>
     <p class="pick-blurb">40 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fpersonalised-rugby-ball-whisky-glass" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc3%2F22%2Fcfec-cc36-4317-8c9e-8d3983e13cb3%2Foriginal_personalised-rugby-ball-whisky-glass.jpg&amp;feedId=37219&amp;k=f20c2a16184eb626752616dcc0b6461f886556a9" alt="Personalised Rugby Ball Whisky Glass" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Rugby Ball Whisky Glass</div>
+    <div class="pick-price">£29.95</div>
+    <p class="pick-blurb">2 reviews in 12 months · 35 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fwine-escape-room-game" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdc%2Fd9%2Ffaca-9eb4-4fcb-acde-1182f8362748%2Foriginal_wine-escape-room-game.jpg&amp;feedId=37219&amp;k=efcb118dada5794ee8a0a3db2c9b374c61d7c93b" alt="Wine Escape Room Game" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wine Escape Room Game</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Garden Tool Stool</div>
     <div class="pick-price">£49.95</div>
     <p class="pick-blurb">30 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fabodehomeandgifts%2Fproduct%2Fcyclist-s-torch-beanie" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2F92%2F5ba2-f0bc-4380-895e-30b234ecf67e%2Foriginal_cyclist-s-torch-beanie.jpg&amp;feedId=37219&amp;k=234eccd2dca2d4f6cc4f4ee642a18cbccf32c675" alt="Cyclist's Torch Beanie" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Cyclist's Torch Beanie</div>
-    <div class="pick-price">£22.46</div>
-    <p class="pick-blurb">1 review in 12 months · 18 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

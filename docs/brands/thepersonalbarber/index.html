@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthepersonalbarber%2Fproduct%2Fthe-modern-man-s-shaving-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3a%2F99%2F80e1-4e47-4c0a-b788-c95f3f947ae4%2Foriginal_the-modern-man-s-shaving-gift-box.jpg&amp;feedId=37219&amp;k=e7fe41c4bf334b279b4f152f9f59995408b48bd1" alt="Classic Razor And Brush Shaving Starter Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Classic Razor And Brush Shaving Starter Kit</div>
-    <div class="pick-price">£34.95</div>
+    <div class="pick-price">£38.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 18 all time</p>
 </a></div>
 <h2>All-time favourites</h2>

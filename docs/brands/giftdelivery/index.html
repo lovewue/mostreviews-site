@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -123,11 +144,6 @@
     <div class="pick-name">Personalised Be Proud Of The Work You Do Keepsake Gift</div>
     <div class="pick-price">£8.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftdelivery%2Fproduct%2Fsending-you-a-big-hug-thinking-of-you-keepsake-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fac%2Fa7%2F7db0-9c77-443f-af5d-c13718bc687b%2Foriginal_sending-you-a-big-hug-thinking-of-you-keepsake-gift.jpg&amp;feedId=37219&amp;k=66c0b1cfc57a2749318ae5991bfe212cd9724c5f" alt="Sending You A Big Hug Thinking Of You Keepsake Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sending You A Big Hug Thinking Of You Keepsake Gift</div>
-    <div class="pick-price">£8.99</div>
-    <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftdelivery%2Fproduct%2Fthose-we-love-sympathy-keepsake-gift-thinking-of-you" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb3%2Fbf%2Fcaf3-5680-4bfe-a4b3-379b0b87d719%2Foriginal_those-we-love-sympathy-keepsake-gift-thinking-of-you.jpg&amp;feedId=37219&amp;k=b02a6ec5c11dc2fba37086e831589447e6258962" alt="Those We Love Sympathy Keepsake Gift Thinking Of You" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Those We Love Sympathy Keepsake Gift Thinking Of You</div>

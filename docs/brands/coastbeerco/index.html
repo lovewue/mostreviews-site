@@ -18,7 +18,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -78,16 +99,16 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoastbeerco%2Fproduct%2Fluxury-gift-set-of-alcohol-free-craft-beer" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2Fdb%2Faba8-7bf3-48d8-92cb-26e70bdafe9b%2Foriginal_luxury-gift-set-of-alcohol-free-craft-beer.jpg&amp;feedId=37219&amp;k=b183c6671988379796a5dcca0a844937a52e9f44" alt="Luxury Gift Set Of Alcohol Free Craft Beer" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F57%2Fa1%2F9408-d247-4d7a-9117-13c96b2c1ab8%2Foriginal_luxury-gift-set-of-alcohol-free-craft-beer.jpg&amp;feedId=37219&amp;k=fe98a227e718363edd3137deefbf3d43a23758c0" alt="Luxury Gift Set Of Alcohol Free Craft Beer" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury Gift Set Of Alcohol Free Craft Beer</div>
-    <div class="pick-price">£35.00</div>
+    <div class="pick-price">£37.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoastbeerco%2Fproduct%2Fseven-hops-ipa-alcohol-free-craft-beer-case" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff9%2Fc6%2Fd875-a79b-4387-a090-a59e36fb5dfb%2Foriginal_7-hop-7-grain-ipa-alcohol-free-craft-beer-case.jpg&amp;feedId=37219&amp;k=e0b71d7a10a64449ef00c385cd22f3e21e713f32" alt="Seven Hops Ipa Alcohol Free Craft Beer Case" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2c%2F52%2Ff856-bef4-46b6-9a0c-b7401e8bfc00%2Foriginal_seven-hops-ipa-alcohol-free-craft-beer-case.jpg&amp;feedId=37219&amp;k=0fdd1d60f8872647ac195f33aee481955d33010c" alt="Seven Hops Ipa Alcohol Free Craft Beer Case" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Seven Hops Ipa Alcohol Free Craft Beer Case</div>
-    <div class="pick-price">£35.00</div>
+    <div class="pick-price">£37.99</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

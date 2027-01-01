@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyselflovebox%2Fproduct%2Fluxury-me-time-pamper-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9d%2Ff8%2Fd123-70f3-469e-81d9-807e8686d23a%2Foriginal_luxury-me-time-pamper-gift-box.jpg&amp;feedId=37219&amp;k=ade8b922cccbcd3368b64a80898bf2be0399c7a5" alt="Luxury Me Time Spa Pamper Gift Box – Relaxing Self Care Gift, Mother’s Day Gifts, Birthday Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury Me Time Spa Pamper Gift Box – Relaxing Self Care Gift, Mother’s Day Gifts, Birthday Gift For Her</div>
-    <div class="pick-price">£50.00</div>
+    <div class="pick-price">£54.95</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyselflovebox%2Fproduct%2Fsending-a-hug-self-care-letterbox-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2F22%2F0827-26bd-452c-9f77-cbb106957f50%2Foriginal_sending-a-hug-self-care-letterbox-gift.jpg&amp;feedId=37219&amp;k=d3b80a2ef73a18715f79e16693d887c7679d58b4" alt="Sending A Hug Self Care Letterbox Gift – Comfort And Support Package" width="200" height="200" loading="lazy" decoding="async">
@@ -89,7 +110,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyselflovebox%2Fproduct%2Fmama-to-be-relax-care-letterbox-gift-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F29%2F2f%2Fe640-bb38-4589-97b0-d19a23fc30ff%2Foriginal_mama-to-be-relax-care-letterbox-gift-set.jpg&amp;feedId=37219&amp;k=b39566f385a0baa2f5e02a10b627a58acf4ca30d" alt="Mama To Be Relax And Care Letterbox Gift – Pregnancy Self Care Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mama To Be Relax And Care Letterbox Gift – Pregnancy Self Care Set</div>
-    <div class="pick-price">£24.95</div>
+    <div class="pick-price">£25.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyselflovebox%2Fproduct%2Fluxury-mum-to-be-pamper-gift-box-pregnancy-self-care-spa-hamper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F04%2F35%2F8b21-be66-4e0e-971d-2b378735b777%2Foriginal_luxury-mum-to-be-pamper-gift-box-pregnancy-self-care-spa-hamper.jpg&amp;feedId=37219&amp;k=08bf456dbb8207d0d01976711595f9c2d3be95cf" alt="Luxury Mum To Be Pamper Gift Box – Pregnancy Self Care Spa Hamper" width="200" height="200" loading="lazy" decoding="async">
@@ -117,6 +138,11 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2F0a%2F8ee5-4148-46cc-a5bc-c416eb9c85e3%2Foriginal_relax-unwind-pamper-gift-box.jpg&amp;feedId=37219&amp;k=07efd6446c1963e1496bb32484d73e0d767224a3" alt="Relax And Unwind Pamper Gift Box – Calming Self Care Gift For Any Occasion" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Relax And Unwind Pamper Gift Box – Calming Self Care Gift For Any Occasion</div>
     <div class="pick-price">£35.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyselflovebox%2Fproduct%2Fluxury-christmas-spa-gift-box-for-her-relaxation-self-care-treats" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff2%2F86%2F6c50-acfd-4fe0-a4d9-640f783bd041%2Foriginal_luxury-christmas-spa-gift-box-for-her-relaxation-self-care-treats.jpg&amp;feedId=37219&amp;k=7591866031503b1ca717944e9f3ffc02180584d1" alt="Luxury Christmas Spa Gift Box For Her – Relaxation And Self Care Treats" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Luxury Christmas Spa Gift Box For Her – Relaxation And Self Care Treats</div>
+    <div class="pick-price">£50.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyselflovebox%2Fproduct%2Fluxury-self-care-pamper-hamper-gift-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2F43%2Fd4b0-64c7-4c4a-a6b8-9694b498649d%2Foriginal_luxury-self-care-pamper-hamper-gift-for-her.jpg&amp;feedId=37219&amp;k=0f6398c2ddd90bf98382357a29522ab5b66ff766" alt="Pamper Gift Box For Her – Luxury Self Care And Relaxation Gift, Mother’s Day Gifts, Birthday Gift For Her" width="200" height="200" loading="lazy" decoding="async">

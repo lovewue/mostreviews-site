@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flottieshaws%2Fproduct%2Fchristmas-indugence-hamper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2F99%2F0041-db82-49dd-8cb4-e40738d359c1%2Foriginal_christmas-indugence-hamper.jpg&amp;feedId=37219&amp;k=22ea30e25c66175c74e080f2abfff9a2231210eb" alt="Christmas Luxury Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Luxury Hamper</div>
-    <div class="pick-price">£42.50</div>
+    <div class="pick-price">£45.00</div>
     <p class="pick-blurb">32 reviews in 12 months · 85 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flottieshaws%2Fproduct%2Fsending-lots-of-love-hamper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F38%2Fc5%2Fe94f-60b4-4347-a409-c8580c656be8%2Foriginal_sending-lots-of-love-hamper.jpg&amp;feedId=37219&amp;k=bec017db6cb382cd0a40c1485575c55e31d3f561" alt="Sending Lots Of Love And Treats Hamper" width="200" height="200" loading="lazy" decoding="async">
@@ -89,12 +110,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flottieshaws%2Fproduct%2Fchristmas-baked-treats-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F86%2F08%2Fe455-20c0-4de0-82be-dbc966ef175c%2Foriginal_christmas-baked-treats-box.jpg&amp;feedId=37219&amp;k=cfc639cabce63f6f6ef60d3d67ba144d1cca3ab0" alt="Merry Christmas Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Merry Christmas Hamper</div>
-    <div class="pick-price">£33.96</div>
+    <div class="pick-price">£35.96</div>
     <p class="pick-blurb">16 reviews in 12 months · 115 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flottieshaws%2Fproduct%2Ffabulous-treat-hamper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F89%2F90%2F2c56-4db1-49e2-a5f5-a97f7d35e39c%2Foriginal_fabulous-treat-hamper.jpg&amp;feedId=37219&amp;k=34e3ea0135085b2bd3f040afc3bf6fb941b949b9" alt="Seriously Good Large Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Seriously Good Large Hamper</div>
-    <div class="pick-price">£56.70</div>
+    <div class="pick-price">£59.85</div>
     <p class="pick-blurb">16 reviews in 12 months · 133 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flottieshaws%2Fproduct%2Fhappy-birthday-tin-of-delicious-treats" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbb%2F62%2F8c66-6f5f-4fcd-9162-4b21fff6d8cb%2Foriginal_happy-birthday-tin-of-delicious-treats.jpg&amp;feedId=37219&amp;k=1dad49f7f09102c7f47f16a1847d50ca5a8e187d" alt="Happy Birthday Tin Of Baked Treats" width="200" height="200" loading="lazy" decoding="async">
@@ -104,7 +125,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flottieshaws%2Fproduct%2Fchristmas-baked-treats-hamper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2Ff0%2F6e05-0575-4fb0-a4c3-4ad67a97a95c%2Foriginal_christmas-baked-treats-hamper.jpg&amp;feedId=37219&amp;k=9c69dae8665338c952c4769830c614f877291399" alt="Christmas Baked Treats Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Baked Treats Hamper</div>
-    <div class="pick-price">£25.46</div>
+    <div class="pick-price">£26.96</div>
     <p class="pick-blurb">13 reviews in 12 months · 26 all time</p>
 </a></div>
 <h2>All-time favourites</h2>

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,16 @@
     <div class="pick-name">A2 Munro Graphic Checklist Perfect Gift For Munro Baggers</div>
     <div class="pick-price">£30.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Freplayprints%2Fproduct%2Fvintage-toucan-embroidered-washed-cotton-hat" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2F93%2F539f-dec4-4cbd-a8c0-b0f885b089ab%2Foriginal_vintage-toucan-embroidered-washed-cotton-hat.jpg&amp;feedId=37219&amp;k=0ff3c835c7f27f4e8b769107de944638b6a3e4ab" alt="Vintage Toucan Embroidered Washed Cotton Hat, Pub Gift For Him" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Vintage Toucan Embroidered Washed Cotton Hat, Pub Gift For Him</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Freplayprints%2Fproduct%2Fwest-highland-way-personalised-print-whw-adventure" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2Fa6%2Fdfab-2fd2-4cd2-80b7-b948b9f2a88e%2Foriginal_west-highland-way-personalised-print-whw-adventure.jpg&amp;feedId=37219&amp;k=298e8f07b3ae232049976b92b5fb123d59597701" alt="West Highland Way Personalised Print Whw, New Year Gift For Walkers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">West Highland Way Personalised Print Whw, New Year Gift For Walkers</div>
+    <div class="pick-price">£25.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Freplayprints%2Fproduct%2Fvitamin-g-corduroy-hat-pint-cap-for-stout-lovers" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2Fb4%2Fdda2-17f2-4806-88ac-119779ca5886%2Foriginal_vitamin-g-corduroy-hat-pint-cap-for-stout-lovers.jpg&amp;feedId=37219&amp;k=8587ea20e8aee0c2aeea7aa0e72a9176cfd8ffb1" alt="Vitamin G Corduroy Hat Pint Cap For Stout Lovers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Vitamin G Corduroy Hat Pint Cap For Stout Lovers</div>
@@ -96,7 +127,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Freplayprints%2Fproduct%2Fengland-golf-map-checklist-top-50-courses" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F6d%2Fd9d8-251a-4579-b01d-f108feb8d35b%2Foriginal_england-golf-map-checklist-top-50-courses.jpg&amp;feedId=37219&amp;k=18a99a5a540e4f0eea914b692877b6370afc459e" alt="England Golf Map And Checklist Top 50 Courses Green 2025" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">England Golf Map And Checklist Top 50 Courses Green 2025</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Freplayprints%2Fproduct%2Fnorth-coast-500-personalised-print-nc500" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9b%2Fd7%2F8d79-a87b-443a-b248-1aa803f82426%2Foriginal_north-coast-500-personalised-print-nc500.jpg&amp;feedId=37219&amp;k=0b48cfa0515ec93dddb6c617fa44d9a4d3c0e224" alt="North Coast 500 Personalised Print Nc500" width="200" height="200" loading="lazy" decoding="async">

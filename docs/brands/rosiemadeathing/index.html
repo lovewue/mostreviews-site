@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,49 +100,49 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fgirl-70-fab-70th-birthday-card-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fac%2F15%2Fc25f-e4fe-4645-b2da-47b56cd6cb24%2Foriginal_girl-70-fab-70th-birthday-card-for-her.jpg&amp;feedId=37219&amp;k=dc87e3bd01081e974126241c2f7451b31340ecb2" alt="Girl 70 Fab - 70th Birthday Card For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Girl 70 Fab - 70th Birthday Card For Her</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">4 reviews in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fgrowing-birthday-card-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2e%2F59%2Fbfb6-ea8b-4eff-b1d7-3a4bab5df96f%2Foriginal_growing-birthday-card-for-her.jpg&amp;feedId=37219&amp;k=b34095f6124ae7f57a4fde93008265836661dc2f" alt="Growing Birthday Card For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Growing Birthday Card For Her</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fdaughter-cakey-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7f%2Fe2%2Fb0ed-347c-4301-a0d2-d7a24235f035%2Foriginal_daughter-cakey-birthday-card.jpg&amp;feedId=37219&amp;k=945a24eb69321f7cfdba3ee6e8d2cbb621b7fb21" alt="Daughter Cakey Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Daughter Cakey Birthday Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2F18th-birthday-boy-take-over-the-world-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2F6b%2F7fdd-369f-4d05-a7d8-e2e4685ede06%2Foriginal_18th-birthday-boy-take-over-the-world-card.jpg&amp;feedId=37219&amp;k=b49549e3aba652335cb3efecbed44fc12bed809d" alt="18th Birthday Boy Take Over The World Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">18th Birthday Boy Take Over The World Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fbday-to-do-birthday-card-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffb%2F87%2F1892-914e-4046-95e5-afb8aab15075%2Foriginal_bday-to-do-birthday-card-for-her.jpg&amp;feedId=37219&amp;k=36d886fef8734fedccfbcbf4e0c715614e91c1b6" alt="Bday To Do Birthday Card For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bday To Do Birthday Card For Her</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fgirl-50-fabulousness-50th-birthday-card-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1d%2F32%2F0415-856f-47b0-8179-90e4f97eccca%2Foriginal_girl-50-fabulousness-50th-birthday-card-for-her.jpg&amp;feedId=37219&amp;k=5075c7cf90780f0d50df127a7e9664edd1750693" alt="Girl 50 Fabulousness | 50th Birthday Card For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Girl 50 Fabulousness | 50th Birthday Card For Her</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fmore-fabulous-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff5%2Ffa%2F43f2-2fe6-48d8-b20c-91a7ee72f9b4%2Foriginal_more-fabulous-birthday-card.jpg&amp;feedId=37219&amp;k=1477e00fd797e4f136ce4bd6b4803ee117030ab6" alt="More Fabulous Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">More Fabulous Birthday Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">1 review in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Fthe-man-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F89%2F6a9a-9321-41ec-92e0-57ab03eeb680%2Foriginal_the-man-birthday-card.jpg&amp;feedId=37219&amp;k=cdb3ce372dfe6fc1a25049ba05841289531275bf" alt="The Man Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Man Birthday Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frosiemadeathing%2Fproduct%2Flycra-boy-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2F53%2Ffbdd-756f-4ea1-8c10-cd9798d2261a%2Foriginal_lycra-boy-birthday-card.jpg&amp;feedId=37219&amp;k=5866f4bb39eaf6ebe262a6fcb6405a977de1b526" alt="Lycra Boy Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Lycra Boy Birthday Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">3 reviews all time</p>
 </a></div>
 <p class="table-note">

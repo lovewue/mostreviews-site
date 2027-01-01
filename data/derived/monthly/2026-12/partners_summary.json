@@ -14,8 +14,8 @@
   {
     "seller_slug": "paperhigh",
     "seller_name": "Paper High",
-    "product_count_month": 68,
-    "total_reviews_month": 165
+    "product_count_month": 69,
+    "total_reviews_month": 167
   },
   {
     "seller_slug": "oakdenedesigns",
@@ -32,8 +32,8 @@
   {
     "seller_slug": "thealphabetgiftshop",
     "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 94,
-    "total_reviews_month": 136
+    "product_count_month": 96,
+    "total_reviews_month": 138
   },
   {
     "seller_slug": "betsybenn",
@@ -330,6 +330,12 @@
     "total_reviews_month": 30
   },
   {
+    "seller_slug": "penelopetom",
+    "seller_name": "Penelopetom",
+    "product_count_month": 27,
+    "total_reviews_month": 30
+  },
+  {
     "seller_slug": "taylorcutco",
     "seller_name": "Taylor Cut Co",
     "product_count_month": 20,
@@ -339,12 +345,6 @@
     "seller_slug": "bankslyonbotanical",
     "seller_name": "Banks-Lyon Botanical",
     "product_count_month": 6,
-    "total_reviews_month": 29
-  },
-  {
-    "seller_slug": "penelopetom",
-    "seller_name": "Penelopetom",
-    "product_count_month": 26,
     "total_reviews_month": 29
   },
   {
@@ -358,6 +358,12 @@
     "seller_name": "Treatrepublic",
     "product_count_month": 28,
     "total_reviews_month": 29
+  },
+  {
+    "seller_slug": "francescarossidesigns",
+    "seller_name": "Francesca Rossi Designs",
+    "product_count_month": 25,
+    "total_reviews_month": 28
   },
   {
     "seller_slug": "dreamstoreality",
@@ -378,10 +384,10 @@
     "total_reviews_month": 28
   },
   {
-    "seller_slug": "francescarossidesigns",
-    "seller_name": "Francesca Rossi Designs",
-    "product_count_month": 24,
-    "total_reviews_month": 27
+    "seller_slug": "xanderkostroma",
+    "seller_name": "Xander Kostroma",
+    "product_count_month": 22,
+    "total_reviews_month": 28
   },
   {
     "seller_slug": "iconiccoasters",
@@ -396,9 +402,9 @@
     "total_reviews_month": 27
   },
   {
-    "seller_slug": "xanderkostroma",
-    "seller_name": "Xander Kostroma",
-    "product_count_month": 21,
+    "seller_slug": "attic",
+    "seller_name": "attic",
+    "product_count_month": 19,
     "total_reviews_month": 27
   },
   {
@@ -411,12 +417,6 @@
     "seller_slug": "claireclose",
     "seller_name": "So Close",
     "product_count_month": 24,
-    "total_reviews_month": 26
-  },
-  {
-    "seller_slug": "attic",
-    "seller_name": "attic",
-    "product_count_month": 18,
     "total_reviews_month": 26
   },
   {
@@ -462,6 +462,18 @@
     "total_reviews_month": 25
   },
   {
+    "seller_slug": "vidavida",
+    "seller_name": "Vida Vida",
+    "product_count_month": 24,
+    "total_reviews_month": 25
+  },
+  {
+    "seller_slug": "chocolateonchocolate",
+    "seller_name": "Choc on Choc",
+    "product_count_month": 15,
+    "total_reviews_month": 24
+  },
+  {
     "seller_slug": "eazo",
     "seller_name": "EAZO",
     "product_count_month": 9,
@@ -492,12 +504,6 @@
     "total_reviews_month": 24
   },
   {
-    "seller_slug": "vidavida",
-    "seller_name": "Vida Vida",
-    "product_count_month": 23,
-    "total_reviews_month": 24
-  },
-  {
     "seller_slug": "walnuttreegifts",
     "seller_name": "Walnut Tree Gifts",
     "product_count_month": 13,
@@ -507,12 +513,6 @@
     "seller_slug": "abodehomeandgifts",
     "seller_name": "Abode Home & Gifts",
     "product_count_month": 20,
-    "total_reviews_month": 23
-  },
-  {
-    "seller_slug": "chocolateonchocolate",
-    "seller_name": "Choc on Choc",
-    "product_count_month": 14,
     "total_reviews_month": 23
   },
   {
@@ -546,6 +546,12 @@
     "total_reviews_month": 23
   },
   {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 12,
+    "total_reviews_month": 23
+  },
+  {
     "seller_slug": "thelondonsockexchange",
     "seller_name": "The London Sock Exchange",
     "product_count_month": 8,
@@ -561,12 +567,6 @@
     "seller_slug": "giftsonline4u",
     "seller_name": "GiftsOnline4U",
     "product_count_month": 15,
-    "total_reviews_month": 22
-  },
-  {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 11,
     "total_reviews_month": 22
   },
   {
@@ -996,6 +996,12 @@
     "total_reviews_month": 12
   },
   {
+    "seller_slug": "hayleyandco",
+    "seller_name": "Hayley & Co",
+    "product_count_month": 4,
+    "total_reviews_month": 12
+  },
+  {
     "seller_slug": "overandover",
     "seller_name": "Over & Over",
     "product_count_month": 7,
@@ -1041,12 +1047,6 @@
     "seller_slug": "dustandthings",
     "seller_name": "Dust and Things",
     "product_count_month": 10,
-    "total_reviews_month": 11
-  },
-  {
-    "seller_slug": "hayleyandco",
-    "seller_name": "Hayley & Co",
-    "product_count_month": 3,
     "total_reviews_month": 11
   },
   {
@@ -1114,6 +1114,12 @@
     "seller_name": "the spicery",
     "product_count_month": 4,
     "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "chapelcards",
+    "seller_name": "Chapel Cards",
+    "product_count_month": 10,
+    "total_reviews_month": 10
   },
   {
     "seller_slug": "handbagsdirect2u",
@@ -1302,12 +1308,6 @@
     "total_reviews_month": 8
   },
   {
-    "seller_slug": "chapelcards",
-    "seller_name": "Chapel Cards",
-    "product_count_month": 8,
-    "total_reviews_month": 8
-  },
-  {
     "seller_slug": "culinaryconceptslondon",
     "seller_name": "Culinary Concepts London",
     "product_count_month": 8,
@@ -1353,6 +1353,12 @@
     "seller_slug": "thelondongardentradingco",
     "seller_name": "London Garden Trading",
     "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "mooandsnip",
+    "seller_name": "Moo and Snip",
+    "product_count_month": 7,
     "total_reviews_month": 8
   },
   {
@@ -1560,12 +1566,6 @@
     "total_reviews_month": 7
   },
   {
-    "seller_slug": "mooandsnip",
-    "seller_name": "Moo and Snip",
-    "product_count_month": 6,
-    "total_reviews_month": 7
-  },
-  {
     "seller_slug": "nameyourkeyring",
     "seller_name": "Name Your Keyring",
     "product_count_month": 1,
@@ -1611,6 +1611,12 @@
     "seller_slug": "sperolondon",
     "seller_name": "Spero London",
     "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "giftingknot",
+    "seller_name": "The Gifting Knot",
+    "product_count_month": 7,
     "total_reviews_month": 7
   },
   {
@@ -1743,6 +1749,12 @@
     "seller_slug": "gilbertandstone",
     "seller_name": "Kate Ceramics",
     "product_count_month": 5,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "ladidasweettreats",
+    "seller_name": "La Mira Sweet Treats",
+    "product_count_month": 3,
     "total_reviews_month": 6
   },
   {
@@ -1926,6 +1938,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "artbox",
+    "seller_name": "Artbox",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "outdoorlifestyle",
     "seller_name": "Blackdown Lifestyle",
     "product_count_month": 3,
@@ -1965,6 +1983,12 @@
     "seller_slug": "frozenfire",
     "seller_name": "FROZEN FIRE",
     "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "floppsiemoppsie",
+    "seller_name": "Floppsie Moppsie",
+    "product_count_month": 5,
     "total_reviews_month": 5
   },
   {
@@ -2076,6 +2100,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "peekajewellery",
+    "seller_name": "Peekajewellery",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "putanameonitltd",
     "seller_name": "Put A Name On It",
     "product_count_month": 4,
@@ -2154,12 +2184,6 @@
     "total_reviews_month": 5
   },
   {
-    "seller_slug": "giftingknot",
-    "seller_name": "The Gifting Knot",
-    "product_count_month": 5,
-    "total_reviews_month": 5
-  },
-  {
     "seller_slug": "thelondonearringcompany",
     "seller_name": "The London Earring Company",
     "product_count_month": 3,
@@ -2222,12 +2246,6 @@
   {
     "seller_slug": "aroralondon",
     "seller_name": "Arora London",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
-    "seller_slug": "artbox",
-    "seller_name": "Artbox",
     "product_count_month": 4,
     "total_reviews_month": 4
   },
@@ -2388,12 +2406,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "ladidasweettreats",
-    "seller_name": "La Mira Sweet Treats",
-    "product_count_month": 2,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "legacylegends",
     "seller_name": "Legacy Legends",
     "product_count_month": 4,
@@ -2523,12 +2535,6 @@
     "seller_slug": "peacocksupplies",
     "seller_name": "Peacock Supplies",
     "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
-    "seller_slug": "indymoonjewellery",
-    "seller_name": "Peeka Jewellery",
-    "product_count_month": 2,
     "total_reviews_month": 4
   },
   {
@@ -2732,6 +2738,12 @@
   {
     "seller_slug": "aromafume",
     "seller_name": "Aromafume",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "atticroom",
+    "seller_name": "Attic Room",
     "product_count_month": 3,
     "total_reviews_month": 3
   },
@@ -3120,6 +3132,12 @@
     "total_reviews_month": 3
   },
   {
+    "seller_slug": "mysticpearlsjewelry",
+    "seller_name": "Mystic Pearls Jewelry",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
     "seller_slug": "oldfieldforge",
     "seller_name": "Oldfield Forge Experience Days",
     "product_count_month": 2,
@@ -3152,6 +3170,12 @@
   {
     "seller_slug": "pastaevangelists",
     "seller_name": "Pasta Evangelists",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "patternpassion",
+    "seller_name": "Pattern Passion",
     "product_count_month": 3,
     "total_reviews_month": 3
   },
@@ -3242,6 +3266,12 @@
   {
     "seller_slug": "sophiemacbain",
     "seller_name": "Sophie MacBain",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "stevesmithceramics",
+    "seller_name": "Steve Smith Ceramics",
     "product_count_month": 3,
     "total_reviews_month": 3
   },
@@ -3492,12 +3522,6 @@
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "atticroom",
-    "seller_name": "Attic Room",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
     "seller_slug": "aureejewellery",
     "seller_name": "Auree Jewellery",
     "product_count_month": 2,
@@ -3618,6 +3642,12 @@
     "total_reviews_month": 2
   },
   {
+    "seller_slug": "clarityblendaromatherapy",
+    "seller_name": "Clarity Blend Aromatherapy",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
     "seller_slug": "claudetteworters",
     "seller_name": "Claudette Worters",
     "product_count_month": 2,
@@ -3714,6 +3744,12 @@
     "total_reviews_month": 2
   },
   {
+    "seller_slug": "emmydesigns",
+    "seller_name": "Emmy Designs",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
     "seller_slug": "faysstudio",
     "seller_name": "Fay's Studio",
     "product_count_month": 2,
@@ -3722,12 +3758,6 @@
   {
     "seller_slug": "fleurdetresor",
     "seller_name": "Fleur de Trésor",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "floppsiemoppsie",
-    "seller_name": "Floppsie Moppsie",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
@@ -4032,6 +4062,12 @@
     "total_reviews_month": 2
   },
   {
+    "seller_slug": "madebyclare",
+    "seller_name": "Made By Clare",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
     "seller_slug": "makemesomethingspecial",
     "seller_name": "Make Me Something Special",
     "product_count_month": 2,
@@ -4104,12 +4140,6 @@
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "mysticpearlsjewelry",
-    "seller_name": "Mystic Pearls Jewelry",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
     "seller_slug": "nebuluxe",
     "seller_name": "Nebuluxe®",
     "product_count_month": 2,
@@ -4137,12 +4167,6 @@
     "seller_slug": "parkerandco",
     "seller_name": "Parker & Co.",
     "product_count_month": 1,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "patternpassion",
-    "seller_name": "Pattern Passion",
-    "product_count_month": 2,
     "total_reviews_month": 2
   },
   {
@@ -4302,14 +4326,14 @@
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "nichestore",
-    "seller_name": "Stanley Street Studio",
+    "seller_slug": "sprinklesnmunch",
+    "seller_name": "Sprinkles N Munch",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "stevesmithceramics",
-    "seller_name": "Steve Smith Ceramics",
+    "seller_slug": "nichestore",
+    "seller_name": "Stanley Street Studio",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
@@ -4592,6 +4616,12 @@
   {
     "seller_slug": "amaebridal",
     "seller_name": "Amae Bridal",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "amberdavenport",
+    "seller_name": "Amber Davenport",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -4898,12 +4928,6 @@
   {
     "seller_slug": "clairesowdendesign",
     "seller_name": "Claire Sowden Design",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "clarityblendaromatherapy",
-    "seller_name": "Clarity Blend Aromatherapy",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -5664,6 +5688,12 @@
     "total_reviews_month": 1
   },
   {
+    "seller_slug": "makingthingshappen",
+    "seller_name": "MTH Craft Studio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
     "seller_slug": "mabeliciousbridal",
     "seller_name": "Mabelicious Bridal",
     "product_count_month": 1,
@@ -5672,12 +5702,6 @@
   {
     "seller_slug": "maddisonballcreative",
     "seller_name": "Maddison Ball Creative",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "madebyclare",
-    "seller_name": "Made By Clare",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -5726,6 +5750,12 @@
   {
     "seller_slug": "houseofhooray",
     "seller_name": "Merry Mo Mo",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "metalbird",
+    "seller_name": "Metalbird",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -5904,12 +5934,6 @@
     "total_reviews_month": 1
   },
   {
-    "seller_slug": "peekajewellery",
-    "seller_name": "Peekajewellery",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
     "seller_slug": "percyandpearl",
     "seller_name": "Percy and Pearl",
     "product_count_month": 1,
@@ -6008,6 +6032,18 @@
   {
     "seller_slug": "rishstudio",
     "seller_name": "Rishstudio",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rjffarhi",
+    "seller_name": "Rita Farhi",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "rochejewels",
+    "seller_name": "Rochejewels",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -6206,12 +6242,6 @@
   {
     "seller_slug": "sprinkledwithmagic",
     "seller_name": "Sprinkled with Magic",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "sprinklesnmunch",
-    "seller_name": "Sprinkles N Munch",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

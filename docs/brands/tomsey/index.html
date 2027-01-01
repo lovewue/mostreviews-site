@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,12 +97,7 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fnatural-jasper-bead-tree-of-life-bracelet" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/06/38/0667-05c5-41d2-89ad-a4aabb6f34ec/original_natural-jasper-bead-tree-of-life-bracelet.jpg" alt="Natural Jasper Bead Tree Of Life Bracelet" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Natural Jasper Bead Tree Of Life Bracelet</div>
-    
-    <p class="pick-blurb">4 reviews in 12 months · 15 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fpersonalised-black-braided-rope-initial-bracelet" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fpersonalised-black-braided-rope-initial-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2F22%2Ff3d0-a546-4235-a84e-c31c6f326360%2Foriginal_personalised-black-braided-rope-initial-bracelet.jpg&amp;feedId=37219&amp;k=2dc6bc6c17410b4c84348897973d1c76ac735a0e" alt="Personalised Black Braided Rope Initial Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Black Braided Rope Initial Bracelet</div>
     <div class="pick-price">£11.00</div>
@@ -106,14 +122,14 @@
     <div class="pick-name">Braided Leather Plaited Bracelet Black Or Brown</div>
     <div class="pick-price">£18.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fpersonalised-adjustable-black-braided-initial-bracelets" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fpersonalised-adjustable-black-braided-initial-bracelets" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1d%2F6f%2F5776-b69d-4eb3-819f-1a265f624b58%2Foriginal_handmade-adjustable-black-braided-initial-bracelet.jpg&amp;feedId=37219&amp;k=4ebcb9cda20fd8f8d0ad4d8b588e04ddb9ff5df7" alt="Set Of Two Personalised Black Braided Initial Bracelets" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Set Of Two Personalised Black Braided Initial Bracelets</div>
     <div class="pick-price">£18.00</div>
     <p class="pick-blurb">1 review in 12 months · 9 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fnatural-african-beaded-tree-of-life-charm-bracelet" rel="sponsored noopener" target="_blank">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftomsey%2Fproduct%2Fnatural-african-beaded-tree-of-life-charm-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2F63%2F9d42-b291-429c-9e7e-c4bb8cb5cc4e%2Foriginal_natural-african-beaded-tree-of-life-charm-bracelet.jpg&amp;feedId=37219&amp;k=f8180b9d1f8f432976b8d5364403b882c9820056" alt="Natural African Beaded Tree Of Life Charm Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Natural African Beaded Tree Of Life Charm Bracelet</div>
     <div class="pick-price">£18.00</div>

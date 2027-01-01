@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -117,21 +138,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F06%2F65%2F48b3-102e-4e4a-94ee-14225db4c18c%2Foriginal_10-photos-in-brown-photo-frame-collage.jpg&amp;feedId=37219&amp;k=f6aa026b30b729b4f891967beae6377b0077420b" alt="10 Photos Frame Collage Wooden Wall Mounted" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">10 Photos Frame Collage Wooden Wall Mounted</div>
     <div class="pick-price">£54.39</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmomentum%2Fproduct%2Fnarrow-side-table-bedside-table-shelf-with-2-drawers" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2Fef%2F47b4-5f89-4407-8043-9dc2a60ba2e3%2Foriginal_narrow-side-table-bedside-table-shelf-with-2-drawers.jpg&amp;feedId=37219&amp;k=f9e3da973c3f292eb45f8093f2d23a28fc66e6df" alt="Narrow Side Table Bedside Table Shelf With Two Drawers" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Narrow Side Table Bedside Table Shelf With Two Drawers</div>
-    <div class="pick-price">£141.93</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmomentum%2Fproduct%2Fsmall-office-computer-desk-workstation-work-desk" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff8%2F7f%2Ffe7b-82d8-4c98-92bd-3331965cbef7%2Foriginal_small-office-computer-desk-workstation-work-desk.jpg&amp;feedId=37219&amp;k=3318dabd3114292dc15598f5001c6d50c9688fde" alt="Small Office Computer Desk Workstation Work Desk" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Small Office Computer Desk Workstation Work Desk</div>
-    <div class="pick-price">£74.79</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmomentum%2Fproduct%2Foffice-chair-adjustable-height-cotton-linen-fabric" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/ec/86/90dc-c378-4e56-8f65-a07622d64ce0/original_office-chair-adjustable-height-cotton-linen-fabric.jpg" alt="Office Chair Swivel Chair Adjustable Height Armrests" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Office Chair Swivel Chair Adjustable Height Armrests</div>
-    <div class="pick-price">£166.59</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

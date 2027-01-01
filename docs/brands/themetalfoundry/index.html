@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -113,32 +134,32 @@
     <div class="pick-name">20th China Anniversary Sundial Gift Celebration Present</div>
     <div class="pick-price">£64.99</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemetalfoundry%2Fproduct%2Fpersonalized-polished-metal-heritage-gift-plaque" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Polished Metal Heritage Gift Plaque</div>
     
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemetalfoundry%2Fproduct%2Fpersonalised-mothers-day-gift-sundial-celebration-present" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">With Love Always Gift Sundial Celebration Present</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemetalfoundry%2Fproduct%2Fpersonalised-round-wedding-heritage-aluminium-gift-plaque" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Round Wedding Heritage Aluminium Gift Plaque</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemetalfoundry%2Fproduct%2F50th-golden-anniversary-sundial-gift-celebration-present" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">50th Golden Anniversary Sundial Gift Celebration Present</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemetalfoundry%2Fproduct%2F1st-first-anniversary-sundial-gift-celebration-present" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">1st First Anniversary Sundial Gift Celebration Present</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

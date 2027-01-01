@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,27 +100,32 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmaruloungewear%2Fproduct%2Fhandmade-blue-javanese-silk-blend-kimono-robe" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F13%2F54%2F7450-ff36-45b9-abdf-410338c57237%2Foriginal_handmade-blue-javanese-silk-blend-kimono-robe.jpg&amp;feedId=37219&amp;k=f6dc776bc2877cf3591435018c6988ba8d70cfd8" alt="Handmade Blue Japanese Silk Blend Kimono Robe" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Blue Japanese Silk Blend Kimono Robe</div>
-    <div class="pick-price">£52.00</div>
+    <div class="pick-price">£65.00</div>
     <p class="pick-blurb">4 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmaruloungewear%2Fproduct%2Fgreen-silk-blend-kimono-robe" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb6%2Ff6%2Fee07-97c0-49a4-9580-809378102325%2Foriginal_green-silk-blend-kimono-robe.jpg&amp;feedId=37219&amp;k=8f2160559f9eedd68daeafafca53c4410c2d3215" alt="Green Silk Blend Kimono Robe" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Green Silk Blend Kimono Robe</div>
-    <div class="pick-price">£52.00</div>
+    <div class="pick-price">£65.00</div>
     <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmaruloungewear%2Fproduct%2Fsilk-emerald-pyjama-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fba%2Fd0%2Fa4fa-14fe-42f3-8166-f7055d0333b2%2Foriginal_silk-emerald-pyjama-set.jpg&amp;feedId=37219&amp;k=6487f13bf13cd163b9d73fbb25eacc202a26eecc" alt="Silk Emerald Pyjama Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Silk Emerald Pyjama Set</div>
+    <div class="pick-price">£60.00</div>
+    <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmaruloungewear%2Fproduct%2Fcyan-tea-silk-blend-kimono-dressing-gown" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2F16%2F8c44-3d6f-42c5-b7cb-b5cca57e977d%2Foriginal_cyan-tea-silk-blend-kimono-dressing-gown.jpg&amp;feedId=37219&amp;k=1d12fecd8bc799b2f3d34ba8ed5ba51d05985251" alt="Cyan Tea; Silk Blend Kimono Dressing Gown" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cyan Tea; Silk Blend Kimono Dressing Gown</div>
-    <div class="pick-price">£54.40</div>
+    <div class="pick-price">£65.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmaruloungewear%2Fproduct%2Fmidnight-blue-silk-blend-kimono-dressing-gown" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/f0/a7/54a1-3b63-44f0-b89a-0acee57f9642/original_midnight-blue-silk-blend-kimono-dressing-gown.jpg" alt="Midnight Blue Silk Blend Kimono Dressing Gown" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Midnight Blue Silk Blend Kimono Dressing Gown</div>
-    <div class="pick-price">£44.00</div>
+    <div class="pick-price">£65.00</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmaruloungewear%2Fproduct%2Funisex-kimono-childrens-emerald-silk-blend-kimono-robe" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/3d/e2/013b-9276-42e8-a679-0ec60531e3e2/original_unisex-kimono-childrens-emerald-silk-blend-kimono-robe.jpg" alt="Unisex Kimono, Childrens Emerald Silk Blend Kimono Robe" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Unisex Kimono, Childrens Emerald Silk Blend Kimono Robe</div>
-    <div class="pick-price">£14.40</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

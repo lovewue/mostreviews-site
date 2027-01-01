@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,21 @@
     <div class="pick-name">Christmas Hot Chocolate And Marshmallows</div>
     <div class="pick-price">£4.75</div>
     <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fchristmas-hug-in-a-mug-hot-chocolate-gift-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0b%2Ff6%2F9a19-56c9-4b49-bd94-31174b40507d%2Foriginal_christmas-hug-in-a-mug-hot-chocolate-gift-box.jpg&amp;feedId=37219&amp;k=fcb83151c6d91abd304ecef8805bb2bbd9936e06" alt="Christmas Hug In A Mug Hot Chocolate Gift Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Hug In A Mug Hot Chocolate Gift Box</div>
+    <div class="pick-price">£17.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fwords-of-encouragement-pen-be-kind-to-yourself-pink" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe6%2F65%2F43a0-20f7-4cea-866a-786cb6dc9f45%2Foriginal_words-of-encouragement-pen-be-kind-to-yourself-pink.jpg&amp;feedId=37219&amp;k=be37cebb560a9edced35be1712853852ebc77364" alt="Words Of Encouragement Pen: 'Be Kind To Yourself' Pink" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Words Of Encouragement Pen: 'Be Kind To Yourself' Pink</div>
+    <div class="pick-price">£6.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fencouraging-pen-you-re-doing-great-in-dusky-blue" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2F88%2F06f5-8cb0-4297-aeb6-dd930931c85e%2Foriginal_encouraging-pen-you-re-doing-great-in-dusky-blue.jpg&amp;feedId=37219&amp;k=af9833cc0d28ae1091b8695fead1a8777e763759" alt="Encouraging Pen: 'You're Doing Great' In Dusky Blue" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Encouraging Pen: 'You're Doing Great' In Dusky Blue</div>
+    <div class="pick-price">£6.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fa-little-encourage-mint" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F23%2F06%2F90bf-409f-4db0-9b38-82a4a35886d0%2Foriginal_a-little-encourage-mint.jpg&amp;feedId=37219&amp;k=a14dd2d93b2110b029c78363b6b062e888ed2074" alt="A Little Encourage Mint" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">A Little Encourage Mint</div>
@@ -91,21 +127,6 @@
     <div class="pick-name">Love From Afar Letterbox Hug In A Box</div>
     <div class="pick-price">£27.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fwhite-enamel-daisy-flower-keyring" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2F18%2F192b-60a3-403b-9569-ec0527075631%2Foriginal_white-enamel-daisy-flower-keyring.jpg&amp;feedId=37219&amp;k=e3d5faf69f166eed0054079296dcd6537e39718a" alt="White Enamel Daisy Flower Keyring" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">White Enamel Daisy Flower Keyring</div>
-    <div class="pick-price">£9.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fa-little-brew-to-get-you-through-hug-in-a-box" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0f%2F02%2F25c9-1b84-485b-bda4-fe27a607f565%2Foriginal_a-little-brew-to-get-you-through-hug-in-a-box.jpg&amp;feedId=37219&amp;k=d6694f5c8d4e2ef4c747074edba30517ccf28c8b" alt="Tea Hug Gift Box – English Breakfast Tea, Shortbread And Mug" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Tea Hug Gift Box – English Breakfast Tea, Shortbread And Mug</div>
-    <div class="pick-price">£18.50</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fa-bear-hug-in-a-mug-gift-box" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2Ff5%2Fcf00-b707-4917-b5ae-16651a6038e1%2Foriginal_a-bear-hug-in-a-mug-gift-box.jpg&amp;feedId=37219&amp;k=47c7c5558e80ecd76160806a54dccd1b09c17085" alt="A Hug In A Mug Gift Box" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">A Hug In A Mug Gift Box</div>
-    <div class="pick-price">£18.50</div>
-    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fbee-happy-seed-balls" rel="sponsored noopener" target="_blank">
@@ -113,6 +134,11 @@
     <div class="pick-name">Bee Happy Seed Balls</div>
     <div class="pick-price">£4.00</div>
     <p class="pick-blurb">20 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fa-bear-hug-in-a-mug-gift-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2Ff5%2Fcf00-b707-4917-b5ae-16651a6038e1%2Foriginal_a-bear-hug-in-a-mug-gift-box.jpg&amp;feedId=37219&amp;k=47c7c5558e80ecd76160806a54dccd1b09c17085" alt="A Hug In A Mug Gift Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">A Hug In A Mug Gift Box</div>
+    <div class="pick-price">£18.50</div>
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fcocoa-butter-moisturising-bath-melt-snap-bar" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2F86%2Ff46b-7a2c-4b96-9458-57d8ed884e50%2Foriginal_cocoa-butter-moisturising-bath-melt-snap-bar.jpg&amp;feedId=37219&amp;k=bb5c6c72f8173017b6cc7e3ba64933920689e826" alt="Cocoa Butter Moisturising Bath Melt Snap Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cocoa Butter Moisturising Bath Melt Snap Bar</div>
@@ -128,11 +154,11 @@
     <div class="pick-name">A Hug In A Mug</div>
     <div class="pick-price">£12.50</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fbamboo-reindeer-christmas-socks-mustard-and-pink" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2F4b%2Ffd3d-9089-4151-9d2b-1a7b4f5815b1%2Foriginal_bamboo-reindeer-christmas-socks.jpg&amp;feedId=37219&amp;k=ae977f704eed79511518462e29ddd75fc4f7fcd8" alt="Bamboo Reindeer Christmas Socks Mustard And Pink" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Bamboo Reindeer Christmas Socks Mustard And Pink</div>
-    <div class="pick-price">£10.95</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbearhugs%2Fproduct%2Fforget-me-not-enamel-blue-flower-keyring" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F80%2Fc760-2a39-40d5-81ca-8969c2b28275%2Foriginal_forget-me-not-enamel-blue-flower-keyring.jpg&amp;feedId=37219&amp;k=b00d4ea5d0bef398b2070c09d940524ef35eaa0d" alt="Forget Me Not Enamel Blue Flower Keyring" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Forget Me Not Enamel Blue Flower Keyring</div>
+    <div class="pick-price">£9.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

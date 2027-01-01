@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Sterling Silver Paw Print Heart Necklace</div>
     <div class="pick-price">£52.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelittlekeepsakecompany%2Fproduct%2Fpersonalised-heart-initial-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2F9c%2F589b-73ec-435a-9f4c-d654cc0e4dd8%2Foriginal_personalised-heart-initial-necklace.jpg&amp;feedId=37219&amp;k=a0f635b28297d6adee9035cf7f5f3e1edab24353" alt="Personalised Heart Initial Necklace" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Heart Initial Necklace</div>
-    <div class="pick-price">£40.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelittlekeepsakecompany%2Fproduct%2Fsterling-silver-january-birthstone-earrings-garnet" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd1%2Fa2%2F31fc-0706-4b26-b46a-029841be3e19%2Foriginal_sterling-silver-january-birthstone-earrings-garnet.jpg&amp;feedId=37219&amp;k=5cc3ac3a237f59d58039417e4f50d11db6531dbb" alt="Sterling Silver January Birthstone Earrings – Garnet" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver January Birthstone Earrings – Garnet</div>
-    <div class="pick-price">£24.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelittlekeepsakecompany%2Fproduct%2Fbaby-robin-when-robins-appear-necklace-18-inch" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2Faa%2F37e5-5771-440d-bfbc-c7bcd37785b9%2Foriginal_baby-robin-when-robins-appear-necklace-18-inch.jpg&amp;feedId=37219&amp;k=ae6bada7803ed51014500a21991eaf037ab7684f" alt="Baby Robin When Robins Appear Necklace – 18 Inch" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Baby Robin When Robins Appear Necklace – 18 Inch</div>
+    <div class="pick-price">£44.10</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelittlekeepsakecompany%2Fproduct%2Fsilver-march-birthstone-gift-set-aquamarine" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcc%2F9b%2F0d24-3961-48d5-91ab-9a0ca2a4b162%2Foriginal_silver-march-birthstone-gift-set-aquamarine.jpg&amp;feedId=37219&amp;k=b6264afd5c162de72256f1a7ed8fc0ba404268b4" alt="Silver March Birthstone Gift Set – Aquamarine" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Silver March Birthstone Gift Set – Aquamarine</div>
+    <div class="pick-price">£36.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelittlekeepsakecompany%2Fproduct%2Fa-granddaughter-is-life-s-most-special-gift-sterling-silver-earrings" rel="sponsored noopener" target="_blank">
@@ -133,6 +154,11 @@
     <div class="pick-name">Sterling Silver Engraved Cubed Bar Necklace, Personalised</div>
     <div class="pick-price">£44.00</div>
     <p class="pick-blurb">4 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelittlekeepsakecompany%2Fproduct%2Fpersonalised-heart-initial-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2F9c%2F589b-73ec-435a-9f4c-d654cc0e4dd8%2Foriginal_personalised-heart-initial-necklace.jpg&amp;feedId=37219&amp;k=a0f635b28297d6adee9035cf7f5f3e1edab24353" alt="Personalised Heart Initial Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Heart Initial Necklace</div>
+    <div class="pick-price">£40.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

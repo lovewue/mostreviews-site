@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -89,30 +110,35 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fscratch-the-world-map-print-black-ocean-with-flags-panel" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2F07%2Fc4dd-8d23-4e07-b765-974ca65cdffb%2Foriginal_scratch-the-world-map-print-black-ocean-with-flags-panel.jpg&amp;feedId=37219&amp;k=5a5d896e7507d59fa4133a705e52c3797ddb29d9" alt="Scratch The World® Map Print Black With Coin + Flags Panel" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Scratch The World® Map Print Black With Coin + Flags Panel</div>
-    <div class="pick-price">£15.19</div>
+    <div class="pick-price">£17.09</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fworld-map-poster-with-flags-panel" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7f%2F71%2Fa68c-633d-49ae-99b7-8ec2458edb85%2Foriginal_world-map-poster-with-flags-panel.jpg&amp;feedId=37219&amp;k=4772f9b24a62c6d26d2e45a2c5d2345af74a610f" alt="World Map Poster With Flags Panel" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">World Map Poster With Flags Panel</div>
-    <div class="pick-price">£18.75</div>
+    <div class="pick-price">£16.88</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fantique-map-of-the-world-canvas-print" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F13%2Fd1%2Fec87-d2f3-4b42-938e-dee500f9c92a%2Foriginal_antique-map-of-the-world-canvas-print.jpg&amp;feedId=37219&amp;k=8def694f29e0897c8bdfed8cf3eb828985c8a01a" alt="Canvas Antique Map Of The World" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Canvas Antique Map Of The World</div>
+    <div class="pick-price">£43.20</div>
+    <p class="pick-blurb">2 reviews in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fframed-classic-map-of-the-world" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0a%2F18%2F0342-0ade-4310-89bc-ac86054bf450%2Foriginal_framed-classic-map-of-the-world.jpg&amp;feedId=37219&amp;k=59ca693b2f1e1469df20c5ed7ee4c98736d6f97e" alt="Classic Map Of The World" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Classic Map Of The World</div>
-    <div class="pick-price">£19.49</div>
+    <div class="pick-price">£17.54</div>
     <p class="pick-blurb">2 reviews in 12 months · 19 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fscratch-north-pole-advent-calendar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2F43%2F8e6f-a2c9-4e98-bef3-156d33342032%2Foriginal_scratch-north-pole-advent-calendar.jpg&amp;feedId=37219&amp;k=39b4b40eccc97eee18fafd635894d1f442d32416" alt="Scratch North Pole Advent Calendar" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Scratch North Pole Advent Calendar</div>
-    <div class="pick-price">£6.99</div>
-    <p class="pick-blurb">2 reviews in 12 months · 36 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fpersonalised-scratch-off-whisky-distilleries-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2F27%2Fc9c0-5bbb-4dd5-85d0-e8015124b66c%2Foriginal_personalised-scratch-off-whisky-distilleries-print.jpg&amp;feedId=37219&amp;k=bdbe00252dce3a373b9978a361cf44989ec06315" alt="Personalised Scratch Off Whisky Distilleries Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Scratch Off Whisky Distilleries Print</div>
-    <div class="pick-price">£14.39</div>
+    <div class="pick-price">£16.19</div>
     <p class="pick-blurb">2 reviews in 12 months · 47 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fscratch-north-pole-advent-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2F43%2F8e6f-a2c9-4e98-bef3-156d33342032%2Foriginal_scratch-north-pole-advent-calendar.jpg&amp;feedId=37219&amp;k=39b4b40eccc97eee18fafd635894d1f442d32416" alt="Scratch North Pole Advent Calendar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Scratch North Pole Advent Calendar</div>
+    <div class="pick-price">£6.29</div>
+    <p class="pick-blurb">2 reviews in 12 months · 36 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fpersonalised-scratch-off-92-football-grounds-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7c%2F96%2F512f-9d60-416a-bc80-7c8f208fee8e%2Foriginal_personalised-scratch-off-92-football-grounds-print.jpg&amp;feedId=37219&amp;k=03b37698eb32621641ccde4f3275ee2fe92191f2" alt="Personalised Scratch Off UK 92 Football Grounds Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Scratch Off UK 92 Football Grounds Print</div>
@@ -126,18 +152,13 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fpersonalised-scratch-off-uk-cycle-climbs-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3c%2F24%2F7e51-a16d-4ff2-bc08-5f063a253e34%2Foriginal_personalised-scratch-off-uk-cycle-climbs-print.jpg&amp;feedId=37219&amp;k=785e8c8e4e7638b2c008efccf8f939a2ebae8983" alt="Personalised Scratch Off UK Cycle Climbs Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Scratch Off UK Cycle Climbs Print</div>
-    <div class="pick-price">£14.39</div>
+    <div class="pick-price">£16.19</div>
     <p class="pick-blurb">2 reviews in 12 months · 29 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fscratch-the-world-watercolour-edition-map-with-coin" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2F42%2Fcd10-a22f-4e32-bef4-3299453b184c%2Foriginal_scratch-the-world-watercolour-edition-map-with-coin.jpg&amp;feedId=37219&amp;k=4e6f369cbebdbd33cfa614d67f2934ea0783c8a6" alt="Scratch The World Watercolour Edition Map With Coin" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Scratch The World Watercolour Edition Map With Coin</div>
-    <div class="pick-price">£15.16</div>
+    <div class="pick-price">£17.06</div>
     <p class="pick-blurb">1 review in 12 months · 28 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmapsinternational%2Fproduct%2Fscratch-off-wainwright-hill-bagging-print" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F99%2Fb8%2F1b46-e415-494f-86af-850270213447%2Foriginal_personalised-scratch-off-wainwright-hill-bagging-print.jpg&amp;feedId=37219&amp;k=9ef75fcb436f6811a15efe6885c22ba24943d577" alt="Scratch Off Wainwright Hill Bagging Print" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Scratch Off Wainwright Hill Bagging Print</div>
-    <div class="pick-price">£15.19</div>
-    <p class="pick-blurb">27 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

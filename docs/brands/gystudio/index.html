@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>GY Studios</h1>
 <p>GY Studios has been selling on Not On The High Street for 5 years, and 24 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>5 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>13K+</strong> orders</span><span><strong>308</strong> products</span><span><strong>32</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#299</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#300</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fgystudio" rel="sponsored noopener" target="_blank">Shop GY Studios on NOTHS &rarr;</a></p>
 
 
@@ -96,20 +117,20 @@
     <div class="pick-name">Dainty Colourful Bead Necklace</div>
     <div class="pick-price">£15.57</div>
     <p class="pick-blurb">2 reviews in 12 months · 15 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgystudio%2Fproduct%2Fhappy-birthday-pop-up-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F38%2Fe8%2F3a06-99de-48be-a934-5efc37e93972%2Foriginal_happy-birthday-pop-up-cards.jpg&amp;feedId=37219&amp;k=5f0b323bd94729f33bbf0c8bddb424262a14e3ab" alt="Happy Birthday Pop Up Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Happy Birthday Pop Up Card</div>
+    <div class="pick-price">£7.16</div>
+    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgystudio%2Fproduct%2Fsoft-pleated-hand-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2F35%2F5f61-1381-4a30-918d-745a25eb0d64%2Foriginal_soft-pleated-hand-bag.jpg&amp;feedId=37219&amp;k=925d0c3584af5c40ec3a9ae6da8a4e5cead85601" alt="Lightweight Soft Pleated Small Hand Lunch Tote Bag For Picnic Beach Travel" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Lightweight Soft Pleated Small Hand Lunch Tote Bag For Picnic Beach Travel</div>
     <div class="pick-price">£9.08</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgystudio%2Fproduct%2Fwaterproof-nylon-shoulder-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2F13%2F0dad-afd6-47e9-b432-5add8f57caa0%2Foriginal_waterproof-nylon-shoulder-bag.jpg&amp;feedId=37219&amp;k=6e6e3ecd423736a7269533a318af1668dc5cf647" alt="Black Waterproof Nylon Long Strap Shoulder Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Black Waterproof Nylon Long Strap Shoulder Bag</div>
-    <div class="pick-price">£20.30</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgystudio%2Fproduct%2Fcorduroy-shopping-and-working-tote-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2F49%2Fab23-ea96-4ece-a009-bd393a8a43e0%2Foriginal_corduroy-shopping-and-working-tote-bag.jpg&amp;feedId=37219&amp;k=25a3a12ab353026db8bead8b3d4208d4623de61f" alt="Corduroy Brown Lightweight Shopping Working Tote Shoulder Bag For School" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2F47%2F9c9d-7e51-4c01-9f75-5f41ef40398a%2Foriginal_corduroy-shopping-and-working-tote-bag.jpg&amp;feedId=37219&amp;k=606b294109d00528ca819af490e3ed968b062579" alt="Corduroy Brown Lightweight Shopping Working Tote Shoulder Bag For School" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Corduroy Brown Lightweight Shopping Working Tote Shoulder Bag For School</div>
     <div class="pick-price">£17.97</div>
     <p class="pick-blurb">14 reviews all time</p>

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Parker &amp; Co.</h1>
 <p>Parker &amp; Co. has been selling on Not On The High Street for 5 years, and 18 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>5 years</strong> on NOTHS</span><span><strong>4.6/5</strong> brand rating</span><span><strong>14K+</strong> orders</span><span><strong>172</strong> products</span><span><strong>32</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#299</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#300</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fparkerandco" rel="sponsored noopener" target="_blank">Shop Parker &amp; Co. on NOTHS &rarr;</a></p>
 
 
@@ -104,7 +125,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fparkerandco%2Fproduct%2Fhandmade-personalised-black-leather-key-case" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2Fb6%2F85ba-8fed-4086-86ca-fecb6d9cae2f%2Foriginal_handmade-personalised-black-leather-key-case.jpg&amp;feedId=37219&amp;k=ef16db7419f2867a913ddcf5dadc95ca3265411d" alt="Handmade Personalised Large Leather Key Case" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Personalised Large Leather Key Case</div>
-    <div class="pick-price">£13.60</div>
+    <div class="pick-price">£4.25</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -121,7 +142,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fparkerandco%2Fproduct%2Fpersonalised-handmade-leather-heart-corner-bookmark" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F37%2F12%2F366f-ff11-4249-a11b-ee4a95ac7529%2Foriginal_personalised-handmade-leather-heart-corner-bookmark.jpg&amp;feedId=37219&amp;k=328782677d609056b499e1e9b78899a1363c37e5" alt="Personalised Handmade Leather Heart Corner Bookmark" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Handmade Leather Heart Corner Bookmark</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£3.50</div>
     <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fparkerandco%2Fproduct%2Fpersonalised-leather-double-pen-holder" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2F02%2F5ebb-6f23-4e60-a6ab-6f923be309c8%2Foriginal_personalised-leather-double-pen-holder.jpg&amp;feedId=37219&amp;k=61ea3cd862dfbfa95c5c894a4cf11c5c3d7e31ed" alt="Personalised Leather Double Pen Holder" width="200" height="200" loading="lazy" decoding="async">

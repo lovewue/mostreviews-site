@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,31 +102,31 @@
     <div class="pick-name">Silver St. Christopher Necklace</div>
     <div class="pick-price">£48.00</div>
     <p class="pick-blurb">5 reviews in 12 months · 31 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-three-hankies-in-liberty-fabric-saffron" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F14%2F2e%2F48a1-0915-4a9a-a73c-d12e99dda6da%2Foriginal_box-of-three-hankies-in-liberty-fabric-saffron.jpg&amp;feedId=37219&amp;k=647a093137b5be9c0db921b955ccb06c1a1a865a" alt="Box Of Three Hankies In Liberty Fabric Saffron" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Box Of Three Hankies In Liberty Fabric Saffron</div>
+    <div class="pick-price">£38.50</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fcompass-silhouette-pendant-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2Fed%2F9fcb-df65-4344-8b6a-ddbcc82020fe%2Foriginal_eclipse-compass-silhouette-pendant-necklace.jpg&amp;feedId=37219&amp;k=ef6634d4f3ff45b46ee8afbb64ff2b5394d05b4d" alt="Compass Silhouette Pendant Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Compass Silhouette Pendant Necklace</div>
     <div class="pick-price">£33.75</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-three-cotton-hankies-green-and-pink-jaipur" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc4%2Fcb%2F7583-52bb-4dc1-94e9-fcaa47189f34%2Foriginal_box-of-three-cotton-hankies-green-and-pink-jaipur.jpg&amp;feedId=37219&amp;k=8542c0333f2821b25cfcedd04a1b3bbc9ff99c81" alt="Box Of Three Cotton Hankies Green And Pink Jaipur" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Box Of Three Cotton Hankies Green And Pink Jaipur</div>
+    <div class="pick-price">£29.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-three-hankies-in-liberty-fabric-lady-mary" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd4%2F4d%2F0216-7427-4478-a454-d0f067c8114e%2Foriginal_box-of-three-hankies-in-liberty-fabric-lady-mary.jpg&amp;feedId=37219&amp;k=06f2d9cd6825df703d47d6d6f6b8a6b8e6691afd" alt="Box Of Three Hankies In Liberty Fabric Lady Mary" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Box Of Three Hankies In Liberty Fabric Lady Mary</div>
+    <div class="pick-price">£38.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fsingle-pearl-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F51%2Fb7%2Fd6ab-a718-4fe6-aee7-a0d4f7142265%2Foriginal_single-pearl-necklace.jpg&amp;feedId=37219&amp;k=7497c771a91d149ed306fa8cd34464b5dcdc558a" alt="Single Pearl Necklace Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Single Pearl Necklace Sterling Silver</div>
     <div class="pick-price">£30.00</div>
     <p class="pick-blurb">1 review in 12 months · 10 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbirthstone-stud-earrings-january-garnet-silver" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe3%2Fd6%2Fdbbe-28c4-4fb2-a87f-643802ecfd5c%2Foriginal_birthstone-stud-earrings-january-garnet-silver.jpg&amp;feedId=37219&amp;k=300b7a0a323745243ecf00ff1f85710b93441ee2" alt="Birthstone Stud Earrings January: Garnet And Silver" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Birthstone Stud Earrings January: Garnet And Silver</div>
-    <div class="pick-price">£24.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-block-printed-hankies-pink-and-green-apples" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F9e%2Fe089-068c-42b1-bf79-54dbbe02315f%2Foriginal_box-of-block-printed-hankies-pink-and-green-apples.jpg&amp;feedId=37219&amp;k=6fc0a1edfc491c345d0f34b4128d7a6c2dba5f34" alt="Box Of Block Printed Hankies Pink And Green Apples" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Box Of Block Printed Hankies Pink And Green Apples</div>
-    <div class="pick-price">£29.50</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-three-liberty-lawn-hankies-tickled-pink" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2Fe1%2F9e56-1c46-44c2-8208-0c9f3479255b%2Foriginal_box-of-three-liberty-lawn-hankies-tickled-pink.jpg&amp;feedId=37219&amp;k=a34a519083597ce89ed06aaf9cc8e37071838b9f" alt="Box Of Three Hankies In Liberty Fabric Tickled Pink" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Box Of Three Hankies In Liberty Fabric Tickled Pink</div>
-    <div class="pick-price">£38.50</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fsemi-precious-charm" rel="sponsored noopener" target="_blank">
@@ -118,11 +139,16 @@
     <div class="pick-name">Adjustable Silver Birthstone Ring July: Ruby</div>
     <div class="pick-price">£28.50</div>
     <p class="pick-blurb">6 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-block-printed-hankies-pink-and-orange-birds" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F3b%2Fc33d-300b-4d9e-b7b1-69be8c63467e%2Foriginal_box-of-block-printed-hankies-pink-and-orange-birds.jpg&amp;feedId=37219&amp;k=650810910d98b9634cec24ff853f2c8c9ca6687f" alt="Box Of Block Printed Hankies Pink And Orange Birds" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Box Of Block Printed Hankies Pink And Orange Birds</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-block-printed-hankies-pink-and-green-apples" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F9e%2Fe089-068c-42b1-bf79-54dbbe02315f%2Foriginal_box-of-block-printed-hankies-pink-and-green-apples.jpg&amp;feedId=37219&amp;k=6fc0a1edfc491c345d0f34b4128d7a6c2dba5f34" alt="Box Of Block Printed Hankies Pink And Green Apples" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Box Of Block Printed Hankies Pink And Green Apples</div>
     <div class="pick-price">£29.50</div>
-    <p class="pick-blurb">2 reviews all time</p>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flimetreedesign%2Fproduct%2Fbox-of-three-liberty-lawn-hankies-tickled-pink" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2Fe1%2F9e56-1c46-44c2-8208-0c9f3479255b%2Foriginal_box-of-three-liberty-lawn-hankies-tickled-pink.jpg&amp;feedId=37219&amp;k=a34a519083597ce89ed06aaf9cc8e37071838b9f" alt="Box Of Three Hankies In Liberty Fabric Tickled Pink" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Box Of Three Hankies In Liberty Fabric Tickled Pink</div>
+    <div class="pick-price">£38.50</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

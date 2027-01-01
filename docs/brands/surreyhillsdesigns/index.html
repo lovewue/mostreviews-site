@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,7 +105,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Fhandcrafted-bamboo-drunken-duck-wine-bottle-holder-wooden-bar-and-home-decor-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4e%2F8e%2F2fec-fccd-4326-801b-258588f5136e%2Foriginal_handcrafted-bamboo-drunken-duck-wine-bottle-holder-wooden-bar-and-home-decor-gift.jpg&amp;feedId=37219&amp;k=d7a307f29861e6e80129b25edddf5421a2dae5ce" alt="Handcrafted Bamboo Drunken Duck Wine Bottle Holder – Wooden Bar And Home Décor Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handcrafted Bamboo Drunken Duck Wine Bottle Holder – Wooden Bar And Home Décor Gift</div>
-    <div class="pick-price">£39.99</div>
+    <div class="pick-price">£44.99</div>
     <p class="pick-blurb">8 reviews in 12 months · 19 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Fmetal-wild-hedgehog-garden-statue-spiky-brown-outdoors" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F99%2F6d%2F0461-7e2f-4975-a45d-23dee6057975%2Foriginal_metal-wild-hedgehog-garden-statue-spiky-brown-outdoors.jpg&amp;feedId=37219&amp;k=1ad7083c35d08594c9385ac13cc0b7ad5800f358" alt="Metal Wild Hedgehog Garden Statue Spiky Brown Outdoors" width="200" height="200" loading="lazy" decoding="async">
@@ -101,10 +122,10 @@
     <div class="pick-name">Tall One.15m Metal Garden Crook Rusty Brown With Bells</div>
     <div class="pick-price">£28.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2F24cm-cast-iron-quacking-duck-garden-ornament-brown-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe5%2F43%2F73a9-dad3-4748-bbd1-99b706712bf7%2Foriginal_24cm-cast-iron-quacking-duck-garden-ornament-brown-gift.jpg&amp;feedId=37219&amp;k=8d998703ea1aaf98dcb218c086a6beb9de7b7526" alt="24cm Cast Iron Quacking Duck Garden Ornament Brown Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">24cm Cast Iron Quacking Duck Garden Ornament Brown Gift</div>
-    <div class="pick-price">£26.00</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Fwooden-wren-bird-house-box-seagrass-hanging-nest-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F0f%2F1844-c0df-4857-b454-adc83eb60b29%2Foriginal_wooden-wren-bird-house-box-seagrass-hanging-nest-box.jpg&amp;feedId=37219&amp;k=5f63eeb5b21efc9fca6ddfa7c82d7a696f11ec89" alt="Wooden Wren Bird House Box Seagrass Hanging Nest Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Wooden Wren Bird House Box Seagrass Hanging Nest Box</div>
+    <div class="pick-price">£19.50</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -118,15 +139,25 @@
     <div class="pick-name">Cast Iron Tortoise Boot Scraper – Shoe Brush</div>
     <div class="pick-price">£38.00</div>
     <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2F24cm-cast-iron-quacking-duck-garden-ornament-brown-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe5%2F43%2F73a9-dad3-4748-bbd1-99b706712bf7%2Foriginal_24cm-cast-iron-quacking-duck-garden-ornament-brown-gift.jpg&amp;feedId=37219&amp;k=8d998703ea1aaf98dcb218c086a6beb9de7b7526" alt="24cm Cast Iron Quacking Duck Garden Ornament Brown Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">24cm Cast Iron Quacking Duck Garden Ornament Brown Gift</div>
+    <div class="pick-price">£26.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Flarge-35cm-grey-stone-head-bust-planter-heavy-7kg-decor" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fee%2Fac%2F0f1a-c856-4ed7-b34a-ba9802366955%2Foriginal_large-35cm-grey-stone-head-bust-planter-heavy-7kg-decor.jpg&amp;feedId=37219&amp;k=43fab16a5cc7e33e76c1d1977cbff092120d919a" alt="Large 35cm Grey Stone Head Bust Planter Heavy 7kg Decor" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Large 35cm Grey Stone Head Bust Planter Heavy 7kg Decor</div>
+    <div class="pick-price">£49.99</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Fmolten-glass-driftwood-wood-fruit-nuts-bowl-pot-pourri-gift-10cm" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2F29%2F8f3f-3d92-4003-a61a-cecd806d0960%2Foriginal_molten-glass-driftwood-wood-fruit-bowl-pot-pourri-gift.jpg&amp;feedId=37219&amp;k=5b8fff72b9a02a21d73a88a7513aebecd0b226c2" alt="Molten Glass Driftwood Wood Fruit Nuts Bowl Pot Pourri Xmas Gift 10cm Can Be Personalised" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Molten Glass Driftwood Wood Fruit Nuts Bowl Pot Pourri Xmas Gift 10cm Can Be Personalised</div>
     <div class="pick-price">£24.99</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Fheavy-cast-iron-welly-boot-jack-with-shoe-cleaner-brush-black-metal" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2F93%2F14d6-99da-4ac3-b2c7-dac3a927d77b%2Foriginal_heavy-cast-iron-welly-boot-jack-with-shoe-cleaner-brush-black-metal.jpg&amp;feedId=37219&amp;k=0ca6755cab85978c1056a23df16b53965d3bb69e" alt="Heavy Cast Iron Welly Boot Jack With Shoe Cleaner Brush Black Metal" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Heavy Cast Iron Welly Boot Jack With Shoe Cleaner Brush Black Metal</div>
-    <div class="pick-price">£48.30</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsurreyhillsdesigns%2Fproduct%2Fhand-carved-wooden-owl-figurine-woodland-home-decor-ornament-figurine-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3e%2F88%2F632a-b7db-4f77-b5ba-d1464fd769a2%2Foriginal_hand-carved-wooden-owl-figurine-woodland-home-decor.jpg&amp;feedId=37219&amp;k=4f52b40eb70120572237b9c4c82be63d164e1d62" alt="Hand Carved Wooden Owl Figurine Woodland Home Decor Ornament Figurine Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Hand Carved Wooden Owl Figurine Woodland Home Decor Ornament Figurine Gift</div>
+    <div class="pick-price">£34.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

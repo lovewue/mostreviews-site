@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,64 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fcustom-pet-cushion-using-pet-photo-pet-name" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff8%2Fb7%2F0c11-f8cd-4181-98c5-5b1e7b583e31%2Foriginal_custom-pet-cushion-using-pet-photo-pet-name.jpg&amp;feedId=37219&amp;k=d5f2ca23c3a55ca753d54ed2a6b04fc79a518ec0" alt="Custom Pet Cushion Using Pet Photo + Pet Name" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Custom Pet Cushion Using Pet Photo + Pet Name</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£15.19</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-fairy-printed-name-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8f%2F0a%2Fb430-8e59-4bba-84b6-00a7d91ab90b%2Foriginal_personalised-fairy-printed-name-cushion.jpg&amp;feedId=37219&amp;k=9137025c3879fd7cb0a22c202561f870e5c304d3" alt="Personalised Fairy Printed Name Cushion" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Fairy Printed Name Cushion</div>
-    <div class="pick-price">£16.99</div>
+    <div class="pick-price">£18.04</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-pet-loss-gift-pet-memorial-cushion-pillow" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff0%2Fa5%2Feada-e8a4-4753-ba23-f87fa29509dc%2Foriginal_personalised-pet-loss-gift-pet-memorial-cushion-pillow.jpg&amp;feedId=37219&amp;k=2fc0ac8561d18642d10bc28946bf982c170af754" alt="Personalised Pet Loss Gift, Pet Memorial Cushion Pillow" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Pet Loss Gift, Pet Memorial Cushion Pillow</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£15.19</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Ffairy-pocket-pillow-cushion-personalised-girls-reading-pillow" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F32%2Fca%2Fdfa4-5c07-4c44-8e55-daa0ae8753c2%2Foriginal_fairy-pocket-pillow-cushion-personalised-girls-reading-pillow.jpg&amp;feedId=37219&amp;k=d457546bc79de193e8b4f9c951f0164886eb0bda" alt="Personalised Fairy Book Pocket Cushion Girls Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Fairy Book Pocket Cushion Girls Gift</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£15.19</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-safari-animals-printed-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2F7a%2Fed05-1862-4fbd-96ec-2a577c3878ce%2Foriginal_personalised-safari-animals-printed-cushion.jpg&amp;feedId=37219&amp;k=15ddb0fb450b4eb18b829895a0877023b4b2c391" alt="Kids Personalised Safari Animals Name Printed Cushion" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Kids Personalised Safari Animals Name Printed Cushion</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£15.19</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-1st-wedding-anniversary-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2Fda%2Fb673-5c88-4669-853d-ae8c81a3c24b%2Foriginal_personalised-1st-wedding-anniversary-cushion.jpg&amp;feedId=37219&amp;k=0f81a9ee8ff4e94d13052006152ac4b1b8a7fd58" alt="Personalised 1st Wedding Anniversary Cushion" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 1st Wedding Anniversary Cushion</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£15.19</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-toy-bag-toy-sack-dressing-up-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2Fcd%2Fbb9d-a5a0-48ef-93b3-ff783f1cc2d5%2Foriginal_personalised-toy-bag-toy-sack-dressing-up-bag.jpg&amp;feedId=37219&amp;k=74057c5e10d8e8f8897fb40a84a824c1c0559440" alt="Personalised Toy Bag Toy Sack Dressing Up Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Toy Bag Toy Sack Dressing Up Bag</div>
-    <div class="pick-price">£16.99</div>
+    <div class="pick-price">£16.14</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-camp-fire-enamel-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa1%2Ff5%2F0a09-5977-4032-bdb2-4c30ced04c55%2Foriginal_personalised-camp-fire-enamel-mug.jpg&amp;feedId=37219&amp;k=d025bf13f281e547e2b1c09af0963a63f0673026" alt="Personalised Camp Fire Enamel Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Camp Fire Enamel Mug</div>
-    <div class="pick-price">£13.99</div>
+    <div class="pick-price">£13.29</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fpersonalised-50th-golden-wedding-anniversary-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2F12%2Fe274-473f-4b81-a779-668140c71403%2Foriginal_personalised-50th-golden-wedding-anniversary-cushion.jpg&amp;feedId=37219&amp;k=30c4f58002e6f6390e665eb0901e18b798173474" alt="Personalised 50th Golden Wedding Anniversary Cushion" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 50th Golden Wedding Anniversary Cushion</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£15.19</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fkids-personalised-wooden-glossy-placemat-dinner-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F52%2F85%2F85b9-ff42-4529-96d3-e19b9e9c3756%2Foriginal_kids-personalised-wooden-glossy-placemat-dinner-gift.jpg&amp;feedId=37219&amp;k=c6a89a2920b14b79c1e0921ce656a87ddca5a1f2" alt="Kids Personalised Wooden Glossy Placemat Dinner Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Kids Personalised Wooden Glossy Placemat Dinner Gift</div>
-    <div class="pick-price">£16.99</div>
+    <div class="pick-price">£16.14</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fgirls-personalised-fairy-theme-pillow-case" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6c%2F1d%2F7f59-617d-4ed8-a07e-9e8c9a69c3ec%2Foriginal_girls-personalised-fairy-theme-pillow-case.jpg&amp;feedId=37219&amp;k=a813046564d3d341663f26bed8ad73a532355534" alt="Girls Personalised Fairy Theme Pillow Case" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Girls Personalised Fairy Theme Pillow Case</div>
-    <div class="pick-price">£14.99</div>
+    <div class="pick-price">£14.24</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftedbox%2Fproduct%2Fkids-personalised-football-theme-bedroom-name-sign" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb9%2F9b%2Fdd3d-b804-49ac-8b5a-d288bf9b402c%2Foriginal_kids-personalised-football-theme-bedroom-name-sign.jpg&amp;feedId=37219&amp;k=51167be7568d4853594c36c498e6d42bbc5efa0b" alt="Personalised Football Door Sign, Kids Bedroom Decor" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Football Door Sign, Kids Bedroom Decor</div>
-    <div class="pick-price">£16.99</div>
+    <div class="pick-price">£16.14</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

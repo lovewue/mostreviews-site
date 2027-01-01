@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Here Sleeps A Boy Porcelain Gift</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Fa-dickhead-disappears-candle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4c%2Fa3%2F518d-f956-45ae-a570-f7322e86eb41%2Foriginal_a-dickhead-disappears-candle.jpg&amp;feedId=37219&amp;k=313fca8b48abfa0399428485db4673832fe525d1" alt="A Dickhead Disappears Candle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">A Dickhead Disappears Candle</div>
+    <div class="pick-price">£12.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Fbest-mum-gift-porcelain-coaster" rel="sponsored noopener" target="_blank">
@@ -93,32 +119,32 @@
     <div class="pick-name">Best Mum Gift Porcelain Coaster</div>
     <div class="pick-price">£10.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Ffriendship-tea-light-candle-holder-gift" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Friendship Tea Light Candle Holder Gift</div>
     
-    <p class="pick-blurb">5 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">5 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Fstrong-women-friendship-gift-porcelain-coaster" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Strong Women Friendship Gift Porcelain Coaster</div>
     
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Fwedding-gift-card" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Wedding Gift Card</div>
     
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Fgeometric-mismatch-dangle-earrings" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Geometric Mismatch Dangle Earrings</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fohemaajewellery%2Fproduct%2Fremembrance-keepsake-decoration" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Remembrance Keepsake Decoration</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

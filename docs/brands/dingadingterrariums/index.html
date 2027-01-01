@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -93,31 +114,31 @@
     <div class="pick-name">Octahedron Geometric Glass Succulent Terrarium</div>
     <div class="pick-price">£20.10</div>
     <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdingadingterrariums%2Fproduct%2Fsmall-geometric-glass-succulent-terrarium-kit" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Small Geometric Glass Succulent Terrarium Kit</div>
+    
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdingadingterrariums%2Fproduct%2Fgeometric-hanging-succulent-terrarium-diy-kit" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Geometric Hanging Succulent Terrarium Diy Kit</div>
+    
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdingadingterrariums%2Fproduct%2Freindeer-snow-flake-christmas-tree-wooden-garland" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Reindeer Snow Flake Christmas Tree Wooden Garland</div>
+    
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdingadingterrariums%2Fproduct%2Fchristmas-advent-calendar-countdown-with-santa" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Christmas Advent Calendar Countdown With Santa</div>
+    
+    <p class="pick-blurb">1 review all time</p>
 </a><div class="pick-card pick-card-static">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Salt And Pepper Set Cat Lovers Present</div>
     
     <p class="pick-blurb">1 review in 12 months · 3 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Christmas Advent Calendar Countdown With Reindeer Train</div>
-    
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Small Geometric Glass Succulent Terrarium Kit</div>
-    
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Geometric Hanging Succulent Terrarium Diy Kit</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Reindeer Snow Flake Christmas Tree Wooden Garland</div>
-    
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
 </div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -128,16 +149,16 @@
     <div class="pick-name">Personalised Dance Bag, Bag For Dance, Ballet Gym Bag</div>
     <div class="pick-price">£36.95</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjessicaholliegifts%2Fproduct%2Fpersonalised-bum-bag-custom-fanny-pack-waist-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdd%2F13%2F3234-89ef-4bd4-b415-d974fdc35d07%2Foriginal_personalised-bum-bag-custom-fanny-pack-waist-bag.jpg&amp;feedId=37219&amp;k=3e17763c542071e6a56c8947e723e9e9caafdc33" alt="Personalised Bum Bag, Custom Fanny Pack Waist Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Bum Bag, Custom Fanny Pack Waist Bag</div>
-    <div class="pick-price">£19.95</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjessicaholliegifts%2Fproduct%2Fpersonalised-vanity-makeup-case-initial-cosmetic-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbe%2F1d%2F420a-8c82-471b-86fd-4f8362bf10dd%2Foriginal_personalised-vanity-makeup-case-initial-cosmetic-bag.jpg&amp;feedId=37219&amp;k=2f52641b6f76b9df60b7e0fddd387437ffbc33e5" alt="Personalised Vanity Makeup Case, Initial Cosmetic Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Vanity Makeup Case, Initial Cosmetic Bag</div>
-    <div class="pick-price">£32.95</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjessicaholliegifts%2Fproduct%2Fpersonalised-wedding-photo-album-photograph-album" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2Fad%2F0b79-a504-439b-88e1-81cbff131c73%2Foriginal_personalised-wedding-photo-album-photograph-album.jpg&amp;feedId=37219&amp;k=d4f08118d7a941c59fffc3fa5ff75d1aa322d0c2" alt="Personalised Wedding Photo Album, Photograph Album" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Wedding Photo Album, Photograph Album</div>
+    <div class="pick-price">£27.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjessicaholliegifts%2Fproduct%2Fpersonalised-leopard-print-fanny-pack-custom-waist-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbd%2F11%2F3374-4568-406a-91b0-365cf4444fc5%2Foriginal_personalised-leopard-print-fanny-pack-custom-waist-bag.jpg&amp;feedId=37219&amp;k=ec32901c1579261d77f276421f0ede43222b9b17" alt="Personalised Leopard Print Fanny Pack, Custom Waist Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Leopard Print Fanny Pack, Custom Waist Bag</div>
+    <div class="pick-price">£21.37</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,64 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fno-words-just-hugs-comfort-gift-box-with-scented-candle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F27%2Ff3%2Fa466-54f5-41da-bc71-07d613f4c0ef%2Foriginal_no-words-just-hugs-comfort-gift-box-with-scented-candle.jpg&amp;feedId=37219&amp;k=4ea6b2d59c5885a98cc40928a48a98d2ff57d37c" alt="No Words Just Hugs Comfort Gift Box With Scented Candle" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">No Words Just Hugs Comfort Gift Box With Scented Candle</div>
-    <div class="pick-price">£26.59</div>
+    <div class="pick-price">£28.99</div>
     <p class="pick-blurb">13 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fpersonalised-birthday-candle-gift-set-with-custom-birth-year-name" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F03%2Fc3%2F4d33-0eda-4cf3-b163-01190c7271c3%2Foriginal_personalised-birthday-candle-gift-set-with-custom-birth-year-name.jpg&amp;feedId=37219&amp;k=84dd55b116417a70f0caed10b86bdecdbd24c68e" alt="Personalised Birthday Candle Gift Set With Custom Birth Year And Name" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Birthday Candle Gift Set With Custom Birth Year And Name</div>
-    <div class="pick-price">£13.49</div>
+    <div class="pick-price">£14.99</div>
+    <p class="pick-blurb">4 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fbirthday-self-care-pamper-hamper-gift-box-with-soy-wax-candle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb5%2Fe6%2Fff31-94c8-4af3-bc5a-a45eec0e2116%2Foriginal_birthday-self-care-pamper-hamper-gift-box-with-soy-wax-candle.jpg&amp;feedId=37219&amp;k=0a5c79a3ca65908da195027c199d5e8616de27cf" alt="Birthday Self Care Pamper Hamper Gift Box With Soy Wax Candle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Birthday Self Care Pamper Hamper Gift Box With Soy Wax Candle</div>
+    <div class="pick-price">£28.99</div>
     <p class="pick-blurb">4 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fproud-of-you-self-care-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F4d%2F183d-7695-4901-8088-877da3321baf%2Foriginal_proud-of-you-self-care-gift-box.jpg&amp;feedId=37219&amp;k=4e68f819aa015d2c4379f22cd054b6b07459e5a3" alt="Proud Of You Self Care Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Proud Of You Self Care Gift Box</div>
-    <div class="pick-price">£25.19</div>
+    <div class="pick-price">£28.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fmerry-christmas-scented-candle-gift-for-her-personalised-xmas-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F50%2F59%2F5615-8f5f-4f53-b118-37805eea54d9%2Foriginal_merry-christmas-candle-gift-for-her-personalised-gift.jpg&amp;feedId=37219&amp;k=602bf8a8f864adf34f58eaf3d277e914870fa26f" alt="Merry Christmas Scented Candle Gift For Her Personalised Xmas Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Merry Christmas Scented Candle Gift For Her Personalised Xmas Gift</div>
-    <div class="pick-price">£15.29</div>
+    <div class="pick-price">£16.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fperfect-match-valentines-personalised-candle-gift-for-him-or-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa5%2F13%2Fb5be-5663-43ba-89ef-46adce661602%2Foriginal_perfect-match-valentines-personalised-candle-gift-for-him-or-her.jpg&amp;feedId=37219&amp;k=6ea12456a0c026656c5bb6bbd6ec6e9ed5fbc1c5" alt="Perfect Match Personalised Anniversary Candle Gift For Him Or Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Perfect Match Personalised Anniversary Candle Gift For Him Or Her</div>
-    <div class="pick-price">£13.49</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fshe-said-yes-personalised-engagement-scented-candle-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F69%2F3e%2Fe6b2-6af2-4014-8a2f-05563f331c5c%2Foriginal_she-said-yes-personalised-engagement-scented-candle-gift.jpg&amp;feedId=37219&amp;k=401f73dff5f73fcb8bf20a0a30f3488c322abc07" alt="She Said Yes Personalised Engagement Candle Gift Box For Couples" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">She Said Yes Personalised Engagement Candle Gift Box For Couples</div>
-    <div class="pick-price">£12.59</div>
+    <div class="pick-price">£14.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fpersonalised-auntie-birthday-photo-gift-auntie-definition-candle" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fshe-said-yes-personalised-engagement-scented-candle-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F69%2F3e%2Fe6b2-6af2-4014-8a2f-05563f331c5c%2Foriginal_she-said-yes-personalised-engagement-scented-candle-gift.jpg&amp;feedId=37219&amp;k=401f73dff5f73fcb8bf20a0a30f3488c322abc07" alt="She Said Yes Personalised Engagement Candle Gift Box For Couples" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">She Said Yes Personalised Engagement Candle Gift Box For Couples</div>
+    <div class="pick-price">£13.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Ffunny-end-of-year-teacher-candle-gift-teacher-s-last-nerve-is-on-fire" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F15%2F85%2Ff795-6a04-43d5-840c-a08cbe1221de%2Foriginal_funny-end-of-year-teacher-candle-gift-teacher-s-last-nerve.jpg&amp;feedId=37219&amp;k=a014d39edb800c9510fd05ce77fd1366e02637f9" alt="Funny End Of Year Teacher Candle Gift, Teacher's Last Nerve Is On Fire" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Funny End Of Year Teacher Candle Gift, Teacher's Last Nerve Is On Fire</div>
+    <div class="pick-price">£14.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fpersonalised-auntie-birthday-photo-gift-auntie-definition-candle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F3f%2F770a-caf3-45f2-9082-6f85963af635%2Foriginal_personalised-auntie-birthday-photo-gift-auntie-definition-candle.jpg&amp;feedId=37219&amp;k=b5cd60e8d6ecffef9326d74226979c7aee1c46a7" alt="Personalised Auntie Birthday Photo Gift, Auntie Definition Candle" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Auntie Birthday Photo Gift, Auntie Definition Candle</div>
-    <div class="pick-price">£12.59</div>
+    <div class="pick-price">£13.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fteacher-thank-you-candle-it-takes-a-big-heart-to-shape-little-minds" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0f%2Ffb%2F8268-cf8e-4d0d-a221-8027261bfdee%2Foriginal_teacher-thank-you-candle-it-takes-a-big-heart-to-shape-little-minds.jpg&amp;feedId=37219&amp;k=63cba35aace5ba2f007d96b9d579622ae2486e78" alt="Teacher Thank You Candle Gift, It Takes A Big Heart To Shape Little Minds" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Teacher Thank You Candle Gift, It Takes A Big Heart To Shape Little Minds</div>
-    <div class="pick-price">£12.59</div>
+    <div class="pick-price">£13.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Ffunny-friendship-candle-burn-house-down-personalised-best-friend-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe9%2Fb8%2F5238-2ea3-4219-9e84-9789dd5170fe%2Foriginal_funny-friendship-candle-burn-house-down-personalised-best-friend-gift.jpg&amp;feedId=37219&amp;k=b443df9a7703a7542bf4470c99ea95f9c4917654" alt="Funny Friendship Candle, Burn House Down Personalised Best Friend Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Funny Friendship Candle, Burn House Down Personalised Best Friend Gift</div>
-    <div class="pick-price">£13.49</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fnew-baby-pregnancy-announcement-candle-you-re-going-to-be-a-nana-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F84%2F4a%2Fea41-8a24-42ba-8dae-54188cd035d9%2Foriginal_new-baby-pregnancy-announcement-candle-you-re-going-to-be-a-nana-gift.jpg&amp;feedId=37219&amp;k=d023b0d8126fa08834cce3c4737b8c2b7c583dec" alt="New Baby Pregnancy Announcement Candle, You're Going To Be A Nana Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">New Baby Pregnancy Announcement Candle, You're Going To Be A Nana Gift</div>
+    <div class="pick-price">£14.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fparents-to-be-scented-candle-gift-baby-shower-pregnancy-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4d%2Fa3%2Fd1bc-3ee2-4323-8d87-41392d441439%2Foriginal_parents-to-be-scented-candle-gift-baby-shower-pregnancy-gift.jpg&amp;feedId=37219&amp;k=80a42e98f4adc3a281b49502e41c9c070745da4b" alt="Parents To Be Scented Candle Gift, Baby Shower Pregnancy Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Parents To Be Scented Candle Gift, Baby Shower Pregnancy Gift</div>
-    <div class="pick-price">£13.49</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fwriting-a-bestseller-candle-gift-for-writer-aspiring-author-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2F25%2F5bd5-1961-4157-ba4b-f3d3ac11c791%2Foriginal_writing-a-bestseller-candle-gift-for-writer-aspiring-author-gift.jpg&amp;feedId=37219&amp;k=b97b8f646f939d6c8233e38279dd4c590761970c" alt="Writing A Bestseller Candle Gift For Writer, Aspiring Author Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Writing A Bestseller Candle Gift For Writer, Aspiring Author Gift</div>
-    <div class="pick-price">£13.49</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Fsecret-santa-personalised-christmas-soy-wax-scented-candle-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F27%2F59%2Fc54b-c9dc-486a-918c-ae7edc673bf8%2Foriginal_secret-santa-personalised-christmas-soy-wax-scented-candle-gift-set.jpg&amp;feedId=37219&amp;k=c35ceceec75687b5885b43ad382d45cf2ada2930" alt="Secret Santa Personalised Christmas Soy Wax Scented Candle Gift Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Secret Santa Personalised Christmas Soy Wax Scented Candle Gift Set</div>
-    <div class="pick-price">£14.39</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwickandessence%2Fproduct%2Ftwo-brides-personalised-wedding-gift-funny-same-sex-lesbian-candle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F25%2F5b%2F66c1-e84a-4651-b2d2-b113ccdadbf7%2Foriginal_two-brides-personalised-wedding-gift-funny-same-sex-lesbian-candle.jpg&amp;feedId=37219&amp;k=dd4de0e99a1242562866846628096f014499909e" alt="Two Brides Personalised Wedding Candle Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Two Brides Personalised Wedding Candle Gift</div>
+    <div class="pick-price">£14.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

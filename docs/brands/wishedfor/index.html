@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -108,7 +129,12 @@
     <p class="pick-blurb">2 reviews in 12 months · 6 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwishedfor%2Fproduct%2Finitial-and-birthstone-silver-bracelet" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwishedfor%2Fproduct%2Fpersonalised-silver-birthstone-infinity-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2F24%2F6191-eb14-4b84-95fa-7ed64c690688%2Foriginal_personalised-silver-birthstone-infinity-bracelet.jpg&amp;feedId=37219&amp;k=3657c0e6007e97bc82db04e96a4d276382e3f8a2" alt="Personalised 925 Silver Birthstone Infinity Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised 925 Silver Birthstone Infinity Bracelet</div>
+    <div class="pick-price">£45.00</div>
+    <p class="pick-blurb">1 review in 12 months · 9 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwishedfor%2Fproduct%2Finitial-and-birthstone-silver-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2Fd1%2F89de-8983-4cd8-b713-c61ff87ead2b%2Foriginal_initial-and-birthstone-silver-bracelet.jpg&amp;feedId=37219&amp;k=06c68f23d4dee27e9046b80c8a095cd4760a4400" alt="Initial And Birthstone Sterling Silver Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Initial And Birthstone Sterling Silver Bracelet</div>
     <div class="pick-price">£38.00</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">60th Birthday Bracelet, Evie, Sterling Silver</div>
     <div class="pick-price">£47.00</div>
     <p class="pick-blurb">4 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwishedfor%2Fproduct%2Fperidot-sterling-silver-beaded-layered-wrap-bracelet" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F89%2Ffd%2F8966-cf30-484b-b484-522af506449c%2Foriginal_peridot-sterling-silver-beaded-layered-wrap-bracelet.jpg&amp;feedId=37219&amp;k=bec381ca47f10fb2654f7012c2df4c101b9ab11f" alt="Peridot And Sterling Silver Beaded Layered Wrap Bracelet" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Peridot And Sterling Silver Beaded Layered Wrap Bracelet</div>
-    <div class="pick-price">£45.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

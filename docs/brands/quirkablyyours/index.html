@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Thinking Of You Letterbox Gift For Him Men’s Chocolate Box</div>
     <div class="pick-price">£18.49</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fa-little-something-pamper-chocolate-gift-box-for-her-personalised-self-care-letterbox-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2F36%2F25aa-5447-4095-afa4-d7e0d2959b40%2Foriginal_a-little-something-pamper-chocolate-gift-box-for-her-personalised-self-care-letterbox-gift.jpg&amp;feedId=37219&amp;k=344f1d6f8009206541957b3042ea689698809991" alt="A Little Something Pamper And Chocolate Gift Box For Her – Personalised Self Care Letterbox Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">A Little Something Pamper And Chocolate Gift Box For Her – Personalised Self Care Letterbox Gift</div>
+    <div class="pick-price">£13.99</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-hedgehog-family-print-fun-quote" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3e%2F3d%2Fd9b1-3cd9-49b8-9ab9-6154b3b869fb%2Foriginal_personalised-hedgehog-family-print-fun-quote.jpg&amp;feedId=37219&amp;k=4ac01434935b7db4c861f7f7735cf4a9718f83a1" alt="Personalised Hedgehog Family Print And Fun Quote" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Hedgehog Family Print And Fun Quote</div>
@@ -96,20 +122,25 @@
     <div class="pick-name">Get Well Soon Letterbox Gift – Self Care And Pamper Box</div>
     <div class="pick-price">£13.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fsome-weeks-are-tough-letterbox-gift-box-thinking-of-you-gift-for-difficult-times" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2F03%2F6762-5191-4053-a7fb-cbbb17441c2d%2Foriginal_some-weeks-are-tough-letterbox-gift-box-thinking-of-you-gift-for-difficult-times.jpg&amp;feedId=37219&amp;k=6f5406e9f9a6ff4bbeb9117b0b87183d830ccc70" alt="Some Weeks Are Tough Letterbox Gift Box | Thinking Of You Gift For Difficult Times" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Some Weeks Are Tough Letterbox Gift Box | Thinking Of You Gift For Difficult Times</div>
+    <div class="pick-price">£13.99</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-crochet-mug" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2Fc8%2Fd6de-0948-4593-9675-3c3087859a87%2Foriginal_personalised-crochet-mug.jpg&amp;feedId=37219&amp;k=89402bd0a0de6185eadbae7c0de9eb01ee8e7b7b" alt="Personalised Crochet Mug" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Crochet Mug</div>
+    <div class="pick-price">£12.99</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Flong-distance-hug-letterbox-gift-sending-you-a-hug-chocolate-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffc%2Fe5%2F40df-1524-4cec-b76e-6cb7e3498ad9%2Foriginal_long-distance-hug-letterbox-gift-sending-you-a-hug-chocolate-gift-box.jpg&amp;feedId=37219&amp;k=6a3c84855bdc238c2a8e9cf949f05434a74c6a7e" alt="Long Distance Hug Letterbox Gift | Sending You A Hug Chocolate Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Long Distance Hug Letterbox Gift | Sending You A Hug Chocolate Gift Box</div>
     <div class="pick-price">£13.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-crochet-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2Fc8%2Fd6de-0948-4593-9675-3c3087859a87%2Foriginal_personalised-crochet-mug.jpg&amp;feedId=37219&amp;k=89402bd0a0de6185eadbae7c0de9eb01ee8e7b7b" alt="Personalised Crochet Mug" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Crochet Mug</div>
-    <div class="pick-price">£12.99</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-fishing-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F97%2F7c%2F67bf-d879-456a-9250-dd79704ddc29%2Foriginal_personalised-fishing-mug.jpg&amp;feedId=37219&amp;k=d395c0163e11507e22313809483e48a4faf5618b" alt="Personalised Fishing Mug" width="200" height="200" loading="lazy" decoding="async">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-fishing-mug" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F32%2Fe5c2-2c99-4ab5-b62c-91161c30fcf2%2Foriginal_personalised-fishing-mug.jpg&amp;feedId=37219&amp;k=188684d9f7f8e7765968e315357f744e4bfa7af8" alt="Personalised Fishing Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Fishing Mug</div>
     <div class="pick-price">£12.99</div>
     <p class="pick-blurb">1 review all time</p>
@@ -127,16 +158,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fae%2Fae%2F8817-b8ae-4cbc-9ba9-17fcd4332a0f%2Foriginal_personalised-cycling-mug-custom-chibi-character-perfect-gift-for-cyclists.jpg&amp;feedId=37219&amp;k=734a06b6ccd99cdc1ce1e725c1583e4f6e08bab3" alt="Personalised Cycling Mug – Custom Character, Perfect Gift For Cyclists" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Cycling Mug – Custom Character, Perfect Gift For Cyclists</div>
     <div class="pick-price">£12.99</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-watercolour-horses-travel-mug-insulated-cup-for-equestrians" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdd%2Fbb%2Ff6c6-a60b-4e19-ae1d-821abf615f84%2Foriginal_personalised-watercolour-horses-travel-mug-insulated-cup-for-equestrians.jpg&amp;feedId=37219&amp;k=67d937ff7322814eefb6a63f63872910292e32e4" alt="Personalised Horse Travel Mug – Insulated Cup For Equestrians" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Horse Travel Mug – Insulated Cup For Equestrians</div>
-    <div class="pick-price">£17.99</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fquirkablyyours%2Fproduct%2Fpersonalised-birth-flower-initial-insulated-travel-cup" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff3%2Fa6%2Fa18b-9dfa-4ca7-ac11-895fe0c607e8%2Foriginal_personalised-birth-flower-initial-insulated-travel-cup.jpg&amp;feedId=37219&amp;k=6dbebe9314b5243721a5a1e839ab7b4dc603bce8" alt="Personalised Birth Flower And Initial Insulated Travel Cup" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Birth Flower And Initial Insulated Travel Cup</div>
-    <div class="pick-price">£17.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,12 +92,17 @@
 <h1>London Garden Trading</h1>
 <p>London Garden Trading has been selling on Not On The High Street for 16 years, and 30 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>16 years</strong> on NOTHS</span><span><strong>4.5/5</strong> brand rating</span><span><strong>84K+</strong> orders</span><span><strong>87</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#154</strong> brand on NOTHS by all-time orders</li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#154</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fthelondongardentradingco" rel="sponsored noopener" target="_blank">Shop London Garden Trading on NOTHS &rarr;</a></p>
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fswirl-birdfeeder-copper" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fthree-copper-butterflies-garden-stakes" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2F05%2Fddcc-c1fe-47ac-8949-ca16670ea539%2Foriginal_3-copper-butterflies-ltzaf199.jpg&amp;feedId=37219&amp;k=0568a397eb9c89536643a1e2fa2d5acf78ae8fc8" alt="Three Copper Butterflies Garden Stakes" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Three Copper Butterflies Garden Stakes</div>
+    <div class="pick-price">£31.47</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fswirl-birdfeeder-copper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1f%2F13%2F2571-9451-44e1-babb-84cafdfbabb1%2Foriginal_swirl-birdfeeder-copper.jpg&amp;feedId=37219&amp;k=e7bcc3f0ea3c7d1840f9c7876b4e07a4514f38d8" alt="Copper Bird Feeder Ltzaf079" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Copper Bird Feeder Ltzaf079</div>
     <div class="pick-price">£74.95</div>
@@ -84,7 +110,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fpair-of-daisy-flower-garden-stakes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2F3c%2F538b-ed58-402d-b09d-201a7f611090%2Foriginal_pair-of-daisy-flower-garden-stakes.jpg&amp;feedId=37219&amp;k=19a4a4097a2b49803c4711809153bdf3268ce60c" alt="Anemone Garden Stakes Set Of Five" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Anemone Garden Stakes Set Of Five</div>
-    <div class="pick-price">£32.47</div>
+    <div class="pick-price">£49.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fcopper-iguana-garden-sculpture-stake" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F72%2F50%2Fde79-d5b2-4ccd-836f-bd73f9fb6672%2Foriginal_copper-iguana-garden-sculpture-stake.jpg&amp;feedId=37219&amp;k=12cee7051eeb7f15740a7eaba6c40b97437d6d7b" alt="Copper Iguana Garden Sculpture Stake Ltzaf128" width="200" height="200" loading="lazy" decoding="async">
@@ -94,18 +120,13 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fa-set-of-two-vintage-style-copper-planters" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2Fc3%2Ffde6-266f-4442-899f-3761e297e690%2Foriginal_a-set-of-two-vintage-style-copper-planters.jpg&amp;feedId=37219&amp;k=50e6c42478dd6a10bc70ed2d22480ce227f56f3b" alt="A Set Of Two Vintage Style Copper Planters" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">A Set Of Two Vintage Style Copper Planters</div>
-    <div class="pick-price">£22.48</div>
+    <div class="pick-price">£44.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fbotanical-advent-candle-wreath-ltzkr037" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2F39%2Ff900-b6be-4a60-baf7-93ea0872dbc1%2Foriginal_botanical-advent-candle-wreath-ltzkr037.jpg&amp;feedId=37219&amp;k=e36cff726d180c58ddb076cb278ea7207a8f9db2" alt="Botanical Candle Table Decoration Ltzkr037" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Botanical Candle Table Decoration Ltzkr037</div>
     <div class="pick-price">£19.98</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fset-of-3-copper-lily-garden-planter-stakes" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2F64%2F6ff0-5f67-488e-85aa-664e55024c6b%2Foriginal_set-of-3-copper-lily-garden-planter-stakes.jpg&amp;feedId=37219&amp;k=6e35e6bfa824e6b387029e995c1776782c711f7d" alt="Set Of Three Copper Lily Garden Planter Stakes" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Set Of Three Copper Lily Garden Planter Stakes</div>
-    <div class="pick-price">£34.98</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondongardentradingco%2Fproduct%2Fcopper-chalice-garden-sculpture-small" rel="sponsored noopener" target="_blank">

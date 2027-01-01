@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,16 @@
     <div class="pick-name">Fringed Winklemouse Felt Decoration</div>
     <div class="pick-price">£19.95</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fpersonalised-initial-little-robin-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1b%2F45%2F1bae-c7ca-4600-8982-7878ab67772f%2Foriginal_personalised-initial-little-robin-bauble.jpg&amp;feedId=37219&amp;k=72522b3817aafa4b8c98e7aa228d433d3e677c0b" alt="Personalised Initial Little Robin Bauble" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Initial Little Robin Bauble</div>
+    <div class="pick-price">£25.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fmini-knitted-inital-christmas-stockings" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F37%2F7da9-248e-41ef-9ad5-6e3fac83b3fe%2Foriginal_mini-knitted-inital-christmas-stockings.jpg&amp;feedId=37219&amp;k=aa6b6ee50207de8d46ad84b784ea29d4d5b77ad6" alt="Mini Knitted Letter Christmas Stockings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Mini Knitted Letter Christmas Stockings</div>
+    <div class="pick-price">£9.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fhouse-advent-candle-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2Ffd%2F9ad5-a3e9-4c3b-9b77-fd1d7423a208%2Foriginal_house-advent-candle-kit.jpg&amp;feedId=37219&amp;k=65604285070a95e84c76abff2fd66a1226dd7d32" alt="House And Advent Candle Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">House And Advent Candle Set</div>
@@ -98,37 +129,32 @@
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Initial Little Robin Bauble</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Mini Knitted Letter Christmas Stockings</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fpersonalised-village-glitter-snow-globe" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2Fba%2Fdbc5-20ef-48e2-a44c-87663275780c%2Foriginal_personalised-message-village-glitter-snow-globe.jpg&amp;feedId=37219&amp;k=da6be73fe669ccff16b500810c325daba4b0297b" alt="Personalised Village Glitter Snow Globe" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Village Glitter Snow Globe</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£27.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fpersonalised-formula-1-on-this-day-book" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faa%2Fc6%2Fcab2-444b-4f9d-a4be-52724d12390b%2Foriginal_personalised-formula-1-on-this-day-book.jpg&amp;feedId=37219&amp;k=3ba6a0debd608c48fd60a9fcb455cf1bdceee1e1" alt="Personalised Formula One On This Day Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Formula One On This Day Book</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£28.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fa-pair-of-traitor-mouse-and-winklemouse-decorations" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F29%2Fc7%2Fc4ec-5daf-4e69-b7d0-50043a300559%2Foriginal_winklemouse-and-traitor-mouse.jpg&amp;feedId=37219&amp;k=69d72f68e70b304a316de1b921d95401b6ceacad" alt="A Pair Of Mysterious Cloaked Felt Mouse Decorations" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">A Pair Of Mysterious Cloaked Felt Mouse Decorations</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Musical Santa Globe</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£39.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2F24-day-wine-advent-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2F2d%2F2fd4-e4e0-4b35-9142-4c2c7c41df88%2Foriginal_24-day-wine-advent-calenda.jpg&amp;feedId=37219&amp;k=4a23e8a353f8cfe0b0aabfddf7d06aa30177e43a" alt="24 Day Wine Advent Calendar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">24 Day Wine Advent Calendar</div>
+    <div class="pick-price">£166.25</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebureauoffoundthingsltd%2Fproduct%2Fbejewelled-gold-lobster-shaped-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F40%2F0e%2F0cc7-5cc5-4b25-a2e8-cf40099be04d%2Foriginal_bejewelled-gold-lobster-shaped-bauble.jpg&amp;feedId=37219&amp;k=53dce1644c13c86b44ba35965314c7f279832091" alt="Bejewelled Gold Lobster Shaped Bauble" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Bejewelled Gold Lobster Shaped Bauble</div>
+    <div class="pick-price">£22.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

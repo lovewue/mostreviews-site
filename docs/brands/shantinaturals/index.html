@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,12 +100,17 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Fbotanical-lavender-soy-wax-candle-essential-oil-candle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2F7e%2Fa090-a466-439e-9668-e1538b46769e%2Foriginal_botanical-lavender-soy-wax-candle-essential-oil-candle.jpg&amp;feedId=37219&amp;k=180a07d3b3021c279f356281476b93a2bcd87162" alt="Relaxing Candle Birthday Gift For Her Scented With Pure Essential Oil Housewarming Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Relaxing Candle Birthday Gift For Her Scented With Pure Essential Oil Housewarming Gift</div>
-    <div class="pick-price">£13.56</div>
+    <div class="pick-price">£12.71</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Frelaxing-bath-salts-scented-with-essential-oils" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F15%2F08%2Ffdbc-72b3-4283-be18-bbf925027e57%2Foriginal_relaxing-bath-salts-scented-with-essential-oils.jpg&amp;feedId=37219&amp;k=c018743629c8c27226ede73e9104634dd7419850" alt="Relaxing Bath Salts Birthday Gift For Her Aromatherapy Gift Scented With Organic Essential Oils" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Relaxing Bath Salts Birthday Gift For Her Aromatherapy Gift Scented With Organic Essential Oils</div>
     <div class="pick-price">£14.96</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Fluxury-valentine-day-gift-pamper-gift-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2F54%2F2b3d-8574-45a4-93b3-ea785646c1e8%2Foriginal_luxury-valentine-day-gift-pamper-gift-box.jpg&amp;feedId=37219&amp;k=85825db29be3b7d22fb5227e2eb4b53b94924346" alt="Luxury Spa Birthday Gift Set For Her, Pamper Gift Box Scented With Essential Oils" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Luxury Spa Birthday Gift Set For Her, Pamper Gift Box Scented With Essential Oils</div>
+    <div class="pick-price">£26.96</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Fluxury-relaxing-mothers-day-pamper-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0c%2Fca%2Fe3b1-0bbc-42a8-9e6b-846f8e566faf%2Foriginal_luxury-relaxing-mothers-day-pamper-gift.jpg&amp;feedId=37219&amp;k=31b03f14995bcb7167c81b1a471a6503b21f623f" alt="Relaxing Spa Birthday Pamper Gift Box, Organic Aromatherapy" width="200" height="200" loading="lazy" decoding="async">
@@ -94,9 +120,9 @@
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Fyoga-soy-wax-candle-aromatherapy-meditation-candle" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F50%2F18%2F9217-14c1-42d8-9ead-fbd4d77cf74b%2Foriginal_yoga-soy-wax-candle-aromatherapy-meditation-candle.jpg&amp;feedId=37219&amp;k=3ef718569b7933370aeb9fda7970a500d740d9d0" alt="Botanical Candle Birthday Gift For Her Aromatherapy Housewarming Gift Scented With Essential Oils" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F61%2Fb189-5c94-4de3-8d34-6909a6032876%2Foriginal_yoga-soy-wax-candle-aromatherapy-meditation-candle.jpg&amp;feedId=37219&amp;k=a35c1af786f0749751601cb0c421b9cff831cf34" alt="Botanical Candle Birthday Gift For Her Aromatherapy Housewarming Gift Scented With Essential Oils" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Botanical Candle Birthday Gift For Her Aromatherapy Housewarming Gift Scented With Essential Oils</div>
-    <div class="pick-price">£11.87</div>
+    <div class="pick-price">£12.71</div>
     <p class="pick-blurb">3 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Forganic-essential-oil-pulse-pont-roll-on-eco-perfume" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F42%2F6c%2Fe2fe-d400-4d35-a93e-19845c44d978%2Foriginal_organic-essential-oil-pulse-pont-roll-on-eco-perfume.jpg&amp;feedId=37219&amp;k=71730dc0487716fb2c9b1fa252e2f4d3408068fb" alt="Organic Essential Oil Pulse Pont Roller Birthday Gift For Her Eco Vegan Non Toxic Perfume" width="200" height="200" loading="lazy" decoding="async">
@@ -111,17 +137,17 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Fbergamot-and-lavender-relaxing-aromatherapy-soy-candle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2Fe4%2Fdbe1-c252-490e-be35-ad1394dddd17%2Foriginal_bergamot-and-lavender-relaxing-aromatherapy-soy-candle.jpg&amp;feedId=37219&amp;k=31443b1cc2a06939963c1e8c73282eb71f3e2b66" alt="Aromatherapy Candle Birthday Gift Scented With Pure Essential Oils 100% Natural" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Aromatherapy Candle Birthday Gift Scented With Pure Essential Oils 100% Natural</div>
-    <div class="pick-price">£18.71</div>
+    <div class="pick-price">£19.96</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Faromatherapy-pure-essential-oil-candles-pamper-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F81%2Fc9%2F23d3-0f40-4b15-ab83-556ff807798b%2Foriginal_aromatherapy-pure-essential-oil-candles-pamper-gift-box.jpg&amp;feedId=37219&amp;k=a273e0bcd66e539eb7a98df8564ddb98429e1f2b" alt="Luxury Spa Candle Birthday Gift Box Aromatherapy Botanical Candle And Bath Salts Scented With Pure Essential Oils" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury Spa Candle Birthday Gift Box Aromatherapy Botanical Candle And Bath Salts Scented With Pure Essential Oils</div>
-    <div class="pick-price">£21.71</div>
+    <div class="pick-price">£23.16</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshantinaturals%2Fproduct%2Faromatherapy-pamper-hamper-personalised-gift-set-vegan" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2Fda%2Fc4b0-96f2-4648-b199-112cb0b9c54e%2Foriginal_aromatherapy-pamper-hamper-personalised-gift-set-vegan.jpg&amp;feedId=37219&amp;k=bef9e89e88c970a22c9321e5ad7c909eb1ce09e7" alt="Aromatherapy Pamper Birthday Gift For Her Spa Gift Scented With Organic Essential Oils" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Aromatherapy Pamper Birthday Gift For Her Spa Gift Scented With Organic Essential Oils</div>
-    <div class="pick-price">£29.21</div>
+    <div class="pick-price">£31.16</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

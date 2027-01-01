@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,17 +105,27 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmanuscriptmaps%2Fproduct%2Fshipping-forecast-map-hand-drawn-fine-art-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F14%2F0b%2Fd452-45c0-40db-baf8-680fd639f1be%2Foriginal_shipping-forecast-map-hand-drawn-fine-art-print.jpg&amp;feedId=37219&amp;k=dc935dd5d48056ba6a56a95f2b79f2baa29c3d2a" alt="Shipping Forecast Map Hand Drawn Fine Art Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Shipping Forecast Map Hand Drawn Fine Art Print</div>
-    <div class="pick-price">£44.00</div>
+    <div class="pick-price">£55.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmanuscriptmaps%2Fproduct%2Fanglo-saxon-britain-map-hand-drawn-fine-art-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2F9a%2F8791-1aa1-4048-9d47-0a419561e914%2Foriginal_anglo-saxon-britain-map-hand-drawn-fine-art-print.jpg&amp;feedId=37219&amp;k=031053da4245febbbf32435c1f20c51f85300aa1" alt="Anglo Saxon Britain Map Hand Drawn Fine Art Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Anglo Saxon Britain Map Hand Drawn Fine Art Print</div>
     <div class="pick-price">£32.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmanuscriptmaps%2Fproduct%2Fwhisky-map-jigsaw-puzzle-500-1000-pieces" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Feb%2Fd1%2F921f-201b-4539-a979-fd97cde7c059%2Foriginal_whisky-map-jigsaw-puzzle-500-1000-pieces.jpg&amp;feedId=37219&amp;k=e2ed05cc8fdb70cf3deed6b3d8d7bba887f3921d" alt="Whisky Map Jigsaw Puzzle 1000 Pieces" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Whisky Map Jigsaw Puzzle 1000 Pieces</div>
+    <div class="pick-price">£32.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmanuscriptmaps%2Fproduct%2Fmoon-map-tea-towel" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb4%2F1b%2Fb03b-f101-4d6f-9cd8-751d27059aef%2Foriginal_moon-map-tea-towel.jpg&amp;feedId=37219&amp;k=58a3ddfc7dbef2ed594bf7af10b94ebb60632381" alt="Moon Map Tea Towel" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Moon Map Tea Towel</div>
-    <div class="pick-price">£14.36</div>
+    <div class="pick-price">£16.16</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmanuscriptmaps%2Fproduct%2Fviking-britain-map-hand-drawn-fine-art-print" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff2%2Fdd%2F79cd-3116-469b-b5ea-b0ef9622ab03%2Foriginal_viking-britain-map-hand-drawn-fine-art-print.jpg&amp;feedId=37219&amp;k=1e7e595167adad1c0772e7f894e35e5a4e2430e6" alt="Viking Britain Map Hand Drawn Fine Art Print" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Viking Britain Map Hand Drawn Fine Art Print</div>
+    <div class="pick-price">£40.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -122,11 +153,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb4%2F52%2F8187-ea73-4f23-836e-f7739dd3957e%2Foriginal_gin-map-tea-towel.jpg&amp;feedId=37219&amp;k=d658b45bcfe1503d215a0c33e4dd7be79cd9a671" alt="Gin Map Tea Towel" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Gin Map Tea Towel</div>
     <div class="pick-price">£14.36</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmanuscriptmaps%2Fproduct%2Fcolour-shipping-forecast-tea-towel" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2Fe5%2Fd04a-7d2f-4546-ba05-13e579282cf9%2Foriginal_colour-shipping-forecast-tea-towel.jpg&amp;feedId=37219&amp;k=2158743470b68f57d33436e5991bb488f9a3b0bd" alt="Colour Shipping Forecast Tea Towel" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Colour Shipping Forecast Tea Towel</div>
-    <div class="pick-price">£17.95</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

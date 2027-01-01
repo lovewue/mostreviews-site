@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Girls Personalised Hair Bobbles And Accessory Bag</div>
     <div class="pick-price">£12.95</div>
     <p class="pick-blurb">18 reviews in 12 months · 276 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredberryapple%2Fproduct%2Fpersonalised-unicorn-hair-accessory-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F30%2Fa3%2F9b15-b126-46b5-a99b-c14af5407991%2Foriginal_personalised-unicorn-hair-accessory-bag.jpg&amp;feedId=37219&amp;k=209252c2f5eb3a1090824ffe23a6ddf6644e37b7" alt="Personalised Unicorn Hair Accessory Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Unicorn Hair Accessory Bag</div>
+    <div class="pick-price">£8.99</div>
+    <p class="pick-blurb">3 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredberryapple%2Fproduct%2Fpersonalised-valentine-s-heart-dress-doll" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd7%2Ffc%2F22c7-b94b-40b6-bc6c-9c753483fe11%2Foriginal_personalised-valentine-s-heart-dress-doll.jpg&amp;feedId=37219&amp;k=298473bdeea7e9fc464b5f101682aa91295b5a2a" alt="Personalised Love Heart Dress Doll" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Love Heart Dress Doll</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Christmas Kissing Under The Mistletoe Robin Decoration</div>
     <div class="pick-price">£8.33</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredberryapple%2Fproduct%2Ffelt-mouse-with-love-heart-60th-birthday-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdc%2Fd8%2F10d9-6e23-461c-8922-ce82c9b0dab2%2Foriginal_felt-mouse-with-love-heart-60th-birthday-gift.jpg&amp;feedId=37219&amp;k=60a329f697c6e6cdbcb786591e04688bc42ec0ea" alt="Felt Mouse With Love Heart, 60th Birthday Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Felt Mouse With Love Heart, 60th Birthday Gift</div>
-    <div class="pick-price">£16.95</div>
-    <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredberryapple%2Fproduct%2Fpersonalised-dressing-up-cape" rel="sponsored noopener" target="_blank">
@@ -121,7 +142,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredberryapple%2Fproduct%2Fchristmas-highland-cow-coo-bagpipes-hanging-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F26%2Fd3%2F61e9-30b0-4633-b3fe-7d6cf22af5e3%2Foriginal_christmas-highland-cow-coo-bagpipes-hanging-decoration.jpg&amp;feedId=37219&amp;k=a2b53aafffbab9accb99873ca798ce8625653a0b" alt="Christmas Highland Cow Coo With Bagpipes Hanging Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Highland Cow Coo With Bagpipes Hanging Decoration</div>
-    <div class="pick-price">£5.56</div>
+    <div class="pick-price">£3.48</div>
     <p class="pick-blurb">43 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredberryapple%2Fproduct%2Fbeach-huts-on-a-branch-hanging-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F530%2F859%2Foriginal_beach-huts-on-a-branch-hanging-decoration.jpg&amp;feedId=37219&amp;k=ae9df7d986ea63f48de63d451d2846182a29c2b2" alt="Beach Huts On A Branch Hanging Decoration" width="200" height="200" loading="lazy" decoding="async">

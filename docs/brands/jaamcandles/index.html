@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fbuttery-croissant-wood-wick-candle-bakery-inspired-for-autumn" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2F72%2Fa8db-5e56-4d84-976c-2bfe0ace268d%2Foriginal_buttery-croissant-wood-wick-candle-bakery-inspired-for-autumn.jpg&amp;feedId=37219&amp;k=c07039250886beab8624f1b99b1af920e518cb6b" alt="Buttery Croissant Wood Wick Candle Bakery Inspired For Autumn" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Buttery Croissant Wood Wick Candle Bakery Inspired For Autumn</div>
-    <div class="pick-price">£10.76</div>
+    <div class="pick-price">£10.36</div>
     <p class="pick-blurb">9 reviews in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fdog-candle-sitting-dog-candle-decor" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd2%2F45%2Fe8c5-7fef-413c-af6e-4c72b13a1fed%2Foriginal_dog-candle-sitting-dog-candle-decor.jpg&amp;feedId=37219&amp;k=681b3e87a37998df572c0f14c32b93a50529889a" alt="Dog Candle Sitting Dog Decor Candle" width="200" height="200" loading="lazy" decoding="async">
@@ -89,30 +110,40 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fmini-eggs-crackle-wick-candle-for-easter-chocolate-lovers" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2F7f%2Fc130-5b94-4bbe-9d45-e2de4063a812%2Foriginal_mini-eggs-crackle-wick-candle-for-easter-chocolate-lovers.jpg&amp;feedId=37219&amp;k=3e5b25c54ca93ae671c7b38621e335bded25c05f" alt="Mini Eggs Crackle Wick Candle For Easter Chocolate Lovers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mini Eggs Crackle Wick Candle For Easter Chocolate Lovers</div>
-    <div class="pick-price">£11.66</div>
+    <div class="pick-price">£10.36</div>
     <p class="pick-blurb">7 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fhot-cross-bun-crackle-wick-candle-for-easter-bakery-inspired-fragrance" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1a%2Fee%2F4141-95ba-409d-933b-24e662cb6026%2Foriginal_hot-cross-bun-crackle-wick-candle-for-easter-bakery-inspired-fragrance.jpg&amp;feedId=37219&amp;k=4f25d9230f43c5742a22d87ef6ee5d3ee19e34a4" alt="Hot Cross Bun Crackle Wick Candle For Easter Bakery Inspired Fragrance" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hot Cross Bun Crackle Wick Candle For Easter Bakery Inspired Fragrance</div>
     <div class="pick-price">£10.36</div>
     <p class="pick-blurb">6 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fcat-candle-cute-cat-lover-gift-cat-decor" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fcinnamon-buns-wood-wick-candle-for-christmas" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2Fbf%2F9d7e-fc4e-462f-83a4-9b5ee2e92532%2Foriginal_cinnamon-buns-wood-wick-candle-for-christmas.jpg&amp;feedId=37219&amp;k=4277cec99d6e5f96b15c2602f6e94d8583cf991a" alt="Cinnamon Buns Wood Wick Candle For Christmas" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cinnamon Buns Wood Wick Candle For Christmas</div>
+    <div class="pick-price">£10.36</div>
+    <p class="pick-blurb">4 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fold-bookstore-wood-wick-candle-for-reading-book-lovers" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9e%2Fee%2F0ad0-04e6-425d-a6c7-eb3177eff8f4%2Foriginal_old-bookstore-wood-wick-candle-for-reading-book-lovers.jpg&amp;feedId=37219&amp;k=d19be9e1d4f387fa7d7c4d1242c17c2f8d7fe201" alt="Old Bookstore Wood Wick Candle For Reading Book Lovers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Old Bookstore Wood Wick Candle For Reading Book Lovers</div>
+    <div class="pick-price">£10.36</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fcat-candle-cute-cat-lover-gift-cat-decor" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2Fca%2Fb8ce-924f-4338-9e62-9f9297ff23b1%2Foriginal_cat-candle-cute-cat-lover-gift-cat-decor.jpg&amp;feedId=37219&amp;k=fffc5bbf8ab43e91de2d76ded2cacec393d32d43" alt="Cute Cat Candle For Cat Lovers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cute Cat Candle For Cat Lovers</div>
     <div class="pick-price">£7.20</div>
     <p class="pick-blurb">3 reviews in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fchristmas-wax-melts-wax-melt-selection-box-christmas-spice-wax-melts-christmas-home-decor-christmas-scent-wax-melts" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F54%2F9e%2F8e94-ad78-478f-bcab-e1ba2bdbca7b%2Foriginal_christmas-wax-melts-wax-melt-selection-box-christmas-spice-wax-melts-christmas-home-decor-christmas-scent-wax-melts.jpg&amp;feedId=37219&amp;k=10e3ae9a376beaaab7c7bad1b9d3d3b77c76ad6e" alt="Christmas Wax Melts Selection Box Home Decor" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Wax Melts Selection Box Home Decor</div>
+    <div class="pick-price">£3.96</div>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fmaternity-leave-new-baby-pregnancy-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F62%2F5c%2Fe692-3264-400e-9bb2-a873ed07798e%2Foriginal_maternity-leave-new-baby-pregnancy-gift.jpg&amp;feedId=37219&amp;k=df1f19babdc19441d47e42a7dbc0b8758ccfb313" alt="Smells Like Maternity Leave Candle New Baby Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Smells Like Maternity Leave Candle New Baby Gift</div>
     <div class="pick-price">£10.04</div>
     <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fchristmas-wax-melts-wax-melt-selection-box-christmas-spice-wax-melts-christmas-home-decor-christmas-scent-wax-melts" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F54%2F9e%2F8e94-ad78-478f-bcab-e1ba2bdbca7b%2Foriginal_christmas-wax-melts-wax-melt-selection-box-christmas-spice-wax-melts-christmas-home-decor-christmas-scent-wax-melts.jpg&amp;feedId=37219&amp;k=10e3ae9a376beaaab7c7bad1b9d3d3b77c76ad6e" alt="Christmas Wax Melts Selection Box Home Decor" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Christmas Wax Melts Selection Box Home Decor</div>
-    <div class="pick-price">£3.96</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fbakery-inspired-wax-melt-selection-box-for-autumn" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2Fe4%2F5e36-ca67-4963-bd39-c5718253c1df%2Foriginal_bakery-inspired-wax-melt-selection-box-for-autumn.jpg&amp;feedId=37219&amp;k=ae55eecb0eea513c9072bc900ea0118803874206" alt="Bakery Inspired Wax Melt Selection Box For Autumn" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bakery Inspired Wax Melt Selection Box For Autumn</div>
@@ -121,18 +152,13 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fyour-words-here-personalised-candle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2Fd1%2Fee80-f392-4bee-a59a-20f3f16c2444%2Foriginal_your-words-here-personalised-candle.jpg&amp;feedId=37219&amp;k=9854d1c155c5acf292384365f1597d08429a0261" alt="Your Words Here Personalised Candle" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Your Words Here Personalised Candle</div>
-    <div class="pick-price">£12.56</div>
+    <div class="pick-price">£11.16</div>
     <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fcandle-sitting-dog-candle-dog-decor-gift-cute-candle-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2Fd0%2F5db2-0f93-48ef-ba8e-4508233691d3%2Foriginal_candle-sitting-dog-candle-dog-decor-gift-cute-candle-gift.jpg&amp;feedId=37219&amp;k=1a76d4f440acec7fe4131edc03f0682c62eb7dc1" alt="Sitting Dog Candle Gift For Dog Decor" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sitting Dog Candle Gift For Dog Decor</div>
-    <div class="pick-price">£7.20</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fautumnal-wax-melt-selection-box-for-autumn-decor" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7f%2F07%2Fad7f-a829-49dc-a782-eb1aca66ea52%2Foriginal_autumnal-wax-melt-selection-box-for-autumn-decor.jpg&amp;feedId=37219&amp;k=9a08211f4510643655b5d176b8a821d61077ad15" alt="Autumnal Wax Melt Selection Box For Autumn Decor" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Autumnal Wax Melt Selection Box For Autumn Decor</div>
-    <div class="pick-price">£3.99</div>
-    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjaamcandles%2Fproduct%2Fmaple-pecan-danish-wood-wick-autumnal-candle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F87%2F5b%2F605c-8ecc-43ea-85f0-084e67d4fae0%2Foriginal_maple-pecan-danish-wood-wick-autumnal-candle.jpg&amp;feedId=37219&amp;k=80831c2afb1e74b313621b575b65c9c8c511420c" alt="Maple And Pecan Danish Wood Wick Autumnal Candle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Maple And Pecan Danish Wood Wick Autumnal Candle</div>
+    <div class="pick-price">£10.36</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

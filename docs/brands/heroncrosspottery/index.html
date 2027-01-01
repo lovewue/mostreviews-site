@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,9 +122,9 @@
     <div class="pick-name">Large China Jug In Rose Birds Design</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fheroncrosspottery%2Fproduct%2Flarge-cup-and-saucer-in-william-morris-golden-lily-design" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F20%2F9137-39c6-4240-8f45-23e4af593e38%2Foriginal_large-cup-and-saucer-in-william-morris-golden-lily-design.jpg&amp;feedId=37219&amp;k=5ddd69cd2cae89ec8f58814272c89600614f9b24" alt="Large Cup And Saucer In William Morris Golden Lily Design" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Large Cup And Saucer In William Morris Golden Lily Design</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fheroncrosspottery%2Fproduct%2Flarge-cup-and-saucer-in-william-morris-flora-design" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8f%2F55%2Fe031-3c9f-46b7-a806-fd50221f96ed%2Foriginal_large-cup-and-saucer-in-william-morris-flora-design.jpg&amp;feedId=37219&amp;k=4c32404afbf5a74fccfd620156fdf9a0b0698719" alt="Large Cup And Saucer In William Morris Flora Design" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Large Cup And Saucer In William Morris Flora Design</div>
     <div class="pick-price">£12.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
@@ -118,11 +139,16 @@
     <div class="pick-name">Jumbo Mug In William Morris Anemone Design</div>
     <div class="pick-price">£10.99</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fheroncrosspottery%2Fproduct%2Fjumbo-mug-in-summertime-chintz-design" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F43%2Fcc%2Faf1d-26f2-4457-9fdc-810a28836c82%2Foriginal_jumbo-mug-in-summertime-chintz-design.jpg&amp;feedId=37219&amp;k=8472839472b85f448c70f70aa7218d883fd482de" alt="Jumbo Mug In Summertime Chintz Design" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Jumbo Mug In Summertime Chintz Design</div>
-    <div class="pick-price">£10.99</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fheroncrosspottery%2Fproduct%2Flarge-cup-and-saucer-in-william-morris-golden-lily-design" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F20%2F9137-39c6-4240-8f45-23e4af593e38%2Foriginal_large-cup-and-saucer-in-william-morris-golden-lily-design.jpg&amp;feedId=37219&amp;k=5ddd69cd2cae89ec8f58814272c89600614f9b24" alt="Large Cup And Saucer In William Morris Golden Lily Design" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Large Cup And Saucer In William Morris Golden Lily Design</div>
+    <div class="pick-price">£12.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fheroncrosspottery%2Fproduct%2Fcream-jug-in-ditsy-violet-design" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F82%2Fdc%2Fb18a-1c02-4766-9516-928e05bce400%2Foriginal_cream-jug-in-ditsy-violet-design.jpg&amp;feedId=37219&amp;k=e86aac1404a801eea713f0b29d22820c77ff7755" alt="Cream Jug In Ditsy Violet Design" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cream Jug In Ditsy Violet Design</div>
+    <div class="pick-price">£9.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -90,6 +111,11 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9a%2F46%2Fdd6c-76f0-42c8-8d27-98cf324ace5a%2Foriginal_set-of-20-colourful-hair-clips.jpg&amp;feedId=37219&amp;k=02ce8cf891cf81ded66fbc07b8a86e146769a6be" alt="Set Of 20 Colourful Hair Clips" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Set Of 20 Colourful Hair Clips</div>
     <div class="pick-price">£4.72</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbraidandbow%2Fproduct%2Fresin-heart-hair-ties" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fec%2F19%2F9b5f-891e-4752-a962-866e0698649c%2Foriginal_resin-heart-hair-ties.jpg&amp;feedId=37219&amp;k=c36f3f25f24cddbfcfd01ced34d59ba1e68e8a0c" alt="Resin Heart Hair Ties" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Resin Heart Hair Ties</div>
+    <div class="pick-price">£2.45</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbraidandbow%2Fproduct%2Fset-of-5-beaded-hair-ties" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F12%2F345c-6add-4193-8af2-c61139dd36b5%2Foriginal_set-of-5-beaded-hair-ties.jpg&amp;feedId=37219&amp;k=a26f3152a97ac00d7c8989548c7b96c003fd2169" alt="Set Of Five Beaded Hair Ties" width="200" height="200" loading="lazy" decoding="async">

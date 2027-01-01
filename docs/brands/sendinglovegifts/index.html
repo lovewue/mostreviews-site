@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -87,10 +108,15 @@
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fsnowflake-stud-earrings-christmas-gift-for-her" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4f%2F18%2Fe62d-1ccc-4891-826a-8e055a897d11%2Foriginal_snowflake-stud-earrings-christmas-gift-for-her.jpg&amp;feedId=37219&amp;k=7d2e7f489483d242fd828d5397a0da48aa0b93cc" alt="Sterling Silver Snowflake Stud Earrings Christmas Gift" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9c%2F0a%2Fffe0-926f-4052-a1b7-e7a7bad661ad%2Foriginal_snowflake-stud-earrings-christmas-gift-for-her.jpg&amp;feedId=37219&amp;k=2b7ce76ad1849d5a1c7bfc529d8680e73cb0abf3" alt="Sterling Silver Snowflake Stud Earrings Christmas Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Snowflake Stud Earrings Christmas Gift</div>
-    <div class="pick-price">£13.60</div>
+    <div class="pick-price">£14.80</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fjune-birthstone-moonstone-earrings-gift-for-her" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2F7a%2Fd700-56e7-4cc1-9b3c-73c8e2934fcb%2Foriginal_june-birthstone-moonstone-earrings-gift-for-her.jpg&amp;feedId=37219&amp;k=5383c06d62b708d8ab47191588cea2bf181b1cd3" alt="June Birthstone Earrings Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">June Birthstone Earrings Gift</div>
+    <div class="pick-price">£12.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Flong-dangle-pearl-bridal-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb3%2F77%2F6a20-4a16-4968-a335-ecd2f8d92db4%2Foriginal_long-dangle-pearl-bridal-earrings.jpg&amp;feedId=37219&amp;k=642fd8651640870769e3d5304734b1be32fc76bf" alt="Dangle Pearl Bridal Earrings Wedding Day Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dangle Pearl Bridal Earrings Wedding Day Earrings</div>
@@ -101,27 +127,32 @@
     <div class="pick-name">Gold Emerald Earrings Mothers Day Gift</div>
     <div class="pick-price">£16.20</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fbridesmaids-heart-earrings-in-sterling-silver-or-gold" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2F78%2F1d73-b3cc-48f0-88a7-158b9a7a77a2%2Foriginal_bridesmaids-heart-earrings-in-sterling-silver-or-gold.jpg&amp;feedId=37219&amp;k=0c6afc0b0e4a8ee21200c26875ef4b1d3ed8b1af" alt="Heart Earrings Christmas Gift For Her" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Heart Earrings Christmas Gift For Her</div>
+    <div class="pick-price">£15.20</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fstar-stud-earrings-with-sparkly-gemstones" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe1%2F5c%2F7f57-c9d5-4882-bc49-9ca84847de54%2Foriginal_star-stud-earrings-with-sparkly-gemstones.jpg&amp;feedId=37219&amp;k=41ad799c15a61d76b88efdd65a57ca1c217a321f" alt="Star Stud Earrings With Sparkly Gemstones" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Star Stud Earrings With Sparkly Gemstones</div>
+    <div class="pick-price">£14.39</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fdaughter-gift-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa5%2F55%2F47b3-2ed7-48b9-9d5d-41c3d86c5869%2Foriginal_daughter-gift-earrings.jpg&amp;feedId=37219&amp;k=f9aacddd15cd10534a750f48f35b5ee2c0d55203" alt="Daughter Gift Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Daughter Gift Earrings</div>
     <div class="pick-price">£13.20</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fstar-christmas-earrings" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fbirthstone-stud-earrings-christmas-gift-real-silver" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2F63%2Fd854-4e4e-43ff-bd04-d0af36a16dcc%2Foriginal_birthstone-stud-earrings-christmas-gift-real-silver.jpg&amp;feedId=37219&amp;k=5be407b78d41d310d063baad1d525883ac165b70" alt="Birthstone Stud Earrings Christmas Gift, Real Silver" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Birthstone Stud Earrings Christmas Gift, Real Silver</div>
+    <div class="pick-price">£13.60</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fstar-christmas-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F77%2Fb4%2F7108-4e6c-48f7-bca9-dd4de2d0a053%2Foriginal_star-christmas-earrings.jpg&amp;feedId=37219&amp;k=42afd02602213d8057112033fa8d9aaccaa28482" alt="Star Christmas Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Star Christmas Earrings</div>
     <div class="pick-price">£12.79</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fpearl-earrings-with-sparkling-cz-diamond-stones" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcb%2F4f%2F5483-68c6-4425-88e0-774c7593ce33%2Foriginal_pearl-earrings-with-sparkling-cz-diamond-stones.jpg&amp;feedId=37219&amp;k=5308107e13b10d9e6d4b3c067df1f19474cf4134" alt="Bridesmaid Pearl Earrings Gift For Bridesmaids With Bridesmaid Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Bridesmaid Pearl Earrings Gift For Bridesmaids With Bridesmaid Card</div>
-    <div class="pick-price">£20.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsendinglovegifts%2Fproduct%2Fbridesmaid-earrings-bridesmaid-earrings-gift-for-her" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F54%2Fdd%2Fe817-bede-4c0f-90b0-194724a918a7%2Foriginal_bridesmaid-earrings-bridesmaid-earrings-gift-for-her.jpg&amp;feedId=37219&amp;k=3dd51b08d82ea6aa4aa1f56bc126d83f75aa9b93" alt="Bridesmaid Earrings Bridesmaid Earrings Gift For Her" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Bridesmaid Earrings Bridesmaid Earrings Gift For Her</div>
-    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Personalised Leather Keyring</div>
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">1 review in 12 months · 10 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-leather-airpod-case" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2Fab%2F7850-536f-4a80-90a7-77b67cdbfc07%2Foriginal_personalised-leather-airpod-case.jpg&amp;feedId=37219&amp;k=bae3f235bddab7e90e64fd85902ba936ee0ba572" alt="Personalised Leather Airpods Case" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Leather Airpods Case</div>
+    <div class="pick-price">£30.00</div>
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-leather-dog-treat-pouch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2F1a%2Fcc68-aca6-429f-9c9d-4a48ee96c825%2Foriginal_personalised-leather-dog-treat-pouch.jpg&amp;feedId=37219&amp;k=f0dcae8aa82c4f83bcd3071e356a53bbd6b5d9a3" alt="Personalised Leather Dog Treat Pouch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Leather Dog Treat Pouch</div>
     <div class="pick-price">£26.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-any-message-leather-keyring" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2F7e%2Fc1db-c2a8-4da1-89f3-e45826a1f2de%2Foriginal_personalised-any-message-leather-keyring.jpg&amp;feedId=37219&amp;k=4fe237d6f2645ab63afae564a0b15300d829302e" alt="Personalised 'Any Message' Leather Keyring" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 'Any Message' Leather Keyring</div>
-    <div class="pick-price">£16.00</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-leather-corner-bookmark" rel="sponsored noopener" target="_blank">
@@ -123,6 +144,11 @@
     <div class="pick-name">Personalised Leather Bookmark</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-any-message-leather-keyring" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2F7e%2Fc1db-c2a8-4da1-89f3-e45826a1f2de%2Foriginal_personalised-any-message-leather-keyring.jpg&amp;feedId=37219&amp;k=4fe237d6f2645ab63afae564a0b15300d829302e" alt="Personalised 'Any Message' Leather Keyring" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised 'Any Message' Leather Keyring</div>
+    <div class="pick-price">£16.00</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-brass-dog-id-tag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F05%2Fdc%2F89be-29ec-4ebb-af7a-afe49985b879%2Foriginal_personalised-brass-dog-id-tag.jpg&amp;feedId=37219&amp;k=45ebfc4122b44f1cfe0b86504827f8877c620a5e" alt="Personalised Brass Dog ID Tag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Brass Dog ID Tag</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Personalised Leather Heart Bookmark</div>
     <div class="pick-price">£12.50</div>
     <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsbri%2Fproduct%2Fpersonalised-floral-print-leather-keyring" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F1a%2F8fca-6f22-49fd-ac79-a79ff5c0e4bb%2Foriginal_personalised-floral-print-leather-keyring.jpg&amp;feedId=37219&amp;k=1f1de89f62df1f1b1975e836c2752567cb461a98" alt="Personalised Floral Print Leather Keyring" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Floral Print Leather Keyring</div>
-    <div class="pick-price">£15.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

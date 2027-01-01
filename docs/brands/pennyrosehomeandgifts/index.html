@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Penny Rose Home &amp; Gifts</h1>
 <p>Penny Rose Home &amp; Gifts has been selling on Not On The High Street for 2 years, and 30 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>2 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>3.9K+</strong> orders</span><span><strong>456</strong> products</span><span><strong>35</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#277</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#278</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpennyrosehomeandgifts" rel="sponsored noopener" target="_blank">Shop Penny Rose Home &amp; Gifts on NOTHS &rarr;</a></p>
 
 
@@ -99,7 +120,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpennyrosehomeandgifts%2Fproduct%2Fheart-print-ceramic-flower-jug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2Fb2%2F0ab8-d314-4560-b6dc-34911fbd2fe1%2Foriginal_heart-print-ceramic-flower-jug.jpg&amp;feedId=37219&amp;k=724dcb1c1d8d4bb56b43d0acdca61857dfc153c6" alt="Heart Print Ceramic Flower Jug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Heart Print Ceramic Flower Jug</div>
-    <div class="pick-price">£19.99</div>
+    <div class="pick-price">£6.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpennyrosehomeandgifts%2Fproduct%2Fset-of-two-iridescent-sun-and-moon-glass-candle-holders" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2F6a%2F7c19-7475-4b4d-8278-79e9471a6179%2Foriginal_set-of-two-iridescent-sun-and-moon-glass-candle-holders.jpg&amp;feedId=37219&amp;k=205bca134613ae08061b11b0bd2e70918bafce39" alt="Set Of Two Iridescent Sun And Moon Glass Candle Holders" width="200" height="200" loading="lazy" decoding="async">
@@ -111,7 +132,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpennyrosehomeandgifts%2Fproduct%2Fvelvet-personalised-christmas-stocking" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2Ffe%2F34be-e0fa-45d9-82c6-e6700538901e%2Foriginal_velvet-personalised-christmas-stocking.jpg&amp;feedId=37219&amp;k=40805adb4a2a534593817366bfd41f1bb2ba7098" alt="Velvet Personalised Christmas Stocking" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Velvet Personalised Christmas Stocking</div>
-    <div class="pick-price">£22.05</div>
+    <div class="pick-price">£7.35</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpennyrosehomeandgifts%2Fproduct%2Fpersonalised-mens-boot-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe4%2F97%2Ff477-c442-405c-b62e-1e581487efda%2Foriginal_personalised-mens-boot-bag.jpg&amp;feedId=37219&amp;k=bd28e759aa43807d99fa0e01029cd36cc390d000" alt="Personalised Mens Boot Bag" width="200" height="200" loading="lazy" decoding="async">
@@ -126,7 +147,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpennyrosehomeandgifts%2Fproduct%2Fsilver-butterfly-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fee%2Fdb%2F918b-0a15-432a-88a8-bb3ddbe706ca%2Foriginal_silver-butterfly-keyring.jpg&amp;feedId=37219&amp;k=d55b3b8e0bf4a74343a0a5934ac097ea8f79bb0c" alt="Silver Butterfly Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Silver Butterfly Keyring</div>
-    <div class="pick-price">£9.50</div>
+    <div class="pick-price">£2.85</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpennyrosehomeandgifts%2Fproduct%2Fset-of-three-cowboy-boot-candles" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd0%2F9b%2Fabc5-8f7c-4365-af5a-f0a9b62024d9%2Foriginal_set-of-three-cowboy-boot-candles.jpg&amp;feedId=37219&amp;k=2e061860b0668402577443e42dd4d2dcc5fe90e1" alt="Set Of Three Cowboy Boot Candles" width="200" height="200" loading="lazy" decoding="async">

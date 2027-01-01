@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-ultimate-travel-journal-choice-of-covers" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-cheese-board-chopping-board" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff2%2F94%2Ff614-1e3b-4763-84a2-017481b9b1f8%2Foriginal_personalised-cheese-board-chopping-board.jpg&amp;feedId=37219&amp;k=0c8cddb2525e272b6adfcd81a84f7aa4b4f55fad" alt="Personalised Cheese Board | Chopping Board" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Cheese Board | Chopping Board</div>
+    <div class="pick-price">£14.40</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-ultimate-travel-journal-choice-of-covers" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2F52%2F030a-0ce0-4b46-b141-a2b0ba0363d4%2Foriginal_personalised-ultimate-travel-journal-choice-of-covers.jpg&amp;feedId=37219&amp;k=6cc97f77eea5f665f005e4f04a75cc0b05b76282" alt="Personalised Ultimate Travel Journal - Choice Of Covers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ultimate Travel Journal - Choice Of Covers</div>
     <div class="pick-price">£20.00</div>
@@ -96,16 +122,11 @@
     <div class="pick-name">Hugs In The Hallway Print | Black Or Multicolour</div>
     <div class="pick-price">£13.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fvegan-leather-journal-cover-customisable-a5-folio-planner-system" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3b%2Fe3%2Ff0a4-42d1-44df-bd31-314aa6b0cfb7%2Foriginal_vegan-leather-journal-cover-customisable-a5-folio-planner-system.jpg&amp;feedId=37219&amp;k=d9c52e3e89911c14b9e5c9b54fb90941c061ae36" alt="Personalised Refillable A5 Planner Folio | Vegan Leather Journal Cover" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Refillable A5 Planner Folio | Vegan Leather Journal Cover</div>
-    <div class="pick-price">£30.00</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fif-it-s-nice-play-it-twice-print-music-poster" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2F96%2F44fb-f42a-4bff-843b-6bec17806014%2Foriginal_if-it-s-nice-play-it-twice-print-vinyl-record-poster.jpg&amp;feedId=37219&amp;k=2b00817d8ad845e0ab8c8ba1294b582445f52544" alt="If It's Nice, Play It Twice Print | Music Poster" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">If It's Nice, Play It Twice Print | Music Poster</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-2025-wall-planner-a2-or-a1-calendar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2F48%2Fa25d-505f-440b-bc9b-1d2594a766ae%2Foriginal_personalised-2025-wall-planner-a2-or-a1-calendar.jpg&amp;feedId=37219&amp;k=1c0aded3a54395e0bd6083db1754ee8fdba162ab" alt="Personalised 2025 Wall Planner A2 Or A1 Calendar" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 2025 Wall Planner A2 Or A1 Calendar</div>
-    <div class="pick-price">£18.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-recipe-book" rel="sponsored noopener" target="_blank">
@@ -123,21 +144,21 @@
     <div class="pick-name">Ace Of Hearts Print - How Lucky Are We</div>
     <div class="pick-price">£13.50</div>
     <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-travel-journal-book-gift-for-adventurers" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6f%2F7f%2Fca43-c2ff-48d8-8fe1-6ab262ca8613%2Foriginal_personalised-travel-journal-book-gift-for-adventurers.jpg&amp;feedId=37219&amp;k=eef624e934fa69f6afdf8d0e244380cf0fde24a8" alt="Personalised Travel Journal Book | Gift For Adventurers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Travel Journal Book | Gift For Adventurers</div>
+    <div class="pick-price">£18.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-2025-wall-planner-a2-or-a1-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2F48%2Fa25d-505f-440b-bc9b-1d2594a766ae%2Foriginal_personalised-2025-wall-planner-a2-or-a1-calendar.jpg&amp;feedId=37219&amp;k=1c0aded3a54395e0bd6083db1754ee8fdba162ab" alt="Personalised 2025 Wall Planner A2 Or A1 Calendar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised 2025 Wall Planner A2 Or A1 Calendar</div>
+    <div class="pick-price">£18.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-housewarming-gift-monopoly-street-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2F79%2F15b3-1ae4-45aa-8bd7-f99e4c0d5be5%2Foriginal_personalised-housewarming-gift-monopoly-street-print.jpg&amp;feedId=37219&amp;k=e3111a5cbec20c0db11732de5e79f6ff89d51845" alt="Personalised Housewarming Gift - Monopoly Street Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Housewarming Gift - Monopoly Street Print</div>
     <div class="pick-price">£14.45</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-custom-start-date-year-wall-planner" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4c%2Fe3%2Fbfef-b62e-4cfa-84f6-e811610724cd%2Foriginal_personalised-custom-start-date-year-wall-planner.jpg&amp;feedId=37219&amp;k=2d2c4d64abc079184ac4c9bd6a52ded946a469dc" alt="Personalised Custom Start Date Year Wall Planner" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Custom Start Date Year Wall Planner</div>
-    <div class="pick-price">£18.90</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhemstudios%2Fproduct%2Fpersonalised-life-planner" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5e%2F4b%2Ff112-1448-4c07-a3b7-925a23f02510%2Foriginal_personalised-life-planner.jpg&amp;feedId=37219&amp;k=4e065d98eed118d901153627690950bde9d0e128" alt="Personalised Undated Daily Planner | Choice Of Covers" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Undated Daily Planner | Choice Of Covers</div>
-    <div class="pick-price">£18.00</div>
-    <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,8 +90,8 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>The Alphabet Gift Shop</h1>
-<p>The Alphabet Gift Shop has been selling on Not On The High Street for 17 years, and 223 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>17 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>420K+</strong> orders</span><span><strong>2,293</strong> products</span><span><strong>339</strong> product reviews in the last 12 months</span></div>
+<p>The Alphabet Gift Shop has been selling on Not On The High Street for 17 years, and 225 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>17 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>420K+</strong> orders</span><span><strong>2,293</strong> products</span><span><strong>341</strong> product reviews in the last 12 months</span></div>
 <ul class="brand-highlights"><li><strong>#72</strong> most-reviewed product on NOTHS of all time: Personalised Rag Doll</li><li><strong>#15</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#12</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fthealphabetgiftshop" rel="sponsored noopener" target="_blank">Shop The Alphabet Gift Shop on NOTHS &rarr;</a></p>
 
@@ -79,64 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-open-flat-washbag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2Ff4%2Ff28d-2f06-4a31-8edf-8fce6fc30ac2%2Foriginal_personalised-open-flat-washbag.jpg&amp;feedId=37219&amp;k=7f55c4e625814c4257b249ad5e8840291fef04ef" alt="Personalised Open Flat Washbag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Open Flat Washbag</div>
-    <div class="pick-price">£26.99</div>
+    <div class="pick-price">£28.49</div>
     <p class="pick-blurb">13 reviews in 12 months · 42 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-love-heart-soft-cosy-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2F50%2F98ad-08c4-46d9-add4-0d1ab3fa2632%2Foriginal_personalised-love-heart-soft-cosy-socks.jpg&amp;feedId=37219&amp;k=fe5404d90dd3a7ba6334a3101062929a822984fe" alt="Personalised Super Soft Cosy Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Super Soft Cosy Socks</div>
-    <div class="pick-price">£15.29</div>
+    <div class="pick-price">£16.14</div>
     <p class="pick-blurb">10 reviews in 12 months · 37 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-fluffy-leopard-print-slipper-socks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe5%2Ff6%2Fc38f-ff22-400a-a5f8-5cf4bc941ff3%2Foriginal_personalised-fluffy-leopard-print-slipper-socks.jpg&amp;feedId=37219&amp;k=161fffe0ed1cdbb4b6edc58e4c5a655bc20ce2c0" alt="Personalised Fluffy Leopard Print Slipper Socks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Fluffy Leopard Print Slipper Socks</div>
+    <div class="pick-price">£16.14</div>
+    <p class="pick-blurb">9 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-super-soft-cosy-star-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2F32%2F43f8-bf89-48e3-9594-c03a64e9b70e%2Foriginal_personalised-super-soft-cosy-star-socks.jpg&amp;feedId=37219&amp;k=6305fefa3a8701453a6596ef70f4ef604bc31c2a" alt="Personalised Super Soft Cosy Star Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Super Soft Cosy Star Socks</div>
-    <div class="pick-price">£17.50</div>
+    <div class="pick-price">£16.63</div>
     <p class="pick-blurb">8 reviews in 12 months · 375 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fmr-and-mrs-personalised-wedding-towels" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2F5c%2F57fb-e774-4cb7-9cdd-f4e6b0b69d5c%2Foriginal_mr-and-mrs-personalised-wedding-towels.jpg&amp;feedId=37219&amp;k=8229e15ecc955d01b81adba2a818483e6183d0ff" alt="Personalised Mr And Mrs Wedding Towels" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Mr And Mrs Wedding Towels</div>
-    <div class="pick-price">£26.99</div>
+    <div class="pick-price">£28.49</div>
     <p class="pick-blurb">6 reviews in 12 months · 81 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-wooden-18th-birthday-bottle-opener" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb6%2Fa3%2F9648-436c-409a-856f-771e36dfce4a%2Foriginal_personalised-wooden-18th-birthday-bottle-opener.jpg&amp;feedId=37219&amp;k=1dc913e59f40ca8eedc19e727e39f1abf6d4373c" alt="Personalised Wooden 18th Birthday Bottle Opener" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Wooden 18th Birthday Bottle Opener</div>
-    <div class="pick-price">£11.69</div>
-    <p class="pick-blurb">4 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-copper-engagement-bauble" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff9%2F15%2F77b4-6d21-46e4-a8de-9b6b0c75b8e8%2Foriginal_personalised-copper-engagement-bauble.jpg&amp;feedId=37219&amp;k=c7aa21350e8f2bd82c02ad9904b47639cf51a583" alt="Personalised Copper Engagement Bauble" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Copper Engagement Bauble</div>
-    <div class="pick-price">£17.50</div>
-    <p class="pick-blurb">4 reviews in 12 months · 67 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-three-cup-green-and-wood-cafetiere" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2F03%2F9425-9ef5-4ad3-9269-094e11bce5bc%2Foriginal_personalised-three-cup-green-and-wood-cafetiere.jpg&amp;feedId=37219&amp;k=b19a162e98a5d2d0ae191b108f49017bd343dfae" alt="Personalised Wood Handle Cafetiere" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Wood Handle Cafetiere</div>
+    <div class="pick-price">£36.10</div>
+    <p class="pick-blurb">5 reviews in 12 months · 11 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-rag-doll" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2F11%2Fe3eb-55de-4670-9b96-4e608a39bf9e%2Foriginal_personalised-rag-doll.jpg&amp;feedId=37219&amp;k=021b75161af0ad7bd486f26e23e7cd1426201dbb" alt="Personalised Rag Doll" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Rag Doll</div>
-    <div class="pick-price">£23.40</div>
+    <div class="pick-price">£24.70</div>
     <p class="pick-blurb">1 review in 12 months · 1,189 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fmen-s-personalised-daddy-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2F4f%2Fde89-051b-4075-ae6b-acd5d04f33eb%2Foriginal_men-s-personalised-daddy-t-shirt.jpg&amp;feedId=37219&amp;k=de34e33991ed5510e3b85965a313e6ba26be7aad" alt="Men's Personalised Daddy T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Men's Personalised Daddy T Shirt</div>
-    <div class="pick-price">£25.20</div>
+    <div class="pick-price">£26.60</div>
     <p class="pick-blurb">550 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Frose-gold-and-silver-triangle-make-up-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe8%2Fb9%2Fd888-0866-4875-83e7-b02926246c4e%2Foriginal_rose-gold-and-silver-triangle-make-up-bag.jpg&amp;feedId=37219&amp;k=976a73acc1d45604a0905e86044959a66cc9c988" alt="Rose Gold And Silver Triangle Make Up Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rose Gold And Silver Triangle Make Up Bag</div>
-    <div class="pick-price">£17.50</div>
+    <div class="pick-price">£16.63</div>
     <p class="pick-blurb">1 review in 12 months · 319 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-travel-journal" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2Fa2%2Fa20b-052d-4cf5-90aa-3a90ca3d35a9%2Foriginal_personalised-travel-journal.jpg&amp;feedId=37219&amp;k=c7bb5da8f48ddcd815759c3b8debadef5eab11d4" alt="Personalised Destination Travel Journal" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Destination Travel Journal</div>
-    <div class="pick-price">£14.40</div>
+    <div class="pick-price">£17.10</div>
     <p class="pick-blurb">242 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fbella-ballerina-rag-doll" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F44%2F566b-4d56-401c-8239-3197b2743e59%2Foriginal_bella-ballerina-rag-doll.jpg&amp;feedId=37219&amp;k=4be47bd75bebb3a9fbd674e64636c3fa88462977" alt="Personalised Ballerina Rag Doll" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ballerina Rag Doll</div>
-    <div class="pick-price">£23.40</div>
+    <div class="pick-price">£24.70</div>
     <p class="pick-blurb">2 reviews in 12 months · 108 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthealphabetgiftshop%2Fproduct%2Fpersonalised-ski-resort-piste-marker-sign" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2F15%2F3b88-3612-46bd-b5f8-13dd208de69f%2Foriginal_personalised-ski-resort-piste-marker-sign.jpg&amp;feedId=37219&amp;k=c4d7f6c566c6d759470a93c8e561a9c63d1b8f77" alt="Personalised Ski Resort Piste Marker Sign" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ski Resort Piste Marker Sign</div>
-    <div class="pick-price">£26.00</div>
+    <div class="pick-price">£24.70</div>
     <p class="pick-blurb">4 reviews in 12 months · 80 all time</p>
 </a></div>
 <p class="table-note">

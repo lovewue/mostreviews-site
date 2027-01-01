@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,9 +90,9 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Feel Silk Studio</h1>
-<p>Feel Silk Studio has been selling on Not On The High Street for 2 years, and 93 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>2 years</strong> on NOTHS</span><span><strong>4.5/5</strong> brand rating</span><span><strong>20K+</strong> orders</span><span><strong>1,064</strong> products</span><span><strong>122</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#75</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<p>Feel Silk Studio has been selling on Not On The High Street for 2 years, and 94 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>2 years</strong> on NOTHS</span><span><strong>4.5/5</strong> brand rating</span><span><strong>20K+</strong> orders</span><span><strong>1,064</strong> products</span><span><strong>123</strong> product reviews in the last 12 months</span></div>
+<ul class="brand-highlights"><li><strong>#74</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Ffeelsilkstudio" rel="sponsored noopener" target="_blank">Shop Feel Silk Studio on NOTHS &rarr;</a></p>
 
 
@@ -96,16 +117,16 @@
     <div class="pick-name">Sterling Silver Tiny Cross Pendant Necklace</div>
     <div class="pick-price">£27.20</div>
     <p class="pick-blurb">3 reviews in 12 months · 10 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-heart-trio-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2F56%2Fd7d9-8ec5-4c58-a44d-b10da106dcd5%2Foriginal_sterling-silver-heart-trio-bracelet.jpg&amp;feedId=37219&amp;k=7628c605b63a16c2ed5da8175365091495ceba2b" alt="Sterling Silver Heart Trio Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Heart Trio Bracelet</div>
+    <div class="pick-price">£34.00</div>
+    <p class="pick-blurb">3 reviews in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-simple-spiral-stud-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/1d/7d/1c68-958e-45ef-b724-412b21455637/original_sterling-silver-simple-spiral-stud-earrings.jpg" alt="Sterling Silver Simple Spiral Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Simple Spiral Stud Earrings</div>
     <div class="pick-price">£15.30</div>
     <p class="pick-blurb">3 reviews in 12 months · 28 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-paw-print-ear-climber-stud-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F63%2Fda%2Fe30a-6c77-4bda-b1ac-f72d460e7fa6%2Foriginal_sterling-silver-paw-print-ear-climber-stud-earrings.jpg&amp;feedId=37219&amp;k=d043b621cd15ef8c61ccc7af98386ba658d1bdfb" alt="Sterling Silver Paw Print Ear Climber Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver Paw Print Ear Climber Stud Earrings</div>
-    <div class="pick-price">£17.60</div>
-    <p class="pick-blurb">3 reviews in 12 months · 12 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-daisy-chain-adjustable-ring" rel="sponsored noopener" target="_blank">
@@ -123,6 +144,11 @@
     <div class="pick-name">Sterling Silver Woven Band Adjustable Ring</div>
     <div class="pick-price">£24.00</div>
     <p class="pick-blurb">13 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-paw-print-ear-climber-stud-earrings" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F63%2Fda%2Fe30a-6c77-4bda-b1ac-f72d460e7fa6%2Foriginal_sterling-silver-paw-print-ear-climber-stud-earrings.jpg&amp;feedId=37219&amp;k=d043b621cd15ef8c61ccc7af98386ba658d1bdfb" alt="Sterling Silver Paw Print Ear Climber Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Paw Print Ear Climber Stud Earrings</div>
+    <div class="pick-price">£17.60</div>
+    <p class="pick-blurb">3 reviews in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-simple-heart-outline-stud-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2F6d%2F7e09-5429-421e-a32d-7f911d1fcf3c%2Foriginal_sterling-silver-simple-heart-outline-stud-earrings.jpg&amp;feedId=37219&amp;k=c23684ea2b32981a314e08336b94f67b47b261c3" alt="Sterling Silver Simple Heart Outline Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Simple Heart Outline Stud Earrings</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Sterling Silver Dainty Flower Stud Earrings</div>
     <div class="pick-price">£11.20</div>
     <p class="pick-blurb">11 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeelsilkstudio%2Fproduct%2Fsterling-silver-star-shape-hoop-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2Ffd%2F2ade-61e4-4ab1-988c-59bda442072b%2Foriginal_sterling-silver-star-shape-hoop-earrings.jpg&amp;feedId=37219&amp;k=7bcbdbabc95dd1e309bed7adbcddac8bc25f032f" alt="Sterling Silver Star Shape Hoop Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver Star Shape Hoop Earrings</div>
-    <div class="pick-price">£22.10</div>
-    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

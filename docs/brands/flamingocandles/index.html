@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,11 +122,11 @@
     <div class="pick-name">What Would Dolly Do? Leopard Print Notebook</div>
     <div class="pick-price">£12.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fwhat-would-dolly-do-keytag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2F34%2Fcfc6-f3e0-4cc3-b6a4-47b0f6e45277%2Foriginal_what-would-dolly-do-keytag.jpg&amp;feedId=37219&amp;k=4b6073f74059e18c61bd7f2c607ecea95a60e618" alt="What Would Dolly Do? Keytag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">What Would Dolly Do? Keytag</div>
-    <div class="pick-price">£4.00</div>
-    <p class="pick-blurb">1 review in 12 months · 8 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fthank-god-i-m-fabulous-giftbox" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F44%2F1b37-b7ee-4e5b-9bc2-a62551d1c947%2Foriginal_thank-god-i-m-fabulous-giftbox.jpg&amp;feedId=37219&amp;k=3ba62ff4ebf654ccf1951c204867b71dfc97722f" alt="Thank God I’m Fabulous Giftbox" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Thank God I’m Fabulous Giftbox</div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fyou-cannot-imagine-the-immensity-keytag" rel="sponsored noopener" target="_blank">
@@ -113,6 +134,11 @@
     <div class="pick-name">You Cannot Imagine The Immensity Keytag</div>
     <div class="pick-price">£4.00</div>
     <p class="pick-blurb">12 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fwhat-would-dolly-do-keytag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2F34%2Fcfc6-f3e0-4cc3-b6a4-47b0f6e45277%2Foriginal_what-would-dolly-do-keytag.jpg&amp;feedId=37219&amp;k=4b6073f74059e18c61bd7f2c607ecea95a60e618" alt="What Would Dolly Do? Keytag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">What Would Dolly Do? Keytag</div>
+    <div class="pick-price">£4.00</div>
+    <p class="pick-blurb">1 review in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fgold-stars-key-tag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2F49%2Fc32a-9233-4e20-9765-5383f9e22976%2Foriginal_gold-stars-key-tag.jpg&amp;feedId=37219&amp;k=6b75964f0b7490887b7152bbb3a7f0f67a51650c" alt="Gold Stars Keyring Secret Santa Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Gold Stars Keyring Secret Santa Gift</div>
@@ -123,21 +149,16 @@
     <div class="pick-name">Boss Lady Desk Plate Sign</div>
     <div class="pick-price">£10.00</div>
     <p class="pick-blurb">4 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fapproach-with-caution-desk-plate-sign" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffd%2F99%2Fd2b0-6507-45a6-941d-883994a49cd1%2Foriginal_approach-with-caution-desk-plate-sign.jpg&amp;feedId=37219&amp;k=a6b467246f2b0e020d0a7a3d4ef1bb9f18ca62b6" alt="Approach With Caution Desk Sign Secret Santa Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Approach With Caution Desk Sign Secret Santa Gift</div>
+    <div class="pick-price">£10.00</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fbe-yourself-key-tag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2Fef%2F666f-a547-4cda-9a6a-8ffd8af6a909%2Foriginal_be-yourself-key-tag.jpg&amp;feedId=37219&amp;k=e99bf2c6b3f58e46d15825b81bf84111fd942277" alt="Be Yourself Keyring Secret Santa Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Be Yourself Keyring Secret Santa Gift</div>
     <div class="pick-price">£4.00</div>
     <p class="pick-blurb">4 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fif-my-mouth-doesn-t-say-it-my-face-will-keyring-secret-santa-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2F88%2F391a-58c1-47df-ae7c-d8ec850eafd8%2Foriginal_if-my-mouth-doesn-t-say-it-my-face-will-keyring-secret-santa-gift.jpg&amp;feedId=37219&amp;k=5be8d15bc57bdf8371f2d04568a4f31c67f6e88d" alt="If My Mouth Doesn't Say It, My Face Will Keyring Secret Santa Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">If My Mouth Doesn't Say It, My Face Will Keyring Secret Santa Gift</div>
-    <div class="pick-price">£4.00</div>
-    <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fflamingocandles%2Fproduct%2Fmy-dog-is-better-than-your-dog-keytag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Fdc%2Fc9fa-7d6d-4913-8f4a-49b6fb652677%2Foriginal_my-dog-is-better-than-your-dog-keytag.jpg&amp;feedId=37219&amp;k=694aaadce57a17d422fe786f964df4aa42287d92" alt="My Dog Is Better Than Your Dog Keyring Secret Santa Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">My Dog Is Better Than Your Dog Keyring Secret Santa Gift</div>
-    <div class="pick-price">£4.00</div>
-    <p class="pick-blurb">3 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

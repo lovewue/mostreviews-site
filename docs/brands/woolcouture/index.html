@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,17 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fcheeky-chunky-yarn-100g-ball" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fadvent-calendar-cross-stitch-kit-24-days-of-stitching" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4c%2Ff0%2F8bb7-ce5e-49ae-a2b9-94c48893ca26%2Foriginal_advent-calendar-cross-stitch-kit-24-days-of-stitching.jpg&amp;feedId=37219&amp;k=30e64670866a8fa261b618a5e678624cf330f058" alt="Advent Calendar Cross Stitch Kit 24 Days Of Stitching" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Advent Calendar Cross Stitch Kit 24 Days Of Stitching</div>
+    <div class="pick-price">£14.99</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fagnes-cow-knitting-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F98%2F56%2Fe950-c56c-4641-b16d-1d3bba76bc4e%2Foriginal_agnes-cow-knitting-kit.jpg&amp;feedId=37219&amp;k=cf55a1f4336fb5e26265f2ab8fe2d9cd1e2885b7" alt="Agnes Cow Knitting Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Agnes Cow Knitting Kit</div>
+    <div class="pick-price">£26.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fcheeky-chunky-yarn-100g-ball" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F17%2F50%2F055c-0774-4d60-89cc-ccedc7ed37d5%2Foriginal_cheeky-chunky-yarn-100g-ball.jpg&amp;feedId=37219&amp;k=76b932c2015333071f1e11df450878a356d73ca8" alt="Cheeky Chunky Merino Wool Yarn 100g Ball" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cheeky Chunky Merino Wool Yarn 100g Ball</div>
     <div class="pick-price">£9.99</div>
@@ -96,16 +127,6 @@
     <div class="pick-name">Tilly Goat Crochet Kit</div>
     <div class="pick-price">£22.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fbeginners-striped-blanket-knitting-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2Fa9%2F0dfa-9564-4bef-96ef-2eb029a30b32%2Foriginal_beginners-striped-blanket-knitting-kit.jpg&amp;feedId=37219&amp;k=9197d72dd8abfd7c502c2c667a057c50bca26f29" alt="Beginners Striped Blanket Knitting Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Beginners Striped Blanket Knitting Kit</div>
-    <div class="pick-price">£34.99</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Feasy-hat-crochet-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd7%2Fab%2Fcd31-4515-47bf-95ff-2f46bb5e90eb%2Foriginal_easy-hat-crochet-kit.jpg&amp;feedId=37219&amp;k=5d06037144eb19753d158e04d98c920efb69609d" alt="Easy Hat Crochet Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Easy Hat Crochet Kit</div>
-    <div class="pick-price">£13.99</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fspring-jumper-easy-knitting-kit-cotton-collection" rel="sponsored noopener" target="_blank">
@@ -123,6 +144,11 @@
     <div class="pick-name">Storage Basket Intermediate Crochet Kit</div>
     <div class="pick-price">£18.99</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fbeginners-striped-blanket-knitting-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2Fa9%2F0dfa-9564-4bef-96ef-2eb029a30b32%2Foriginal_beginners-striped-blanket-knitting-kit.jpg&amp;feedId=37219&amp;k=9197d72dd8abfd7c502c2c667a057c50bca26f29" alt="Beginners Striped Blanket Knitting Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Beginners Striped Blanket Knitting Kit</div>
+    <div class="pick-price">£34.99</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fdom-the-dragon-easy-crochet-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2Fcb%2F1070-2a1b-4e29-8527-eba7e614481a%2Foriginal_dom-the-dragon-easy-crochet-kit.jpg&amp;feedId=37219&amp;k=6f6966369a59e428b968f1c3fd9d225f8d1f6de7" alt="Dom The Dragon Easy Crochet Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dom The Dragon Easy Crochet Kit</div>
@@ -132,11 +158,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F79%2F5d%2Fd6fd-92ae-48fe-8775-bf47a45a77d2%2Foriginal_pocket-book-of-crochet-by-claire-gelder.jpg&amp;feedId=37219&amp;k=32020c957092281a213fd9f4ae0da3d08299105f" alt="Pocket Book Of Crochet By Claire Gelder" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pocket Book Of Crochet By Claire Gelder</div>
     <div class="pick-price">£9.99</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwoolcouture%2Fproduct%2Fgarter-stitch-blanket-beginner-knitting-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa4%2Fb0%2F12fd-9d58-4678-a4fb-083fa8317a82%2Foriginal_garter-stitch-blanket-beginner-knitting-kit.jpg&amp;feedId=37219&amp;k=32399f6279c1dddbccbff0f2df47fe53bb605c74" alt="Garter Stitch Blanket Beginner Knitting Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Garter Stitch Blanket Beginner Knitting Kit</div>
-    <div class="pick-price">£44.99</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">

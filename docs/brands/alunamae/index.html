@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -94,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falunamae%2Fproduct%2Fdarcy-pearl-pendant-silver-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffa%2F2c%2Fd092-8ba6-493a-ba40-adddf95ce208%2Foriginal_darcy-pearl-pendant-silver-necklace.jpg&amp;feedId=37219&amp;k=d6fe2e1f50f982d318a0a2d3042590786079036b" alt="Darcy Pearl Pendant Sterling Silver Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Darcy Pearl Pendant Sterling Silver Necklace</div>
-    <div class="pick-price">£44.25</div>
+    <div class="pick-price">£47.20</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falunamae%2Fproduct%2Fmarch-birthstone-aquamarine-sterling-silver-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2Ff6%2F663c-21f0-43ae-baa4-de591c415d6c%2Foriginal_march-birthstone-aquamarine-sterling-silver-necklace.jpg&amp;feedId=37219&amp;k=21f75398bd0364c2d86c6bf08e3b88cefa44f31c" alt="March Birthstone Aquamarine Sterling Silver Necklace" width="200" height="200" loading="lazy" decoding="async">
@@ -109,7 +130,7 @@
     <div class="pick-price">£23.20</div>
     <p class="pick-blurb">21 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falunamae%2Fproduct%2Fkyla-opal-sterling-silver-pendant-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2F9b%2F3f3a-2f29-4bb3-a1f5-40ed6ccbc0eb%2Foriginal_kyla-opal-sterling-silver-pendant-necklace.jpg&amp;feedId=37219&amp;k=c4542fa5e0e64bf98c0940e74faafe26f7a83435" alt="Kyla Opal Sterling Silver Pendant Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2F7e%2F1cc0-0ae8-437b-af1a-f11e6c0b0dcc%2Foriginal_kyla-opal-sterling-silver-pendant-necklace.jpg&amp;feedId=37219&amp;k=74818c0f0f0f0567e59bc90ba01e9a250bb03c83" alt="Kyla Opal Sterling Silver Pendant Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Kyla Opal Sterling Silver Pendant Necklace</div>
     <div class="pick-price">£28.50</div>
     <p class="pick-blurb">9 reviews all time</p>
@@ -126,12 +147,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falunamae%2Fproduct%2Fkaia-silver-mini-diamond-shape-huggies" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2F5c%2Fc61e-1590-459c-aafb-cb3fabbe8f4f%2Foriginal_kaia-silver-mini-diamond-shape-huggies.jpg&amp;feedId=37219&amp;k=d9e616752828baeb0a0f7634e5bfcacb160549c0" alt="Kaia. Sterling Silver Mini Diamond Shape Huggies" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Kaia. Sterling Silver Mini Diamond Shape Huggies</div>
-    <div class="pick-price">£29.25</div>
-    <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falunamae%2Fproduct%2Flulia-sterling-silver-opal-star-hoop-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd2%2Fa8%2Fab13-f2b6-48a1-baa6-539a5fcfe2e6%2Foriginal_lulia-sterling-silver-opal-star-hoop-earrings.jpg&amp;feedId=37219&amp;k=bf27d62b886199f61cba7e94e33e29255e3da926" alt="Lulia. Sterling Silver Opal Star Hoop Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Lulia. Sterling Silver Opal Star Hoop Earrings</div>
-    <div class="pick-price">£38.40</div>
+    <div class="pick-price">£31.20</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a></div>
 <p class="table-note">

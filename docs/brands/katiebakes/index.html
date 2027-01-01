@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,11 +97,21 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fset-of-swedish-designed-dish-cloths" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fchristmas-stocking-baking-mix-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F08%2F6f%2F945c-d60f-4868-a849-058a19e65d61%2Foriginal_christmas-stocking-baking-mix-box.jpg&amp;feedId=37219&amp;k=a86b59b45591add149f88f70cff6bd94c7041137" alt="Christmas Stocking Baking Mix Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Stocking Baking Mix Box</div>
+    <div class="pick-price">£9.31</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fset-of-swedish-designed-dish-cloths" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6c%2F82%2F2c95-cf5f-4071-92e9-9230950992f0%2Foriginal_set-of-swedish-designed-dish-cloths.jpg&amp;feedId=37219&amp;k=83616dbd517cd56217724bc6cd3d1180998960ed" alt="Set Of Swedish Designed Eco Friendly Dishcloths" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Set Of Swedish Designed Eco Friendly Dishcloths</div>
     <div class="pick-price">£9.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 26 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fmini-silicone-spatula-spoon" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F380%2F401%2Foriginal_mini-silicone-spatula-spoon.jpg&amp;feedId=37219&amp;k=1d16dfbe6f0839323990fbb148093a9bb13ea65a" alt="Mini Silicone Spatula Spoon" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Mini Silicone Spatula Spoon</div>
+    <div class="pick-price">£9.50</div>
+    <p class="pick-blurb">1 review in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fpersonalised-baby-shower-cookie-mix-party-bags" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F61%2F37%2Face4-5bfa-4853-8398-60cd46cb7774%2Foriginal_personalised-baby-shower-cookie-mix-party-bags.jpg&amp;feedId=37219&amp;k=fcb3fb5a3927c45679494d4310fbcfefb0657e88" alt="Personalised Baby Shower Cookie Mix Favours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Baby Shower Cookie Mix Favours</div>
@@ -91,21 +122,11 @@
     <div class="pick-name">Gingerbread Baking Kit With Cutter, Icing + Decorations</div>
     <div class="pick-price">£15.95</div>
     <p class="pick-blurb">1 review in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fbake-at-home-chocolate-brownie-baking-mix" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1b%2F9a%2F13cb-46b7-4b23-bbca-c1268c34b225%2Foriginal_bake-at-home-chocolate-brownie-baking-mix.jpg&amp;feedId=37219&amp;k=ea98a130c5ff8537f08a056ac58824c9f903718a" alt="Bake At Home Chocolate Brownie Baking Mix Eco Pouch" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Bake At Home Chocolate Brownie Baking Mix Eco Pouch</div>
-    <div class="pick-price">£12.95</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fwhite-chocolate-and-cranberry-cookie-mix-eco-pouch" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2F80%2F853e-3a80-49cc-935e-51b2f3eb39e2%2Foriginal_white-chocolate-and-cranberry-cookie-mix-eco-pouch.jpg&amp;feedId=37219&amp;k=8e7eb31c117f3845e5718cd734cc907c0c498938" alt="White Chocolate And Cranberry Cookie Mix Eco Pouch" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">White Chocolate And Cranberry Cookie Mix Eco Pouch</div>
-    <div class="pick-price">£12.95</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Feaster-bunny-biscuit-baking-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2Fe7%2F867b-ca23-4101-baf0-2798188aa55b%2Foriginal_easter-bunny-biscuit-baking-kit.jpg&amp;feedId=37219&amp;k=90a2f5f8f0475477ec0c6c7d21aa2302ae685ffa" alt="Bunny Rabbit Biscuit Baking Kit With Cookie Cutter" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Bunny Rabbit Biscuit Baking Kit With Cookie Cutter</div>
-    <div class="pick-price">£11.50</div>
-    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fchristmas-snowflake-cookie-mix-baking-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F34%2F1479-c911-4c20-aa5e-544e8e614a9c%2Foriginal_christmas-snowflake-cookie-mix-baking-kit.jpg&amp;feedId=37219&amp;k=608cfe51bdbbe6136e6c0bd3443760157c6e8c0b" alt="Christmas Snowflake Cookie Mix Baking Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Snowflake Cookie Mix Baking Kit</div>
+    <div class="pick-price">£11.86</div>
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fpersonalised-shortbread-cookie-mix-party-bags" rel="sponsored noopener" target="_blank">
@@ -123,16 +144,21 @@
     <div class="pick-name">Eco Brownie Baking Kit With Baking Tin And Spoon</div>
     <div class="pick-price">£27.95</div>
     <p class="pick-blurb">6 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fbake-at-home-chocolate-brownie-baking-mix" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1b%2F9a%2F13cb-46b7-4b23-bbca-c1268c34b225%2Foriginal_bake-at-home-chocolate-brownie-baking-mix.jpg&amp;feedId=37219&amp;k=ea98a130c5ff8537f08a056ac58824c9f903718a" alt="Bake At Home Chocolate Brownie Baking Mix Eco Pouch" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Bake At Home Chocolate Brownie Baking Mix Eco Pouch</div>
+    <div class="pick-price">£12.95</div>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fbake-at-home-chocolate-spotty-dotty-cookie-mix-pouch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F87%2Fec%2Fb649-6fd1-4f42-b742-f901d5b61253%2Foriginal_bake-at-home-chocolate-spotty-dotty-cookie-mix-pouch.jpg&amp;feedId=37219&amp;k=000dac8107d4d84b38f52b86ff7dca60be69f65f" alt="Bake At Home Spotty Dotty Cookie Eco Mix Pouch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bake At Home Spotty Dotty Cookie Eco Mix Pouch</div>
     <div class="pick-price">£12.95</div>
     <p class="pick-blurb">5 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fpersonalised-christmas-eve-biscuit-baking-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F65%2Fbbab-a045-47b7-8604-c61a1ee4ac14%2Foriginal_personalised-christmas-eve-biscuit-baking-kit.jpg&amp;feedId=37219&amp;k=6e8bb19408c895169417969c61c70bfeafab834f" alt="Personalised Christmas Eve Biscuit Baking Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Christmas Eve Biscuit Baking Kit</div>
-    <div class="pick-price">£11.16</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkatiebakes%2Fproduct%2Fwhite-chocolate-and-cranberry-cookie-mix-eco-pouch" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2F80%2F853e-3a80-49cc-935e-51b2f3eb39e2%2Foriginal_white-chocolate-and-cranberry-cookie-mix-eco-pouch.jpg&amp;feedId=37219&amp;k=8e7eb31c117f3845e5718cd734cc907c0c498938" alt="White Chocolate And Cranberry Cookie Mix Eco Pouch" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">White Chocolate And Cranberry Cookie Mix Eco Pouch</div>
+    <div class="pick-price">£12.95</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

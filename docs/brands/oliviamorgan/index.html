@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -131,7 +152,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foliviamorgan%2Fproduct%2Ffirst-christmas-baby-penguin-christmas-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa5%2Ffc%2F1ab2-b6c0-46fb-840d-f1130d254c2a%2Foriginal_first-christmas-baby-penguin-christmas-bauble.jpg&amp;feedId=37219&amp;k=f31d43a4379ad68f47fcb91b356e440cf52edc32" alt="First Christmas Baby Penguin Christmas Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">First Christmas Baby Penguin Christmas Bauble</div>
-    <div class="pick-price">£14.25</div>
+    <div class="pick-price">£17.10</div>
     <p class="pick-blurb">16 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foliviamorgan%2Fproduct%2Fhappy-birthday-cat-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F81%2F52%2F5585-86e9-4bf8-a47e-28f3c84b78ff%2Foriginal_happy-birthday-cat-card.jpg&amp;feedId=37219&amp;k=58bbffa8892a615c7af04b36c52d7f8b22595c5b" alt="'Happy Birthday' Cat Card" width="200" height="200" loading="lazy" decoding="async">

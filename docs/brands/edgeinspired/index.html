@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Gift For Him Missing Piece Mini Token Gift</div>
     <div class="pick-price">£8.96</div>
     <p class="pick-blurb">4 reviews in 12 months · 172 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fedgeinspired%2Fproduct%2Fpersonalised-golf-ball-holder" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2Fe1%2F0a72-69ad-4a38-a446-f5f29e2bad9a%2Foriginal_personalised-golf-ball-holder.jpg&amp;feedId=37219&amp;k=c1d7633cfd53bb4f1ca4502de3098fbe0fcbd4a9" alt="Personalised Golf Ball Holder Oak" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Golf Ball Holder Oak</div>
+    <div class="pick-price">£15.00</div>
+    <p class="pick-blurb">3 reviews in 12 months · 42 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fedgeinspired%2Fproduct%2Fpersonalised-gin-and-tonic-wooden-chopping-board" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe9%2F1a%2F25de-c446-4ba0-a19b-7c28325e797b%2Foriginal_personalised-gin-and-tonic-wooden-chopping-board.jpg&amp;feedId=37219&amp;k=8b37dae87ecf505e0ab2a8d356b61baa87bb03c2" alt="Personalised Gin And Tonic Wooden Chopping Board" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Gin And Tonic Wooden Chopping Board</div>
     <div class="pick-price">£18.75</div>
     <p class="pick-blurb">2 reviews in 12 months · 180 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fedgeinspired%2Fproduct%2F50th-birthday-gift-personalised-wooden-star" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fae%2F8d%2Ffa9a-5253-46da-92e4-360ff9e17027%2Foriginal_50th-birthday-gift-personalised-wooden-star.jpg&amp;feedId=37219&amp;k=c9af7a148ea9c4be3e8e33feb8576d6ff9a2cb82" alt="Personalised Wooden Star 50th Birthday Gift For Her" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Wooden Star 50th Birthday Gift For Her</div>
-    <div class="pick-price">£9.95</div>
-    <p class="pick-blurb">2 reviews in 12 months · 30 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fedgeinspired%2Fproduct%2Fpersonalised-wooden-star" rel="sponsored noopener" target="_blank">

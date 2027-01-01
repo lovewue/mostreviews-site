@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,9 +122,9 @@
     <div class="pick-name">Personalised Retro House Number Housewarming Gift</div>
     <div class="pick-price">£8.49</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Faballonestudio%2Fproduct%2Fpersonalised-happy-mother-s-day-photo-print-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2e%2F0d%2F4ae7-f6a7-4cf6-b619-953aa4a2ebd9%2Foriginal_personalised-happy-mother-s-day-photo-print-gift.jpg&amp;feedId=37219&amp;k=a244102d3c8e616b1533521c51d236fb9db0fa2b" alt="Personalised Happy Mother's Day Photo Print Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Happy Mother's Day Photo Print Gift</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Faballonestudio%2Fproduct%2Fcustom-retro-initial-letter-print-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2F25%2F2746-5135-4fc8-b556-92cc222fd775%2Foriginal_custom-retro-initial-letter-print-gift.jpg&amp;feedId=37219&amp;k=294e203fd3e228051ffc7f1367260535fbc3bd51" alt="Custom Retro Initial Letter Print Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Custom Retro Initial Letter Print Gift</div>
     <div class="pick-price">£8.49</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
@@ -128,14 +149,14 @@
     <div class="pick-name">Personalised Father's Day Photo Print Gift</div>
     <div class="pick-price">£8.49</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Faballonestudio%2Fproduct%2Fpersonalised-father-s-day-black-and-white-photo-print-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb4%2Fa7%2F5d56-7360-4bf5-af94-08d06d942c8a%2Foriginal_personalised-father-s-day-black-and-white-photo-print-gift.jpg&amp;feedId=37219&amp;k=c4c71a74a6b9739da4054a826d94705afb71d879" alt="Personalised Father's Day Black And White Photo Print Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Father's Day Black And White Photo Print Gift</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Faballonestudio%2Fproduct%2Fpersonalised-playing-card-print-vegas-style-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F87%2F48%2F27ba-da53-44d1-b218-eb538f3fdf85%2Foriginal_personalised-playing-card-print-vegas-style-gift.jpg&amp;feedId=37219&amp;k=13b9e1ccc3936927bcb61bfb77ddcebbec502269" alt="Personalised Heart Playing Card Print Vegas Style Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Heart Playing Card Print Vegas Style Gift</div>
     <div class="pick-price">£8.49</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Faballonestudio%2Fproduct%2Fpersonalised-minimal-coordinate-typography-print" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F32%2F31%2Fd91b-b4db-4930-89b1-7cd3be4b5299%2Foriginal_personalised-minimal-coordinate-typography-print.jpg&amp;feedId=37219&amp;k=96ac7437cbe30218d0ea6af691619d3aff3eb9bd" alt="Custom Coordinates First Anniversary Paper Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Custom Coordinates First Anniversary Paper Gift</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Faballonestudio%2Fproduct%2Fpersonalised-happy-mother-s-day-photo-print-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2e%2F0d%2F4ae7-f6a7-4cf6-b619-953aa4a2ebd9%2Foriginal_personalised-happy-mother-s-day-photo-print-gift.jpg&amp;feedId=37219&amp;k=a244102d3c8e616b1533521c51d236fb9db0fa2b" alt="Personalised Happy Mother's Day Photo Print Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Happy Mother's Day Photo Print Gift</div>
     <div class="pick-price">£8.49</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>

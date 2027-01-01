@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpushka%2Fproduct%2Flarge-london-underground-tube-line-cabinet-door-knobs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F96%2F3999-9024-44c3-a49b-fc9c629f34eb%2Foriginal_large-london-underground-tube-line-cabinet-door-knobs.jpg&amp;feedId=37219&amp;k=6e7a2b9d7de7cc27c99b9e8bd4474e1167582d99" alt="London Underground Tube Line Cabinet Door Knobs For Cupboard Doors And Drawers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">London Underground Tube Line Cabinet Door Knobs For Cupboard Doors And Drawers</div>
-    <div class="pick-price">£5.95</div>
+    <div class="pick-price">£6.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpushka%2Fproduct%2Fa-set-of-six-off-white-and-beige-cupboard-knobs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2F3f%2F296b-7a3a-4680-94dc-6d5a770a0acc%2Foriginal_a-set-of-six-off-white-and-beige-cupboard-knobs.jpg&amp;feedId=37219&amp;k=75c29d3d3966c8dcfb15ee7eda9ac451d07067ff" alt="A Set Of Six Off White And Beige Cupboard Knobs" width="200" height="200" loading="lazy" decoding="async">
@@ -89,7 +110,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpushka%2Fproduct%2Fpink-cupboard-drawer-door-knobs-drawer-handles" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb6%2F02%2F65c9-e052-48c9-88f9-e8310fb4c8fe%2Foriginal_pink-cupboard-drawer-door-knobs-drawer-handles.jpg&amp;feedId=37219&amp;k=399178650220d0a36ef42e4fe5d3794669f48a8c" alt="Pink Colourful Cabinet Drawer Door Knobs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pink Colourful Cabinet Drawer Door Knobs</div>
-    <div class="pick-price">£5.95</div>
+    <div class="pick-price">£6.95</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpushka%2Fproduct%2Flondon-underground-tube-line-wall-coat-hooks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fba%2F48%2F4023-6489-4bbc-b462-b1a4829b0a61%2Foriginal_london-underground-tube-line-wall-coat-hooks.jpg&amp;feedId=37219&amp;k=6c8053f5906cdf5c8eeb049e97c286accb68f772" alt="London Underground Station Tube Line Wall Coat Hooks" width="200" height="200" loading="lazy" decoding="async">
@@ -99,7 +120,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpushka%2Fproduct%2Flondon-underground-tube-stop-cabinet-door-knobs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F45%2F34%2F255e-9740-431e-8b73-754132743711%2Foriginal_london-underground-tube-stop-cabinet-door-knobs.jpg&amp;feedId=37219&amp;k=a8f2f2c66d543d9a1e1c6c3aa84ffd4fdcea778d" alt="London Underground Tube Stop Cabinet Door Knobs For Cupboard Doors And Drawers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">London Underground Tube Stop Cabinet Door Knobs For Cupboard Doors And Drawers</div>
-    <div class="pick-price">£5.95</div>
+    <div class="pick-price">£6.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,17 +102,17 @@
     <div class="pick-name">No One Like Ewe! Cheeky Love Card With Silly 3D Pop Up Sheep</div>
     <div class="pick-price">£10.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funhingedgifts%2Fproduct%2Fdidnt-get-anything-its-two-f-cking-deer-3d-popup-card" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Two FCking Deer! Funny All Occasion Card With 3D Pop Up</div>
     
-    <p class="pick-blurb">2 reviews in 12 months · 12 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews in 12 months · 12 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funhingedgifts%2Fproduct%2Fhorny-pop-up-card" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">You Make Me Horny! Cheeky Love Card With Funny Pop Up Rhinos</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funhingedgifts%2Fproduct%2Fsinking-ship-pop-up-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F6d%2F920c-7079-4044-b462-f0aaf0e71a39%2Foriginal_sinking-ship-pop-up-card.jpg&amp;feedId=37219&amp;k=6cb4ba62bb2f38fe98ae54c23b955436b70424a6" alt="We're In The Same Old Boat! 3D Pop Up Funny Birthday Card For Him And Her" width="200" height="200" loading="lazy" decoding="async">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,15 +97,35 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2Flarge-monthly-a3-wall-planner-12-pages-simply-bright" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2F2027-this-is-the-year-wall-planner-portrait" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F03%2F7a%2F6c48-59a4-43c8-b264-3a7c6a306be6%2Foriginal_2027-this-is-the-year-wall-planner-portrait.jpg&amp;feedId=37219&amp;k=ac28d4c6f3d2eb5d23774e0f0c5d7232d5cbc105" alt="2027 This Is The Year | Wall Planner | Portrait" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">2027 This Is The Year | Wall Planner | Portrait</div>
+    <div class="pick-price">£12.50</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2Flarge-monthly-a3-wall-planner-12-pages-simply-bright" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1f%2F31%2F4d2c-942b-410f-a7a1-44d9a5bf6838%2Foriginal_large-monthly-a3-wall-planner-12-pages-simply-bright.jpg&amp;feedId=37219&amp;k=d7f0473122e3f0f230b4dec19086172adef8c84f" alt="Large Monthly A3 Wall Planner | 12 Pages Simply Bright" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Large Monthly A3 Wall Planner | 12 Pages Simply Bright</div>
-    <div class="pick-price">£14.50</div>
+    <div class="pick-price">£19.50</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2Fbirthday-calendar-les-fleurs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Fbe%2Fea30-0696-4a3e-bcef-9bea828163d9%2Foriginal_birthday-calendar-les-fleurs.jpg&amp;feedId=37219&amp;k=a999a6103bc3d5a2d8040fea5b01264f17b68d22" alt="Birthday Calendar | Les Fleurs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Birthday Calendar | Les Fleurs</div>
     <div class="pick-price">£14.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2F2026-2027-large-a1-academic-year-wall-planner-this-is-the-year" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F15%2F05%2Ffb92-f19a-4565-93cd-cd9f72356608%2Foriginal_26-27-a1-academic-year-wall-planner-this-is-the-year.jpg&amp;feedId=37219&amp;k=061e63e62ae79be6a15e1a4a9752342f7d71653f" alt="2026 2027 Large A1 Academic Year Wall Planner | This Is The Year" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">2026 2027 Large A1 Academic Year Wall Planner | This Is The Year</div>
+    <div class="pick-price">£13.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2F2027-large-a1-landscape-wall-planner-this-is-the-year" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1a%2F58%2F945b-0038-4e35-818b-a0da9d5c6857%2Foriginal_2027-large-a1-landscape-wall-planner-this-is-the-year.jpg&amp;feedId=37219&amp;k=605e0eb8c22d52516cf0b491b784fe0501742501" alt="2027 Large A1 Landscape Wall Planner | This Is The Year" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">2027 Large A1 Landscape Wall Planner | This Is The Year</div>
+    <div class="pick-price">£13.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fonceuponatuesday%2Fproduct%2F2027-landscape-planner-this-is-the-year" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe3%2F75%2Fd1be-f5cc-4490-96a6-ce623bcd40ef%2Foriginal_2027-landscape-planner-this-is-the-year.jpg&amp;feedId=37219&amp;k=a72600237f432e2ff2e2a297bc54379cb97d54d6" alt="2027 Landscape Wall Planner | This Is The Year" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">2027 Landscape Wall Planner | This Is The Year</div>
+    <div class="pick-price">£12.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

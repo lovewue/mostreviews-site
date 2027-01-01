@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,32 +100,32 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fmineral-bath-infusions-gift-collection" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F53%2F44%2Fae06-4b21-48b7-a78e-efdc5f9c4047%2Foriginal_mineral-bath-infusions-gift-collection.jpg&amp;feedId=37219&amp;k=df59b268f3ab9af13fdc11878183960f297c68eb" alt="Mineral Bath Infusions Gift Collection" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mineral Bath Infusions Gift Collection</div>
-    <div class="pick-price">£24.00</div>
+    <div class="pick-price">£26.00</div>
     <p class="pick-blurb">33 reviews in 12 months · 1,024 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Frelaxation-gift-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4e%2F61%2Fb984-0db0-4cbc-aaff-84615514907c%2Foriginal_relaxation-gift-set.jpg&amp;feedId=37219&amp;k=4c8c1271a8bef0881cfc95d78c89e09405bfe89c" alt="Personalised Relaxation And Wellness Pamper Gift Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Relaxation And Wellness Pamper Gift Set</div>
-    <div class="pick-price">£25.00</div>
+    <div class="pick-price">£23.40</div>
     <p class="pick-blurb">20 reviews in 12 months · 680 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Flayered-bath-soak-gift-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F0d%2F5cc3-66ce-4af5-8d34-1a4f157bead1%2Foriginal_layered-bath-soak-gift-set.jpg&amp;feedId=37219&amp;k=c38685a9217dc7e765c8bf1cafd1d92dd24bd307" alt="Discovery Bath Soak Gift Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Discovery Bath Soak Gift Set</div>
-    <div class="pick-price">£22.75</div>
+    <div class="pick-price">£23.40</div>
     <p class="pick-blurb">8 reviews in 12 months · 23 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Frest-and-refresh-bath-soak-collection" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6b%2F53%2F31a3-ad65-4c26-b5f5-b040a6ba03a2%2Foriginal_rest-and-refresh-bath-soak-collection.jpg&amp;feedId=37219&amp;k=b805bf028c70f9e424d121bcc42191af689cfe9a" alt="Rest And Refresh Bath Soak Collection" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rest And Refresh Bath Soak Collection</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£20.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 54 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fthe-new-year-reset-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F51%2F94%2F6d53-ae8d-4a5c-b034-8bcd3ea31651%2Foriginal_the-new-year-reset-box.jpg&amp;feedId=37219&amp;k=8ff7a8b4dabb65958a78f7bf6fa85d546ff5217d" alt="The New Year Reset Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The New Year Reset Box</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£12.80</div>
     <p class="pick-blurb">4 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fpersonalised-wooden-baby-gift-box-create-your-own" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fba%2F95%2Fb92b-c64b-4e9f-ae36-0552a95a5c07%2Foriginal_personalised-wooden-baby-gift-box-create-your-own.jpg&amp;feedId=37219&amp;k=29a35d3ad289a1f3ba009160abdb2896ea181334" alt="Wooden Baby Gift Box Create Your Own" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wooden Baby Gift Box Create Your Own</div>
-    <div class="pick-price">£21.60</div>
+    <div class="pick-price">£23.40</div>
     <p class="pick-blurb">4 reviews in 12 months · 115 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -121,7 +142,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fcreate-your-own-baby-boy-gift-box-organic-and-handmade" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2F84%2F011a-48b3-4142-8872-b6daf92f63f9%2Foriginal_create-your-own-baby-boy-gift-box-organic-and-handmade.jpg&amp;feedId=37219&amp;k=e7b8285a84516f75dfc6023ffdbcde803e50f640" alt="Create Your Own Handmade Baby Boy Gift Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Create Your Own Handmade Baby Boy Gift Hamper</div>
-    <div class="pick-price">£21.60</div>
+    <div class="pick-price">£23.40</div>
     <p class="pick-blurb">2 reviews in 12 months · 108 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fcarson-the-lion-from-birth-soft-toy" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F92%2Fee%2Fb579-e6c2-458a-aeb1-5d6ec1c49919%2Foriginal_carson-the-lion-baby-toy.jpg&amp;feedId=37219&amp;k=31418a3465a643b8395ef09505be68a3bc11ac76" alt="Carson The Lion, Newborn Baby Companion" width="200" height="200" loading="lazy" decoding="async">
@@ -131,12 +152,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fcreate-your-own-baby-girl-gift-box-organic-and-handmade" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2Fdd%2F0a04-e61c-4e48-8c82-596f1c2c8bc1%2Foriginal_create-your-own-baby-girl-gift-box-organic-and-handmade.jpg&amp;feedId=37219&amp;k=b3f46ce5a9e9220f6f9b132fc83eaf226c51d757" alt="Create Your Own Handmade Baby Girl Gift Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Create Your Own Handmade Baby Girl Gift Hamper</div>
-    <div class="pick-price">£21.60</div>
+    <div class="pick-price">£23.40</div>
     <p class="pick-blurb">1 review in 12 months · 73 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbankslyonbotanical%2Fproduct%2Fpregnant-at-christmas-unwinding-oils-gift-collection" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2Fe2%2Fd33e-cec6-41a9-b2cb-d82db93fafe4%2Foriginal_pregnant-at-christmas-unwinding-oils-gift-collection.jpg&amp;feedId=37219&amp;k=08295f1f1aee696637c559e03bf3282377928501" alt="Pregnancy Indulgence. Unwinding Oils Gift Collection" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pregnancy Indulgence. Unwinding Oils Gift Collection</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£22.00</div>
     <p class="pick-blurb">1 review in 12 months · 70 all time</p>
 </a></div>
 <p class="table-note">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">Personalised Hug Across The Miles Locations Mug</div>
     <div class="pick-price">£22.75</div>
     <p class="pick-blurb">2 reviews in 12 months · 110 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-family-birth-flowers-ceramic-tile" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbe%2F2f%2Fe016-66b8-4ecc-98d7-0525b2791856%2Foriginal_personalised-birth-flower-family-ceramic-tile.jpg&amp;feedId=37219&amp;k=88112984fd20f8f2ff98a24ae3f450b053ab8f4e" alt="Ceramic Personalised Family Birth Flowers Tile" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Ceramic Personalised Family Birth Flowers Tile</div>
+    <div class="pick-price">£36.10</div>
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-solid-oak-pet-photo-block" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2d%2F63%2F202d-6b5e-444c-b0d7-9d91535c722b%2Foriginal_personalised-solid-oak-pet-photo-block.jpg&amp;feedId=37219&amp;k=6e693a835303016355457ca4ba5c9d7d9a06f9af" alt="Personalised Solid Oak Pet Photo Block" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Solid Oak Pet Photo Block</div>
@@ -89,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-typographic-coordinate-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7c%2F17%2Fc63f-2806-4dc7-b40e-c6fcf2059cdf%2Foriginal_personalised-typographic-coordinate-print.jpg&amp;feedId=37219&amp;k=eca826491ca9ad7fd5809ba2edfaed6eba57967d" alt="Personalised Coordinates Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Coordinates Print</div>
-    <div class="pick-price">£36.00</div>
+    <div class="pick-price">£40.50</div>
     <p class="pick-blurb">1 review in 12 months · 1,028 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-fifth-anniversary-oak-photo-block-arch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2Fe2%2F8218-9b19-443a-a2ca-5b37d3be806a%2Foriginal_personalised-fifth-anniversary-oak-arch-photo-block.jpg&amp;feedId=37219&amp;k=680c13eefaa093c1101e593e0f0525c773c77c25" alt="Personalised Fifth Anniversary Oak Photo Block Arch" width="200" height="200" loading="lazy" decoding="async">
@@ -99,24 +125,14 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-oasis-gig-memorabilia-concert-date-print-for-him" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2F71%2F9e2c-226b-4c72-bd8a-45e62f721489%2Foriginal_personalised-oasis-gig-concert-date-print.jpg&amp;feedId=37219&amp;k=94f2d8e16b3d1b259e2452f6ac95242467d24bcd" alt="Personalised Oasis Style Special Date Concert Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Oasis Style Special Date Concert Print</div>
-    <div class="pick-price">£32.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-50th-birthday-hidden-message-cufflinks-silver-plated" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcf%2F48%2F5ebd-8894-464e-83ae-4997fe9455a1%2Foriginal_personalised-50th-birthday-hidden-message-cufflinks-silver-plated.jpg&amp;feedId=37219&amp;k=3aa18614536598f7da7e639bfafd2ff09564ce1f" alt="Personalised 50th Birthday Hidden Message Cufflinks Silver Plated" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 50th Birthday Hidden Message Cufflinks Silver Plated</div>
-    <div class="pick-price">£37.05</div>
+    <div class="pick-price">£40.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fa-hug-all-the-way-from-personalised-locations-cushion" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/ac/91/e939-24c1-4ab1-8528-87223539e537/original_a-hug-all-the-way-from-personalised-locations-cushion.jpg" alt="Personalised 'Hug Across The Miles' Locations Cushion" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 'Hug Across The Miles' Locations Cushion</div>
-    
-    <p class="pick-blurb">738 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-bear-family-art-poster-print" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-bear-family-art-poster-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2F9c%2F0e4c-6ccf-4910-b0f3-b554bdf64458%2Foriginal_personalised-bear-family-art-poster-print.jpg&amp;feedId=37219&amp;k=75e8fe9e5896223ce25b25ac926287db5e426db8" alt="Personalised Bear Family Print, Unframed Or Framed" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Bear Family Print, Unframed Or Framed</div>
-    <div class="pick-price">£23.20</div>
+    <div class="pick-price">£29.00</div>
     <p class="pick-blurb">313 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-signpost-ceramic-tile-for-wedding-couple" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Feb%2Fba%2Fa374-dbac-456f-b8c1-0967b4cd568c%2Foriginal_personalised-signpost-ceramic-tile-for-wedding-couple.jpg&amp;feedId=37219&amp;k=2d9b96510248035629dcd01f876e01a96aa4881d" alt="Personalised Signpost Couple Ceramic Tile" width="200" height="200" loading="lazy" decoding="async">
@@ -136,8 +152,13 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fsend-your-love-across-the-miles-personalised-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F06%2F32%2F4165-245b-4f1b-af57-f5bc7c61bb97%2Foriginal_send-your-love-across-the-miles-personalised-bauble.jpg&amp;feedId=37219&amp;k=2984cc884b5e65f0f060fc5fa54fba543caf676b" alt="'Sending Love Across The Miles' Personalised Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Sending Love Across The Miles' Personalised Bauble</div>
-    <div class="pick-price">£15.20</div>
+    <div class="pick-price">£17.10</div>
     <p class="pick-blurb">38 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedriftingbear%2Fproduct%2Fpersonalised-bear-family-baby-s-first-christmas-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7d%2Fc6%2F8773-dc97-45c1-aba8-5243ed5ba516%2Foriginal_personalised-bear-family-baby-s-first-christmas-bauble.jpg&amp;feedId=37219&amp;k=7a6c0fa9fbff4388bf91ff784c23a2c8704b569b" alt="Couple's Or Baby's First Christmas Bear Family Bauble" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Couple's Or Baby's First Christmas Bear Family Bauble</div>
+    <div class="pick-price">£19.00</div>
+    <p class="pick-blurb">23 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

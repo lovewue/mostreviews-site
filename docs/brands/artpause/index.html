@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,11 +122,11 @@
     <div class="pick-name">York England Skyline Cityscape</div>
     <div class="pick-price">£18.05</div>
     <p class="pick-blurb">1 review in 12 months · 14 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartpause%2Fproduct%2Fedinburgh-skyline-cityscape-monochrome-art-print" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffc%2F1c%2F787e-25c8-442b-8643-9bd03670dfae%2Foriginal_edinburgh-skyline-cityscape-monochrome-art-print.jpg&amp;feedId=37219&amp;k=fcda25536303aa9b580b1aa76f1e8e15ad7f4ea9" alt="Edinburgh Skyline Cityscape Art Print" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Edinburgh Skyline Cityscape Art Print</div>
-    <div class="pick-price">£18.05</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartpause%2Fproduct%2Fliverpool-skyline-cityscape" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F33%2F19%2F1a93-44ef-4169-bd41-c46cb75867f1%2Foriginal_liverpool-skyline-cityscape.jpg&amp;feedId=37219&amp;k=52b4da3dc3ff6088895837c4a19d072fbfd1e0f1" alt="Liverpool Skyline Cityscape" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Liverpool Skyline Cityscape</div>
+    <div class="pick-price">£19.00</div>
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartpause%2Fproduct%2Fedinburgh-scotland-city-skyline" rel="sponsored noopener" target="_blank">
@@ -133,11 +154,11 @@
     <div class="pick-name">Saxophone Watercolour Abstract Art Print</div>
     <div class="pick-price">£18.05</div>
     <p class="pick-blurb">13 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartpause%2Fproduct%2Fsheffield-england-skyline-cityscape" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8f%2F47%2F09ce-4232-469d-9e2c-4dbabe97ecbd%2Foriginal_sheffield-england-skyline-cityscape.jpg&amp;feedId=37219&amp;k=41089758ff9aa56f846911eb238625bfe03a90b3" alt="Sheffield England Skyline Cityscape" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sheffield England Skyline Cityscape</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartpause%2Fproduct%2Flas-vegas-skyline-cityscape-art-print" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb4%2F65%2F1155-1ea5-4bb0-aa71-be2593488d35%2Foriginal_las-vegas-skyline-cityscape-art-print.jpg&amp;feedId=37219&amp;k=f1ac6018075cbf53813a5aa23c3edc12c76f3dad" alt="Las Vegas Skyline Cityscape Art Print" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Las Vegas Skyline Cityscape Art Print</div>
     <div class="pick-price">£18.05</div>
-    <p class="pick-blurb">7 reviews all time</p>
+    <p class="pick-blurb">1 review in 12 months · 11 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

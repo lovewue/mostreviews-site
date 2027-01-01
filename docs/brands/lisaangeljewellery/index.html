@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,17 +100,17 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fengraved-men-t-polished-leather-bracelet-in-brown" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2Fd4%2F3f2b-c039-48f0-ba00-c8eaef2373d8%2Foriginal_engraved-men-t-polished-leather-bracelet-in-brown.jpg&amp;feedId=37219&amp;k=0f70925a83201546c9649013cab03d856aab3777" alt="Men's Personalised Bold Leather Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Men's Personalised Bold Leather Bracelet</div>
-    <div class="pick-price">£28.80</div>
+    <div class="pick-price">£32.00</div>
     <p class="pick-blurb">46 reviews in 12 months · 306 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-embroidered-initials-washbag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2Fd3%2F72ff-4176-4135-8d87-8da768fd2379%2Foriginal_personalised-embroidered-initials-washbag.jpg&amp;feedId=37219&amp;k=58e3876e490cc5c7dac02b67e3ae144f5de7d98b" alt="Personalised Embroidered Initials Washbag" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2Ffd%2Fa6da-ff19-4a4f-9427-23ff5751a73b%2Foriginal_personalised-embroidered-initials-washbag.jpg&amp;feedId=37219&amp;k=38d784685d342dad9c2a2061c1a3f9e70befa756" alt="Personalised Embroidered Initials Washbag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Embroidered Initials Washbag</div>
-    <div class="pick-price">£32.00</div>
+    <div class="pick-price">£28.80</div>
     <p class="pick-blurb">34 reviews in 12 months · 154 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fceramic-little-book-of-flowers-vase" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F81%2F6b%2Fff72-833f-4948-a035-ebce8b9e36c7%2Foriginal_ceramic-little-book-of-flowers-vase.jpg&amp;feedId=37219&amp;k=8a80794ecc823ff1edc6885b2573e022ac36b211" alt="Ceramic Little Book Of Flowers Vase" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Ceramic Little Book Of Flowers Vase</div>
-    <div class="pick-price">£19.80</div>
+    <div class="pick-price">£17.60</div>
     <p class="pick-blurb">31 reviews in 12 months · 70 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fweekly-positivity-floral-desktop-flip-chart" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2Fff%2Fe695-611f-4166-95ae-8f995a718e01%2Foriginal_weekly-positivity-floral-desktop-flip-chart.jpg&amp;feedId=37219&amp;k=6a2243d76e1838bca56b9416557460826fd218f1" alt="Weekly Positivity Floral Desktop Flip Chart" width="200" height="200" loading="lazy" decoding="async">
@@ -104,19 +125,19 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-mini-round-travel-jewellery-case" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2F30%2F58dd-bb08-470c-a9ec-7a2eacb6729c%2Foriginal_personalised-mini-round-travel-jewellery-case.jpg&amp;feedId=37219&amp;k=58afc2f22542c4686e31892c9b14f00f29754288" alt="Personalised Mini Round Travel Jewellery Case" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Mini Round Travel Jewellery Case</div>
-    <div class="pick-price">£23.40</div>
+    <div class="pick-price">£20.80</div>
     <p class="pick-blurb">19 reviews in 12 months · 733 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-double-heart-charm-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F5d%2F9c91-0aeb-48d3-b162-526f1a74bf09%2Foriginal_personalised-double-heart-charm-necklace.jpg&amp;feedId=37219&amp;k=4d7066223bf08d8841253584d420f967b365b88a" alt="Personalised Double Heart Charm Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Double Heart Charm Necklace</div>
-    <div class="pick-price">£29.70</div>
+    <div class="pick-price">£26.40</div>
     <p class="pick-blurb">4 reviews in 12 months · 1,395 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fengraved-men-s-polished-leather-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb8%2F2b%2F5e8d-c5ba-42ee-9c7a-30ac5312a5f7%2Foriginal_engraved-men-s-polished-leather-bracelet.jpg&amp;feedId=37219&amp;k=3f103b2167ca3607c7cfa46270370961b925b5bb" alt="Men's Personalised Engraved Polished Leather Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Men's Personalised Engraved Polished Leather Bracelet</div>
-    <div class="pick-price">£28.80</div>
+    <div class="pick-price">£32.00</div>
     <p class="pick-blurb">17 reviews in 12 months · 506 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fmen-s-personalised-woven-bracelet-with-shiny-clasp" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F15%2F0c%2F9671-b513-4b58-a5ac-28366da2dd84%2Foriginal_men-s-personalised-woven-bracelet-with-shiny-clasp.jpg&amp;feedId=37219&amp;k=beeb6022f8849f7724a6ee8da7dcc47eb27294b2" alt="Men's Personalised Woven Bracelet" width="200" height="200" loading="lazy" decoding="async">
@@ -131,12 +152,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-mixed-metal-heart-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe3%2F15%2Ff450-ba13-45b9-873a-b907e7756539%2Foriginal_personalised-mixed-metal-heart-necklace.jpg&amp;feedId=37219&amp;k=4b5784f154cd145788b28e5b5cba50b123f2e8fd" alt="Personalised Family Names Heart Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Family Names Heart Necklace</div>
-    <div class="pick-price">£21.60</div>
+    <div class="pick-price">£19.20</div>
     <p class="pick-blurb">10 reviews in 12 months · 231 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Ftiny-sterling-silver-feather-ear-cuff" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fec%2Ff1%2Fa346-2b41-4da7-abae-b0d789c5d364%2Foriginal_tiny-sterling-silver-feather-ear-cuff.jpg&amp;feedId=37219&amp;k=4e0e3b0133c467cf4b7869416b40586d68f24a5c" alt="Tiny Sterling Silver Feather Ear Cuff" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Tiny Sterling Silver Feather Ear Cuff</div>
-    <div class="pick-price">£14.40</div>
+    <div class="pick-price">£12.80</div>
     <p class="pick-blurb">8 reviews in 12 months · 193 all time</p>
 </a></div>
 <p class="table-note">

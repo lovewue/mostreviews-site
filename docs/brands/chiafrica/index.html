@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,11 +107,6 @@
     <div class="pick-name">Recycled Metal Birth Flower Metal Sculpture</div>
     <div class="pick-price">£27.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 149 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchiafrica%2Fproduct%2Flove-heart-swallows" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/1b/57/f571-ecd4-4d13-8c1f-4a77e6af897d/original_love-heart-swallows.jpg" alt="Recycled Metal Love Heart Swallows" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Recycled Metal Love Heart Swallows</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchiafrica%2Fproduct%2Frecycled-metal-painted-lady-wall-butterfly" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F89%2Ff3%2Fe1dd-12ae-4bfa-8e9d-3a1aba7a4e10%2Foriginal_recycled-metal-painted-lady-wall-butterfly.jpg&amp;feedId=37219&amp;k=498b0943cf3fd19172a572ad77e4e669c888774f" alt="Recycled Metal Painted Lady Wall Butterfly" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Recycled Metal Painted Lady Wall Butterfly</div>
@@ -101,6 +117,11 @@
     <div class="pick-name">Robin Handmade Recycled Metal Garden Sculpture</div>
     <div class="pick-price">£17.50</div>
     <p class="pick-blurb">1 review in 12 months · 67 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchiafrica%2Fproduct%2Fduck-handmade-recycled-metal-garden-sculpture" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2F8d%2F6049-4599-4d88-a1d8-e45dd7311c8d%2Foriginal_handmade-recycled-metal-duckling-sculpture.jpg&amp;feedId=37219&amp;k=dbf7fdc3db5b40f3e17e4d0804a8d1a04f804a35" alt="Duckling Handmade Recycled Metal Garden Sculpture" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Duckling Handmade Recycled Metal Garden Sculpture</div>
+    <div class="pick-price">£17.50</div>
+    <p class="pick-blurb">1 review in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchiafrica%2Fproduct%2Fant-handmade-recycled-metal-wall-art-set-of-three" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2Fe5%2F4b57-aacb-4cfe-83c1-3e7d81333d97%2Foriginal_ant-handmade-recycled-metal-wall-art-set-of-three.jpg&amp;feedId=37219&amp;k=432453d4e2d5c5b32e428adbc32b852520214839" alt="Ant Handmade Recycled Metal Wall Art Set Of Three" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Ant Handmade Recycled Metal Wall Art Set Of Three</div>
@@ -123,11 +144,6 @@
     <div class="pick-name">Goldfinch Handmade Recycled Metal Garden Ornament</div>
     <div class="pick-price">£13.00</div>
     <p class="pick-blurb">14 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchiafrica%2Fproduct%2Frecyled-metal-garden-sculpture" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff5%2F41%2F282b-6c2c-415a-8013-578279f0464f%2Foriginal_recyled-metal-garden-sculpture.jpg&amp;feedId=37219&amp;k=2950d053703629c30baa3a9332503d44e10b5047" alt="Recyled Metal Spider Garden Sculpture" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Recyled Metal Spider Garden Sculpture</div>
-    <div class="pick-price">£20.00</div>
-    <p class="pick-blurb">8 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

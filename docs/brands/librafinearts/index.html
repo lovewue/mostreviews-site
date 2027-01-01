@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,34 +97,34 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fmerry-cruisemas-christmas-card" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fpuffins-under-the-mistletoe-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3f%2F03%2F90d8-1d7d-461f-8a87-7dcac8b55dd0%2Foriginal_puffins-under-the-mistletoe-christmas-card.jpg&amp;feedId=37219&amp;k=f74068eebfc34eea47aef79736c4bf4010c64b85" alt="Puffins Under The Mistletoe Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Puffins Under The Mistletoe Christmas Card</div>
+    <div class="pick-price">£6.90</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fmerry-christmas-to-a-wonderful-husband-747-aircraft-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Feb%2F1e%2F580b-eab7-43f2-b3c9-1fca3855339d%2Foriginal_merry-christmas-to-a-wonderful-husband-747-aircraft-christmas-card.jpg&amp;feedId=37219&amp;k=b1a2d2dabf6dcfe2a7fd07a8f97bb9fd9fb80b09" alt="Merry Christmas To A Wonderful Husband 747 Aircraft Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Merry Christmas To A Wonderful Husband 747 Aircraft Christmas Card</div>
+    <div class="pick-price">£6.90</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fmerry-christmas-to-a-wonderful-grandson-polar-bear-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2Fef%2Ffa7d-3f69-4ed8-9be9-72ebae662abb%2Foriginal_merry-christmas-to-a-wonderful-grandson-polar-bear-christmas-card.jpg&amp;feedId=37219&amp;k=81deab12dc69d50101fe5bfdef221e2f5481ab4d" alt="Merry Christmas To A Wonderful Grandson Polar Bear Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Merry Christmas To A Wonderful Grandson Polar Bear Christmas Card</div>
+    <div class="pick-price">£6.90</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fmerry-cruisemas-christmas-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2Fd2%2F7218-5c6b-4e0b-8c48-85a6e1fcdffa%2Foriginal_merry-cruisemas-christmas-card.jpg&amp;feedId=37219&amp;k=59acfdaebb56fa8b450316d02ec89504b745c1df" alt="Merry Cruisemas Christmas Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Merry Cruisemas Christmas Card</div>
+    <div class="pick-price">£6.90</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fadorable-christmas-guinea-pigs-greeting-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5a%2F97%2F5ea7-d3da-4487-8690-03956dc4e57a%2Foriginal_adorable-christmas-guinea-pigs-greeting-card.jpg&amp;feedId=37219&amp;k=db5d72d07eb9e7f3ca096621be7b61bb4ce34cfb" alt="Adorable Christmas Guinea Pigs Greeting Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Adorable Christmas Guinea Pigs Greeting Card</div>
     <div class="pick-price">£6.90</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Ftwo-labradors-home-inspired-hand-drawn-greeting-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9b%2F7b%2F9986-bd6f-4d4f-8af1-f2b7188a58bb%2Foriginal_two-labradors-home-inspired-hand-drawn-greeting-card.jpg&amp;feedId=37219&amp;k=ab6f7e6486b1b6e835757aa2ffc6a229d30040a4" alt="Two Labradors – Home Inspired Hand Drawn Greeting Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Two Labradors – Home Inspired Hand Drawn Greeting Card</div>
-    <div class="pick-price">£6.90</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Feurofighter-typhoon-hand-drawn-military-aviation-greeting-card-illustration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa7%2Fcf%2F1f26-ba18-42ea-8327-c17417b40130%2Foriginal_eurofighter-typhoon-hand-drawn-military-aviation-greeting-card-illustration.jpg&amp;feedId=37219&amp;k=3e14d2be2f0ba8347106c87640851a1860a128da" alt="Eurofighter Typhoon – Hand Drawn Military Aviation Greeting Card Illustration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Eurofighter Typhoon – Hand Drawn Military Aviation Greeting Card Illustration</div>
-    <div class="pick-price">£6.90</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fsteam-train-railway-greeting-card-illustration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2Fad%2F18cb-fe9b-4738-9d00-072a18701199%2Foriginal_detailed-steam-train-hand-drawn-railway-greeting-card-illustration.jpg&amp;feedId=37219&amp;k=260e2761dda21d789d753a14ce44b1b52a10967a" alt="Steam Train – Railway Greeting Card Illustration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Steam Train – Railway Greeting Card Illustration</div>
-    <div class="pick-price">£6.90</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fkestrel-illustration-hand-drawn-greeting-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2F08%2F3f55-291a-414e-b6f2-20fce73cae63%2Foriginal_kestrel-illustration-hand-drawn-greeting-card.jpg&amp;feedId=37219&amp;k=d1a9a6eb6b4c38824d14deaa24bc5d82773ef0f5" alt="Kestrel Illustration Hand Drawn Greeting Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Kestrel Illustration Hand Drawn Greeting Card</div>
-    <div class="pick-price">£6.90</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fsalmon-wildlife-hand-drawn-greeting-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2Fa4%2Fdb08-30ed-4035-b277-874a0b815c7e%2Foriginal_salmon-wildlife-hand-drawn-greeting-card.jpg&amp;feedId=37219&amp;k=ac40a0b8e5f3a9bf63b5ab13d4dfe27f7e982a22" alt="Salmon Wildlife Hand Drawn Greeting Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Salmon Wildlife Hand Drawn Greeting Card</div>
     <div class="pick-price">£6.90</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
@@ -128,16 +149,16 @@
     <div class="pick-name">Lion Greeting Card</div>
     <div class="pick-price">£6.90</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Frobins-in-red-hats-christmas-card-to-a-special-neighbour" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2F84%2F8a2b-e2bf-45ef-a12c-2c5667e30fa7%2Foriginal_robins-in-red-hats-christmas-card-to-a-special-neighbour.jpg&amp;feedId=37219&amp;k=baf1a2f796f9f2ceeb2e567ca75dc52bf2022bbb" alt="Robins In Red Hats Christmas Card – To A Wonderful Neighbour" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Robins In Red Hats Christmas Card – To A Wonderful Neighbour</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Feurofighter-typhoon-hand-drawn-military-aviation-greeting-card-illustration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa7%2Fcf%2F1f26-ba18-42ea-8327-c17417b40130%2Foriginal_eurofighter-typhoon-hand-drawn-military-aviation-greeting-card-illustration.jpg&amp;feedId=37219&amp;k=3e14d2be2f0ba8347106c87640851a1860a128da" alt="Eurofighter Typhoon – Hand Drawn Military Aviation Greeting Card Illustration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Eurofighter Typhoon – Hand Drawn Military Aviation Greeting Card Illustration</div>
     <div class="pick-price">£6.90</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Flabrador-festive-christmas-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2F84%2Ff942-15bd-4274-9a7b-caaf2add97c7%2Foriginal_labrador-festive-christmas-card.jpg&amp;feedId=37219&amp;k=2c4ce904522cf1aecdc9fafe312a6fcf1d8e1824" alt="Labrador Festive Christmas Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Labrador Festive Christmas Card</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flibrafinearts%2Fproduct%2Fsteam-train-railway-greeting-card-illustration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2Fad%2F18cb-fe9b-4738-9d00-072a18701199%2Foriginal_detailed-steam-train-hand-drawn-railway-greeting-card-illustration.jpg&amp;feedId=37219&amp;k=260e2761dda21d789d753a14ce44b1b52a10967a" alt="Steam Train – Railway Greeting Card Illustration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Steam Train – Railway Greeting Card Illustration</div>
     <div class="pick-price">£6.90</div>
-    <p class="pick-blurb">1 review all time</p>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

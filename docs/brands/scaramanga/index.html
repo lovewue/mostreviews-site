@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -116,7 +137,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fscaramanga%2Fproduct%2Fpersonalised-camera-strap" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb3%2F49%2Fa326-c26e-41e8-a942-f3a9300c96b6%2Foriginal_personalised-camera-strap.jpg&amp;feedId=37219&amp;k=05d445bb1f74742c424037e658be07a976bb878a" alt="Personalised Camera Strap" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Camera Strap</div>
-    <div class="pick-price">£41.65</div>
+    <div class="pick-price">£34.30</div>
     <p class="pick-blurb">18 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fscaramanga%2Fproduct%2Fbrown-distressed-coin-purse" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2F09%2F38fe-a466-4637-942a-efb893db02a9%2Foriginal_brown-distressed-coin-purse.jpg&amp;feedId=37219&amp;k=2e5e3cdcb0d2b09d9d829819750f5e92783c3489" alt="Personalised Leather Coin Pouch" width="200" height="200" loading="lazy" decoding="async">

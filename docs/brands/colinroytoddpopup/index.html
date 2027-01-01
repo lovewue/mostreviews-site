@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,12 +102,12 @@
     <div class="pick-name">Handmade Pop Up Penguins In Love Card</div>
     <div class="pick-price">£7.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcolinroytoddpopup%2Fproduct%2Fhandmade-pop-up-cat-pops-out-of-duvet-he-see-you-when-you-re-sleeping-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2Ff2%2Fc487-7384-444a-8c75-e43489c68504%2Foriginal_handmade-pop-up-cat-pops-out-of-duvet-he-see-you-when-you-re-sleeping-christmas-card.jpg&amp;feedId=37219&amp;k=6038fbb9d4dcf4675895e4e3348f9271c6f85569" alt="Handmade Pop Up Cat Pops Out Of Duvet 'He See You When You're Sleeping' Christmas Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Pop Up Cat Pops Out Of Duvet 'He See You When You're Sleeping' Christmas Card</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£7.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcolinroytoddpopup%2Fproduct%2Fhandmade-hedgehog-pop-up-greetings-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2Fd3%2F1425-4bd7-4008-9ee4-c4e9c5e527ca%2Foriginal_pop-up-handmade-hedgehog-greetings-card.jpg&amp;feedId=37219&amp;k=2d2e07ab88b11ce13f866b542645162ab3705f5a" alt="Handmade Hedgehog Pop Up Greetings Card" width="200" height="200" loading="lazy" decoding="async">

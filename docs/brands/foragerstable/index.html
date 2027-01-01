@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,17 +100,17 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fforagerstable%2Fproduct%2Flions-mane-mushroom-growing-kit-ready-to-grow" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4b%2F7a%2Feaa9-7134-4b6d-b674-b5e8d856a96b%2Foriginal_lions-mane-mushroom-growing-kit-ready-to-grow.jpg&amp;feedId=37219&amp;k=3678ac70a93ef49cc819431bb749df1232b1a9b6" alt="Lion’s Mane Mushroom Growing Kit | Ready To Grow Mushrooms Kit | Fun To Grow And Delicious To Eat | Grow Your Own Kits Foragers Table" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Lion’s Mane Mushroom Growing Kit | Ready To Grow Mushrooms Kit | Fun To Grow And Delicious To Eat | Grow Your Own Kits Foragers Table</div>
-    <div class="pick-price">£20.69</div>
+    <div class="pick-price">£17.24</div>
     <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fforagerstable%2Fproduct%2Fmixed-straw-log" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2Fa2%2F34f4-da62-43fc-ba1b-1774d392f7d1%2Foriginal_mixed-straw-log.jpg&amp;feedId=37219&amp;k=f13628e0969ca30c99461c3e127bb5c06d24c308" alt="Mushroom Growing Kit, Pink, Gold And Blue Oyster, Xl One Meter Long, Easy To Grow And Delicious To Eat, Including Living Spawn, Gardening Gifts Foragers Table" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mushroom Growing Kit, Pink, Gold And Blue Oyster, Xl One Meter Long, Easy To Grow And Delicious To Eat, Including Living Spawn, Gardening Gifts Foragers Table</div>
-    <div class="pick-price">£21.61</div>
+    <div class="pick-price">£22.75</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fforagerstable%2Fproduct%2Fready-to-grow-oyster-mushroom-growing-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F32%2F2f%2F9313-b782-4205-81df-8188a0e1b675%2Foriginal_ready-to-grow-oyster-mushroom-growing-kit.jpg&amp;feedId=37219&amp;k=e6121e20298c2c179d5c71a4d9bca293bc036c43" alt="Ready To Grow Oyster Mushroom Growing Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Ready To Grow Oyster Mushroom Growing Kit</div>
-    <div class="pick-price">£20.25</div>
+    <div class="pick-price">£22.50</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>

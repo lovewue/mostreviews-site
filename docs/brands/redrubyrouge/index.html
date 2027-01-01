@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredrubyrouge%2Fproduct%2Fgold-infinity-necklace-from-by-boe" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F07%2F6c%2Fd99b-1a43-4dee-9318-b6a3b5206a96%2Foriginal_gold-infinity-necklace-from-by-boe.jpg&amp;feedId=37219&amp;k=908446b21e2c1af8b49b6a17de93f61b9ca5dc4b" alt="Heartfelt Heart Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Heartfelt Heart Necklace</div>
-    <div class="pick-price">£17.50</div>
+    <div class="pick-price">£34.99</div>
     <p class="pick-blurb">5 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fredrubyrouge%2Fproduct%2Fkiss-silver-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2Fbd%2F5ca7-4386-41f8-a6a5-3efcbf7c7122%2Foriginal_kiss-silver-necklace.jpg&amp;feedId=37219&amp;k=d0fa3469b4967a1a7414f1c7b162ccef9b27716b" alt="Kiss Silver Necklace" width="200" height="200" loading="lazy" decoding="async">

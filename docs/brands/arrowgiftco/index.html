@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -80,54 +101,64 @@
     <img src="https://cdn.notonthehighstreet.com/fs/69/f4/ef53-8d81-4757-9253-aa44ab31df49/original_personalised-60th-birthday-mug.jpg" alt="60 Year Old Banger Personalised Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">60 Year Old Banger Personalised Mug</div>
     
-    <p class="pick-blurb">7 reviews in 12 months</p>
+    <p class="pick-blurb">7 reviews in 12 months</p><p class="pick-blurb">Currently unavailable</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fcan-i-get-a-treat-anyway-mother-s-day-card" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/50/34/83c0-84db-4d60-a839-27e3340214d7/original_can-i-get-a-treat-anyway-mother-s-day-card.jpg" alt="'Can I Get A Treat Anyway?' Mother's Day Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Can I Get A Treat Anyway?' Mother's Day Card</div>
     
-    <p class="pick-blurb">7 reviews in 12 months</p>
+    <p class="pick-blurb">7 reviews in 12 months</p><p class="pick-blurb">Currently unavailable</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fhappy-on-a-monday-personalised-mug" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/73/d1/faea-6695-4fce-832d-ca86a1bc9a0b/original_happy-on-a-monday-personalised-mug.jpg" alt="'Happy On A Monday' Personalised Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Happy On A Monday' Personalised Mug</div>
     
-    <p class="pick-blurb">5 reviews in 12 months · 12 all time</p>
+    <p class="pick-blurb">5 reviews in 12 months · 12 all time</p><p class="pick-blurb">Currently unavailable</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fhappy-you-and-me-day-anniversary-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">'Happy You And Me Day' Anniversary Card</div>
+    
+    <p class="pick-blurb">5 reviews in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fnanny-entire-life-mother-s-day-card" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/d9/1b/e061-bdfc-4f6d-999a-948bd49a8cc7/original_nanny-entire-life-mother-s-day-card.jpg" alt="'Nanny Entire Life' Mother's Day Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Nanny Entire Life' Mother's Day Card</div>
     
-    <p class="pick-blurb">4 reviews in 12 months</p>
+    <p class="pick-blurb">4 reviews in 12 months</p><p class="pick-blurb">Currently unavailable</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2F80-year-old-banger-personalised-mug" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/fc/43/73df-8058-4227-a3b5-631727da89bd/original_80-year-old-banger-personalised-mug.jpg" alt="80 Year Old Banger Personalised Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">80 Year Old Banger Personalised Mug</div>
     
-    <p class="pick-blurb">4 reviews in 12 months · 6 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fpersonalised-teacher-thank-you-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/af/83/0a34-e1e3-4942-bb8b-ae1d2317b498/original_personalised-teacher-thank-you-mug.jpg" alt="Personalised Teacher Thank You Mug" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Teacher Thank You Mug</div>
-    
-    <p class="pick-blurb">3 reviews in 12 months · 14 all time</p>
+    <p class="pick-blurb">4 reviews in 12 months · 6 all time</p><p class="pick-blurb">Currently unavailable</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fsometimes-people-forget-how-amazing-they-are-coaster" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/8c/6e/4e76-c6bf-4dbc-b65e-9fed1cd0842f/original_sometimes-people-forget-how-amazing-they-are-coaster.jpg" alt="You're Amazing Coaster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">You're Amazing Coaster</div>
     
-    <p class="pick-blurb">1 review in 12 months · 107 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 107 all time</p><p class="pick-blurb">Currently unavailable</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fa-wise-woman-once-said-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">'A Wise Woman Once Said' Card</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 39 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fyou-re-a-legend-personalised-wine-label" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Wine Label 'You're A Legend'</div>
+    
+    <p class="pick-blurb">2 reviews in 12 months · 26 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fwise-one-said-fuck-this-shit-retirement-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">'Wise One Said Fuck This Shit' Retirement Card</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 21 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fthe-bestie-mug" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/43/25/f431-fbca-469b-b2c1-725d42f6d9ef/original_the-bestie-mug.jpg" alt="The Bestie Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Bestie Mug</div>
     
-    <p class="pick-blurb">19 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fpersonalised-mug-used-to-work-with-absolute-legends" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/5f/9d/c808-908e-4802-872f-8e83ecf7dc11/original_personalised-mug-used-to-work-with-absolute-legends.jpg" alt="Personalised Mug 'Used To Work With Absolute Legends'" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Mug 'Used To Work With Absolute Legends'</div>
+    <p class="pick-blurb">19 reviews all time</p><p class="pick-blurb">Currently unavailable</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fyou-magnificent-bastard-birthday-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">'You Magnificent Bastard' Birthday Card</div>
     
-    <p class="pick-blurb">1 review in 12 months · 11 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Farrowgiftco%2Fproduct%2Fthinking-about-golf-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/27/31/7444-a165-4ba8-b5fa-81ede9091f9b/original_thinking-about-golf-mug.jpg" alt="Personalised Mug 'Thinking About Golf'" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Mug 'Thinking About Golf'</div>
-    
-    <p class="pick-blurb">11 reviews all time</p>
+    <p class="pick-blurb">1 review in 12 months · 18 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

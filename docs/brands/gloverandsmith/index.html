@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,21 +112,21 @@
     <div class="pick-name">Heart Jam Pewter Spoon, Anniversary Gifts, Love Spoons</div>
     <div class="pick-price">£29.95</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgloverandsmith%2Fproduct%2Fpersonalised-engraved-pewter-cats-and-books-bookmark" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2Fd3%2F0a95-84ce-43b6-a821-d4f71229b6bc%2Foriginal_personalised-engraved-pewter-cats-and-books-bookmark.jpg&amp;feedId=37219&amp;k=eda256f055ee63e288f5dddf1a41ef6e5d4157d8" alt="Personalised Engraved Pewter Cats And Books Bookmark" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Engraved Pewter Cats And Books Bookmark</div>
+    <div class="pick-price">£27.50</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgloverandsmith%2Fproduct%2Fdog-and-book-lovers-pewter-metal-bookmark" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2F96%2Fe9b7-631b-4353-b4b9-55de996be724%2Foriginal_dog-and-book-lovers-pewter-metal-bookmark.jpg&amp;feedId=37219&amp;k=15e85cac4ae5659f7bfa5c26f22a0200f9fad117" alt="Personalised Dog And Book Lovers Pewter Metal Bookmark" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Dog And Book Lovers Pewter Metal Bookmark</div>
     <div class="pick-price">£27.50</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgloverandsmith%2Fproduct%2Fheart-leaf-necklace-10th-anniversary-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2F15%2F600c-5dcf-4435-b50d-405b06c60f70%2Foriginal_heart-leaf-necklace-10th-anniversary-gift.jpg&amp;feedId=37219&amp;k=a9cd4a36f8a5dd2f781fe480bab0f923a6f13df4" alt="10 Year,Tin, 10th Wedding Anniversary Gift Heart Leaf Necklace" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">10 Year,Tin, 10th Wedding Anniversary Gift Heart Leaf Necklace</div>
-    <div class="pick-price">£57.50</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgloverandsmith%2Fproduct%2Foak-leaf-spoon" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2F28%2F46c3-3350-49a0-bb71-58fd51db2ec8%2Foriginal_oak-leaf-spoon.jpg&amp;feedId=37219&amp;k=782e185b2904a3e006934ebb484ec6ac003d0bd2" alt="Oak Leaf Pewter Sugar Spoon Gifts" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Oak Leaf Pewter Sugar Spoon Gifts</div>
-    <div class="pick-price">£25.95</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgloverandsmith%2Fproduct%2Fspitfire-cufflinks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc1%2F3f%2F954e-1b2f-4323-9076-d144153b227b%2Foriginal_spitfire-cufflinks.jpg&amp;feedId=37219&amp;k=9391372accaaeb40422423ca0113eee264efc904" alt="Spitfire Cufflinks, English Pewter Gifts For Men" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Spitfire Cufflinks, English Pewter Gifts For Men</div>
+    <div class="pick-price">£59.95</div>
+    <p class="pick-blurb">1 review in 12 months · 12 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgloverandsmith%2Fproduct%2Ffrom-little-acorns-christening-cufflinks" rel="sponsored noopener" target="_blank">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,8 +90,8 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>AURA QUE</h1>
-<p>AURA QUE has been selling on Not On The High Street for 10 years, and 10 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>10 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>16K+</strong> orders</span><span><strong>78</strong> products</span><span><strong>18</strong> product reviews in the last 12 months</span></div>
+<p>AURA QUE has been selling on Not On The High Street for 10 years, and 11 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>10 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>16K+</strong> orders</span><span><strong>78</strong> products</span><span><strong>19</strong> product reviews in the last 12 months</span></div>
 
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fauraque" rel="sponsored noopener" target="_blank">Shop AURA QUE on NOTHS &rarr;</a></p>
 
@@ -86,26 +107,26 @@
     <div class="pick-name">Fair Trade Fair Isle Handknit Waste Wool Legwarmers</div>
     <div class="pick-price">£20.80</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-eco-wristwarmer-fingerless-gloves-waste-wool" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd4%2F13%2Fcb98-791b-4649-a863-4d60702aa10d%2Foriginal_fair-trade-eco-wristwarmer-fingerless-gloves-waste-wool.jpg&amp;feedId=37219&amp;k=905420a6ae47623ce97ba36bbae9a744730a5e5c" alt="Fair Isle Fingerless Gloves | Handknitted In Repurposed Wool | Fair Trade" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Fair Isle Fingerless Gloves | Handknitted In Repurposed Wool | Fair Trade</div>
+    <div class="pick-price">£12.60</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-handknit-chunky-triangle-tassel-shawl-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F91%2Fc3%2F2ac6-1a0f-4155-be9f-c6f3ab2725d7%2Foriginal_fair-trade-handknit-chunky-triangle-tassel-shawl-scarf.jpg&amp;feedId=37219&amp;k=f488e73bc88cb6243566a1bc2b445ef1fb1c63c5" alt="Fair Trade Handknit Chunky Triangle Tassel Shawl Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fair Trade Handknit Chunky Triangle Tassel Shawl Scarf</div>
-    <div class="pick-price">£36.00</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-brass-star-christmas-tree-topper-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2F7e%2F88b3-30aa-4b50-8db9-ce349fbc9e2f%2Foriginal_fair-trade-brass-star-christmas-tree-topper-decoration.jpg&amp;feedId=37219&amp;k=0c83d35d2d4e9dcacba2311197398f8dcb3a1534" alt="Star Christmas Tree Topper | Polished Brass | Fair Trade" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Star Christmas Tree Topper | Polished Brass | Fair Trade</div>
+    <div class="pick-price">£12.80</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Fbidi-handmade-felt-slipper-boots-with-suede-sole" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F09%2Fdfa4-cefe-40ae-bd95-10e30efa7c29%2Foriginal_bidi-handmade-felt-slipper-boots-with-suede-sole.jpg&amp;feedId=37219&amp;k=3f5c72358c045d2aa842b4d89d8c51e5c52ff56e" alt="Fair Trade Handmade Felt Unisex Slipper Boot Suede Sole" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fair Trade Handmade Felt Unisex Slipper Boot Suede Sole</div>
-    <div class="pick-price">£59.00</div>
+    <div class="pick-price">£47.20</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-boho-mini-felt-ball-pompom-garland-200cm" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff9%2Fe5%2Ff1bf-029c-4806-9b93-af0c3c45a9e8%2Foriginal_fair-trade-boho-mini-felt-ball-pompom-garland-200cm.jpg&amp;feedId=37219&amp;k=81127f741c76fbac3ab183852089719bcee718ff" alt="Fair Trade Boho Mini Felt Ball Pompom Garland 200cm" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Fair Trade Boho Mini Felt Ball Pompom Garland 200cm</div>
-    <div class="pick-price">£8.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-luxury-soft-fine-knit-merino-cowl-poncho" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2F64%2F611c-bd1e-47f6-a3d4-ad08c44ccb4b%2Foriginal_fair-trade-luxury-soft-fine-knit-merino-cowl-poncho.jpg&amp;feedId=37219&amp;k=ce3aa7ecc9d217c05bf8cd36c76fec96fb1cb38d" alt="Fair Trade Luxury Soft Fine Knit Merino Cowl Poncho" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Fair Trade Luxury Soft Fine Knit Merino Cowl Poncho</div>
-    <div class="pick-price">£42.00</div>
-    <p class="pick-blurb">1 review in 12 months · 19 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Fshanti-hobo-cotton-cross-body-bag" rel="sponsored noopener" target="_blank">
@@ -113,18 +134,23 @@
     <div class="pick-name">Fair Trade Vegan Cross Body Everyday Bag Zip Closure</div>
     <div class="pick-price">£29.00</div>
     <p class="pick-blurb">26 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-luxury-soft-fine-knit-merino-cowl-poncho" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2F64%2F611c-bd1e-47f6-a3d4-ad08c44ccb4b%2Foriginal_fair-trade-luxury-soft-fine-knit-merino-cowl-poncho.jpg&amp;feedId=37219&amp;k=ce3aa7ecc9d217c05bf8cd36c76fec96fb1cb38d" alt="Fair Trade Luxury Soft Fine Knit Merino Cowl Poncho" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Fair Trade Luxury Soft Fine Knit Merino Cowl Poncho</div>
+    <div class="pick-price">£33.60</div>
+    <p class="pick-blurb">1 review in 12 months · 19 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-vegan-banana-wristwarmer-fingerless-gloves" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2Ff8%2F778d-9905-48c3-89d8-96e28595ad16%2Foriginal_fair-trade-vegan-banana-wristwarmer-fingerless-gloves.jpg&amp;feedId=37219&amp;k=60a9c538f053340315099ebff0ba9d8ed1b4a345" alt="Fair Trade Vegan Banana Wristwarmer Fingerless Gloves" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fair Trade Vegan Banana Wristwarmer Fingerless Gloves</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£14.40</div>
     <p class="pick-blurb">10 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-eco-knit-nordic-unisex-bobble-hat-waste-wool" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F19%2Fc3%2F5356-eeea-4464-87fa-60d6dddd8384%2Foriginal_fair-trade-eco-knit-nordic-unisex-bobble-hat-waste-wool.jpg&amp;feedId=37219&amp;k=fb76965bd8b615e9e82f518eb9884595ecdce7c2" alt="Fair Trade Eco Knit Nordic Unisex Bobble Hat Waste Wool" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2d%2Fb6%2F47b6-eb9f-416d-bae2-7d1868689329%2Foriginal_fair-trade-eco-knit-nordic-unisex-bobble-hat-waste-wool.jpg&amp;feedId=37219&amp;k=8199aa3e5009e48a785dd55c3a04514b2da37a7d" alt="Fair Trade Eco Knit Nordic Unisex Bobble Hat Waste Wool" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fair Trade Eco Knit Nordic Unisex Bobble Hat Waste Wool</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£13.30</div>
     <p class="pick-blurb">4 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fauraque%2Fproduct%2Ffair-trade-stoneware-essential-oil-wax-melt-burner" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Fda%2F5b69-f5d1-4c7f-9129-0b650a2a967c%2Foriginal_fair-trade-stoneware-essential-oil-wax-melt-burner.jpg&amp;feedId=37219&amp;k=6957a858b6ae9b61c414cc35dae37d96a31105ea" alt="Fair Trade Stoneware Essential Oil Wax Melt Burner" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe9%2Fac%2F5a61-5de2-4c30-b092-9d10fbf34b0c%2Foriginal_fair-trade-stoneware-essential-oil-wax-melt-burner.jpg&amp;feedId=37219&amp;k=0d1f1688ad0cbbeeba4a5b1948f1edc5b027fddb" alt="Fair Trade Stoneware Essential Oil Wax Melt Burner" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fair Trade Stoneware Essential Oil Wax Melt Burner</div>
     <div class="pick-price">£19.00</div>
     <p class="pick-blurb">3 reviews all time</p>

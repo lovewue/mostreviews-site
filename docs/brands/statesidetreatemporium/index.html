@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,67 +98,67 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fmaple-bacon-pancake-milk-and-white-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Fd2%2Fc90b-88b7-40ac-bcae-98d31f639991%2Foriginal_maple-bacon-pancake-milk-and-white-chocolate-bar.jpg&amp;feedId=37219&amp;k=2390cc3bfd82084af13f1c40c3a73b48cfcc616c" alt="Maple Bacon Pancake Milk And White Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb6%2F42%2F7b61-d7c4-488a-95d5-37d3f1a27e29%2Foriginal_maple-bacon-pancake-milk-and-white-chocolate-bar.jpg&amp;feedId=37219&amp;k=c7d9b90cef2b9c0120db258a1ba1e7aea83da5f7" alt="Maple Bacon Pancake Milk And White Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Maple Bacon Pancake Milk And White Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">4 reviews in 12 months · 30 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fcaramel-apple-betty-milk-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbf%2Fa5%2F568d-1626-4dce-b8d9-d246aae86a19%2Foriginal_caramel-apple-betty-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=96f47a56239ef4e568dc5bacbb3bf2cdb02d456b" alt="Caramel Apple Betty Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F56%2F1e%2F9f76-ce23-4764-afbd-c2d7b127e659%2Foriginal_caramel-apple-betty-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=a5943fc39a64d984cca1d66824bff489d35c3318" alt="Caramel Apple Betty Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Caramel Apple Betty Milk Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 19 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fpeanut-butter-and-jelly-sandwich-milk-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2Fcc%2F6add-17f1-42bf-8632-20e49b9fd732%2Foriginal_peanut-butter-and-jelly-sandwich-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=b4bf6742bb8b80448eca62eaf05e9d0a2ed70cb9" alt="Peanut Butter And Jelly Sandwich Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2Fe6%2F7d70-23fa-4327-8038-cf68f2bf9785%2Foriginal_peanut-butter-and-jelly-sandwich-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=c126673b4375a5ed0abadcb0a44c75eac894b443" alt="Peanut Butter And Jelly Sandwich Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Peanut Butter And Jelly Sandwich Milk Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">1 review in 12 months · 18 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Ftexas-bbq-milk-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa9%2F81%2F69dd-423a-4039-804e-c104a0729bc5%2Foriginal_texas-bbq-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=9396dbe365ef7741050874eec4b47fa019f1e513" alt="Texas Bbq Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2F92%2Fea34-723e-40f3-b871-a391b6e199a1%2Foriginal_texas-bbq-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=81c964d3d56ef4cc43c307f02853eccbad7beb5f" alt="Texas Bbq Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Texas Bbq Milk Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">1 review in 12 months · 18 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fpeanut-butter-s-mores-milk-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fba%2F6c%2F751f-c0ae-48b8-aebd-7bbf7d90a87b%2Foriginal_peanut-butter-s-mores-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=8c1b194246da79b266b8c780b526e83a52f04357" alt="Peanut Butter S'mores Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2Fa1%2F978b-6533-406f-aa72-27f0468f89ef%2Foriginal_peanut-butter-s-mores-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=7fa1a0608912861a23ec1a53e3c6a59e7ac743f8" alt="Peanut Butter S'mores Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Peanut Butter S'mores Milk Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
-    <p class="pick-blurb">1 review in 12 months · 26 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fbig-game-in-milk-chocolate" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F39%2F5b%2F0655-2fb7-4e4a-9681-751d3616cda9%2Foriginal_big-game-in-milk-chocolate.jpg&amp;feedId=37219&amp;k=0bead736c7e5081083f61d53042dc11e41871858" alt="Big Game In Milk Chocolate" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Big Game In Milk Chocolate</div>
     <div class="pick-price">£4.50</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 26 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fcookies-and-cream-white-chocolate-bar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2Ff7%2Fbe00-ec4b-4c9d-9926-0e914bdd21a3%2Foriginal_cookies-and-cream-white-chocolate-bar.jpg&amp;feedId=37219&amp;k=c23eb6ebafcd7587f445154855a92ed50872ac8f" alt="Cookies And Cream White Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cookies And Cream White Chocolate Bar</div>
+    <div class="pick-price">£4.50</div>
+    <p class="pick-blurb">1 review in 12 months · 7 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fstateside-selection-8" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F0c%2Faa5b-5e31-483e-94f8-efe3606ed846%2Foriginal_stateside-selection-8.jpg&amp;feedId=37219&amp;k=188487259ad98caaff0a718d0f8b3666a43d2b8a" alt="American Flavoured Chocolate Eight Bar Selection" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F07%2F18%2Fa354-b024-4d6f-8dd8-874a69fa3f35%2Foriginal_stateside-selection-8.jpg&amp;feedId=37219&amp;k=018199efc9cefbb2c4df4224c74b862bd5559dcb" alt="American Flavoured Chocolate Eight Bar Selection" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">American Flavoured Chocolate Eight Bar Selection</div>
     <div class="pick-price">£12.95</div>
     <p class="pick-blurb">42 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fstateside-4-selection-box" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2F73%2Fa71c-2797-467b-b707-449379c28f17%2Foriginal_stateside-4-selection-box.jpg&amp;feedId=37219&amp;k=b6d949588bce03569e462c51f46ff494646db087" alt="American Flavoured Chocolate Four Bar Selection" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2F17%2Fa513-0941-4296-9bbf-117c35148f7c%2Foriginal_stateside-4-selection-box.jpg&amp;feedId=37219&amp;k=260cd030ec7cae7314284500b927276d4c12dca0" alt="American Flavoured Chocolate Four Bar Selection" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">American Flavoured Chocolate Four Bar Selection</div>
-    <div class="pick-price">£6.50</div>
+    <div class="pick-price">£6.00</div>
     <p class="pick-blurb">1 review in 12 months · 27 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fred-velvet-milk-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7a%2Faa%2F968b-c860-4723-bdf2-1d4f4874d031%2Foriginal_red-velvet-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=8273706b7ae04b498db04c1a2290ef296056a62d" alt="Red Velvet Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2F2a%2F8e8d-45cd-4135-aadf-c66dae4b7387%2Foriginal_red-velvet-milk-chocolate-bar.jpg&amp;feedId=37219&amp;k=c0b4042682aa724ca6afc1dabcf522a7796d10a5" alt="Red Velvet Milk Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Red Velvet Milk Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">23 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fkey-lime-pie-dark-chocolate-bar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1d%2Fc9%2Fa2f6-b5e6-44d0-88b3-b821974d3221%2Foriginal_key-lime-pie-dark-chocolate-bar.jpg&amp;feedId=37219&amp;k=81c4370a137c884058957cdb38433d6696f1d359" alt="Key Lime Pie Dark Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7d%2F5b%2F9320-16ce-469d-9d2c-ebd2e88f6f6a%2Foriginal_key-lime-pie-dark-chocolate-bar.jpg&amp;feedId=37219&amp;k=5f05970775ec2f309798b41b6c8307c4288b4471" alt="Key Lime Pie Dark Chocolate Bar" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Key Lime Pie Dark Chocolate Bar</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">15 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fboston-tea-party-in-milk-and-white-chocolate" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2Fdd%2F2f10-e86e-43da-8b9f-5ca2cd984436%2Foriginal_boston-tea-party-in-milk-and-white-chocolate.jpg&amp;feedId=37219&amp;k=884bedfdd68e0fbcf7e8746362f7039d2b29dbc5" alt="Boston Tea Party In Milk And White Chocolate" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff6%2Ff3%2Fc5ff-3e03-40e4-a233-16274992b5d0%2Foriginal_boston-tea-party-in-milk-and-white-chocolate.jpg&amp;feedId=37219&amp;k=fe6d47082bfb833e5d60046dc7dc1223334a744f" alt="Boston Tea Party In Milk And White Chocolate" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Boston Tea Party In Milk And White Chocolate</div>
-    <div class="pick-price">£4.25</div>
+    <div class="pick-price">£4.50</div>
     <p class="pick-blurb">12 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fmemphis-special-in-milk-chocolate" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2F2a%2F5f3c-de44-4ca0-ac05-2342098de3c6%2Foriginal_memphis-special-in-milk-chocolate.jpg&amp;feedId=37219&amp;k=6c5200ff11cbf70719e930b25150ed6506925180" alt="Memphis Special In Milk Chocolate" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Memphis Special In Milk Chocolate</div>
-    <div class="pick-price">£4.25</div>
-    <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstatesidetreatemporium%2Fproduct%2Fbig-game-in-milk-chocolate" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Feb%2F4f%2F2495-7879-48ac-9217-650004330bb5%2Foriginal_big-game-in-milk-chocolate.jpg&amp;feedId=37219&amp;k=ff939c4400f957c19b9c88d14713e5369fd46e29" alt="Big Game In Milk Chocolate" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Big Game In Milk Chocolate</div>
+    <div class="pick-price">£4.50</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

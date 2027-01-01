@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,16 +107,26 @@
     <div class="pick-name">“Between The Pages” Large Fantasy Book Basket – Canvas Storage For Book Lovers</div>
     <div class="pick-price">£16.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Fbookish-sweatshirt-one-more-chapter" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2Fcc%2Fd418-dede-47db-b812-3842ecb4db29%2Foriginal_bookish-sweatshirt-one-more-chapter.jpg&amp;feedId=37219&amp;k=a06385708d81c1abab38f8debf709f6b3d86796a" alt="Bookish Sweatshirt, One More Chapter" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Bookish Sweatshirt, One More Chapter</div>
+    <div class="pick-price">£23.80</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Fbook-lover-sweatshirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7f%2F6f%2Fbb83-a394-4389-b36c-35eb9bf7eb69%2Foriginal_book-lover-sweatshirt.jpg&amp;feedId=37219&amp;k=247664e6359cc9b901d5748a7fb5d24280a48593" alt="Book Lover Sweatshirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Book Lover Sweatshirt</div>
+    <div class="pick-price">£21.60</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Facotar-15oz-mug-officially-licensed-sarah-j-maas-merch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F2c%2F3e0b-9ad5-4505-80d7-a9a0de30d3ba%2Foriginal_acotar-15oz-mug-officially-licensed-sarah-j-maas-merch.jpg&amp;feedId=37219&amp;k=ee6aee62cf0ef186f8f6b26c64f9a71f833dcd66" alt="Acotar 15oz Mug, Officially Licensed Sarah J Maas Merch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Acotar 15oz Mug, Officially Licensed Sarah J Maas Merch</div>
     <div class="pick-price">£13.50</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Fpersonalised-book-basket-for-paperbacks" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc3%2F04%2Ff7d0-3e7d-4e81-a2a4-325ac78488da%2Foriginal_personalised-book-basket-for-paperbacks.jpg&amp;feedId=37219&amp;k=a6028e1e67fd9139366001612839a07b78592ad8" alt="Personalised Book Basket For Paperbacks" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Book Basket For Paperbacks</div>
-    <div class="pick-price">£14.80</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Fbook-pages-quote-canvas-organiser-gold-black" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F92%2F4c%2Fff52-6ba9-4ccb-9eb3-70453a722e4b%2Foriginal_book-pages-quote-canvas-organiser-gold-black.jpg&amp;feedId=37219&amp;k=fd86e2220f6a965b8ee116447c6e9a829f6d4cbf" alt="Book Pages Quote Canvas Organiser Gold And Black" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Book Pages Quote Canvas Organiser Gold And Black</div>
+    <div class="pick-price">£17.60</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Fpersonalised-christmas-movies-mug" rel="sponsored noopener" target="_blank">
@@ -123,11 +154,11 @@
     <div class="pick-name">Book Cafe Cosy Cream Book Basket</div>
     <div class="pick-price">£16.50</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Ffell-asleep-here-heart-shaped-bookmark-page-marker" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2Fdf%2F5d69-b150-44f3-b055-bfa77085d865%2Foriginal_fell-asleep-here-heart-shaped-bookmark-page-marker.jpg&amp;feedId=37219&amp;k=5b021d097b329099d986c638076b4b0c71430980" alt="Fell Asleep Here Heart Shaped Bookmark Page Marker" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Fell Asleep Here Heart Shaped Bookmark Page Marker</div>
-    <div class="pick-price">£6.00</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebestofmedesigns%2Fproduct%2Fpersonalised-book-basket-for-paperbacks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc3%2F04%2Ff7d0-3e7d-4e81-a2a4-325ac78488da%2Foriginal_personalised-book-basket-for-paperbacks.jpg&amp;feedId=37219&amp;k=a6028e1e67fd9139366001612839a07b78592ad8" alt="Personalised Book Basket For Paperbacks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Book Basket For Paperbacks</div>
+    <div class="pick-price">£14.80</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

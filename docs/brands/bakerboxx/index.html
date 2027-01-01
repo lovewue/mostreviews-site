@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,46 +105,41 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fmonthly-bread-baking-subscription" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F56%2F4a%2F9aec-b298-4e51-ad90-329b27f29835%2Foriginal_monthly-bread-baking-subscription.jpg&amp;feedId=37219&amp;k=49d524e8a5e5233f520f689f23257c1d0a8c0f45" alt="Monthly Bread Baking Subscription" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Monthly Bread Baking Subscription</div>
-    <div class="pick-price">£34.00</div>
+    <div class="pick-price">£40.00</div>
     <p class="pick-blurb">4 reviews in 12 months · 46 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fbeer-bread-making-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F28%2Ff1%2F9ade-d868-4271-9ef8-a8c4933667b2%2Foriginal_beer-bread-making-kit.jpg&amp;feedId=37219&amp;k=ef0c3f1af2f22e351e30d72994b8663fbbb736b9" alt="Beer Bread Making Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Beer Bread Making Kit</div>
-    <div class="pick-price">£23.36</div>
+    <div class="pick-price">£25.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 25 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fdubai-chocolate-cookies-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe6%2F76%2Fceb4-e35d-4fd9-8ac4-d2d65afe8670%2Foriginal_dubai-chocolate-cookies-kit.jpg&amp;feedId=37219&amp;k=27b2bd2de5e91e258033d9a7a8455a23338cdbe7" alt="Dubai Chocolate Cookies Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dubai Chocolate Cookies Kit</div>
     <div class="pick-price">£14.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Freindeer-brownie-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F63%2Febca-fbd0-473f-92cd-027620908dee%2Foriginal_reindeer-brownie-kit.jpg&amp;feedId=37219&amp;k=1307e97f62794e6cbcaca16f849ae70e3319634a" alt="Reindeer Brownie Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Reindeer Brownie Kit</div>
+    <div class="pick-price">£14.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fchristmas-tree-loaf" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fee%2F17%2Fea36-69d2-4e51-8bc8-74e69879511b%2Foriginal_christmas-tree-loaf.jpg&amp;feedId=37219&amp;k=62628561fbeb2dc82fe288309465ca63ab0e5fd4" alt="Christmas Tree Loaf" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Tree Loaf</div>
+    <div class="pick-price">£13.46</div>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fmini-boxx-baking-subscription" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fthree-month-trend-boxx-subscription" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F84%2F9c%2F603b-90f8-4ed4-8d9b-7098cd396902%2Foriginal_three-month-trend-boxx-subscription.jpg&amp;feedId=37219&amp;k=2522d33a77c09745b6b59cfc503fa302dd531680" alt="Three Month Baking Subscription" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Three Month Baking Subscription</div>
+    <div class="pick-price">£35.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbakerboxx%2Fproduct%2Fmini-boxx-baking-subscription" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F19%2F8639-0335-4a0f-84dc-756ea1fd0160%2Foriginal_mini-boxx-baking-subscription.jpg&amp;feedId=37219&amp;k=37f4fbf2b9259f32a40bad9bfbe1809fa2b5b24b" alt="Mini Boxx Baking Subscription" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mini Boxx Baking Subscription</div>
     <div class="pick-price">£40.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Brookie Baking Kit</div>
-    
-    <p class="pick-blurb">5 reviews in 12 months · 7 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Christmas Tree Loaf</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Reindeer Brownie Kit</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Three Month Baking Subscription</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

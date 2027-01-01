@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,49 +112,54 @@
     <div class="pick-name">21st Birthday Heart Necklace With Name And Birthstone</div>
     <div class="pick-price">£29.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fpersonalised-heart-birth-flower-and-name-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2F86%2F4145-d789-48a6-94ab-d62478065a12%2Foriginal_personalised-heart-birth-flower-and-name-necklace.jpg&amp;feedId=37219&amp;k=e4c9e248f361e44df380d854e7fdb79d5d2e1214" alt="Personalised Heart Birth Flower And Name Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Heart Birth Flower And Name Necklace</div>
+    <div class="pick-price">£29.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fpersonalised-18th-birthday-name-and-birthstone-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb9%2Fa1%2F7ca1-2c49-4bc9-b2a3-c6528d70b2c5%2Foriginal_personalised-18th-birthday-name-and-birthstone-necklace.jpg&amp;feedId=37219&amp;k=4c0943ff278bb329a7b94f219b6ee8137e7305e5" alt="Personalised 18th Birthday Name And Birthstone Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 18th Birthday Name And Birthstone Necklace</div>
     <div class="pick-price">£29.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fpersonalised-milestone-birthday-star-birthstone-necklace" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fpersonalised-children-s-names-multi-heart-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F72%2F28%2Ff29b-1da6-4d6e-bffa-a041cf8e7a69%2Foriginal_racecar-embroidered-combed-cotton-socks-in-grey-marl.jpg&amp;feedId=37219&amp;k=4d26e1f955b87a552b5ca1d026fb325234cfdb0c" alt="Personalised Children's Names Multi Heart Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Children's Names Multi Heart Necklace</div>
+    <div class="pick-price">£9.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fpersonalised-milestone-birthday-star-birthstone-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc4%2F2e%2F1673-0d8b-4a58-a66f-8412a4bcf552%2Foriginal_personalised-milestone-birthday-star-birthstone-necklace.jpg&amp;feedId=37219&amp;k=8a243d88c2cffc208a42d299a02aef3bf690ffa7" alt="Personalised Milestone Birthday Star Birthstone Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Milestone Birthday Star Birthstone Necklace</div>
     <div class="pick-price">£24.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Raw Moonstone Crystal Necklace</div>
-    
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fperidot-stud-earrings" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Peridot Stud Earrings</div>
     
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fgemini-zodiac-crystal-necklace" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Gemini Zodiac Crystal Necklace</div>
     
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fgenuine-moss-agate-hoop-earrings" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Genuine Moss Agate Hoop Earrings</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Fmoss-agate-dangle-earrings" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Moss Agate Dangle Earrings</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnebuluxe%2Fproduct%2Frainbow-moonstone-moon-and-star-earrings" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Rainbow Moonstone Moon And Star Earrings</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

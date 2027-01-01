@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -128,14 +149,14 @@
     <div class="pick-name">Tea Bag Travel Pocket Tin Tea Lover Gift Storage Box | Teacup Orange</div>
     <div class="pick-price">£8.09</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftinit%2Fproduct%2Ffirelighter-and-match-tin-set-fireside-storage-cream-black-sage-blue-iron-accessories-home-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2Fda%2Ffd78-95df-4404-ab6f-53e1ba871ad3%2Foriginal_firelighter-and-match-tin-set-fireside-storage-cream-black-sage-blue-iron-accessories-home-gift.jpg&amp;feedId=37219&amp;k=69efee11aae8c65a9f96fdd1a299a98cbbffba7d" alt="Firelighter And Match Tin Set Fireside Storage Living Room Home Gift In Cream" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Firelighter And Match Tin Set Fireside Storage Living Room Home Gift In Cream</div>
-    <div class="pick-price">£17.99</div>
-    <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftinit%2Fproduct%2Fmatch-tin-storage-box-candle-gold-home-accessory-matches-teal" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2F3d%2F3f39-56d5-42c8-afcb-91498955c042%2Foriginal_match-tin-storage-box-candle-gold-home-accessory-matches-teal.jpg&amp;feedId=37219&amp;k=97aeca1ba47005795c93b0ead8570e95df2cb05b" alt="Match Tin Storage Box Candle Gold Home Accessory Matches | Teal" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Match Tin Storage Box Candle Gold Home Accessory Matches | Teal</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftinit%2Fproduct%2Ftea-bag-travel-pocket-tin-tea-lover-gift-storage-box-teabags-red" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff8%2F30%2F5dfe-185a-4dc1-8c34-928631af33eb%2Foriginal_tea-bag-travel-pocket-tin-tea-lover-gift-storage-box-teabags-red.jpg&amp;feedId=37219&amp;k=d183b35907bb8db940dd73c5eb6769770d90a2b2" alt="Tea Bag Travel Pocket Tin Tea Lover Gift Storage Box | Teabags Red" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Tea Bag Travel Pocket Tin Tea Lover Gift Storage Box | Teabags Red</div>
+    <div class="pick-price">£8.09</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftinit%2Fproduct%2Ftwisted-fire-starter-match-tin-box-home-gift-dragon" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F68%2F8240-0ecf-4c77-bbe3-35a20c5f7a06%2Foriginal_twisted-fire-starter-match-tin-box-home-gift-dragon.jpg&amp;feedId=37219&amp;k=dfa1d2be6eda25f1d602e56e358415dc8facf4f4" alt="'Twisted Fire Starter' Match Tin Box Home Gift Dragon" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">'Twisted Fire Starter' Match Tin Box Home Gift Dragon</div>
     <div class="pick-price">£7.19</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>

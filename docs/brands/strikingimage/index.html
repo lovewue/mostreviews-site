@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,27 +100,27 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstrikingimage%2Fproduct%2Ffooty-fantastic-matchday-diary-and-training-journal" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe3%2Fb9%2F81b7-f713-4dcc-9949-52777e266e0a%2Foriginal_footy-fantastic-matchday-diary-and-training-journal.jpg&amp;feedId=37219&amp;k=27fbbdf191d8f90a68b440c545e3f84886e99293" alt="Footy Fantastic: Match Diary And Training Journal" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Footy Fantastic: Match Diary And Training Journal</div>
-    <div class="pick-price">£12.83</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">12 reviews in 12 months · 41 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstrikingimage%2Fproduct%2Ffooty-fantastic-two-football-activities-for-kids" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2Fb3%2F5b76-d77d-4d34-8169-fbf6a4c1105b%2Foriginal_footy-fantastic-2-more-football-fun-for-kids.jpg&amp;feedId=37219&amp;k=e38a1b96e98d74d073638fbcf31524788779841d" alt="Footy Fantastic Two: Football Activities For Kids" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Footy Fantastic Two: Football Activities For Kids</div>
-    <div class="pick-price">£9.41</div>
+    <div class="pick-price">£9.90</div>
     <p class="pick-blurb">4 reviews in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstrikingimage%2Fproduct%2Fthe-complete-cricketer-journal-match-training-diary-cricket-gift-idea-boys-and-girls-sport-wellbeing-and-activities" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcf%2Fce%2Ff9a4-8818-46b8-bc12-0db04fbc13c3%2Foriginal_the-complete-cricketer-journal-match-training-diary-cricket-gift-idea-boys-and-girls-sport-wellbeing-and-activities.jpg&amp;feedId=37219&amp;k=c14ee0f45e6ca82e38b1471c37f1ed1a2542d4ba" alt="The Complete Cricketer Journal | Match And Training Diary | Cricket Gift Idea Boys And Girls | Christmas Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Complete Cricketer Journal | Match And Training Diary | Cricket Gift Idea Boys And Girls | Christmas Gift</div>
-    <div class="pick-price">£12.83</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">4 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstrikingimage%2Fproduct%2Fnetball-star-match-training-activity-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffb%2F4e%2F299f-29f5-4c49-a453-567dcd772228%2Foriginal_netball-star-match-training-activity-book.jpg&amp;feedId=37219&amp;k=70121ddeb5ce560974ce10aefdef222f7a5c0246" alt="Netball Star: Match, Training And Activity Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Netball Star: Match, Training And Activity Book</div>
-    <div class="pick-price">£12.83</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstrikingimage%2Fproduct%2Frugby-review-match-diary-training-activity-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd2%2F01%2F2e62-f9f0-485a-b0c6-05452cf35b39%2Foriginal_rugby-review-match-diary-training-activity-book.jpg&amp;feedId=37219&amp;k=93f3e693369221621c4a73fe3e66c46786b8ff43" alt="Rugby Review: Match Diary, Training And Activity Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rugby Review: Match Diary, Training And Activity Book</div>
-    <div class="pick-price">£12.83</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstrikingimage%2Fproduct%2Ffooty-fantastic-football-fun-activities-for-kids" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0a%2Fab%2F62de-e131-4dee-a7f5-62ccdf01d3bb%2Foriginal_footy-fantastic-football-fun-activities-for-kids.jpg&amp;feedId=37219&amp;k=bc110e5827c4c2fb1e5dcfbfe774ecd91345c614" alt="Footy Fantastic: Football Fun And Activities For Kids" width="200" height="200" loading="lazy" decoding="async">

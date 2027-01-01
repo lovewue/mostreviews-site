@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,37 +97,39 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsoakynights%2Fproduct%2Fsanta-claus-bath-bomb" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd4%2Fbd%2Fdbb9-ef61-4c84-af0b-f90b73b21604%2Foriginal_santa-claus-bath-bomb.jpg&amp;feedId=37219&amp;k=44ba53ef8c973ac61a548cd64cad15384d3f37f5" alt="Santa Claus Bath Bomb" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Santa Claus Bath Bomb</div>
-    
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£3.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsoakynights%2Fproduct%2Fnarwhal-bath-bomb" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd6%2Ffd%2F574e-6893-416d-9c44-681249417ec7%2Foriginal_personalised-festive-penguins-christmas-keepsake-chest.jpg&amp;feedId=37219&amp;k=f63574e842f1fb4c4f33a78cbf5e059b711be602" alt="Narwhal Bath Bomb" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Narwhal Bath Bomb</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£39.59</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsoakynights%2Fproduct%2Factivate-shower-steamer-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F7a%2F4bc2-9f61-416d-afdd-f582363e36de%2Foriginal_shwer-steamer.jpg&amp;feedId=37219&amp;k=b06c20202745bbef72a4a8b418a2761d82475734" alt="Activate Shower Steamer Gift Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Activate Shower Steamer Gift Set</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£6.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsoakynights%2Fproduct%2Fexhale-shower-steamer-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F1d%2Fb96d-bc73-4e3a-91b3-f88fc655e587%2Foriginal_exhale-shower-steamer-gift-set.jpg&amp;feedId=37219&amp;k=d5c1b33b596c59b6979f284498ef9b9781c0f668" alt="Exhale Shower Steamer Gift Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Exhale Shower Steamer Gift Set</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£6.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsoakynights%2Fproduct%2Fchristmas-tree-bath-bomb" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2Fb0%2F2469-071e-4627-80ca-597bbc4db8db%2Foriginal_christmas-tree-bath-bomb.jpg&amp;feedId=37219&amp;k=181329f14c077289e068696cfdd0f62b495a4650" alt="Christmas Tree Bath Bomb" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Tree Bath Bomb</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <div class="pick-price">£3.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsoakynights%2Fproduct%2Fstrawberry-sundae-whipped-wax-candle" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Strawberry Sundae Whipped Wax Candle</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

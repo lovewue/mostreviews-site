@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,10 +117,15 @@
     <div class="pick-name">Seagulls With Hats Christmas Card</div>
     <div class="pick-price">£3.85</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhanmadedesigns%2Fproduct%2Fblack-labrador-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb5%2Fa4%2Ff929-10b9-41a6-9108-aae6c36b2b8f%2Foriginal_black-labrador-christmas-card.jpg&amp;feedId=37219&amp;k=e1aec4ea755fbde377d9ebf0738e528bf081ba1f" alt="Black Labrador Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Black Labrador Christmas Card</div>
+    <div class="pick-price">£3.85</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhanmadedesigns%2Fproduct%2Fshopping-list-fruit-and-vegetable-notepad" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa6%2F76%2F85f5-2fc6-4f19-bcb2-ac7c28a9510d%2Foriginal_shopping-list-fruit-and-vegetable-notepad.jpg&amp;feedId=37219&amp;k=556f4f2e6e5d516bf56bc426203599818e95c586" alt="Shopping List Fruit And Vegetable Notepad" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2F94%2Fe0e5-0b92-403f-ab43-3427ba0e5206%2Foriginal_shopping-list-fruit-and-vegetable-notepad.jpg&amp;feedId=37219&amp;k=d6ed3db51b89b7d6dba0c5e0c00f262a61913bb1" alt="Shopping List Fruit And Vegetable Notepad" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Shopping List Fruit And Vegetable Notepad</div>
     <div class="pick-price">£4.50</div>
     <p class="pick-blurb">1 review all time</p>

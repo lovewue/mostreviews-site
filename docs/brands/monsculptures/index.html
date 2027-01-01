@@ -18,7 +18,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -83,7 +104,7 @@
     <div class="pick-price">£38.24</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmonsculptures%2Fproduct%2Fpersonalised-metal-horse-stable-door-name-plate" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F42%2F55c1-90f7-4631-a8f0-84ac0d1e67e7%2Foriginal_personalised-metal-horse-stable-door-name-plate.jpg&amp;feedId=37219&amp;k=012ba9bf5cbb330e3bca3ee95c8510e8759f90d9" alt="Personalised Metal Horse Stable Door Name Plate" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2F04%2F8cb2-7891-4cfc-bb39-4bca891f891e%2Foriginal_personalised-metal-horse-stable-door-name-plate.jpg&amp;feedId=37219&amp;k=11ac71df787d57b7e677182027617292b91f9e94" alt="Personalised Metal Horse Stable Door Name Plate" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Metal Horse Stable Door Name Plate</div>
     <div class="pick-price">£42.49</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>

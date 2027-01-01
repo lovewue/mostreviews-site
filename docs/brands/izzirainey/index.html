@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,16 @@
     <div class="pick-name">Thinking Of You Tulips</div>
     <div class="pick-price">£2.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fparty-guinea-pig-hot-water-bottle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1a%2Fc2%2F82d6-fdd6-46c7-a5bc-31a6800b9e11%2Foriginal_party-guinea-pig-hot-water-bottle.jpg&amp;feedId=37219&amp;k=59654e4e49eb38ae1518750dad4bb058315480e5" alt="Party Guinea Pig Hot Water Bottle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Party Guinea Pig Hot Water Bottle</div>
+    <div class="pick-price">£22.40</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fland-rover-hot-water-bottle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F97%2F2c%2F9f9d-5a7a-4c84-8524-1f619a36dd35%2Foriginal_land-rover-hot-water-bottle.jpg&amp;feedId=37219&amp;k=656a55f3a056a320dc59eab4ab530da11fc50dd2" alt="Land Rover Hot Water Bottle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Land Rover Hot Water Bottle</div>
+    <div class="pick-price">£28.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fgarden-florals-wrapping-paper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc8%2F79%2Ff250-b24b-4415-b3aa-8303c95d906d%2Foriginal_garden-florals-wrapping-paper.jpg&amp;feedId=37219&amp;k=383b2b364b454924f1ef06b5330543f2f6b57fbf" alt="Garden Flowers Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Garden Flowers Wrapping Paper</div>
@@ -96,19 +127,14 @@
     <div class="pick-name">Pack Of Eight Barn Owl And Robin Christmas Cards</div>
     <div class="pick-price">£12.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fparty-guinea-pig-wrapping-paper" rel="sponsored noopener" target="_blank">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fparty-guinea-pig-wrapping-paper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F1e%2F0de4-c67b-474b-9c12-a6d6d5ec69e6%2Foriginal_party-guinea-pig-wrapping-paper.jpg&amp;feedId=37219&amp;k=955aa1a9cee6423821d3fda1785212e05a3bb072" alt="Party Guinea Pig Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Party Guinea Pig Wrapping Paper</div>
     <div class="pick-price">£2.25</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Foff-to-the-garden-greetings-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F63%2Fe0%2F0b56-8344-4e71-bdef-abcc5b7ab319%2Foriginal_off-to-the-garden-greetings-card.jpg&amp;feedId=37219&amp;k=3e21bb047a629a2ee0e1297f1b7bedaf517a189d" alt="Off To The Garden Greetings Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Off To The Garden Greetings Card</div>
-    <div class="pick-price">£2.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fherdwick-sheep-birthday-card" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fherdwick-sheep-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2Fd8%2Fad39-675c-43fb-8a2b-4ee264d8c073%2Foriginal_herdwick-sheep-birthday-card.jpg&amp;feedId=37219&amp;k=f809b211bac01c808b7bd42eec17ef65db5cb1af" alt="Herdwick Sheep Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Herdwick Sheep Birthday Card</div>
     <div class="pick-price">£2.95</div>
@@ -132,11 +158,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2Fe7%2Ff35c-5681-4c43-8019-cfdde807f09b%2Foriginal_all-the-breeds-guinea-pig-oil-cloth-pencil-case.jpg&amp;feedId=37219&amp;k=993f69b29d535c975daf951f6f73b9220aa83b3b" alt="All The Breeds Guinea Pig Oil Cloth Pencil Case" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">All The Breeds Guinea Pig Oil Cloth Pencil Case</div>
     <div class="pick-price">£14.50</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fizzirainey%2Fproduct%2Fgarden-tools-enamel-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2Fea%2Fd293-72e7-4eba-afea-0f26fcbd8af6%2Foriginal_garden-tools-enamel-mug.jpg&amp;feedId=37219&amp;k=338cd528c8f6dd4765dec76db2e99e51d63bf731" alt="Garden Tools Enamel Mug" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Garden Tools Enamel Mug</div>
-    <div class="pick-price">£10.95</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

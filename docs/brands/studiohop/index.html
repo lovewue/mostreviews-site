@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,51 +98,51 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fpersonalised-rose-gold-foil-birth-flower-scarf" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9b%2F07%2F5f99-4b00-49f8-adeb-487cfb55746c%2Foriginal_personalised-rose-gold-foil-birth-flower-scarf.jpg&amp;feedId=37219&amp;k=e0fdc97410034e65b2eb3e12a55ce78b2897b76f" alt="Personalised Rose Gold Foil Birth Flower Scarf" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2F7a%2F290f-dc25-4811-ba5d-968f4262259e%2Foriginal_personalised-rose-gold-foil-birth-flower-scarf.jpg&amp;feedId=37219&amp;k=3a8d30e9dc76aff76a31c2199c2e61951915d05b" alt="Personalised Rose Gold Foil Birth Flower Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Rose Gold Foil Birth Flower Scarf</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">64 reviews in 12 months · 663 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fthinking-of-you-dandelion-scarf-letterbox-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2F3c%2Fe63b-d228-489c-aef3-55180df14879%2Foriginal_thinking-of-you-dandelion-scarf-letterbox-gift.jpg&amp;feedId=37219&amp;k=dd447ba973bfbdd69c7b95f98e6c3294428a8ff6" alt="Dandelion Foil Birthday Gift Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dandelion Foil Birthday Gift Scarf</div>
-    <div class="pick-price">£15.00</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">40 reviews in 12 months · 363 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Ftree-of-life-foil-scarf-letterbox-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9d%2Fcd%2F27c1-acac-4c3a-b893-671adf1fdba3%2Foriginal_tree-of-life-foil-scarf-letterbox-gift.jpg&amp;feedId=37219&amp;k=84c3decad68113b831699ce6db5264d0c32747f1" alt="Tree Of Life Rose Gold Foil Scarf Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Tree Of Life Rose Gold Foil Scarf Gift</div>
-    <div class="pick-price">£15.00</div>
+    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">30 reviews in 12 months · 329 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fpersonalised-cashmere-blend-robin-bird-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Fea%2F048f-239d-49f8-a0f7-24a87a48a549%2Foriginal_personalised-cashmere-blend-bird-motif-jacquard-scarf.jpg&amp;feedId=37219&amp;k=21666cc824cd70a373a4f23a01a293cb28f2c24c" alt="Personalised Cashmere Blend Robin Bird Jacquard Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Cashmere Blend Robin Bird Jacquard Scarf</div>
-    <div class="pick-price">£28.00</div>
+    <div class="pick-price">£25.20</div>
     <p class="pick-blurb">25 reviews in 12 months · 56 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fbirth-flower-hand-enamelled-bookmark-with-engraved-name" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa4%2Feb%2F07d0-1e15-410b-ac28-6fb498765f5c%2Foriginal_birth-flower-hand-enamelled-bookmark-with-engraved-name.jpg&amp;feedId=37219&amp;k=b1812768a2288cac400a26b9d97bc76bcc3d9625" alt="Birth Flower Hand Enamelled Bookmark With Engraved Name" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Birth Flower Hand Enamelled Bookmark With Engraved Name</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">21 reviews in 12 months · 40 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fpersonalised-men-s-merino-wool-gloves-with-strap-detail" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F03%2F27%2F58a5-25b5-4025-ba72-56c80bf45da9%2Foriginal_personalised-men-s-merino-wool-gloves-with-strap-detail.jpg&amp;feedId=37219&amp;k=7bb0b687654b0470000f6b1dc971e78e0b03ad43" alt="Personalised Men's Merino Wool Gloves With Strap Detail" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Men's Merino Wool Gloves With Strap Detail</div>
-    <div class="pick-price">£28.00</div>
+    <div class="pick-price">£25.20</div>
     <p class="pick-blurb">17 reviews in 12 months · 79 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fcolour-block-print-scarf" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F37%2Fe3%2Ff95d-00c9-431e-be36-b92b1f60d918%2Foriginal_colour-block-print-scarf.jpg&amp;feedId=37219&amp;k=0c7a7aa28624faec8597ab4b79435e9b229a7196" alt="Personalised Eco Colour Block Print Scarf" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe9%2Fe5%2Fe0d1-14a1-4dce-af1d-b724bb1c045d%2Foriginal_colour-block-print-scarf.jpg&amp;feedId=37219&amp;k=5be5a0b396c91a88f459811e6e1989cbc4bd4549" alt="Personalised Eco Colour Block Print Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Eco Colour Block Print Scarf</div>
     <div class="pick-price">£16.00</div>
     <p class="pick-blurb">1 review in 12 months · 759 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fpersonalised-cashmere-blend-ombre-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fee%2Fb3%2F009a-def9-49c8-98ac-abd0dc94cc9b%2Foriginal_personalised-cashmere-blend-ombre-scarf.jpg&amp;feedId=37219&amp;k=282666af41387c166b3137d49b31ae169e2e2590" alt="Personalised Cashmere Blend Ombre Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Cashmere Blend Ombre Scarf</div>
-    <div class="pick-price">£28.00</div>
+    <div class="pick-price">£25.20</div>
     <p class="pick-blurb">15 reviews in 12 months · 636 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fset-of-three-cat-socks-in-a-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbf%2Fd2%2Fcf69-2bef-4dd1-a8fc-e3cd253bcbc2%2Foriginal_set-of-three-cat-socks-in-a-gift-box.jpg&amp;feedId=37219&amp;k=5f7586700046d16da9801d843c8eb06e50393afc" alt="Set Of Three Cat Socks In A Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Set Of Three Cat Socks In A Gift Box</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£17.10</div>
     <p class="pick-blurb">4 reviews in 12 months · 378 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fgun-metal-pearl-cashmere-shawl" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2Fa0%2F130e-0c6d-43c8-801b-7cb908fdf6a9%2Foriginal_gun-metal-pearl-cashmere-shawl.jpg&amp;feedId=37219&amp;k=bcbd51757bb0ba58752b95501ddb2d97613743fc" alt="Gunmetal Pearl And Cashmere Blend Scarf" width="200" height="200" loading="lazy" decoding="async">
@@ -131,12 +152,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fpersonalised-special-occasion-metal-photo-bookmark" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2Fba%2Fc986-b4a9-42b5-a965-4bc30b7c5c18%2Foriginal_personalised-special-occasion-metal-photo-bookmark.jpg&amp;feedId=37219&amp;k=1db2cdabeea10ef74628d3c2c28534d8e7cce852" alt="Personalised Special Occasion Metal Photo Bookmark" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Special Occasion Metal Photo Bookmark</div>
-    <div class="pick-price">£15.00</div>
+    <div class="pick-price">£13.50</div>
     <p class="pick-blurb">16 reviews in 12 months · 350 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstudiohop%2Fproduct%2Fpersonalised-birth-flower-blanket-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2d%2Fec%2Fc11c-c9e2-42c7-b53a-6cbe174624de%2Foriginal_personalised-birth-flower-blanket-scarf.jpg&amp;feedId=37219&amp;k=684a21d18ce60384e41a7406fb334360c8383af4" alt="Personalised Choose Your 'Birth Flower' Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Choose Your 'Birth Flower' Scarf</div>
-    <div class="pick-price">£28.00</div>
+    <div class="pick-price">£22.40</div>
     <p class="pick-blurb">14 reviews in 12 months · 348 all time</p>
 </a></div>
 <p class="table-note">

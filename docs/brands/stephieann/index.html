@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Personalised Cashmere Birthday Flower Large Scarf Gift</div>
     <div class="pick-price">£49.00</div>
     <p class="pick-blurb">7 reviews in 12 months · 13 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fpersonalised-mens-handkerchief-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd7%2F3e%2F4d17-ab9a-4dd0-a039-3682cebd87bd%2Foriginal_personalised-mens-handkerchief-gift-set.jpg&amp;feedId=37219&amp;k=d01547e0d55945d28ec333ac8984b66c57c27d65" alt="Personalised Mens Handkerchief Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Mens Handkerchief Gift Set</div>
+    <div class="pick-price">£24.00</div>
+    <p class="pick-blurb">5 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fsoft-bamboo-jersey-pyjamas-with-personalised-embroidery" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7d%2F6d%2F1421-4903-484f-8d4a-42665417d3dc%2Foriginal_soft-bamboo-jersey-pyjamas-with-personalised-embroidery.jpg&amp;feedId=37219&amp;k=568e9384d0fa810f8ef4ad5a7b7d77b4dff06d88" alt="Soft Bamboo Jersey Pyjamas With Personalised Embroidery" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Soft Bamboo Jersey Pyjamas With Personalised Embroidery</div>
@@ -96,16 +122,11 @@
     <div class="pick-name">Birthday Flower Personalised Name Socks Gift For Her</div>
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">3 reviews in 12 months · 7 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fpersonalised-initial-mens-soft-bamboo-socks-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2F24%2F02d6-1aa6-4d53-8dbc-921adc11ab50%2Foriginal_personalised-initial-mens-soft-bamboo-socks-gift-set.jpg&amp;feedId=37219&amp;k=9c11ca48102416a448749c208f1ad5c178ce8209" alt="Personalised Initial Mens Soft Bamboo Socks Gift Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Initial Mens Soft Bamboo Socks Gift Set</div>
-    <div class="pick-price">£26.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 12 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fcashmere-gloves-hat-and-scarf-personalised-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd3%2F3f%2F2bab-bf83-4139-b4d8-28ef3268f585%2Foriginal_cashmere-gloves-hat-and-scarf-personalised-gift-set.jpg&amp;feedId=37219&amp;k=535b714db790e9383667568d1dd50416decf1fb6" alt="Cashmere Gloves, Hat And Scarf Personalised Gift Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Cashmere Gloves, Hat And Scarf Personalised Gift Set</div>
-    <div class="pick-price">£86.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 12 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fpersonalised-hand-writing-cotton-handkerchief-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F81%2Fbb%2F98ed-abee-4fa1-8285-9e5c1351d07c%2Foriginal_personalised-hand-writing-cotton-handkerchief-gift.jpg&amp;feedId=37219&amp;k=b00c6df47df7187d32916a50642d0c2117305f4e" alt="Personalised Hand Writing Cotton Handkerchief Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Hand Writing Cotton Handkerchief Gift</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fsilk-eye-mask" rel="sponsored noopener" target="_blank">
@@ -123,21 +144,21 @@
     <div class="pick-name">Men's Personalised Initials Soft Bamboo Socks Gift Set</div>
     <div class="pick-price">£29.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 13 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fpersonalised-initial-mens-soft-bamboo-socks-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2F24%2F02d6-1aa6-4d53-8dbc-921adc11ab50%2Foriginal_personalised-initial-mens-soft-bamboo-socks-gift-set.jpg&amp;feedId=37219&amp;k=9c11ca48102416a448749c208f1ad5c178ce8209" alt="Personalised Initial Mens Soft Bamboo Socks Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Initial Mens Soft Bamboo Socks Gift Set</div>
+    <div class="pick-price">£26.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 12 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fcashmere-gloves-hat-and-scarf-personalised-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd3%2F3f%2F2bab-bf83-4139-b4d8-28ef3268f585%2Foriginal_cashmere-gloves-hat-and-scarf-personalised-gift-set.jpg&amp;feedId=37219&amp;k=535b714db790e9383667568d1dd50416decf1fb6" alt="Cashmere Gloves, Hat And Scarf Personalised Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cashmere Gloves, Hat And Scarf Personalised Gift Set</div>
+    <div class="pick-price">£86.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fmen-s-personalised-bamboo-birthday-year-socks-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2Ff1%2Fc7c5-f879-4033-a746-dc10b1a82ffb%2Foriginal_men-s-personalised-bamboo-birthday-year-socks-gift.jpg&amp;feedId=37219&amp;k=5be7d4f277d37402813936c2cc931ee221452aec" alt="Men's Personalised Bamboo Birthday Year Socks Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Men's Personalised Bamboo Birthday Year Socks Gift</div>
     <div class="pick-price">£19.00</div>
     <p class="pick-blurb">1 review in 12 months · 8 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fcashmere-wool-personalised-red-scarf-christmas-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2Fe9%2F6c97-b291-4497-89a0-4fd9d265dd8f%2Foriginal_cashmere-wool-personalised-red-scarf-christmas-gift.jpg&amp;feedId=37219&amp;k=d46a8033c401a6de0670d4544a80544bd3401000" alt="Cashmere Wool Personalised Red Scarf Christmas Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Cashmere Wool Personalised Red Scarf Christmas Gift</div>
-    <div class="pick-price">£45.00</div>
-    <p class="pick-blurb">5 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstephieann%2Fproduct%2Fpersonalised-cashmere-hat-scarf-and-gloves-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7c%2F29%2F5157-ed33-468b-b80f-fdf2d450703e%2Foriginal_personalised-cashmere-hat-scarf-and-gloves-gift-set.jpg&amp;feedId=37219&amp;k=2105465718b58521beb2436d6e3b23a49c062edb" alt="Personalised Cashmere Hat, Scarf And Gloves Gift Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Cashmere Hat, Scarf And Gloves Gift Set</div>
-    <div class="pick-price">£86.00</div>
-    <p class="pick-blurb">4 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

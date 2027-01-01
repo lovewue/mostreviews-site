@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,46 +100,61 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-wedding-card-with-ceramic-portrait-keepsake" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F83%2F8ee3-2ffc-49bb-ba43-e8cfba939a61%2Foriginal_personalised-wedding-card-with-custom-couple-portrait-ceramic-ornament.jpg&amp;feedId=37219&amp;k=5e19be543584faac869b6e667590a99e93a59495" alt="Personalised Wedding Card With Ceramic Portrait Keepsake" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Wedding Card With Ceramic Portrait Keepsake</div>
-    <div class="pick-price">£25.00</div>
-    <p class="pick-blurb">7 reviews in 12 months</p>
+    
+    <p class="pick-blurb">7 reviews in 12 months</p><p class="pick-blurb">Currently unavailable</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-valentine-s-day-card-with-ceramic-portrait-keepsake" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2F11%2F5715-dac2-4d47-9f5e-c0780cf0688d%2Foriginal_personalised-valentine-s-day-greeting-card-with-a-detachable-custom-portrait-on-a-ceramic-ornament.jpg&amp;feedId=37219&amp;k=be38dfdcc90755de1bf1f0a610f99dc85a0d8acc" alt="Personalised Valentine’s Day Card With Ceramic Portrait Keepsake" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Valentine’s Day Card With Ceramic Portrait Keepsake</div>
-    <div class="pick-price">£25.00</div>
-    <p class="pick-blurb">3 reviews in 12 months</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Birthday Portrait Greeting Card</div>
     
-    <p class="pick-blurb">4 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Couple Portrait Greeting Card</div>
-    
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Wedding Portrait Greeting Card</div>
-    
-    <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews in 12 months</p><p class="pick-blurb">Currently unavailable</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-anniversary-card-choose-your-favourite-things" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Anniversary Card Choose Your Favourite Things</div>
     
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fcustom-pet-portrait-coaster" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Custom Pet Portrait Coaster</div>
+    
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-wedding-card-choose-their-favourite-things" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Wedding Card Choose Their Favourite Things</div>
+    
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-birthday-portrait-greeting-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Birthday Portrait Greeting Card</div>
+    
+    <p class="pick-blurb">4 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-couple-portrait-greeting-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Couple Portrait Greeting Card</div>
+    
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-wedding-portrait-greeting-card" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Wedding Portrait Greeting Card</div>
+    
+    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-wedding-venue-portrait-greeting-card" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Wedding Venue Portrait Greeting Card</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-watercolour-pet-portrait-with-background-options" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Personalised Watercolour Pet Portrait With Background Options</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchrissymoon%2Fproduct%2Fpersonalised-name-santa-sack-reindeer-design" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Name Santa Sack Reindeer Design</div>
+    
+    <p class="pick-blurb">1 review all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

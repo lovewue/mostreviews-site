@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fthe-ultimate-luxury-hot-chocolate-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F64%2F32%2F7dc0-0d38-4d72-97d4-332680510633%2Foriginal_the-ultimate-luxury-hot-chocolate-gift-box.jpg&amp;feedId=37219&amp;k=f2ac20ca3f0054fa6da0d8d3fa4377d624d79103" alt="The Ultimate Luxury Hot Chocolate Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Ultimate Luxury Hot Chocolate Gift Box</div>
-    <div class="pick-price">£29.99</div>
+    <div class="pick-price">£35.99</div>
     <p class="pick-blurb">14 reviews in 12 months · 26 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fluxury-milkshakes-gift-box-create-your-own-shakes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc8%2Fe7%2F6667-64c1-4b84-935d-ad33215b34c1%2Foriginal_luxury-milkshakes-gift-box-create-your-own-shakes.jpg&amp;feedId=37219&amp;k=e45741b5b6b24444cb91dfd4423720a9b88bb706" alt="Luxury Milkshakes Gift Box Create Your Own Shakes" width="200" height="200" loading="lazy" decoding="async">
@@ -94,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fluxury-white-and-milk-hot-chocolate-gift-box-birthdays-christmas-thank-you-sending-a-hug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F14%2F3d%2F14d8-2622-4be8-8cb0-5012fcb47ccf%2Foriginal_luxury-white-and-milk-hot-chocolate-gift-box-birthdays-christmas-thank-you-sending-a-hug.jpg&amp;feedId=37219&amp;k=a3fd011e533deb607a4945a304385b1942df06e1" alt="Luxury White And Milk Hot Chocolate Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury White And Milk Hot Chocolate Gift Box</div>
-    <div class="pick-price">£18.59</div>
+    <div class="pick-price">£18.99</div>
     <p class="pick-blurb">4 reviews in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fthe-gentlemen-s-deluxe-loose-tea-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2Fa7%2Fc5fc-57b6-4ede-877a-fd08b52a4578%2Foriginal_the-gentlemen-s-deluxe-loose-tea-gift.jpg&amp;feedId=37219&amp;k=66dae11d75bd00479ee4d4e2043ad29c482aa627" alt="The Gentlemen's Deluxe Loose Tea Gift" width="200" height="200" loading="lazy" decoding="async">
@@ -108,7 +129,12 @@
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fthe-happy-buddha-home-fragrance-gift-box-mindfulness-positivity-birthday-gift-gift-idea" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fthe-ultimate-milkshake-gift-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd6%2Fe1%2F2c57-48b0-4ff3-82ec-4d81de826efd%2Foriginal_the-ultimate-milkshake-gift-box.jpg&amp;feedId=37219&amp;k=05f1ebde5ca069d58e5d92d0a63eca6b148e4f58" alt="The Ultimate Milkshake Gift Box Create Eight Professional Milkshakes At Home" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">The Ultimate Milkshake Gift Box Create Eight Professional Milkshakes At Home</div>
+    <div class="pick-price">£29.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fthe-happy-buddha-home-fragrance-gift-box-mindfulness-positivity-birthday-gift-gift-idea" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Faa%2Fed5d-731b-4823-a918-dbd97cedf539%2Foriginal_the-happy-buddha-home-fragrance-gift-box-mindfulness-positivity-birthday-gift-gift-idea.jpg&amp;feedId=37219&amp;k=820264050f51ebcddaa08783766bd55a82ed923f" alt="The Happy Buddha Home Fragrance Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Happy Buddha Home Fragrance Gift Box</div>
     <div class="pick-price">£28.99</div>
@@ -118,10 +144,15 @@
     <div class="pick-name">The Ultimate Buddha Happy Meditation, Positivity And Wellness Gift</div>
     <div class="pick-price">£37.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fluxury-frappe-frappuccino-gift-box-delicious-iced-coffee-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2F2e%2F3899-17fb-43f9-9860-eb07b61dd3ba%2Foriginal_luxury-frappe-frappuccino-gift-box-delicious-iced-coffee-set.jpg&amp;feedId=37219&amp;k=7a6556d22d2201e920be468e7bee21ebd2c4499b" alt="Luxury Frappe Frappuccino Gift Box Delicious Iced Coffee Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Luxury Frappe Frappuccino Gift Box Delicious Iced Coffee Set</div>
+    <div class="pick-price">£19.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheboxesofjoy%2Fproduct%2Fmen-s-foot-spa-in-a-box-pure-pampering-for-tired-feet-aromatherapy-foot-soaks-wooden-massager-socks-pedicure-kit-men-s-christmas-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2Fb4%2Fad90-bc87-49fb-a0b3-edf2485318a7%2Foriginal_men-s-foot-spa-in-a-box-pure-pampering-for-tired-feet-aromatherapy-foot-soaks-wooden-massager-socks-pedicure-kit-men-s-christmas-gift.jpg&amp;feedId=37219&amp;k=454a75ffae4317b1e44121c262b0e1358de82fb0" alt="Men's Foot Spa In A Box, Pure Pampering For Tired Feet, Aromatherapy Foot Soaks, Wooden Massager, Socks, Pedicure Kit, Men's Christmas Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Men's Foot Spa In A Box, Pure Pampering For Tired Feet, Aromatherapy Foot Soaks, Wooden Massager, Socks, Pedicure Kit, Men's Christmas Gift</div>
-    <div class="pick-price">£34.99</div>
+    <div class="pick-price">£35.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

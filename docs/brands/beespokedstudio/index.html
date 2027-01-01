@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,36 +105,36 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeespokedstudio%2Fproduct%2Fpersonalised-family-christmas-tree-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff0%2F01%2Fce58-d32f-4433-8a79-ae6f680e6cd0%2Foriginal_personalised-family-christmas-tree-decoration.jpg&amp;feedId=37219&amp;k=c8e5d8caa73870bbf808d0cb7d0ffa1f093561f8" alt="Personalised Family Christmas Tree Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Family Christmas Tree Decoration</div>
-    <div class="pick-price">£13.50</div>
+    <div class="pick-price">£14.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeespokedstudio%2Fproduct%2Ffirst-christmas-as-mr-mrs-wedding-christmas-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F25%2F6973-13d0-44f2-99c4-9d6aee2facbd%2Foriginal_first-christmas-as-mr-mrs-wedding-christmas-decoration.jpg&amp;feedId=37219&amp;k=f7002b9210274aeeca50a8132229e211e88bdd6f" alt="First Christmas As Mr And Mrs, Wedding Christmas Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">First Christmas As Mr And Mrs, Wedding Christmas Decoration</div>
+    <div class="pick-price">£14.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeespokedstudio%2Fproduct%2Ffirst-easter-ceramic-keepsake" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fad%2F31%2F3b4b-bc5c-4e2d-879b-a64b40a45a88%2Foriginal_first-easter-ceramic-keepsake.jpg&amp;feedId=37219&amp;k=2300ce1e1648c64f884fed36f71202833f1a597a" alt="First Easter Ceramic Keepsake" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">First Easter Ceramic Keepsake</div>
-    <div class="pick-price">£13.55</div>
+    <div class="pick-price">£14.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeespokedstudio%2Fproduct%2Ffamily-command-centre-weekly-planner-personalised-acrylic-planner" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F17%2F5e%2Fd99d-2966-4ed5-bd79-5b3437298a7b%2Foriginal_family-command-centre-weekly-planner-personalised-acrylic-planner.jpg&amp;feedId=37219&amp;k=c5f2c5d51b21b68d15ebca8be282f8d900222385" alt="Family Command Centre Weekly Planner, Personalised Acrylic Planner" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Family Command Centre Weekly Planner, Personalised Acrylic Planner</div>
-    <div class="pick-price">£29.45</div>
+    <div class="pick-price">£30.88</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeespokedstudio%2Fproduct%2Fpersonalised-family-weekly-acrylic-whiteboard-planner-various-colours" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5a%2F7b%2F68a0-4071-4979-ac19-3905c8a61512%2Foriginal_personalised-family-weekly-acrylic-whiteboard-planner-various-colours.jpg&amp;feedId=37219&amp;k=ba3a17c764dba88134687210a6ad76cdaa613fbf" alt="Personalised Family Weekly Acrylic Whiteboard Planner, Various Colours" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Family Weekly Acrylic Whiteboard Planner, Various Colours</div>
+    <div class="pick-price">£32.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeespokedstudio%2Fproduct%2Fpersonalised-weekly-meal-planner-dry-wipe-whiteboard" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd3%2F98%2F55ea-1436-4218-b109-123d948b962e%2Foriginal_personalised-weekly-meal-planner-dry-wipe-whiteboard.jpg&amp;feedId=37219&amp;k=cde66d44e572637b721fe05097597fc98eab5e29" alt="Personalised Weekly Meal Planner Dry Wipe Whiteboard" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Weekly Meal Planner Dry Wipe Whiteboard</div>
-    <div class="pick-price">£20.50</div>
+    <div class="pick-price">£22.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">First Christmas As Mr And Mrs, Wedding Christmas Decoration</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Family Weekly Acrylic Whiteboard Planner, Various Colours</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,9 +90,9 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Moo and Snip</h1>
-<p>Moo and Snip has been selling on Not On The High Street for 5 years, and 29 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>5 years</strong> on NOTHS</span><span><strong>4.6/5</strong> brand rating</span><span><strong>8.3K+</strong> orders</span><span><strong>514</strong> products</span><span><strong>31</strong> product reviews in the last 12 months</span></div>
-
+<p>Moo and Snip has been selling on Not On The High Street for 5 years, and 30 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>5 years</strong> on NOTHS</span><span><strong>4.6/5</strong> brand rating</span><span><strong>8.3K+</strong> orders</span><span><strong>514</strong> products</span><span><strong>32</strong> product reviews in the last 12 months</span></div>
+<ul class="brand-highlights"><li><strong>#300</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fmooandsnip" rel="sponsored noopener" target="_blank">Shop Moo and Snip on NOTHS &rarr;</a></p>
 
 
@@ -79,7 +100,12 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fpersonalised-manchester-united-ornament" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2Fea%2F927b-df72-4c5b-92e2-5f95ab0d081d%2Foriginal_personalised-manchester-united-ornament.jpg&amp;feedId=37219&amp;k=ae8c39c9448e65f7ce3a0249bdfa99d6b19ae993" alt="Personalised Manchester United Ornament" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Manchester United Ornament</div>
-    <div class="pick-price">£7.50</div>
+    <div class="pick-price">£6.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Farsenal-xmas-bauble-ceramic-christmas-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0b%2F42%2F231b-fef9-4e88-8815-198712583756%2Foriginal_arsenal-xmas-bauble-ceramic-christmas-gift.jpg&amp;feedId=37219&amp;k=793e0e189310e2427af2e5b107c95a1e7935f91f" alt="Arsenal Xmas Bauble, Ceramic Christmas Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Arsenal Xmas Bauble, Ceramic Christmas Gift</div>
+    <div class="pick-price">£6.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fmanchester-graduation-skyline-personalised-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2Ff6%2F415b-98aa-4f98-afcb-aa0b4bbc3d71%2Foriginal_manchester-graduation-skyline-personalised-card.jpg&amp;feedId=37219&amp;k=2e485cafc260b067471c6eeb24317d6bece574cf" alt="Manchester Graduation Skyline Personalised Card" width="200" height="200" loading="lazy" decoding="async">
@@ -89,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fpersonalised-leeds-utd-mug-elland-road-stadium" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2Fb6%2F0645-688b-428f-9374-0f268297c998%2Foriginal_personalised-leeds-utd-mug-elland-road-stadium.jpg&amp;feedId=37219&amp;k=912289ba5352977efee644df66a467c3682179b6" alt="Personalised Leeds Utd Mug, Elland Road Stadium" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Leeds Utd Mug, Elland Road Stadium</div>
-    <div class="pick-price">£12.50</div>
+    <div class="pick-price">£11.25</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fman-city-father-s-day-card-etihad-stadium" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F04%2F4b%2Fee04-51b1-4758-9766-e9a0648cc55f%2Foriginal_man-city-father-s-day-card-etihad-stadium.jpg&amp;feedId=37219&amp;k=2c35f13030f7ab325a68534ee63b9b17e9b25de2" alt="Man City Father's Day Card, Etihad Stadium" width="200" height="200" loading="lazy" decoding="async">
@@ -101,27 +127,22 @@
     <div class="pick-name">Personalised Leicester City Coaster, King Power Stadium</div>
     <div class="pick-price">£5.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fpersonalised-edinburgh-skyline-bauble" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd3%2F6b%2F3432-899f-4de4-8432-7e367d4ac650%2Foriginal_personalised-edinburgh-skyline-bauble.jpg&amp;feedId=37219&amp;k=02391f145cd58c380bdf459d050bb31b7e4a23f5" alt="Personalised Edinburgh Skyline Bauble" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Edinburgh Skyline Bauble</div>
-    <div class="pick-price">£7.50</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fleeds-united-football-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F9a%2Fd72c-fabc-444d-891a-9e0a090fab1b%2Foriginal_leeds-united-football-cushion.jpg&amp;feedId=37219&amp;k=1daaa252858e148a6f828a0996712447bde13281" alt="Leeds United Football Cushion Cover" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Leeds United Football Cushion Cover</div>
-    <div class="pick-price">£11.50</div>
+    <div class="pick-price">£10.93</div>
     <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Fliverpool-football-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc7%2F3d%2F45af-7284-4398-8c73-140e8b65d380%2Foriginal_liverpool-football-cushion.jpg&amp;feedId=37219&amp;k=f808020d2107d2a06f9c1af7fad0f52bbfc4ab40" alt="Liverpool Football Cushion Cover" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Liverpool Football Cushion Cover</div>
-    <div class="pick-price">£11.50</div>
+    <div class="pick-price">£10.93</div>
     <p class="pick-blurb">5 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Felland-road-bauble-leeds-united-christmas-tree-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F19%2Fc165-6d91-4548-bdee-5c15df303f51%2Foriginal_elland-road-bauble-leeds-united-christmas-tree-bauble.jpg&amp;feedId=37219&amp;k=f2693450a00e44c66a78a30c87154d7e3d3d09b0" alt="Elland Road Bauble, Leeds United Christmas Tree Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Elland Road Bauble, Leeds United Christmas Tree Bauble</div>
-    <div class="pick-price">£7.50</div>
+    <div class="pick-price">£6.00</div>
     <p class="pick-blurb">5 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmooandsnip%2Fproduct%2Ftottenham-personalised-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa6%2F20%2F03a7-0fa6-4b9d-928b-8363863ced35%2Foriginal_tottenham-personalised-birthday-card.jpg&amp;feedId=37219&amp;k=29e776659395218a1a833a20f027127f1e34ad52" alt="Tottenham Personalised Birthday Card" width="200" height="200" loading="lazy" decoding="async">

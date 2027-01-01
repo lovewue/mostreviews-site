@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,13 +100,23 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fpaddington-the-journey-begins-mini-cross-stitch-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2F7b%2Ffc0b-7755-463b-a754-2dfd21275fdd%2Foriginal_paddington-the-journey-begins-mini-cross-stitch-kit.jpg&amp;feedId=37219&amp;k=8ab0ec0881adf53f714b6f98cdc9b140b4afbe81" alt="Paddington The Journey Begins Mini Cross Stitch Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Paddington The Journey Begins Mini Cross Stitch Kit</div>
-    <div class="pick-price">£12.00</div>
+    <div class="pick-price">£12.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fpeanuts-love-from-snoopy-needle-felting-craft-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2e%2Fca%2F6797-010e-4fe8-a698-69650e430c50%2Foriginal_peanuts-love-from-snoopy-needle-felting-craft-kit.jpg&amp;feedId=37219&amp;k=1ae00b120e995e46aa2f47f0292d0519be9a60c6" alt="Peanuts Love From Snoopy Needle Felting Craft Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Peanuts Love From Snoopy Needle Felting Craft Kit</div>
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Ffoxy-in-the-snow-needle-felting-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd9%2Fbc%2Fc043-7c1b-4374-8edd-29aa42e4f930%2Foriginal_foxy-in-the-snow-needle-felting-kit.jpg&amp;feedId=37219&amp;k=989fafb9b4d6a020de38da18b80106f4c922a51c" alt="Foxy In The Snow Needle Felting Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Foxy In The Snow Needle Felting Kit</div>
+    <div class="pick-price">£18.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fhighland-cow-needle-felting-craft-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F89%2Fc8%2F3055-596d-409a-ac4e-e281b6b6656c%2Foriginal_highland-cow-needle-felting-craft-kit.jpg&amp;feedId=37219&amp;k=c90776239c585174ed8598a18355e8182ada9f09" alt="Highland Cow Needle Felting Craft Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Highland Cow Needle Felting Craft Kit</div>
+    <div class="pick-price">£24.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fbaby-bunny-needle-felting-craft-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F65%2F01%2Fb9c5-3483-46a9-b69d-7452adfaac51%2Foriginal_baby-bunny-needle-felting-craft-kit.jpg&amp;feedId=37219&amp;k=c163fcb8a038010c24fa42a703f4e92a99cbb9f9" alt="Baby Bunny Needle Felting Craft Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Baby Bunny Needle Felting Craft Kit</div>
@@ -95,16 +126,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd1%2Ff0%2F0b0d-1e5c-449a-8522-8bdf60d40d98%2Foriginal_peter-rabbit-mini-cross-stitch-kit.jpg&amp;feedId=37219&amp;k=6535ba7eb4b14d45ae13cf431e73e0d985bf429b" alt="Peter Rabbit Mini Cross Stitch Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Peter Rabbit Mini Cross Stitch Kit</div>
     <div class="pick-price">£12.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fwhat-the-fucculent-mini-matchbox-cross-stitch-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2Fc3%2Ffcb2-f30f-430a-818b-f2533643459c%2Foriginal_what-the-fucculent-mini-matchbox-cross-stitch-kit.jpg&amp;feedId=37219&amp;k=fea1f3ef9f68c883b7d1f9bea1dfdb3cbef0dfbf" alt="What The Fucculent! Mini Matchbox Cross Stitch Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">What The Fucculent! Mini Matchbox Cross Stitch Kit</div>
-    <div class="pick-price">£10.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fbeatrix-potter-tailor-of-gloucester-needle-minder" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8b%2F0c%2F2139-ec73-4711-ab9f-51806f057d4d%2Foriginal_beatrix-potter-tailor-of-gloucester-needle-minder.jpg&amp;feedId=37219&amp;k=d4656cd13f1886cd527780ff65a24df92512071e" alt="Beatrix Potter Tailor Of Gloucester Needle Minder" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Beatrix Potter Tailor Of Gloucester Needle Minder</div>
-    <div class="pick-price">£9.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -123,16 +144,11 @@
     <div class="pick-name">Painting With Wool Needle Felting Kit Sleepy Fox In A Hoop</div>
     <div class="pick-price">£24.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fbeginners-needle-felting-bundle" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2Ff8%2Feb2d-c609-4172-8c9a-80154f1ca800%2Foriginal_beginners-needle-felting-bundle.jpg&amp;feedId=37219&amp;k=66b9308b08345f1a53fea5f93bd88e58491e5d40" alt="Beginners Needle Felting Bundle" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Beginners Needle Felting Bundle</div>
-    <div class="pick-price">£35.00</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fpaddington-writing-home-mini-cross-stitch-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F99%2Fc5%2F5cbd-bb42-478d-b5b2-26a4bf4300fe%2Foriginal_paddington-writing-home-mini-cross-stitch-kit.jpg&amp;feedId=37219&amp;k=5f3bd851ab090097fc70ea6b10486f230c09a7ac" alt="Paddington Writing Home Mini Cross Stitch Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Paddington Writing Home Mini Cross Stitch Kit</div>
-    <div class="pick-price">£12.00</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecraftykitcompany%2Fproduct%2Fwhat-the-fucculent-mini-matchbox-cross-stitch-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2Fc3%2Ffcb2-f30f-430a-818b-f2533643459c%2Foriginal_what-the-fucculent-mini-matchbox-cross-stitch-kit.jpg&amp;feedId=37219&amp;k=fea1f3ef9f68c883b7d1f9bea1dfdb3cbef0dfbf" alt="What The Fucculent! Mini Matchbox Cross Stitch Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">What The Fucculent! Mini Matchbox Cross Stitch Kit</div>
+    <div class="pick-price">£10.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

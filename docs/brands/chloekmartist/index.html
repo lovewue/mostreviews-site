@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,19 +117,24 @@
     <div class="pick-name">Long Haired Dachshund Birthday Card</div>
     <div class="pick-price">£3.95</div>
     <p class="pick-blurb">1 review in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Fchocolate-cocker-spaniel-birthday" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F37%2Fc8fa-a66f-4c89-8918-79a627c97e7c%2Foriginal_chocolate-cocker-spaniel-birthday.jpg&amp;feedId=37219&amp;k=f71e70425ed567ee1c58261e8cfa8f1b7c647603" alt="Chocolate Cocker Spaniel Birthday" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Chocolate Cocker Spaniel Birthday</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Fblack-greyhound-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7c%2F8b%2Fc35e-31ea-4b02-96c6-91daaf14ff8d%2Foriginal_black-greyhound-christmas-card.jpg&amp;feedId=37219&amp;k=777714968ec050bb935d42b9c3c3571218ee56e2" alt="Black Greyhound Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Black Greyhound Christmas Card</div>
     <div class="pick-price">£3.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Fhorse-birthday-card-with-balloon" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1c%2Fc9%2F4d13-25c8-407a-b9a6-c50605319c18%2Foriginal_horse-birthday-card-with-balloon.jpg&amp;feedId=37219&amp;k=c29108398839fcb2d206d25e67bd05251b6b5782" alt="Horse Birthday Card With Balloon" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Horse Birthday Card With Balloon</div>
-    <div class="pick-price">£4.50</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Ffestive-black-labrador-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F74%2Fba%2F3110-1d65-446c-8745-000131adba40%2Foriginal_festive-black-labrador-christmas-card.jpg&amp;feedId=37219&amp;k=ae47a0d4dd04eb134d82da4dfad5537b3c4e1b47" alt="Festive Black Labrador Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Festive Black Labrador Christmas Card</div>
+    <div class="pick-price">£3.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Fblack-cockapoo-birthday-card" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Fcavapoo-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2F24%2F86d1-3934-4feb-bf98-0b627b34df3f%2Foriginal_cavapoo-christmas-card.jpg&amp;feedId=37219&amp;k=94b332115f02ee2d2a328567f11ebd99b3607698" alt="Cavapoo Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cavapoo Christmas Card</div>
+    <div class="pick-price">£3.95</div>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Fblack-cockapoo-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9e%2F34%2F5a9f-7920-441d-90a6-7c41e4ff0522%2Foriginal_black-cockapoo-birthday-card.jpg&amp;feedId=37219&amp;k=0d0906525833a29f0b115dbe58934d173f80e2d1" alt="Black Cockapoo Birthday Card - Cockapoo Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black Cockapoo Birthday Card - Cockapoo Card</div>
     <div class="pick-price">£3.95</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Hungarian Vizsla Birthday Card</div>
     <div class="pick-price">£3.95</div>
     <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchloekmartist%2Fproduct%2Ftuxedo-cat-greetings-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2F5b%2F21aa-bd17-423a-b5e1-95b97d4c7525%2Foriginal_tuxedo-cat-greetings-card.jpg&amp;feedId=37219&amp;k=bd6d478cbb6f04d29cde45333984aa9dde3e8ea8" alt="Tuxedo Cat Greetings Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Tuxedo Cat Greetings Card</div>
-    <div class="pick-price">£3.95</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

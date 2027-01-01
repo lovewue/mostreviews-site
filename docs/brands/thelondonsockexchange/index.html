@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Freddie Mercury '86 – Luxury Queen Themed Socks</div>
     <div class="pick-price">£12.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-flag-luxury-grand-prix-themed-socks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F13%2F2e%2F9f02-7c13-4c21-989e-36907c5ff43e%2Foriginal_the-flag-luxury-grand-prix-themed-socks.jpg&amp;feedId=37219&amp;k=1f38892f7910758e32577d4053bb64f7642ac4f9" alt="The Flag – Luxury Motor Racing Themed Socks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">The Flag – Luxury Motor Racing Themed Socks</div>
+    <div class="pick-price">£12.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-cricketer-s-giftbox-luxury-cricket-themed-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2Fa1%2F1c67-1580-4c88-91a9-689eb0b8e3c5%2Foriginal_the-cricketer-s-giftbox-luxury-cricket-themed-socks.jpg&amp;feedId=37219&amp;k=573abb449a349bb44529b454145bcc79815c456c" alt="The Cricketer's Giftbox – Luxury Cricket Themed Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Cricketer's Giftbox – Luxury Cricket Themed Socks</div>
     <div class="pick-price">£36.00</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-popcorn-luxury-socks-for-film-lovers" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2F39%2Fcf83-1499-44ae-8e4e-59c70cbf8d45%2Foriginal_the-popcorn-luxury-socks-for-film-lovers.jpg&amp;feedId=37219&amp;k=70f1dc384dda036501d6db2766467e840f0b7ff5" alt="The Popcorn – Luxury Socks For Film Lovers" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">The Popcorn – Luxury Socks For Film Lovers</div>
-    <div class="pick-price">£12.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-velo-luxury-cycling-themed-socks" rel="sponsored noopener" target="_blank">
@@ -128,10 +149,15 @@
     <div class="pick-name">The Sommelier's Giftbox - Luxury Wine Themed Socks</div>
     <div class="pick-price">£36.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fla-dolce-vita-giftbox-luxury-italy-themed-socks" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbd%2Fbc%2F55ce-7579-4819-9866-59981ba27b72%2Foriginal_la-dolce-vita-giftbox-luxury-italy-themed-socks.jpg&amp;feedId=37219&amp;k=c7c4eb18738782a5993597ac1068647353e8214e" alt="La Dolce Vita Giftbox – Luxury Italy Themed Socks" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">La Dolce Vita Giftbox – Luxury Italy Themed Socks</div>
-    <div class="pick-price">£36.00</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-popcorn-luxury-socks-for-film-lovers" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2F39%2Fcf83-1499-44ae-8e4e-59c70cbf8d45%2Foriginal_the-popcorn-luxury-socks-for-film-lovers.jpg&amp;feedId=37219&amp;k=70f1dc384dda036501d6db2766467e840f0b7ff5" alt="The Popcorn – Luxury Socks For Film Lovers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">The Popcorn – Luxury Socks For Film Lovers</div>
+    <div class="pick-price">£12.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-sesh" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2Fab%2F3e51-f2c7-4210-a485-f4afba0ea4e3%2Foriginal_the-sesh.jpg&amp;feedId=37219&amp;k=52863166f373a442e2ee70d1f7719b837686cbf7" alt="The Sesh" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">The Sesh</div>
+    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

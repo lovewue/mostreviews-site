@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,10 +102,20 @@
     <div class="pick-name">Trivo Iron Candlestick</div>
     <div class="pick-price">£19.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finteriorfascination%2Fproduct%2Ftrivo-black-iron-candlestick" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F79%2F6d4e-490c-4a8e-bfb4-8e07112af500%2Foriginal_trivo-black-iron-candlestick.jpg&amp;feedId=37219&amp;k=13b3dbd6720820e3cf5c2e07ce7c18c26f0bf02c" alt="Trivo Black Iron Candlestick" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Trivo Black Iron Candlestick</div>
+    <div class="pick-price">£23.95</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finteriorfascination%2Fproduct%2Fmisty-grey-cotton-hand-block-printed-tablecloth" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F53%2F1f32-2dfa-483c-a3b2-b6d2df000c0e%2Foriginal_misty-grey-cotton-hand-block-printed-tablecloth.jpg&amp;feedId=37219&amp;k=374555e07c3429c619ebbce9b881858e8af91bc5" alt="Misty Grey Cotton Hand Block Printed Tablecloth" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Misty Grey Cotton Hand Block Printed Tablecloth</div>
     <div class="pick-price">£51.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Finteriorfascination%2Fproduct%2Fmonkey-sitting-in-irises-velvet-cushion" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F61%2Ffb%2Fe494-df77-4a34-87a7-3b55ceecdf5b%2Foriginal_monkey-sitting-in-irises-velvet-cushion.jpg&amp;feedId=37219&amp;k=e341469c4d0c843732600b9efeed1be862d5c26e" alt="Monkey Sitting In Irises Velvet Cushion" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Monkey Sitting In Irises Velvet Cushion</div>
+    <div class="pick-price">£52.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

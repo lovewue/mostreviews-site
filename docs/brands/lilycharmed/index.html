@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,40 +105,50 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fpersonalised-musical-note-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4f%2Ff2%2F654c-c4da-4db6-8305-783d7b9e8e40%2Foriginal_personalised-musical-note-necklace.jpg&amp;feedId=37219&amp;k=9c50f289657a0f6dc9e370a4ea49f6f1c486185c" alt="Sterling Silver Music Note Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Music Note Necklace</div>
-    <div class="pick-price">£68.00</div>
+    <div class="pick-price">£80.00</div>
     <p class="pick-blurb">1 review in 12 months · 40 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fsilver-cross-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7a%2F6b%2Fd1af-abdb-400d-93bd-d4d3e5ef0a6e%2Foriginal_silver-cross-necklace.jpg&amp;feedId=37219&amp;k=14d003399076efb742c37f0e1963e6dc43aa95c4" alt="Sterling Silver Cross Charm Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Cross Charm Necklace</div>
+    <div class="pick-price">£90.00</div>
+    <p class="pick-blurb">1 review in 12 months · 12 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fsilver-star-fish-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2Fe1%2Fda03-a529-4bf6-a83a-7f2e12029ace%2Foriginal_silver-star-fish-necklace.jpg&amp;feedId=37219&amp;k=48b05957594eb1b2bc58f60472b7c3f5135de052" alt="Sterling Silver Starfish Charm Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Starfish Charm Necklace</div>
+    <div class="pick-price">£80.00</div>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Felephant-charm-necklace-with-personalised-message-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6e%2Fcf%2F9b27-6347-44a8-a159-959765f59779%2Foriginal_elephant-charm-necklace-with-personalised-message-card.jpg&amp;feedId=37219&amp;k=927b1fbde847c3f11586b7226e4d99e367341a34" alt="Sterling Silver Elephant Charm Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Elephant Charm Necklace</div>
-    <div class="pick-price">£85.00</div>
+    <div class="pick-price">£100.00</div>
     <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fsterling-silver-crystal-cross-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F97%2F85%2F7fb4-dd6d-4d95-b597-248262efc260%2Foriginal_sterling-silver-crystal-cross-necklace.jpg&amp;feedId=37219&amp;k=18baf157ca35a1c1d209d4a0ed75acd5f634f8a5" alt="Sterling Silver Cross With Crystals Charm Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Cross With Crystals Charm Necklace</div>
-    <div class="pick-price">£85.00</div>
+    <div class="pick-price">£100.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fpersonalised-queen-bee-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/70/20/7fef-4d02-4718-b910-a657bc43c077/original_personalised-queen-bee-necklace.jpg" alt="Bee Charm Necklace, Sterling Silver Or Gold Plated" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bee Charm Necklace, Sterling Silver Or Gold Plated</div>
-    <div class="pick-price">£85.00</div>
+    <div class="pick-price">£100.00</div>
     <p class="pick-blurb">77 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fgraduation-charm-necklace-with-personalised-message" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2F7a%2F7842-0ef1-40e9-a62f-bf7613800d62%2Foriginal_graduation-charm-necklace-with-personalised-message.jpg&amp;feedId=37219&amp;k=5671eb592e70cdd3898df5bd4d58504c62e71e98" alt="Sterling Silver Graduation Scroll Charm Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Graduation Scroll Charm Necklace</div>
-    <div class="pick-price">£76.50</div>
+    <div class="pick-price">£90.00</div>
     <p class="pick-blurb">14 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fsterling-silver-envelope-necklace-with-engraved-insert" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2Fe4%2F783d-dffe-4edc-9387-6215c7b7c3fc%2Foriginal_sterling-silver-envelope-necklace-with-engraved-insert.jpg&amp;feedId=37219&amp;k=beee1d9cf46be173532cd102614c988b18d65239" alt="Sterling Silver Envelope With Love Letter Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Envelope With Love Letter Necklace</div>
-    <div class="pick-price">£94.50</div>
+    <div class="pick-price">£89.25</div>
     <p class="pick-blurb">13 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fpersonalised-silver-or-gold-boxing-glove-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2Fa6%2Feede-7d6f-4b8c-a5be-8b8c272aac50%2Foriginal_personalised-silver-or-gold-boxing-glove-necklace.jpg&amp;feedId=37219&amp;k=aa0d918b88d57bd3306a4921b4141670373644f8" alt="Sterling Silver Boxing Glove Necklace" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver Boxing Glove Necklace</div>
-    <div class="pick-price">£85.00</div>
-    <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flilycharmed%2Fproduct%2Fsnowflake-charm-necklace-with-personalised-message-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F51%2Fbd%2F3957-db58-48a0-b0e0-d241a83ee39a%2Foriginal_snowflake-charm-necklace-with-personalised-message-card.jpg&amp;feedId=37219&amp;k=db3a72a88359026e4fcf66cf973ba711dddca708" alt="Sterling Silver Snowflake Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Snowflake Necklace</div>
+    <div class="pick-price">£75.00</div>
+    <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

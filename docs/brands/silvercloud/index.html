@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -85,6 +106,11 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2F88%2F15b9-4681-40a6-8367-02a9442b00d6%2Foriginal_silver-cloud-white-satin-pillowcase-with-silver-ions.jpg&amp;feedId=37219&amp;k=e6b177429adcda7221da52b0b7d09806097297e8" alt="Silver Cloud White Satin Pillowcase With Silver Ions" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Silver Cloud White Satin Pillowcase With Silver Ions</div>
     <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilvercloud%2Fproduct%2Fsilver-cloud-heart-satin-pillowcase-infused-with-silver-ions-twinpack" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Faa%2F4a03-a448-4ce2-a647-8ce850b6bb1d%2Foriginal_silver-cloud-heart-satin-pillowcase-infused-with-silver-ions-twinpack.jpg&amp;feedId=37219&amp;k=7ae6643633e87077e6455ff0ba5fd269fedc6c0e" alt="Silver Cloud Heart Satin Pillowcase Infused With Silver Ions Twinpack" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Silver Cloud Heart Satin Pillowcase Infused With Silver Ions Twinpack</div>
+    <div class="pick-price">£28.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

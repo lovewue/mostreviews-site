@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fsterling-silver-mini-heart-earrings-for-everyday-wear" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2F16%2Ff67d-3309-43d1-a42a-bcd6c1c18170%2Foriginal_sterling-silver-mini-heart-earrings-for-everyday-wear.jpg&amp;feedId=37219&amp;k=24fb603dd172c79e4d884464cc91d9c9f2bc6b7c" alt="Small Sterling Silver Heart Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Small Sterling Silver Heart Earrings</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£15.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fballet-shoes-necklace-for-girls-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F30%2Fba%2Fdf6c-e4a1-4ab1-bc3b-d316be1aa5ad%2Foriginal_ballet-shoes-necklace-for-girls-sterling-silver.jpg&amp;feedId=37219&amp;k=e068b6c5684cbb32d0a5951cc20facfbc773e0b4" alt="Ballet Shoes Necklace For Girls Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
@@ -101,11 +122,11 @@
     <div class="pick-name">Silver Plated Double Ball Pregnancy/Christening Rattle</div>
     <div class="pick-price">£40.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fpregnancy-chime-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F14%2F9a%2F6b36-f455-4339-98f5-b44f02235f37%2Foriginal_pregnancy-chime-necklace.jpg&amp;feedId=37219&amp;k=aaac2d2bfc3b03c7059f13dc4a1ce16f66b6545a" alt="Pregnancy Necklace With A Soft Chime For Soothing Baby" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Pregnancy Necklace With A Soft Chime For Soothing Baby</div>
-    <div class="pick-price">£60.00</div>
-    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fgirl-s-charm-bracelet-with-heart-charm" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdd%2F8e%2Fde4e-0036-457f-8b35-1a33bff2cabb%2Foriginal_girl-s-charm-bracelet-with-heart-charm.jpg&amp;feedId=37219&amp;k=18d6d5a07b7ddbb35774ab64717f67ebd6ab9304" alt="Girl's Charm Bracelet With Heart Charm" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Girl's Charm Bracelet With Heart Charm</div>
+    <div class="pick-price">£52.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fpregnancy-necklace" rel="sponsored noopener" target="_blank">
@@ -128,16 +149,16 @@
     <div class="pick-name">Silver Pearl Of Wisdom Personalised Keepsake Box</div>
     <div class="pick-price">£59.50</div>
     <p class="pick-blurb">11 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fpregnancy-chime-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F14%2F9a%2F6b36-f455-4339-98f5-b44f02235f37%2Foriginal_pregnancy-chime-necklace.jpg&amp;feedId=37219&amp;k=aaac2d2bfc3b03c7059f13dc4a1ce16f66b6545a" alt="Pregnancy Necklace With A Soft Chime For Soothing Baby" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Pregnancy Necklace With A Soft Chime For Soothing Baby</div>
+    <div class="pick-price">£60.00</div>
+    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fbond-of-friendship-silver-knot-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2Fa1%2F71b8-96bf-4b40-b1e8-4b380ef9d483%2Foriginal_bond-of-friendship-silver-knot-necklace.jpg&amp;feedId=37219&amp;k=f9b5a554518b71e6b69a09304b0feee353e56bfd" alt="Bond Of Friendship Silver Knot Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bond Of Friendship Silver Knot Necklace</div>
     <div class="pick-price">£48.00</div>
     <p class="pick-blurb">1 review in 12 months · 8 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftalesfromtheearth%2Fproduct%2Fdinosaur-christening-present-for-boys" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2F9e%2F1d47-5a20-44cf-9143-61135e3cbfb9%2Foriginal_dinosaur-christening-present-for-boys.jpg&amp;feedId=37219&amp;k=e3a160cfa40293062440b0a9a3e01062b9e8478f" alt="Dinosaur Zoo Personalised Christening Present For Boys" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Dinosaur Zoo Personalised Christening Present For Boys</div>
-    <div class="pick-price">£60.00</div>
-    <p class="pick-blurb">1 review in 12 months · 7 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

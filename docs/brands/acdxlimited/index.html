@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -133,11 +154,11 @@
     <div class="pick-name">Personalised Wedding Gift - Hand Drawn Anniversary Portrait</div>
     <div class="pick-price">£6.95</div>
     <p class="pick-blurb">1 review in 12 months · 10 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facdxlimited%2Fproduct%2Fcustom-hand-drawn-watercolor-portrait-personalized-gift-for-her" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1c%2Fd0%2F6ac4-c0af-45c5-bc1f-6dcd416efa2d%2Foriginal_custom-hand-drawn-watercolor-portrait-personalized-gift-for-her.jpg&amp;feedId=37219&amp;k=ad7d83b4c95ab477691469b804da8461ab8ed8e1" alt="Personalised 1st Anniversary Gift For Her - Custom Hand Drawn Watercolour Couple Portrait From Photo" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 1st Anniversary Gift For Her - Custom Hand Drawn Watercolour Couple Portrait From Photo</div>
-    <div class="pick-price">£6.95</div>
-    <p class="pick-blurb">6 reviews in 12 months · 8 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facdxlimited%2Fproduct%2Fcustom-vinyl-lyrics-print-personalised-music-poster-customizable-music-gift-for-girlfriend-boyfriend-anniversary" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2F97%2F2345-f2d4-4086-ace4-3ecc7ca740a8%2Foriginal_song-lyrics-photo-print-gift-for-couples.jpg&amp;feedId=37219&amp;k=1fe0f2bdcc5c9f93f3ea1e67607aaa68bd4cee7c" alt="Custom Vinyl Lyrics Print – Personalised Music Poster, Customizable Music Gift For Girlfriend, Boyfriend, Anniversary" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Custom Vinyl Lyrics Print – Personalised Music Poster, Customizable Music Gift For Girlfriend, Boyfriend, Anniversary</div>
+    <div class="pick-price">£4.45</div>
+    <p class="pick-blurb">8 reviews in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

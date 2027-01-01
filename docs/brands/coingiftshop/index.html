@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Lucky Sixpence Coin Keyring Gift 1928 To 1967</div>
     <div class="pick-price">£19.99</div>
     <p class="pick-blurb">5 reviews in 12 months · 8 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2F80th-birthday-card-with-1945-coin-and-envelope-choose-your-colour" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/eb/6f/851c-61a8-4d9e-9ffb-1bba8349618d/original_80th-birthday-card-with-1945-coin-and-envelope-choose-your-colour.jpg" alt="80th Birthday Card With 1945 Coin And Envelope Choose Your Colour" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">80th Birthday Card With 1945 Coin And Envelope Choose Your Colour</div>
-    
-    <p class="pick-blurb">4 reviews in 12 months · 8 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2F50th-birthday-card-with-1975-coin-and-envelope-choose-your-colour" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/30/a1/74ac-3619-4ea1-b331-68fc4363bafd/original_50th-birthday-card-with-1975-coin-and-envelope-choose-your-colour.jpg" alt="50th Birthday Card With 1975 Coin And Envelope Choose Your Colour" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">50th Birthday Card With 1975 Coin And Envelope Choose Your Colour</div>
-    
-    <p class="pick-blurb">4 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fpersonalised-1955-70th-birthday-sixpence-keyring-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcc%2F99%2Fc1a3-d68a-42bb-8b7c-9c467b505939%2Foriginal_personalised-1955-70th-birthday-sixpence-keyring-gift.jpg&amp;feedId=37219&amp;k=bf466f0d45d9af8fa328b19e622b87e06fab7429" alt="1955 70th Birthday Sixpence Coin Keyring Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">1955 70th Birthday Sixpence Coin Keyring Gift</div>
+    <div class="pick-price">£19.99</div>
+    <p class="pick-blurb">4 reviews in 12 months · 10 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fpersonalised-1935-90th-birthday-sixpence-keyring-gift" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2F43%2F9275-9815-4770-a87d-8b9cb20bf952%2Foriginal_personalised-1935-90th-birthday-sixpence-keyring-gift.jpg&amp;feedId=37219&amp;k=f1161541ce2752ee4b7ccbc0522a2bfa02ef5443" alt="1935 90th Birthday Sixpence Coin Keyring Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">1935 90th Birthday Sixpence Coin Keyring Gift</div>
+    <div class="pick-price">£22.99</div>
+    <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fpersonalised-1965-60th-birthday-sixpence-keyring-gift" rel="sponsored noopener" target="_blank">
@@ -113,25 +134,20 @@
     <div class="pick-name">1965 60th Birthday Sixpence Coin Keyring Gift</div>
     <div class="pick-price">£22.99</div>
     <p class="pick-blurb">11 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fpersonalised-1955-70th-birthday-sixpence-keyring-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcc%2F99%2Fc1a3-d68a-42bb-8b7c-9c467b505939%2Foriginal_personalised-1955-70th-birthday-sixpence-keyring-gift.jpg&amp;feedId=37219&amp;k=bf466f0d45d9af8fa328b19e622b87e06fab7429" alt="1955 70th Birthday Sixpence Coin Keyring Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">1955 70th Birthday Sixpence Coin Keyring Gift</div>
-    <div class="pick-price">£19.99</div>
-    <p class="pick-blurb">4 reviews in 12 months · 10 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fchristening-gift-lucky-sixpence-coin-charm-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2F9c%2F706d-201d-435f-8bd3-81230e86b265%2Foriginal_christening-gift-lucky-sixpence-coin-charm-keyring.jpg&amp;feedId=37219&amp;k=c0c096f0a5595aa1fd35557fe176e131650e476d" alt="Christening Gift Lucky Sixpence Coin Charm Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christening Gift Lucky Sixpence Coin Charm Keyring</div>
     <div class="pick-price">£9.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 6 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2F70th-birthday-card-with-1955-coin-and-envelope-choose-your-colour" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/e4/ad/666f-366b-4680-9e57-4992c710c77a/original_70th-birthday-card-with-1955-coin-and-envelope-choose-your-colour.jpg" alt="70th Birthday Card With 1955 Coin And Envelope Choose Your Colour" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">70th Birthday Card With 1955 Coin And Envelope Choose Your Colour</div>
-    
-    <p class="pick-blurb">2 reviews in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fpersonalised-1960-65th-birthday-sixpence-keyring-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Fc8%2Fcdfa-3b23-44e3-aefb-a46b9ceb669b%2Foriginal_personalised-1960-65th-birthday-sixpence-keyring-gift.jpg&amp;feedId=37219&amp;k=2671ca16be4af543824390b0f54e39dfe0c0beb7" alt="1960 65th Birthday Sixpence Coin Keyring Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1960 65th Birthday Sixpence Coin Keyring Gift</div>
     <div class="pick-price">£19.99</div>
+    <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2Fpersonalised-1965-60th-birthday-sixpence-cufflinks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F36%2F3c77-d0c1-49e6-932e-60aeeba2e516%2Foriginal_personalised-1965-60th-birthday-sixpence-cufflinks.jpg&amp;feedId=37219&amp;k=287d4fc7470406bde3df437a7854c2abcc0f43ac" alt="1965 60th Birthday Sixpence Coin Cufflinks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">1965 60th Birthday Sixpence Coin Cufflinks</div>
+    <div class="pick-price">£24.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoingiftshop%2Fproduct%2F1955-70th-birthday-two-hearts-sixpence-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe2%2Fa5%2Ffcb0-877f-49d0-a77e-b69029b7db15%2Foriginal_1955-70th-birthday-two-hearts-sixpence-keyring.jpg&amp;feedId=37219&amp;k=ceae447728704213d6174826d12148bb9962bd92" alt="1955 70th Birthday Two Hearts Sixpence Keyring" width="200" height="200" loading="lazy" decoding="async">

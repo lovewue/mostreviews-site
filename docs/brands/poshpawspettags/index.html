@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">I Am Chipped Pet ID Tag</div>
     <div class="pick-price">£15.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fposhpawspettags%2Fproduct%2Ftiny-20mm-cat-id-tags-heart-or-round" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F97%2F96%2F45a9-bd91-4263-ba84-7976877406dc%2Foriginal_tiny-20mm-cat-id-tags-heart-or-round.jpg&amp;feedId=37219&amp;k=51a8385c462920d082f04429c2342224e44606a2" alt="Tiny 20mm Cat ID Tags, Heart Or Round" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Tiny 20mm Cat ID Tags, Heart Or Round</div>
+    <div class="pick-price">£15.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fposhpawspettags%2Fproduct%2Fdancer-keyring-with-personalisation" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2F78%2F4eb2-e5fb-4be4-9d15-581a9a290093%2Foriginal_dancer-keyring-with-personalisation.jpg&amp;feedId=37219&amp;k=5fb848f707a12209e331b0074f0b4d0c396c4997" alt="Dancer Keyring With Personalisation" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dancer Keyring With Personalisation</div>
@@ -100,11 +126,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe2%2Fba%2F9c3f-1511-406a-9f66-c7ff9e2a3403%2Foriginal_bespoke-photo-engraved-memorial-plaque.jpg&amp;feedId=37219&amp;k=66d92e45f7df8310d27e0f74856e6669515f254b" alt="Bespoke Photo Engraved Memorial Plaque" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bespoke Photo Engraved Memorial Plaque</div>
     <div class="pick-price">£30.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fposhpawspettags%2Fproduct%2Fdog-or-cat-nose-print-keyring-personalised" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc0%2Fde%2Fa535-f68a-45d1-83b2-666ceb01c515%2Foriginal_dog-or-cat-nose-print-keyring-personalised.jpg&amp;feedId=37219&amp;k=0334200e2791b66b2e5be5e6230b1b3a7dc6b980" alt="Dog Or Cat Nose Print Keyring. Personalised" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Dog Or Cat Nose Print Keyring. Personalised</div>
-    <div class="pick-price">£22.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -123,6 +144,11 @@
     <div class="pick-name">Actual Fingerprint Keyring</div>
     <div class="pick-price">£22.00</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fposhpawspettags%2Fproduct%2Fdog-or-cat-nose-print-keyring-personalised" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc0%2Fde%2Fa535-f68a-45d1-83b2-666ceb01c515%2Foriginal_dog-or-cat-nose-print-keyring-personalised.jpg&amp;feedId=37219&amp;k=0334200e2791b66b2e5be5e6230b1b3a7dc6b980" alt="Dog Or Cat Nose Print Keyring. Personalised" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Dog Or Cat Nose Print Keyring. Personalised</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fposhpawspettags%2Fproduct%2Fengraved-photo-or-handwriting-charm-fits-pandora-bracelets" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd7%2Ff6%2Ff051-3673-47cc-ae41-2ffcfcd7afff%2Foriginal_engraved-photo-or-handwriting-charm-fits-pandora-bracelets.jpg&amp;feedId=37219&amp;k=5f47999b2c2595f81e55d2382167ab163f093e2c" alt="Engraved Photo Or Handwriting Charm. Fits Pandora Bracelets" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Engraved Photo Or Handwriting Charm. Fits Pandora Bracelets</div>

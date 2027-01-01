@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,9 +122,9 @@
     <div class="pick-name">70th Birthday Card For Her Personalised</div>
     <div class="pick-price">£4.75</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandwilson%2Fproduct%2Fromantic-valentine-s-day-card-for-girlfriend-wife-partner" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F77%2F961a-568b-4c65-af86-35d184b864a3%2Foriginal_romantic-valentine-s-day-card-for-girlfriend-wife-partner.jpg&amp;feedId=37219&amp;k=98a13ade7e50cbb97567bab21d987f1070912742" alt="Romantic Personalised Valentine's Day Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Romantic Personalised Valentine's Day Card</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandwilson%2Fproduct%2Fhusband-60th-birthday-card-personalised-for-him" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd2%2F93%2Fe81a-d988-43e3-870c-113ff27c2295%2Foriginal_husband-60th-birthday-card-personalised-for-him.jpg&amp;feedId=37219&amp;k=a0572208b1eb516536f040ca246151dd669b2b1a" alt="Husband Romantic 60th Birthday Card Personalised For Him" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Husband Romantic 60th Birthday Card Personalised For Him</div>
     <div class="pick-price">£4.75</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
@@ -131,6 +152,11 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandwilson%2Fproduct%2Fpersonalised-birthday-card-for-special-son-in-law" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F04%2Fcd%2Ff353-6235-4441-9cc1-5c640d56ad3c%2Foriginal_personalised-birthday-card-for-special-son-in-law.jpg&amp;feedId=37219&amp;k=55e707d134dde2eb9f67ff0a9b4ecc9ea795aa13" alt="Personalised Birthday Card For Special Son In Law" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Birthday Card For Special Son In Law</div>
+    <div class="pick-price">£4.75</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandwilson%2Fproduct%2Fchristmas-card-personalised-for-a-special-son-and-girlfriend" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Ff2%2Fb070-6a6d-456f-9b2f-f336ba66fd76%2Foriginal_christmas-card-personalised-for-a-special-son-and-girlfriend.jpg&amp;feedId=37219&amp;k=203e2f94760bda8018cdbd8802ff02de3eb38d9c" alt="Christmas Card Personalised For A Special Son And Girlfriend" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Card Personalised For A Special Son And Girlfriend</div>
     <div class="pick-price">£4.75</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>

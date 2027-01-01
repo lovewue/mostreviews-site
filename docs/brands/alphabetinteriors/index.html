@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,64 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-posh-apron" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F50%2Fe8%2Fa74a-ecb2-4ee2-8cf4-0434a1a29a68%2Foriginal_personalised-posh-apron.jpg&amp;feedId=37219&amp;k=d1689320a1bf7f2eec5efbb9423c1501efc345a5" alt="Personalised Father's Day Posh Apron" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Father's Day Posh Apron</div>
-    <div class="pick-price">£34.00</div>
+    <div class="pick-price">£38.00</div>
     <p class="pick-blurb">20 reviews in 12 months · 28 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-mini-monogram-men-s-winter-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2F30%2Fe055-c96d-4a35-8413-2c0b4fe13825%2Foriginal_personalised-mini-monogram-men-s-winter-scarf.jpg&amp;feedId=37219&amp;k=a111d0db294f646f32aea9a77f7168b89ee76216" alt="Personalised Mini Monogram Men's Winter Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Mini Monogram Men's Winter Scarf</div>
-    <div class="pick-price">£20.40</div>
+    <div class="pick-price">£19.20</div>
     <p class="pick-blurb">10 reviews in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-sleepover-society-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2F8d%2Fbfca-c378-438e-bfb5-f8cd40e01a9d%2Foriginal_personalised-sleepover-society-bag.jpg&amp;feedId=37219&amp;k=eb8c2afeaba77e60d851c81ec1e6fb4f5918bb7d" alt="Personalised Sleepover Weekend Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Sleepover Weekend Bag</div>
-    <div class="pick-price">£38.25</div>
+    <div class="pick-price">£42.75</div>
     <p class="pick-blurb">8 reviews in 12 months · 114 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fdog-and-owner-personalised-walking-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Fba%2Fb62c-4d6d-48c5-a52f-3970fe68c9e7%2Foriginal_dog-and-owner-personalised-walking-socks.jpg&amp;feedId=37219&amp;k=0a1472d03506e706bf560b711e673a3a8c1e252c" alt="Dog And Owner Personalised Walking Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dog And Owner Personalised Walking Socks</div>
-    <div class="pick-price">£17.00</div>
+    <div class="pick-price">£19.00</div>
     <p class="pick-blurb">7 reviews in 12 months · 205 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fsuper-skier-personalised-colourful-ski-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F27%2Fbe%2F87af-11ba-4374-9e6e-c1cf89873c39%2Foriginal_super-skier-personalised-colourful-ski-socks.jpg&amp;feedId=37219&amp;k=b802fc8293ab1728ba79a295c681cf22ddab4449" alt="Super Skier Personalised Colourful Ski Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Super Skier Personalised Colourful Ski Socks</div>
-    <div class="pick-price">£17.00</div>
+    <div class="pick-price">£19.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 21 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-zip-pocket-gym-towel" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2F44%2F9677-0667-4c52-b65d-29339049268b%2Foriginal_personalised-zip-pocket-gym-towel.jpg&amp;feedId=37219&amp;k=8c1c6289fd280f9b6b00f9165b9e22465e3f975b" alt="Personalised Gym Towel With Zip Pocket" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Gym Towel With Zip Pocket</div>
-    <div class="pick-price">£23.80</div>
+    <div class="pick-price">£26.60</div>
     <p class="pick-blurb">6 reviews in 12 months · 44 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fyou-make-my-toes-wiggle-anniversary-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F002%2F159%2F896%2Foriginal_you-make-my-toes-wiggle-anniversary-socks.jpg&amp;feedId=37219&amp;k=3283eac0a130e13a44550ca5e921b77d3a308b80" alt="'You Make My Toes Wiggle' Anniversary Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'You Make My Toes Wiggle' Anniversary Socks</div>
-    <div class="pick-price">£13.60</div>
+    <div class="pick-price">£15.20</div>
     <p class="pick-blurb">3 reviews in 12 months · 223 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-please-bring-prosecco-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F73%2F01%2F4268-758b-48fb-b212-3c09d00f474a%2Foriginal_personalised-please-bring-prosecco-socks.jpg&amp;feedId=37219&amp;k=bfcabd44cb477f101cecccd03caa5f72ae83c556" alt="Personalised Please Bring Alcohol Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Please Bring Alcohol Socks</div>
-    <div class="pick-price">£13.60</div>
+    <div class="pick-price">£15.20</div>
     <p class="pick-blurb">213 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-golf-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2Fe4%2F84f7-df09-4099-bc0d-8c48aaaf4e82%2Foriginal_personalised-golf-socks.jpg&amp;feedId=37219&amp;k=8e051c2460dff1bde65cb056e8862906c6bef8f8" alt="Personalised Lucky Golf Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Lucky Golf Socks</div>
-    <div class="pick-price">£13.60</div>
+    <div class="pick-price">£15.20</div>
     <p class="pick-blurb">149 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fdo-not-disturb-resting-eyes-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F43%2Fef%2F1c33-7f8c-4050-94f7-0c615a5fe75d%2Foriginal_do-not-disturb-resting-eyes-socks.jpg&amp;feedId=37219&amp;k=31e496ddc05b9be9f7561501107bc7fe54ea6d4d" alt="Do Not Disturb Resting Eyes Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Do Not Disturb Resting Eyes Socks</div>
-    <div class="pick-price">£13.60</div>
+    <div class="pick-price">£15.20</div>
     <p class="pick-blurb">134 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fpersonalised-ski-snowboard-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F28%2Fe3%2F8cd7-672a-4eb7-80c0-085c683b11c4%2Foriginal_personalised-ski-snowboard-socks.jpg&amp;feedId=37219&amp;k=87b94d6007f285695acb25af6a74cc4f76bce31a" alt="Personalised Ski, Snowboard Socks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ski, Snowboard Socks</div>
-    <div class="pick-price">£17.00</div>
+    <div class="pick-price">£19.00</div>
     <p class="pick-blurb">1 review in 12 months · 129 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Falphabetinteriors%2Fproduct%2Fquotemark0-personalised-underwear" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Fed%2Fde98-47b0-4e87-aea0-e6de96112bf3%2Foriginal_quotemark0-personalised-underwear.jpg&amp;feedId=37219&amp;k=c9a5e12ae11fdbf8fc29d8d32014f1b1785b3e5b" alt="'Property of...' Personalised Underwear" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Property of...' Personalised Underwear</div>
-    <div class="pick-price">£17.00</div>
+    <div class="pick-price">£19.00</div>
     <p class="pick-blurb">90 reviews all time</p>
 </a></div>
 <p class="table-note">

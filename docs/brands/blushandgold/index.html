@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,11 +122,11 @@
     <div class="pick-name">Baby Memory Book Blue Cotton Cloth Cover</div>
     <div class="pick-price">£28.45</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblushandgold%2Fproduct%2Fivory-cotton-cloth-wedding-planner-book" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2F00%2Ff98d-973e-4869-9014-684f903574e5%2Foriginal_ivory-cotton-cloth-wedding-planner-book.jpg&amp;feedId=37219&amp;k=626e664a5e42c784dafde2c973aa98ccfbfab6a4" alt="Ivory Cotton Cloth Wedding Planner Book" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Ivory Cotton Cloth Wedding Planner Book</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblushandgold%2Fproduct%2Fnavy-cotton-cloth-wedding-planner-book" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2Fe3%2F0d5f-f94a-444b-8861-55328e0b57bf%2Foriginal_navy-cotton-cloth-wedding-planner-book.jpg&amp;feedId=37219&amp;k=c8fe603fe29ca2f5c34af33745355ee5a34dd07f" alt="Navy Cotton Cloth Wedding Planner Book" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Navy Cotton Cloth Wedding Planner Book</div>
     <div class="pick-price">£28.45</div>
-    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblushandgold%2Fproduct%2Fwedding-planner-book-eucalyptus-engagement-gift" rel="sponsored noopener" target="_blank">
@@ -133,11 +154,11 @@
     <div class="pick-name">Baby Memory Book Blush With Gold Foiling</div>
     <div class="pick-price">£28.45</div>
     <p class="pick-blurb">1 review in 12 months · 13 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblushandgold%2Fproduct%2Fbaby-memory-book-woodland-design" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2F38%2Ffe01-6f75-43eb-9dca-3a46bacf023d%2Foriginal_baby-memory-book-woodland-design.jpg&amp;feedId=37219&amp;k=2185fbde458233fc3f5adedaf695b8eeaca71491" alt="Baby Memory Book Woodland Design" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Baby Memory Book Woodland Design</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fblushandgold%2Fproduct%2Fivory-cotton-cloth-wedding-planner-book" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2F00%2Ff98d-973e-4869-9014-684f903574e5%2Foriginal_ivory-cotton-cloth-wedding-planner-book.jpg&amp;feedId=37219&amp;k=626e664a5e42c784dafde2c973aa98ccfbfab6a4" alt="Ivory Cotton Cloth Wedding Planner Book" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Ivory Cotton Cloth Wedding Planner Book</div>
     <div class="pick-price">£28.45</div>
-    <p class="pick-blurb">1 review in 12 months · 9 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

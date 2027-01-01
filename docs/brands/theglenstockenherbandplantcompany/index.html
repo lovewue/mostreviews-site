@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,16 @@
     <div class="pick-name">Botanical Bud Vase Kit</div>
     <div class="pick-price">£22.50</div>
     <p class="pick-blurb">4 reviews in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Fmake-your-own-christmas-decorations-embroidery-kit-set-of-3" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2F6d%2Faa56-bf1a-40f7-9e0b-6a72bc11eeaa%2Foriginal_make-your-own-christmas-decorations-embroidery-kit-set-of-3.jpg&amp;feedId=37219&amp;k=d0ef0b6555e8b1d70227e032e40c48ad1468ef99" alt="Make Your Own Christmas Decorations Embroidery Kit Set Of Three" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Make Your Own Christmas Decorations Embroidery Kit Set Of Three</div>
+    <div class="pick-price">£24.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Flinocut-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff2%2F6e%2F8858-279b-42d0-83b3-ef6e12b1d338%2Foriginal_linocut-kit.jpg&amp;feedId=37219&amp;k=865ee5a4a998dc54342c936039db0e5b0799ae6a" alt="Linocut Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Linocut Kit</div>
+    <div class="pick-price">£26.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Fintroduction-to-embroidery-kit" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2F7b%2Fa425-6097-48f6-aa7a-16b51d457cb2%2Foriginal_introduction-to-embroidery-kit.jpg&amp;feedId=37219&amp;k=db049633916bd76378b2f8433b14c69cba450467" alt="Introduction To Embroidery Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Introduction To Embroidery Kit</div>
@@ -98,37 +129,37 @@
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Flarge-letterbox-posie-in-brights" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Large Letterbox Posie In Brights</div>
     
-    <p class="pick-blurb">2 reviews in 12 months · 25 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Hug In A Box</div>
-    
-    <p class="pick-blurb">23 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">2 reviews in 12 months · 25 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Flarge-letterbox-posie-in-muted-pinks" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Large Letterbox Posie In Muted Pinks</div>
     
-    <p class="pick-blurb">3 reviews in 12 months · 10 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews in 12 months · 10 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Fdried-flower-bouquet-with-apothecary-bottle-vase" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Dried Flower Bouquet With Apothecary Bottle Vase</div>
     
-    <p class="pick-blurb">8 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">8 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Fvalentines-dusky-pink-rose-dried-flower-letterbox-posie" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Dusky Pink Rose Dried Flower Letterbox Posie</div>
     
-    <p class="pick-blurb">1 review in 12 months · 6 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Fdusky-rose-valentines-dried-flower-posie-with-vase" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Dusky Rose Dried Flower Posie With Vase</div>
     
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheglenstockenherbandplantcompany%2Fproduct%2Fmini-posie-vintage-milk-bottle" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Dried Flower Posie + Vintage Bottle Vase Gift Set</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

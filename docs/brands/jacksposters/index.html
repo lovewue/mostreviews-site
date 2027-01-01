@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,29 +107,34 @@
     <div class="pick-name">Liverpool Playing Cards</div>
     <div class="pick-price">£17.60</div>
     <p class="pick-blurb">3 reviews in 12 months · 7 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fnorth-london-whites-playing-cards" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F77%2F2e%2Fc377-1a93-4c60-b8e8-437422f7834f%2Foriginal_north-london-whites-playing-cards.jpg&amp;feedId=37219&amp;k=e042162c91eae5e43226cbbbdee35fd8272aff39" alt="Tottenham Playing Cards | Gold Foil Edition | Gift For Football Fans" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Tottenham Playing Cards | Gold Foil Edition | Gift For Football Fans</div>
-    <div class="pick-price">£17.60</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Farsenal-champions-playing-cards-gift-for-football-fans" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2Fb5%2F4e3b-bf66-4351-9aa6-daeb6a1a99b2%2Foriginal_arsenal-champions-playing-cards-gift-for-football-fans.jpg&amp;feedId=37219&amp;k=4c37931f049ce96bbbe9ff220c86ade92e35b239" alt="Arsenal Champions Playing Cards | Gold Foil Edition | Gift For Football Fans" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Arsenal Champions Playing Cards | Gold Foil Edition | Gift For Football Fans</div>
+    <div class="pick-price">£19.80</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fleeds-football-beer-mats-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F8e%2F2afb-4218-4000-ab81-e5e4ec440108%2Foriginal_leeds-football-beer-mats-t-shirt.jpg&amp;feedId=37219&amp;k=2a7bb1928a3fdf2fc08f9999ef524e87e6082036" alt="Leeds Football Beer Mats Oversized T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Leeds Football Beer Mats Oversized T Shirt</div>
+    <div class="pick-price">£26.40</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fnottingham-forest-football-beer-mats-x9" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2Fc0%2F528c-843c-4e8e-8184-381e9abf3db5%2Foriginal_nottingham-forest-football-beer-mats-x9.jpg&amp;feedId=37219&amp;k=da8a25bbc4b826aff723f153e53de49eb822efd0" alt="Nottingham Forest Football Beer Mats X9 | Gift For Football Fans" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Nottingham Forest Football Beer Mats X9 | Gift For Football Fans</div>
+    <div class="pick-price">£15.60</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fnewcastle-pint-glass" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2F51%2Fd1e8-2f25-4ca7-b58b-11ccdbce39e1%2Foriginal_newcastle-pint-glass.jpg&amp;feedId=37219&amp;k=a73f1814c147727ffba4ec349ddf335fe38c55ca" alt="Newcastle Pint Glass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Newcastle Pint Glass</div>
     <div class="pick-price">£19.20</div>
     <p class="pick-blurb">1 review in 12 months · 7 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Faston-villa-playing-cards" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2F69%2F3266-3fdb-40a8-83dc-3a40a43de2b2%2Foriginal_aston-villa-playing-cards.jpg&amp;feedId=37219&amp;k=5c10338c29bb3586ea3eba368037b2d8c4e2faab" alt="Aston Villa Playing Cards" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Aston Villa Playing Cards</div>
-    <div class="pick-price">£17.60</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fscotland-vs-denmark-world-cup-qualifier-print" rel="sponsored noopener" target="_blank">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fscotland-vs-denmark-world-cup-qualifier-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F63%2F59%2Fa36c-85a0-4f60-a416-541aff859c01%2Foriginal_scotland-vs-denmark-world-cup-qualifier-print.jpg&amp;feedId=37219&amp;k=1964a19dc704aef77457b5608bb323a52244327d" alt="Scotland Vs Denmark World Cup Qualifier Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Scotland Vs Denmark World Cup Qualifier Print</div>
     <div class="pick-price">£12.80</div>
     <p class="pick-blurb">1 review in 12 months · 11 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fformula-1-legends-beer-mats-x9" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjacksposters%2Fproduct%2Fformula-1-legends-beer-mats-x9" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4c%2F37%2F01f4-0165-4d9b-94f4-888bb7566cab%2Foriginal_formula-1-legends-beer-mats-x9.jpg&amp;feedId=37219&amp;k=753243bd4a5a639900963688e9b9457e51c9d398" alt="Formula One Legends Beer Mats X9" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Formula One Legends Beer Mats X9</div>
     <div class="pick-price">£15.60</div>

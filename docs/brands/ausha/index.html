@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-tellicherry-black-peppercorns-1kg-immunity" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-tellicherry-black-peppercorns-100g-immunity" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2F3c%2F8bf8-f910-4acc-b648-8d3a116eb6d1%2Foriginal_organic-tellicherry-black-peppercorns-100g-immunity.jpg&amp;feedId=37219&amp;k=0300fed72678ca23d66b6117d03e85c9c0670ac9" alt="Ausha Tellicherry Peppercorns Whole 100g 1 Star Great Taste Award 2025" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Ausha Tellicherry Peppercorns Whole 100g 1 Star Great Taste Award 2025</div>
+    <div class="pick-price">£6.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-tellicherry-black-peppercorns-1kg-immunity" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2Fc4%2F74fc-6379-4944-aa14-be319217916f%2Foriginal_organic-tellicherry-black-peppercorns-1kg-immunity.jpg&amp;feedId=37219&amp;k=00577dac1d088171969b1ffb15cf508ce011a8c1" alt="Ausha Tellicherry Black Peppercorns 1kg Whole 1 Star Great Taste Award 2025" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Ausha Tellicherry Black Peppercorns 1kg Whole 1 Star Great Taste Award 2025</div>
     <div class="pick-price">£29.95</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Ausha Organic Tellicherry Black Peppercorns Whole 500g Great Taste Award 2025 UK Certified Organic By Soil Association</div>
     <div class="pick-price">£16.95</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-raw-cacao-nibs-500g" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2Fde%2F450e-172d-4784-9155-4b12d0f4dac0%2Foriginal_organic-raw-cacao-nibs-500g.jpg&amp;feedId=37219&amp;k=248a5196f42d3ded3ddecf542ed004b48b113cc1" alt="Organic Raw Cacao Nibs 400g UK Certified Organic 1 Star Great Taste Award 2024" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Organic Raw Cacao Nibs 400g UK Certified Organic 1 Star Great Taste Award 2024</div>
-    <div class="pick-price">£16.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-senna-leaf-tea-40-bags-laxative-cleanse" rel="sponsored noopener" target="_blank">
@@ -133,10 +154,10 @@
     <div class="pick-name">Ausha Lakadong Turmeric Powder 500g Great Taste Award 2025 High Curcumin</div>
     <div class="pick-price">£9.95</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-immunity-plus-powder" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F61%2F8d%2F7121-84c0-4936-88b2-575739ec5e77%2Foriginal_organic-immunity-plus-powder.jpg&amp;feedId=37219&amp;k=5a51be2505c50d3e8b02dacb9e78226257342b0b" alt="Organic Immunity Plus Superfood Powder 200g Moringa+Turmeric+Ashwagandha+Amla" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Organic Immunity Plus Superfood Powder 200g Moringa+Turmeric+Ashwagandha+Amla</div>
-    <div class="pick-price">£8.46</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fausha%2Fproduct%2Forganic-raw-cacao-nibs-500g" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2Fde%2F450e-172d-4784-9155-4b12d0f4dac0%2Foriginal_organic-raw-cacao-nibs-500g.jpg&amp;feedId=37219&amp;k=248a5196f42d3ded3ddecf542ed004b48b113cc1" alt="Organic Raw Cacao Nibs 400g UK Certified Organic 1 Star Great Taste Award 2024" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Organic Raw Cacao Nibs 400g UK Certified Organic 1 Star Great Taste Award 2024</div>
+    <div class="pick-price">£16.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

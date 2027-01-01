@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -116,27 +137,27 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwentyseven%2Fproduct%2Fpersonalised-engraved-father-s-day-compass" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2F48%2Fabc2-7ba4-45b9-8bca-07ba9b64589e%2Foriginal_personalised-engraved-father-s-day-compass.jpg&amp;feedId=37219&amp;k=d96568bfbc040f3d141897d0e1eafb8faf69eae6" alt="Personalised Engraved Compass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Engraved Compass</div>
-    <div class="pick-price">£19.50</div>
+    <div class="pick-price">£17.55</div>
     <p class="pick-blurb">1 review in 12 months · 267 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwentyseven%2Fproduct%2Fpersonalised-day-you-became-my-daddy-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdd%2Fee%2F7f56-6c70-4e3d-889a-b270bada7400%2Foriginal_personalised-day-you-became-my-daddy-keyring.jpg&amp;feedId=37219&amp;k=88c1311e18b9fb18bf130234dcbbf9056c5c900f" alt="Personalised Day You Became My Daddy Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Day You Became My Daddy Keyring</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£16.20</div>
     <p class="pick-blurb">1 review in 12 months · 212 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwentyseven%2Fproduct%2Fpersonalised-compass-father-s-day-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F32%2Fbb%2Fee70-9f54-4345-85fb-6fc65b77fc21%2Foriginal_personalised-compass-father-s-day-keyring.jpg&amp;feedId=37219&amp;k=6a636b52de5a2f822cfa246756352f64a634e678" alt="Personalised Engraved Compass Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Engraved Compass Keyring</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£16.20</div>
     <p class="pick-blurb">3 reviews in 12 months · 117 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwentyseven%2Fproduct%2Fpersonalised-day-you-became-my-mummy-heart-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4d%2F5b%2F25f4-a30f-4de8-89f9-674d13a60791%2Foriginal_personalised-day-you-became-my-mummy-heart-keyring.jpg&amp;feedId=37219&amp;k=fef8b69203a57f90a8db8083129b1b1c27a070b3" alt="Personalised Day You Became My Mummy Heart Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Day You Became My Mummy Heart Keyring</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£16.20</div>
     <p class="pick-blurb">114 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftwentyseven%2Fproduct%2Fpersonalised-happy-birthday-card-wire-heart" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F0b%2Fe958-62a1-4aa1-9077-7edcaef25196%2Foriginal_personalised-happy-birthday-card-wire-heart.jpg&amp;feedId=37219&amp;k=e7c3c18f508464b6cc5d709d9f9cdc173a838dcc" alt="Personalised Wire Heart Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Wire Heart Birthday Card</div>
-    <div class="pick-price">£14.00</div>
+    <div class="pick-price">£12.60</div>
     <p class="pick-blurb">1 review in 12 months · 97 all time</p>
 </a></div>
 <p class="table-note">

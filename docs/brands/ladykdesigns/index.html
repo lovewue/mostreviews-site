@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,6 +112,11 @@
     <div class="pick-name">Green And Gold Glitter Christmas Tree Dangle Earrings</div>
     <div class="pick-price">£18.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fladykdesigns%2Fproduct%2Fmerry-christmas-wifey-square-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2Fd3%2F8942-b884-4ed9-a899-fe19a7bef86c%2Foriginal_merry-christmas-wifey-square-card.jpg&amp;feedId=37219&amp;k=b285da3eb32d7bdde44d60a822da25f132a23687" alt="Merry Christmas Wifey Square Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Merry Christmas Wifey Square Card</div>
+    <div class="pick-price">£2.98</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fladykdesigns%2Fproduct%2Flaser-cut-rainbow-glitter-love-heart-earrings-studs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7e%2F46%2F6591-ed0b-4439-83b0-b5319d9a6422%2Foriginal_laser-cut-rainbow-glitter-love-heart-earrings-studs.jpg&amp;feedId=37219&amp;k=317c4bbacd0b7227dbcd3134cc4553a21cd196ae" alt="Laser Cut Rainbow Glitter Love Heart Earrings Studs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Laser Cut Rainbow Glitter Love Heart Earrings Studs</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Laser Cut Red Glitter Rudolf Nose Earrings Studs</div>
     <div class="pick-price">£9.78</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fladykdesigns%2Fproduct%2Fpink-festival-confetti-love-heart-earrings-studs" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F45%2Ff4dc-84e3-4cdd-aa8a-8229a38e4c64%2Foriginal_festival-confetti-love-heart-earrings-studs.jpg&amp;feedId=37219&amp;k=a52339021831e2f2bf4d2183a99f90a4c24abb1b" alt="Pink Festival Confetti Love Heart Earrings Studs" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Pink Festival Confetti Love Heart Earrings Studs</div>
-    <div class="pick-price">£10.35</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fladykdesigns%2Fproduct%2Flaser-cut-green-glitter-christmas-tree-earrings-studs" rel="sponsored noopener" target="_blank">
@@ -118,6 +139,11 @@
     <div class="pick-name">Sorry You're Birthday Is In December Square Card</div>
     <div class="pick-price">£2.98</div>
     <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fladykdesigns%2Fproduct%2Fpink-festival-confetti-love-heart-earrings-studs" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F45%2Ff4dc-84e3-4cdd-aa8a-8229a38e4c64%2Foriginal_festival-confetti-love-heart-earrings-studs.jpg&amp;feedId=37219&amp;k=a52339021831e2f2bf4d2183a99f90a4c24abb1b" alt="Pink Festival Confetti Love Heart Earrings Studs" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Pink Festival Confetti Love Heart Earrings Studs</div>
+    <div class="pick-price">£10.35</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fladykdesigns%2Fproduct%2Fmini-rose-gold-glitter-love-heart-earrings-studs" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2F0a%2F790f-b10b-4541-b8bc-5b4a0c720bc0%2Foriginal_mini-rose-gold-glitter-love-heart-earrings-studs.jpg&amp;feedId=37219&amp;k=7296a53928d88ecf2a312a58c9335caef7ee96c8" alt="Mini Rose Gold Glitter Love Heart Earrings Studs" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mini Rose Gold Glitter Love Heart Earrings Studs</div>

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">11th Anniversary Gift, Mini Steel Heart Dish With Smooth Finish</div>
     <div class="pick-price">£26.99</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2F21st-anniversary-gift-brass-heart-keyring" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F9d%2Fd0c8-fa72-4c12-9a58-26b90d5328ee%2Foriginal_21st-anniversary-brass-heart-keyring.jpg&amp;feedId=37219&amp;k=a4adeb34e24a0b52be9ea10bd173a8e2a60ae3f1" alt="21st Anniversary Gift, Brass Heart Keyring" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">21st Anniversary Gift, Brass Heart Keyring</div>
+    <div class="pick-price">£22.99</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2F10th-anniversary-gift-aluminum-infinity-sculpture" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcf%2Ff7%2F817a-2fb0-4aa3-b496-8b59d6370ed7%2Foriginal_10th-anniversary-gift-aluminum-infinity-sculpture.jpg&amp;feedId=37219&amp;k=97a0ab2d07e0b319e7db72314140ff886fd618a3" alt="10th Anniversary Gift Aluminum Infinity Sculpture" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">10th Anniversary Gift Aluminum Infinity Sculpture</div>
     <div class="pick-price">£49.95</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2F7th-anniversary-solid-copper-bookmark-various-designs" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F39%2F4e%2F7dbc-2984-4409-b92f-18ec04e9f957%2Foriginal_7th-anniversary-solid-copper-bookmark-various-designs.jpg&amp;feedId=37219&amp;k=90a8da5029dfdc08b18b54f3091dfbd70992cced" alt="7th Anniversary Solid Copper Metal Bookmark" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">7th Anniversary Solid Copper Metal Bookmark</div>
-    <div class="pick-price">£32.99</div>
-    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2Faluminium-10th-anniversary-tally-marks-key-ring" rel="sponsored noopener" target="_blank">
@@ -128,16 +149,16 @@
     <div class="pick-name">Bronze Bar Keyring For 19th Anniversary</div>
     <div class="pick-price">£24.99</div>
     <p class="pick-blurb">1 review in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2F7th-anniversary-solid-copper-bookmark-various-designs" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F39%2F4e%2F7dbc-2984-4409-b92f-18ec04e9f957%2Foriginal_7th-anniversary-solid-copper-bookmark-various-designs.jpg&amp;feedId=37219&amp;k=90a8da5029dfdc08b18b54f3091dfbd70992cced" alt="7th Anniversary Solid Copper Metal Bookmark" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">7th Anniversary Solid Copper Metal Bookmark</div>
+    <div class="pick-price">£32.99</div>
+    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2Frusty-robin-hanging-bird-garden-art-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9e%2F23%2Faabe-d023-456b-bd08-cc2cdfb05880%2Foriginal_rusty-robin-hanging-bird-garden-art-decoration.jpg&amp;feedId=37219&amp;k=53cebf7744a08389b7f00d276822668fd06a51f1" alt="Rusty Robin Hanging Bird Garden Art Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rusty Robin Hanging Bird Garden Art Decoration</div>
     <div class="pick-price">£9.99</div>
     <p class="pick-blurb">4 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoachhouseforge%2Fproduct%2F8th-anniversary-bronze-dish" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2F86%2Ffbdc-931a-4e2f-a9b3-13e01bda21eb%2Foriginal_8th-anniversary-bronze-dish.jpg&amp;feedId=37219&amp;k=725a9964f8c81983d0cbf212108332311ffbb976" alt="8th Anniversary Bronze Dish" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">8th Anniversary Bronze Dish</div>
-    <div class="pick-price">£75.95</div>
-    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

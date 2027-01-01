@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,11 +122,11 @@
     <div class="pick-name">Personalised Gardening T Shirt</div>
     <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstabo%2Fproduct%2Fski-lift-t-shirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F57%2F6d%2F865c-7a0d-48a4-a12c-cc7905e13fd2%2Foriginal_ski-lift-t-shirt.jpg&amp;feedId=37219&amp;k=03b361578c2057e38375ccd109b300760370b571" alt="Ski Lift T Shirt" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Ski Lift T Shirt</div>
-    <div class="pick-price">£25.00</div>
-    <p class="pick-blurb">1 review in 12 months · 158 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstabo%2Fproduct%2Fmini-customisable-sheepskin-hot-water-bottle-cover" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbf%2F67%2F487d-eec2-411c-a3d6-27f1b2e62538%2Foriginal_mini-customisable-sheepskin-hot-water-bottle-cover.jpg&amp;feedId=37219&amp;k=be807b75fbdf43c4afe6fc0de376f4075a73a874" alt="Mini Customisable Sheepskin Hot Water Bottle Cover" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Mini Customisable Sheepskin Hot Water Bottle Cover</div>
+    <div class="pick-price">£33.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstabo%2Fproduct%2Fcricket-match-t-shirt" rel="sponsored noopener" target="_blank">
@@ -123,6 +144,11 @@
     <div class="pick-name">Personalised Leather Passport Holder With World Map</div>
     <div class="pick-price">£23.00</div>
     <p class="pick-blurb">169 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstabo%2Fproduct%2Fski-lift-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F57%2F6d%2F865c-7a0d-48a4-a12c-cc7905e13fd2%2Foriginal_ski-lift-t-shirt.jpg&amp;feedId=37219&amp;k=03b361578c2057e38375ccd109b300760370b571" alt="Ski Lift T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Ski Lift T Shirt</div>
+    <div class="pick-price">£25.00</div>
+    <p class="pick-blurb">1 review in 12 months · 158 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstabo%2Fproduct%2Fpersonalised-leather-golf-scorecard-holder" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2F4c%2F3dd6-2bd8-4888-9eca-f02bbf286eee%2Foriginal_personalised-leather-golf-scorecard-holder.jpg&amp;feedId=37219&amp;k=de4959591857bcc043cf3af5a5b6573241c56763" alt="Personalised Leather Golf Scorecard Holder" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Leather Golf Scorecard Holder</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Personalised Lambswool Message Scarf</div>
     <div class="pick-price">£38.00</div>
     <p class="pick-blurb">1 review in 12 months · 72 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstabo%2Fproduct%2Fpersonalised-herringbone-throw" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2Fa7%2Fe644-9893-41d9-8185-cf21750b79d2%2Foriginal_personalised-herringbone-throw.jpg&amp;feedId=37219&amp;k=bf63a83c17185d1a85f325ce6118d964f75ac4fb" alt="Personalised Herringbone Throw" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Herringbone Throw</div>
-    <div class="pick-price">£104.00</div>
-    <p class="pick-blurb">1 review in 12 months · 47 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,7 +105,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Ffireside-christmas-cookies-large" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2F39%2Fe313-a88c-4d50-839e-1de65fb41896%2Foriginal_fireside-christmas-cookies-large.jpg&amp;feedId=37219&amp;k=2c07316105e7b1d4d0d8f72a94de5411ad908cd0" alt="Personalised Fireside Christmas Cookies Large" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Fireside Christmas Cookies Large</div>
-    <div class="pick-price">£25.65</div>
+    <div class="pick-price">£28.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fpersonalised-tennis-biscuit-tin" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2Fec%2Fbe03-8872-4507-868b-06e971cd7628%2Foriginal_personalised-tennis-biscuit-tin.jpg&amp;feedId=37219&amp;k=1ce83406aa5e6f007418a0792cae7b354e5a8860" alt="Personalised Tennis Biscuit Tin" width="200" height="200" loading="lazy" decoding="async">
@@ -94,18 +115,18 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fadvent-cookies-tin" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/0a/ce/485c-8605-42cc-a0e6-1b958bec0817/original_advent-cookies-tin.jpg" alt="Personalised Advent Cookies Tin" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Advent Cookies Tin</div>
-    <div class="pick-price">£35.00</div>
+    <div class="pick-price">£22.75</div>
     <p class="pick-blurb">1 review in 12 months · 14 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fpersonalised-cricket-biscuit-tin" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2F40%2F3234-fd58-418e-b634-4d6e6394d236%2Foriginal_personalised-cricket-biscuit-tin.jpg&amp;feedId=37219&amp;k=2f99bc125d944f6b6cb7bb0267b5177827e83ec2" alt="Personalised Cricket Biscuit Tin" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2F88%2F07d1-a04e-4d3d-a3bd-07239f7299fb%2Foriginal_personalised-cricket-biscuit-tin.jpg&amp;feedId=37219&amp;k=d7ff026147b6cffe8c4ace513e0ce007b20e7310" alt="Personalised Cricket Biscuit Tin" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Cricket Biscuit Tin</div>
     <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review in 12 months · 16 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fpersonalised-easter-egg-cookie-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2Ffb%2F8d68-e3d0-40e9-b960-b8ae404818e7%2Foriginal_personalised-easter-egg-cookie-card.jpg&amp;feedId=37219&amp;k=90e722fe1cff4397cf7ad21182a19252229e78c8" alt="Personalised Easter Egg Trio Cookie Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Easter Egg Trio Cookie Card</div>
-    <div class="pick-price">£10.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fmothers-day-purple-posie-cookie-tin-small" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2F71%2F2673-19fd-4122-9aa0-e5acba2809e3%2Foriginal_mothers-day-purple-posie-cookie-tin-small.jpg&amp;feedId=37219&amp;k=05eb02e4f0d5e35a89aff5b38edcb5e8dbe658a4" alt="Mothers Day 'Purple Posie' Cookie Tin Small" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Mothers Day 'Purple Posie' Cookie Tin Small</div>
+    <div class="pick-price">£16.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fpersonalised-christmas-tree-cookie-card" rel="sponsored noopener" target="_blank">
@@ -118,6 +139,11 @@
     <div class="pick-name">Personalised Fireside Cookies Flat Tin</div>
     <div class="pick-price">£23.50</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbiscuitvillage%2Fproduct%2Fpersonalised-easter-egg-cookie-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2Ffb%2F8d68-e3d0-40e9-b960-b8ae404818e7%2Foriginal_personalised-easter-egg-cookie-card.jpg&amp;feedId=37219&amp;k=90e722fe1cff4397cf7ad21182a19252229e78c8" alt="Personalised Easter Egg Trio Cookie Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Easter Egg Trio Cookie Card</div>
+    <div class="pick-price">£10.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

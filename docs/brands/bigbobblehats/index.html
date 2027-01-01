@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,41 +100,41 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fguinness-pint-pour-striped-bobble-hat" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2F8c%2Fddb3-e1d1-472b-b64b-49bc949c535f%2Foriginal_guinness-pint-pour.jpg&amp;feedId=37219&amp;k=63a394df58b56026067c8069cbef1de0734b154f" alt="Guinness Pint Pour Striped Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Guinness Pint Pour Striped Bobble Hat</div>
-    <div class="pick-price">£20.80</div>
+    <div class="pick-price">£26.00</div>
     <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fuci-white-rainbow-stripes-striped-bobble-hat" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fab%2Fd0%2Faa58-a740-41db-b1a0-d72cd68a58cd%2Foriginal_uci-white-rainbow-stripes.jpg&amp;feedId=37219&amp;k=9e6f7aae79af0348785b7afad43ba0e743d0949a" alt="Uci White Rainbow Stripes Striped Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Uci White Rainbow Stripes Striped Bobble Hat</div>
+    <div class="pick-price">£26.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fuci-grey-rainbow-stripes-striped-bobble-hat" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F82%2F7f%2F6186-3875-4695-aa04-42940ca7649c%2Foriginal_uci-grey-rainbow-stripes.jpg&amp;feedId=37219&amp;k=bad1026009d390c5606145ac331d009b5cce0df7" alt="Uci Grey Rainbow Stripes Striped Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Uci Grey Rainbow Stripes Striped Bobble Hat</div>
-    <div class="pick-price">£20.80</div>
+    <div class="pick-price">£26.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fberry-sparkle-bobble-hat" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F43%2Ffe%2F6e27-34a3-4014-b631-d8b82069be08%2Foriginal_berry-sparkle-bobble-hat.jpg&amp;feedId=37219&amp;k=f7ba6c37b0445c3a4159d5b517de909891298179" alt="Berry Sparkle Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Berry Sparkle Bobble Hat</div>
-    <div class="pick-price">£20.80</div>
+    <div class="pick-price">£26.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fharry-potter-bobble-hat" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2F0a%2F3496-a073-4716-9d97-1893d4175244%2Foriginal_70th-birthday-card-for-him-boy-70-perfection.jpg&amp;feedId=37219&amp;k=1ed426b8a61762dd523a3d08d0893540ec85d590" alt="Harry Potter Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Harry Potter Bobble Hat</div>
+    <div class="pick-price">£4.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fguinness-zero-blue-bobble-hat" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb7%2F57%2F359b-eca3-4c70-a1a7-25ab78f950ef%2Foriginal_guinness-zero.jpg&amp;feedId=37219&amp;k=ee587ccdf174a76ee6be9b696902fdfca0b37708" alt="Guinness Zero Blue Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Guinness Zero Blue Bobble Hat</div>
+    <div class="pick-price">£26.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Uci White Rainbow Stripes Striped Bobble Hat</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Harry Potter Bobble Hat</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Guinness Zero Blue Bobble Hat</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbigbobblehats%2Fproduct%2Fsmarty-party-rainbow-striped-bobble-hat" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbf%2F79%2F61df-3d78-41c3-b554-67f1e7f5f3d5%2Foriginal_smarty-party-rainbow-striped-bobble-hat.jpg&amp;feedId=37219&amp;k=c56248ebd14ea380787a602be6a76ffae6fd0cc6" alt="Smarty Party Rainbow Striped Bobble Hat" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Smarty Party Rainbow Striped Bobble Hat</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£23.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

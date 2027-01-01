@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,12 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchillino5%2Fproduct%2Fkitchen-collection-best-hot-sauces-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F37%2Fb6%2F857e-aa5f-4c66-8621-a775ea074a1f%2Foriginal_kitchen-collection-best-hot-sauces-gift-set.jpg&amp;feedId=37219&amp;k=39bb1fe2ebf53f036b008c1f3e3a03fbdf43a19a" alt="Hot Sauce Gift Set – Kitchen Collection, Five World Chilli Sauces" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hot Sauce Gift Set – Kitchen Collection, Five World Chilli Sauces</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£30.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchillino5%2Fproduct%2Fbbq-collection-gourmet-bbq-sauce-gift-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F51%2F45%2F053c-95f2-4999-bbc5-c0662d234731%2Foriginal_bbq-collection-gourmet-bbq-sauce-gift-set.jpg&amp;feedId=37219&amp;k=728e94f94946473cb7426f20543f83ae3e8cb54d" alt="BBQ Collection – Gourmet BBQ Sauce Gift Set" width="200" height="200" loading="lazy" decoding="async">

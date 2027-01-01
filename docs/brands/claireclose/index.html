@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,17 +100,22 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Ftop-mum-funny-mother-s-day-or-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2F9b%2F7788-04aa-47d4-a660-bfba6cfcffcf%2Foriginal_top-mum-funny-mother-s-day-or-birthday-card.jpg&amp;feedId=37219&amp;k=aba10f3521480ade075cfdf58fc1f10b36e7d56f" alt="'Top Mum' Mother's Day Card Or Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Top Mum' Mother's Day Card Or Birthday Card</div>
-    <div class="pick-price">£3.96</div>
+    <div class="pick-price">£4.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpersonalised-pet-memorial-gift-bag-with-seeds" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3e%2F7c%2Fa51b-cfbf-4a44-a189-bfe8c7115df1%2Foriginal_personalised-pet-memorial-gift-bag-with-seeds.jpg&amp;feedId=37219&amp;k=47fbf62a89ca16ba05f3c0df44e6388e53f9c2d7" alt="Personalised Pet Memorial Gift Bag With Seeds" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Pet Memorial Gift Bag With Seeds</div>
-    <div class="pick-price">£9.60</div>
+    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpet-photo-memorial-plant-pot-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2F1b%2Fb3ea-99a0-4ce6-a857-2fb12e1282dd%2Foriginal_pet-photo-memorial-plant-pot-gift.jpg&amp;feedId=37219&amp;k=26fd4dae41b310a9800229bba0a67e8b9811838d" alt="Pet Photo Memorial Plant Pot Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pet Photo Memorial Plant Pot Gift</div>
-    <div class="pick-price">£17.60</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Flet-s-watch-more-birds-and-less-news-tote-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2F22%2F854c-9bca-41fe-8b58-d8553e21937c%2Foriginal_more-birds-less-news-tote-bag.jpg&amp;feedId=37219&amp;k=8928be3a6e306dd64d2a1fc17877b31765601b5f" alt="Let's Watch More Birds And Less News Tote Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Let's Watch More Birds And Less News Tote Bag</div>
+    <div class="pick-price">£12.95</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpersonalised-colour-in-advent-poster" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2F37%2F73f5-e439-4d66-8412-00c2cd018c50%2Foriginal_personalised-colour-in-advent-poster.jpg&amp;feedId=37219&amp;k=726b776774b073749966bc2d1771a3466dfd8561" alt="Personalised Colour In Advent Calendar Poster" width="200" height="200" loading="lazy" decoding="async">
@@ -99,19 +125,14 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fchristmas-robin-plant-pot-vase-with-seeds" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0f%2Fe0%2F8379-175b-47e9-a930-4d02ce37323a%2Foriginal_robin-plant-pot-vase-with-seeds.jpg&amp;feedId=37219&amp;k=09e9bb226d5bc51d4c281572dd1673a604d71c48" alt="Robin Plant Pot Vase With Seeds" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Robin Plant Pot Vase With Seeds</div>
-    <div class="pick-price">£14.40</div>
+    <div class="pick-price">£20.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 162 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fsmall-robin-gift-bag-with-flower-seeds" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb3%2F00%2Ff1dc-8461-4897-b041-3dc22372c458%2Foriginal_small-robin-gift-bag-with-flower-seeds.jpg&amp;feedId=37219&amp;k=ba0bc7bd1e8d718024ff6a951c8ca42210b7555b" alt="Small Robin Gift Bag With Flower Seeds Or Bird Feed" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Small Robin Gift Bag With Flower Seeds Or Bird Feed</div>
-    <div class="pick-price">£9.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2F6ft-colouring-in-poster-christmas-tree" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2F7a%2Fa2cf-3453-4dc4-b75b-44635364d847%2Foriginal_6ft-colouring-in-poster-christmas-tree.jpg&amp;feedId=37219&amp;k=9c06b301f1aa8127094e831a944816a192a1562c" alt="Personalised Colour In Christmas Tree Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Colour In Christmas Tree Poster</div>
-    <div class="pick-price">£11.16</div>
+    <div class="pick-price">£13.95</div>
     <p class="pick-blurb">313 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpersonalised-date-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2F1c%2F33b9-dc49-49c5-8c29-97d5555e5f7a%2Foriginal_personalised-date-card.jpg&amp;feedId=37219&amp;k=44a0c03c53150a97c72dd10a4921dfaa998462db" alt="Personalised Date Card" width="200" height="200" loading="lazy" decoding="async">
@@ -123,21 +144,21 @@
     <div class="pick-name">Robin Christmas Decoration</div>
     <div class="pick-price">£14.99</div>
     <p class="pick-blurb">1 review in 12 months · 204 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpersonalised-penguin-pairs-cushion" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4d%2Fd9%2F9817-3813-42d1-b6d8-bfb98cfb66e7%2Foriginal_personalised-penguin-pairs-cushion.jpg&amp;feedId=37219&amp;k=f165aae2a9d87214ef08dc4abfbe4bb5a8e7ef59" alt="Personalised Penguin Pair Cushion" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Penguin Pair Cushion</div>
+    <div class="pick-price">£30.00</div>
+    <p class="pick-blurb">160 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpersonalised-golf-bag-with-tees" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdd%2F35%2F7682-cf31-4439-a190-f5e678626fe0%2Foriginal_personalised-golf-bag-with-tees.jpg&amp;feedId=37219&amp;k=09fb228952c4b178d85f860fa6b2cb6780520d6e" alt="Personalised Golf Bag With Tees" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Golf Bag With Tees</div>
-    <div class="pick-price">£7.96</div>
+    <div class="pick-price">£9.95</div>
     <p class="pick-blurb">1 review in 12 months · 151 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fdaddy-mc-dad-face-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F61%2F71%2F7b1b-99ba-46a4-8546-3d91d1047f5c%2Foriginal_daddy-mc-dad-face-mug.jpg&amp;feedId=37219&amp;k=95e690009313df769b1e6c2794e289caa8fdee6d" alt="Daddy Mc Dad Face Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Daddy Mc Dad Face Mug</div>
-    <div class="pick-price">£12.00</div>
+    <div class="pick-price">£15.00</div>
     <p class="pick-blurb">1 review in 12 months · 141 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaireclose%2Fproduct%2Fpersonalised-paper-planes-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe6%2F0c%2Fcbbf-4865-4f7f-98e4-c093f3684091%2Foriginal_personalised-paper-planes-kit.jpg&amp;feedId=37219&amp;k=84c1986108da3de60d3888b3d67b1b77eb4977c1" alt="Personalised Paper Planes Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Paper Planes Kit</div>
-    <div class="pick-price">£9.60</div>
-    <p class="pick-blurb">129 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

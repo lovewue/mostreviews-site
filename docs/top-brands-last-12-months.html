@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="index.html">
       <img src="static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,10 +97,10 @@ Not On The High Street range over the last 12 months.
 
 <div class="stats">
 <p>
-    Brands with reviews: <strong>2,127</strong><br>
-    Total reviews: <strong>43,870</strong><br>
+    Brands with reviews: <strong>2,128</strong><br>
+    Total reviews: <strong>43,922</strong><br>
     Brands with 100+ reviews: <strong>103</strong><br>
-    Top 100 share of reviews: <strong>49.0%</strong>
+    Top 100 share of reviews: <strong>48.9%</strong>
 </p>
 </div>
 
@@ -162,8 +183,8 @@ Not On The High Street range over the last 12 months.
 <tr>
     <td class="rank">10</td>
     <td><a href="/brands/dibor/">Dibor</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fdibor" target="_blank" rel="sponsored noopener" title="Shop Dibor on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">398</td>
-    <td class="reviews">169</td>
+    <td class="reviews">399</td>
+    <td class="reviews">170</td>
 </tr>
 
 <tr>
@@ -190,15 +211,15 @@ Not On The High Street range over the last 12 months.
 <tr>
     <td class="rank">14</td>
     <td><a href="/brands/paperhigh/">Paper High</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpaperhigh" target="_blank" rel="sponsored noopener" title="Shop Paper High on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">346</td>
-    <td class="reviews">131</td>
+    <td class="reviews">348</td>
+    <td class="reviews">132</td>
 </tr>
 
 <tr>
     <td class="rank">15</td>
     <td><a href="/brands/thealphabetgiftshop/">The Alphabet Gift Shop</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fthealphabetgiftshop" target="_blank" rel="sponsored noopener" title="Shop The Alphabet Gift Shop on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">339</td>
-    <td class="reviews">223</td>
+    <td class="reviews">341</td>
+    <td class="reviews">225</td>
 </tr>
 
 <tr>
@@ -232,15 +253,15 @@ Not On The High Street range over the last 12 months.
 <tr>
     <td class="rank">20</td>
     <td><a href="/brands/charlieboots/">Charlie Boots</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fcharlieboots" target="_blank" rel="sponsored noopener" title="Shop Charlie Boots on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">280</td>
-    <td class="reviews">110</td>
+    <td class="reviews">281</td>
+    <td class="reviews">111</td>
 </tr>
 
 <tr>
     <td class="rank">21</td>
     <td><a href="/brands/attic/">attic</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fattic" target="_blank" rel="sponsored noopener" title="Shop attic on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">272</td>
-    <td class="reviews">91</td>
+    <td class="reviews">273</td>
+    <td class="reviews">92</td>
 </tr>
 
 <tr>
@@ -253,8 +274,8 @@ Not On The High Street range over the last 12 months.
 <tr>
     <td class="rank">23</td>
     <td><a href="/brands/silkpursesowsear/">Silk Purse, Sow's Ear</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fsilkpursesowsear" target="_blank" rel="sponsored noopener" title="Shop Silk Purse, Sow's Ear on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">261</td>
-    <td class="reviews">98</td>
+    <td class="reviews">262</td>
+    <td class="reviews">99</td>
 </tr>
 
 <tr>
@@ -302,8 +323,8 @@ Not On The High Street range over the last 12 months.
 <tr>
     <td class="rank">30</td>
     <td><a href="/brands/penelopetom/">Penelopetom</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpenelopetom" target="_blank" rel="sponsored noopener" title="Shop Penelopetom on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">229</td>
-    <td class="reviews">122</td>
+    <td class="reviews">230</td>
+    <td class="reviews">123</td>
 </tr>
 
 <tr>
@@ -524,17 +545,17 @@ Not On The High Street range over the last 12 months.
 </tr>
 
 <tr>
-    <td class="rank">62</td>
-    <td><a href="/brands/giftrepublic/">Gift Republic</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fgiftrepublic" target="_blank" rel="sponsored noopener" title="Shop Gift Republic on NOTHS">Shop&nbsp;&#8599;</a></td>
+    <td class="rank">62=</td>
+    <td><a href="/brands/francescarossidesigns/">Francesca Rossi Designs</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Ffrancescarossidesigns" target="_blank" rel="sponsored noopener" title="Shop Francesca Rossi Designs on NOTHS">Shop&nbsp;&#8599;</a></td>
     <td class="reviews">133</td>
-    <td class="reviews">61</td>
+    <td class="reviews">89</td>
 </tr>
 
 <tr>
-    <td class="rank">63</td>
-    <td><a href="/brands/francescarossidesigns/">Francesca Rossi Designs</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Ffrancescarossidesigns" target="_blank" rel="sponsored noopener" title="Shop Francesca Rossi Designs on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">132</td>
-    <td class="reviews">88</td>
+    <td class="rank">62=</td>
+    <td><a href="/brands/giftrepublic/">Gift Republic</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fgiftrepublic" target="_blank" rel="sponsored noopener" title="Shop Gift Republic on NOTHS">Shop&nbsp;&#8599;</a></td>
+    <td class="reviews">133</td>
+    <td class="reviews">61</td>
 </tr>
 
 <tr>
@@ -608,21 +629,21 @@ Not On The High Street range over the last 12 months.
 </tr>
 
 <tr>
-    <td class="rank">74</td>
+    <td class="rank">74=</td>
+    <td><a href="/brands/feelsilkstudio/">Feel Silk Studio</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Ffeelsilkstudio" target="_blank" rel="sponsored noopener" title="Shop Feel Silk Studio on NOTHS">Shop&nbsp;&#8599;</a></td>
+    <td class="reviews">123</td>
+    <td class="reviews">94</td>
+</tr>
+
+<tr>
+    <td class="rank">74=</td>
     <td><a href="/brands/dynastylondon/">Brand X</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fdynastylondon" target="_blank" rel="sponsored noopener" title="Shop Brand X on NOTHS">Shop&nbsp;&#8599;</a></td>
     <td class="reviews">123</td>
     <td class="reviews">62</td>
 </tr>
 
 <tr>
-    <td class="rank">75=</td>
-    <td><a href="/brands/feelsilkstudio/">Feel Silk Studio</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Ffeelsilkstudio" target="_blank" rel="sponsored noopener" title="Shop Feel Silk Studio on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">122</td>
-    <td class="reviews">93</td>
-</tr>
-
-<tr>
-    <td class="rank">75=</td>
+    <td class="rank">76</td>
     <td><a href="/brands/andreafays/">Andrea Fays</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fandreafays" target="_blank" rel="sponsored noopener" title="Shop Andrea Fays on NOTHS">Shop&nbsp;&#8599;</a></td>
     <td class="reviews">122</td>
     <td class="reviews">82</td>
@@ -643,28 +664,28 @@ Not On The High Street range over the last 12 months.
 </tr>
 
 <tr>
-    <td class="rank">79</td>
+    <td class="rank">79=</td>
+    <td><a href="/brands/pinkpineapple/">Pink Pineapple Home & Gifts</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpinkpineapple" target="_blank" rel="sponsored noopener" title="Shop Pink Pineapple Home &amp; Gifts on NOTHS">Shop&nbsp;&#8599;</a></td>
+    <td class="reviews">120</td>
+    <td class="reviews">99</td>
+</tr>
+
+<tr>
+    <td class="rank">79=</td>
     <td><a href="/brands/coingiftshop/">Coin Gift Shop</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fcoingiftshop" target="_blank" rel="sponsored noopener" title="Shop Coin Gift Shop on NOTHS">Shop&nbsp;&#8599;</a></td>
     <td class="reviews">120</td>
     <td class="reviews">63</td>
 </tr>
 
 <tr>
-    <td class="rank">80=</td>
-    <td><a href="/brands/pinkpineapple/">Pink Pineapple Home & Gifts</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpinkpineapple" target="_blank" rel="sponsored noopener" title="Shop Pink Pineapple Home &amp; Gifts on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">119</td>
-    <td class="reviews">98</td>
-</tr>
-
-<tr>
-    <td class="rank">80=</td>
+    <td class="rank">81=</td>
     <td><a href="/brands/thatsnicethat/">That's Nice That</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fthatsnicethat" target="_blank" rel="sponsored noopener" title="Shop That's Nice That on NOTHS">Shop&nbsp;&#8599;</a></td>
     <td class="reviews">119</td>
     <td class="reviews">73</td>
 </tr>
 
 <tr>
-    <td class="rank">80=</td>
+    <td class="rank">81=</td>
     <td><a href="/brands/nameitwhatyoulike/">Nameitwhatyoulike</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fnameitwhatyoulike" target="_blank" rel="sponsored noopener" title="Shop Nameitwhatyoulike on NOTHS">Shop&nbsp;&#8599;</a></td>
     <td class="reviews">119</td>
     <td class="reviews">20</td>

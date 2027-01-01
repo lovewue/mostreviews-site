@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Friend 60th Birthday Card Personalised</div>
     <div class="pick-price">£4.95</div>
     <p class="pick-blurb">4 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-christmas-card-for-wife" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F08%2F10b0-eec1-453f-8b24-4854e1a1b3eb%2Foriginal_chr-035.jpg&amp;feedId=37219&amp;k=8b638493d23e75e4f0a08d46685b8108196ff31f" alt="Personalised Christmas Card For Wife" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Christmas Card For Wife</div>
+    <div class="pick-price">£4.95</div>
+    <p class="pick-blurb">4 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-60th-birthday-card-for-special-husband" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2F8b%2F9e2c-0cda-46f8-8a23-610485896b84%2Foriginal_personalised-60th-birthday-card-for-special-husband.jpg&amp;feedId=37219&amp;k=710f5b79c981dc9b5894458392afd742a9b80946" alt="Personalised 60th Birthday Card For Special Husband" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 60th Birthday Card For Special Husband</div>
     <div class="pick-price">£4.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-30th-birthday-card-for-special-daughter" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2F51%2F2408-e81e-4c16-a2c1-799109a8b6c5%2Foriginal_personalised-30th-birthday-card-for-special-daughter.jpg&amp;feedId=37219&amp;k=615d02a38b25a29f2bfb175540aadee97ba51869" alt="Personalised 30th Birthday Card For Special Daughter" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 30th Birthday Card For Special Daughter</div>
-    <div class="pick-price">£4.95</div>
-    <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-60th-birthday-card-for-special-friend" rel="sponsored noopener" target="_blank">
@@ -126,18 +147,18 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-handmade-christmas-card-for-special-wife" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F72%2F5100-7d32-45dc-9137-4df7a30d05f2%2Foriginal_chr-381.jpg&amp;feedId=37219&amp;k=e48fa46cfccb6e6e4fdf9158b013895a3a226d09" alt="Personalised Handmade Christmas Card For Special Wife" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Handmade Christmas Card For Special Wife</div>
-    <div class="pick-price">£4.95</div>
+    <div class="pick-price">£5.55</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-birthday-card-for-special-friend" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F87%2F2d%2F1aa5-696a-4f45-9891-d5fe26f64a82%2Foriginal_personalised-birthday-card-for-special-friend.jpg&amp;feedId=37219&amp;k=c1b8e19a4aacdb3f546db24ba90baa58e134949e" alt="Personalised Birthday Card For Special Friend" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Birthday Card For Special Friend</div>
+    <div class="pick-price">£4.95</div>
+    <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-80th-birthday-card-for-special-dad" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F84%2Fba%2Faa38-6893-4f14-936c-040eb78c0001%2Foriginal_personalised-80th-birthday-card-for-special-dad.jpg&amp;feedId=37219&amp;k=27a336253c60ef6c53bcc45c5a97c41e8133bef8" alt="Personalised 80th Birthday Card For Special Dad" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 80th Birthday Card For Special Dad</div>
     <div class="pick-price">£4.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Facecards%2Fproduct%2Fpersonalised-birthday-card-for-special-wife-handmade-card-for-wifey" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F7e%2Faf99-d9f7-4a13-97a7-7e77d4b6e462%2Foriginal_zalegle-kartki-074.jpg&amp;feedId=37219&amp;k=309f23d0876ca53935920e0760c3d5cb0a3e361f" alt="Personalised Birthday Card For Special Wife, Handmade Card For Wifey" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Birthday Card For Special Wife, Handmade Card For Wifey</div>
-    <div class="pick-price">£4.95</div>
-    <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

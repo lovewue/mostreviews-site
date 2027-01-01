@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Chameleon and Co</h1>
 <p>Chameleon and Co has been selling on Not On The High Street for 10 years, and 19 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>10 years</strong> on NOTHS</span><span><strong>4.9/5</strong> brand rating</span><span><strong>26K+</strong> orders</span><span><strong>160</strong> products</span><span><strong>32</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#299</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#300</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fchameleonwallart" rel="sponsored noopener" target="_blank">Shop Chameleon and Co on NOTHS &rarr;</a></p>
 
 
@@ -79,33 +100,33 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Frobin-christmas-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F43%2F86%2Fbc12-ac4d-4288-8743-a833d6d8170a%2Foriginal_robin-christmas-decoration.jpg&amp;feedId=37219&amp;k=262e21a44eb6d6aa24d87f2995094c965232526e" alt="Robin Christmas Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Robin Christmas Decoration</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£9.90</div>
     <p class="pick-blurb">9 reviews in 12 months · 117 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fcocker-spaniel-christmas-tree-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4a%2F2a%2F7fb6-ab5c-425f-8448-7c8ab64e4258%2Foriginal_cocker-spaniel-christmas-tree-decoration.jpg&amp;feedId=37219&amp;k=e117edde7a494cc82fb0fa8390a9a90ccf224376" alt="Cocker Spaniel Christmas Tree Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cocker Spaniel Christmas Tree Decoration</div>
+    <div class="pick-price">£11.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fcocker-spaniel-keyring-or-bag-charm" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa6%2Fca%2F6e6f-6fc4-4bb6-8fc7-945db1310969%2Foriginal_cocker-spaniel-keyring-or-bag-charm.jpg&amp;feedId=37219&amp;k=dfc96f649445e3af986cc0203d67e188062cfcbb" alt="Cocker Spaniel Keyring Or Bag Charm" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cocker Spaniel Keyring Or Bag Charm</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£9.90</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fpositive-message-pin-gift-for-friend" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2Ff2%2Fca2a-2adc-455c-9b27-c0995ae1baf6%2Foriginal_positive-message-pin-gift-for-friend.jpg&amp;feedId=37219&amp;k=1e86a9fd652aae2a96010330d686e4de64fac511" alt="Positive Message Pin Gift For Friend" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Positive Message Pin Gift For Friend</div>
-    <div class="pick-price">£10.00</div>
+    <div class="pick-price">£5.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 134 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fhorse-christmas-tree-decoration-various-colours-available" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2Fcd%2F19c7-425e-40ad-b247-70c0b60675c6%2Foriginal_horse-christmas-tree-decoration-various-colours-available.jpg&amp;feedId=37219&amp;k=ccb61207f7ba420a93c3e01e21b3a1a378948a2a" alt="Horse Christmas Tree Decoration: Various Colours Available" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Horse Christmas Tree Decoration: Various Colours Available</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£5.50</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fpuffin-keyring-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F15%2Fde%2Fe45f-0d87-46ab-956e-4c89bc8cab24%2Foriginal_puffin-keyring-gift.jpg&amp;feedId=37219&amp;k=6d7d64a1f36ccc9c3b8630c8e0699f470e5b509d" alt="Puffin Keyring Or Bag Charm" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Puffin Keyring Or Bag Charm</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£5.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fpolar-bear-christmas-tree-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2F9b%2F8a38-f99f-41c8-b53e-1b7d62167046%2Foriginal_polar-bear-christmas-tree-decoration.jpg&amp;feedId=37219&amp;k=65065fd82811ba21a4f0d58586d772b68285cdca" alt="Polar Bear Christmas Tree Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Polar Bear Christmas Tree Decoration</div>
-    <div class="pick-price">£11.00</div>
-    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Frobin-christmas-enamel-pin-badge" rel="sponsored noopener" target="_blank">
@@ -121,12 +142,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Ftortoise-christmas-tree-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2F42%2Fe112-6274-4005-844e-e491cb5d6475%2Foriginal_tortoise-christmas-tree-decoration.jpg&amp;feedId=37219&amp;k=e016319390c22ff89872c8df106609be3904f900" alt="Tortoise Christmas Tree Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Tortoise Christmas Tree Decoration</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£9.90</div>
     <p class="pick-blurb">11 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Fpuffin-christmas-tree-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2F09%2F5c75-a41a-48f0-bb2a-2e4b6ebed749%2Foriginal_puffin-christmas-tree-decoration.jpg&amp;feedId=37219&amp;k=6771ed4139b0b87cfa5df804465b28dbb6b1d666" alt="Puffin Christmas Tree Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Puffin Christmas Tree Decoration</div>
-    <div class="pick-price">£11.00</div>
+    <div class="pick-price">£5.50</div>
     <p class="pick-blurb">10 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchameleonwallart%2Fproduct%2Frobin-christmas-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F26%2F1d%2Fadf1-273f-45c6-948e-07893c8d83d9%2Foriginal_robin-christmas-keyring.jpg&amp;feedId=37219&amp;k=320bc15495edb3b2b87e300063036ed703225208" alt="Robin Keyring" width="200" height="200" loading="lazy" decoding="async">

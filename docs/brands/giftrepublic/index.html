@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,9 +98,9 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fself-watering-house-with-herb-garden-and-seeds" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Feb%2F5b%2F5407-c834-48e2-bf8f-705cbf5524d6%2Foriginal_self-watering-house-with-herb-garden-and-seeds.jpg&amp;feedId=37219&amp;k=6917bb52ff48213ffb45437704b26a3abb38a5d0" alt="Self Watering House With Herb Garden And Seeds" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://cdn.notonthehighstreet.com/fs/eb/5b/5407-c834-48e2-bf8f-705cbf5524d6/original_self-watering-house-with-herb-garden-and-seeds.jpg" alt="Self Watering House With Herb Garden And Seeds" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Self Watering House With Herb Garden And Seeds</div>
-    <div class="pick-price">£15.99</div>
+    
     <p class="pick-blurb">16 reviews in 12 months · 33 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fboogie-bath-duck-disco-bath-light" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F89%2Fe4%2F37b5-9556-4b34-9c47-8138c5453376%2Foriginal_boogie-bath-duck-disco-bath-light.jpg&amp;feedId=37219&amp;k=4ee61c88c4e94fddcd04d4af08893ed3f4eb0292" alt="Boogie Bath Duck Disco Bath Light" width="200" height="200" loading="lazy" decoding="async">
@@ -87,9 +108,9 @@
     <div class="pick-price">£9.99</div>
     <p class="pick-blurb">10 reviews in 12 months · 54 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fchill-out-shower-steamers" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2F1d%2Fcb5e-4278-4e12-92c6-e42d24b1df26%2Foriginal_chill-out-shower-steamers.jpg&amp;feedId=37219&amp;k=7b517584790ee76ccf8264a1647aba30c72cf5d4" alt="Chill Out Shower Steamers" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://cdn.notonthehighstreet.com/fs/75/1d/cb5e-4278-4e12-92c6-e42d24b1df26/original_chill-out-shower-steamers.jpg" alt="Chill Out Shower Steamers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Chill Out Shower Steamers</div>
-    <div class="pick-price">£6.39</div>
+    
     <p class="pick-blurb">8 reviews in 12 months · 20 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fgrow-your-own-sloth-chia-planter-plant-pot" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7e%2F59%2F8799-7ce8-4226-b552-224f7a681fad%2Foriginal_grow-your-own-sloth-chia-planter-plant-pot.jpg&amp;feedId=37219&amp;k=601f9b685e10bfa23d6390a78d0c2251e2e92022" alt="Grow Your Own Sloth Chia Planter Plant Pot" width="200" height="200" loading="lazy" decoding="async">
@@ -101,11 +122,11 @@
     <div class="pick-name">Escape The 80's Escape Room Game</div>
     <div class="pick-price">£14.99</div>
     <p class="pick-blurb">5 reviews in 12 months · 8 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fvinyl-care-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/08/32/134d-0945-4e8d-8ffe-bc6d43adf4d1/original_vinyl-care-kit.jpg" alt="Vinyl Care Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Vinyl Care Kit</div>
-    
-    <p class="pick-blurb">4 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fgrow-your-own-bonsai-tree-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2F14%2F765c-612b-4011-8ddc-47dac037e11b%2Foriginal_grow-your-own-bonsai-tree-kit.jpg&amp;feedId=37219&amp;k=07b0210ac3273e6a1e4865864a1aabe1f7eefe8c" alt="Grow Your Own Bonsai Tree Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Grow Your Own Bonsai Tree Kit</div>
+    <div class="pick-price">£12.99</div>
+    <p class="pick-blurb">4 reviews in 12 months · 21 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2F100-things-to-do-with-dad" rel="sponsored noopener" target="_blank">
@@ -133,11 +154,11 @@
     <div class="pick-name">100 Cheeses Scratch Off Bucket List Poster</div>
     <div class="pick-price">£12.99</div>
     <p class="pick-blurb">24 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fgrow-your-own-bonsai-tree-kit" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F83%2F14%2F765c-612b-4011-8ddc-47dac037e11b%2Foriginal_grow-your-own-bonsai-tree-kit.jpg&amp;feedId=37219&amp;k=07b0210ac3273e6a1e4865864a1aabe1f7eefe8c" alt="Grow Your Own Bonsai Tree Kit" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Grow Your Own Bonsai Tree Kit</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2F100-things-to-do-with-mum-bucket-list-scratch-poster" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2F78%2Fb3b6-1d59-43b7-926e-9f1c0cfbd2e5%2Foriginal_100-things-to-do-with-mum-bucket-list-scratch-poster.jpg&amp;feedId=37219&amp;k=3d44e397ca65c37bcf2ee132b1519a72a408c200" alt="100 Things To Do With Mum Bucket List Scratch Poster" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">100 Things To Do With Mum Bucket List Scratch Poster</div>
     <div class="pick-price">£12.99</div>
-    <p class="pick-blurb">4 reviews in 12 months · 21 all time</p>
+    <p class="pick-blurb">4 reviews in 12 months · 19 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

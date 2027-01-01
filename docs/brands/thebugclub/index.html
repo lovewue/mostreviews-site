@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,23 +102,23 @@
     <div class="pick-name">Atlas Moth Butterfly Entomology Taxidermy Box Frame</div>
     <div class="pick-price">£49.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebugclub%2Fproduct%2Fotodus-obliquus-fossil-tooth-box-frame-real-and-authentic-dinosaur-fossil-museum-quality-natural-history-interior-design-home-decor-gift-ornament" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2F7c%2F590a-d654-4be8-a20b-02def32f4100%2Foriginal_otodus-obliquus-fossil-tooth-box-frame-real-and-authentic-dinosaur-fossil-museum-quality-natural-history-interior-design-home-decor-gift-ornament.jpg&amp;feedId=37219&amp;k=a3d8ede4451cff366ecff6e411a08320b29be963" alt="Otodus Obliquus Fossil Tooth Box Frame Real Authentic Jurassic Dinosaur Fossil Museum Quality Natural History Interior Design Home Decor Display Gift Ornament" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Otodus Obliquus Fossil Tooth Box Frame Real Authentic Jurassic Dinosaur Fossil Museum Quality Natural History Interior Design Home Decor Display Gift Ornament</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">T Rex Poo Coprolite Box Frame Real Authentic Jurassic Dinosaur Dung Fossil Museum Quality Natural History Interior Design Home Decor Display Gift Ornament</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£40.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebugclub%2Fproduct%2Famethyst-geode-box-frame-museum-quality-real-crystal-gemstone-journaling-manifestation-gifting-chakra-spirituality-interior-design-home-decor-display" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F42%2F99%2F9bec-98c2-410b-9ed7-0d1dca40bd0c%2Foriginal_amethyst-geode-box-frame-museum-quality-real-crystal-gemstone-journaling-manifestation-gifting-chakra-spirituality.jpg&amp;feedId=37219&amp;k=a4d793f3919c0c0b36a0afe6901368a1a71083e4" alt="Amethyst Geode Box Frame Museum Quality Real Crystal Gemstone Journaling Manifestation Gifting Chakra Spirituality Interior Design Home Decor Wall Han" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Amethyst Geode Box Frame Museum Quality Real Crystal Gemstone Journaling Manifestation Gifting Chakra Spirituality Interior Design Home Decor Wall Han</div>
     <div class="pick-price">£54.00</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthebugclub%2Fproduct%2Ft-rex-poo-coprolite-box-frame-real-authentic-jurassic-dinosaur-fossil-museum-quality-natural-history-interior-design-home-decor-display-gift-ornament" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">T Rex Poo Coprolite Box Frame Real Authentic Jurassic Dinosaur Dung Fossil Museum Quality Natural History Interior Design Home Decor Display Gift Ornament</div>
+    
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

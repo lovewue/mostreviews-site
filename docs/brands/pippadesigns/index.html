@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,9 +98,9 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpippadesigns%2Fproduct%2Fwinter-christmas-berry-wreath" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0a%2F77%2F27ce-b5ac-4002-bca7-5424d51c54d6%2Foriginal_winter-christmas-berry-wreath.jpg&amp;feedId=37219&amp;k=dc071f67a45c09c721692c69dae97b0a32b2f819" alt="Deluxe Fresh Christmas Front Door Wreath" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://cdn.notonthehighstreet.com/fs/0d/82/32b9-ded9-498e-9e69-9f2c8655cdcd/original_winter-christmas-berry-wreath.jpg" alt="Deluxe Fresh Christmas Front Door Wreath" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Deluxe Fresh Christmas Front Door Wreath</div>
-    <div class="pick-price">£74.50</div>
+    
     <p class="pick-blurb">5 reviews in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpippadesigns%2Fproduct%2Fbeachcomber-heart-wreath" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F2d%2F9a73-2a1b-481a-9ee9-184f51a25716%2Foriginal_beachcomber-heart-wreath.jpg&amp;feedId=37219&amp;k=a0a03b33debb38cd2cbfcb544a8d9c266b3e2cb6" alt="Beachcomber Heart Wreath Wedding Home Wall Decoration" width="200" height="200" loading="lazy" decoding="async">
@@ -93,12 +114,32 @@
     <div class="pick-name">Spring Summer Hedgerow Wreath Door Wedding Home Decoration</div>
     <div class="pick-price">£34.50</div>
     <p class="pick-blurb">7 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpippadesigns%2Fproduct%2Fautumn-pumpkin-and-pod-wreath" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Autumn Winter Pumpkin And Pod Wreath</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpippadesigns%2Fproduct%2Ffresh-winter-forest-christmas-door-wreath" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F50%2F72%2Fdbd4-22ce-4392-9acb-8c82e71b29e5%2Foriginal_fresh-winter-forest-christmas-door-wreath.jpg&amp;feedId=37219&amp;k=d20ee9e894ee17bcfed7e9c4d2ce332c48d7d7b0" alt="Fresh Winter Forest Christmas Door Wreath" width="200" height="200" loading="lazy" decoding="async">
+    <div class="brand-card-noimg"></div>
     <div class="pick-name">Fresh Winter Forest Christmas Door Wreath</div>
-    <div class="pick-price">£69.50</div>
+    
     <p class="pick-blurb">2 reviews all time</p>
-</a></div>
+</a><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F65%2F8b%2Fe385-4bea-414e-982f-f6ef30d0cdbb%2Foriginal_classic-traditional-christmas-wreath.jpg&amp;feedId=37219&amp;k=ad9a51e2e68a76441417ed088b470235d6384644" alt="Fresh Classic Traditional Christmas Wreath" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Fresh Classic Traditional Christmas Wreath</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 11 all time</p><p class="pick-blurb">No longer available</p>
+</div><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2Faf%2Fb10d-c139-4910-8f87-18ff2154b5ad%2Foriginal_poppy-cone-and-lichen-twig-heart-wreath.jpg&amp;feedId=37219&amp;k=0a2cab04387e4e36f16dab0d4bf085b551a50f1d" alt="Poppy, Cone And Lichen Twig Heart Wreath Wedding Decor" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Poppy, Cone And Lichen Twig Heart Wreath Wedding Decor</div>
+    
+    <p class="pick-blurb">6 reviews all time</p><p class="pick-blurb">No longer available</p>
+</div><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F33%2F19%2F9778-0968-4d5d-8cd3-c6f98765e338%2Foriginal_fathers-day-nature-lovers-wreath.jpg&amp;feedId=37219&amp;k=88030fa9048d04ab68969016381ce8737205c0dd" alt="Nature Lovers Woodland Wreath" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Nature Lovers Woodland Wreath</div>
+    
+    <p class="pick-blurb">5 reviews all time</p><p class="pick-blurb">No longer available</p>
+</div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

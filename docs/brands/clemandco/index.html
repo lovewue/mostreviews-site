@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -94,18 +115,18 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Fclear-crystal-light-garland" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb7%2F6b%2F1c9d-8a90-456d-8eda-cecfdbf8949a%2Foriginal_clear-crystal-light-garland.jpg&amp;feedId=37219&amp;k=a4bc5be24c2c1501424bd5d71b80a2dea66b09db" alt="Clear Crystal LED Light Garland" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Clear Crystal LED Light Garland</div>
-    <div class="pick-price">£22.95</div>
+    <div class="pick-price">£25.50</div>
     <p class="pick-blurb">3 reviews in 12 months · 116 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Fchristmas-tree-cats-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffa%2F0a%2F1864-b6e4-4681-823b-ca1b81830838%2Foriginal_christmas-tree-cats-decoration.jpg&amp;feedId=37219&amp;k=a9c6cca2b360dee2afe8273e47952eea97ef9503" alt="Christmas Tree Cats Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Tree Cats Decoration</div>
+    <div class="pick-price">£9.95</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Fpastels-and-gold-crystal-cascade-led-garland" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F12%2F50%2Fafde-440d-4ddd-bc63-3318a0aa4dab%2Foriginal_pastels-and-gold-crystal-cascade-led-garland.jpg&amp;feedId=37219&amp;k=f67852cadcff256d7b4c5423ffec9c172f32853d" alt="Pastels And Gold Crystal Cascade LED Garland" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pastels And Gold Crystal Cascade LED Garland</div>
     <div class="pick-price">£21.75</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Ffern-leaves-stoneware-pot" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F04%2F6f1c-8d01-41b0-bc2b-406b2931a664%2Foriginal_fern-leaves-stoneware-pot.jpg&amp;feedId=37219&amp;k=d596dcad2e6e72c5afc500f43923941b1c46b6f8" alt="Fern Leaves Stoneware Pot" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Fern Leaves Stoneware Pot</div>
-    <div class="pick-price">£5.06</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Fcrystal-light-garland" rel="sponsored noopener" target="_blank">
@@ -126,7 +147,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Fpearl-cascade-light-garland" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0c%2F5c%2F8a30-3557-430d-bccd-919147988400%2Foriginal_pearl-cascade-light-garland.jpg&amp;feedId=37219&amp;k=2647d6034b0f6a76fa18706b957eb156a4eb72eb" alt="Pearl Cascade Light Garland" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pearl Cascade Light Garland</div>
-    <div class="pick-price">£19.76</div>
+    <div class="pick-price">£21.95</div>
     <p class="pick-blurb">1 review in 12 months · 14 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclemandco%2Fproduct%2Fbeach-huts-and-caravans-hanging-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2F00%2F2b94-4d75-44e0-b3e7-4bd9b85b4d67%2Foriginal_beach-huts-and-caravans-hanging-decoration.jpg&amp;feedId=37219&amp;k=92b6b4103c36ecbf093d202179d07a535f0fd161" alt="Beach Huts Hanging Decoration" width="200" height="200" loading="lazy" decoding="async">

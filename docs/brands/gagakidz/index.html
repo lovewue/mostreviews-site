@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -92,12 +113,17 @@
     <div class="pick-price">£17.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgagakidz%2Fproduct%2Fladies-personalised-year-slounge-sweatshirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2F68%2Fb46a-6c79-45d5-afbd-8e17922f586a%2Foriginal_ladies-personalised-year-slounge-sweatshirt.jpg&amp;feedId=37219&amp;k=73d6c135133cb6e9cc7e1571e0b206e843895733" alt="Ladies Personalised 'Year' Sweatshirt" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb3%2F82%2Fcae7-1734-46b7-91d7-d472374fa02e%2Foriginal_ladies-personalised-year-slounge-sweatshirt.jpg&amp;feedId=37219&amp;k=640e89498b6ec30432687ff17886754961293d74" alt="Ladies Personalised 'Year' Sweatshirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Ladies Personalised 'Year' Sweatshirt</div>
     <div class="pick-price">£25.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgagakidz%2Fproduct%2Fpersonalised-name-wild-three-kids-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5f%2Ff6%2F86ee-c035-4ffb-bcdf-19e46385f172%2Foriginal_personalised-name-wild-three-kids-t-shirt.jpg&amp;feedId=37219&amp;k=bf76e17b997b692e789710f9a835b79686bade32" alt="Personalised Name Wild And Three Kids T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Name Wild And Three Kids T Shirt</div>
+    <div class="pick-price">£13.49</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgagakidz%2Fproduct%2Fladies-winging-it-slounge-sweatshirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc9%2F8c%2F903c-2a0e-4417-8b02-7f4ed66bd41c%2Foriginal_ladies-winging-it-slounge-sweatshirt.jpg&amp;feedId=37219&amp;k=dbf72b6cca6923a1f4377bbcb2f6ae8a2b6f30c8" alt="Ladies 'Winging It' Slounge Sweatshirt" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8e%2F95%2Fb48b-fd8b-42fd-807f-a7f11c680413%2Foriginal_ladies-winging-it-slounge-sweatshirt.jpg&amp;feedId=37219&amp;k=9009d47bdcdfd3761c936abbd88fe11929749dfc" alt="Ladies 'Winging It' Slounge Sweatshirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Ladies 'Winging It' Slounge Sweatshirt</div>
     <div class="pick-price">£25.99</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>

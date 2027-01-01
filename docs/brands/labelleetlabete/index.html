@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,34 +97,34 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabelleetlabete%2Fproduct%2Fpink-daisy-enamel-earrings-gold-plated-flower-gift" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabelleetlabete%2Fproduct%2Fgummy-bear-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc8%2F2d%2F5abd-4d8c-4d62-889b-3cc2d720f266%2Foriginal_gummy-bear-necklace.jpg&amp;feedId=37219&amp;k=811fb7a871bf9d178bd0b8df1909bec475a3fc50" alt="Gummy Bear Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Gummy Bear Necklace</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabelleetlabete%2Fproduct%2Flightning-bolt-stud-earrings" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F51%2F17%2F3508-9fec-4142-8bbd-16f0f18bf62c%2Foriginal_lightning-bolt-stud-earrings.jpg&amp;feedId=37219&amp;k=265f5070f456be1f832a9197c3a0e1db7f1a7aca" alt="Lightning Bolt Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Lightning Bolt Stud Earrings</div>
+    <div class="pick-price">£17.10</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabelleetlabete%2Fproduct%2Fpink-daisy-enamel-earrings-gold-plated-flower-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0f%2F19%2F35dc-ab88-4b0c-8b53-9a394835af34%2Foriginal_pink-daisy-enamel-earrings-gold-plated-flower-gift.jpg&amp;feedId=37219&amp;k=e50f0a4466f927d8839e058ac8a3e6b784b4a707" alt="Pink Daisy Enamel Earrings Gold Plated Flower Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pink Daisy Enamel Earrings Gold Plated Flower Gift</div>
     <div class="pick-price">£26.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Gummy Bear Necklace</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Lightning Bolt Stud Earrings</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Purple Lace Flower Hoop Earrings</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabelleetlabete%2Fproduct%2Fvintage-style-crystal-spike-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F97%2F0a%2F1e87-b4c1-4566-a7d9-d95f3571aa8f%2Foriginal_vintage-style-crystal-spike-earrings.jpg&amp;feedId=37219&amp;k=fbde02d3b21b73711949d5e1b0fd65954f699099" alt="Vintage Style Crystal Spike Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Vintage Style Crystal Spike Earrings</div>
     <div class="pick-price">£19.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a></div>
+</a><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2F94%2Fcb5c-cccf-459a-ab7e-d6c5fa24372c%2Foriginal_purple-lace-flower-hoop-earrings.jpg&amp;feedId=37219&amp;k=5b2c6d972503e4390fa69dac7faedb50220abc64" alt="Purple Lace Flower Hoop Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Purple Lace Flower Hoop Earrings</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
+</div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

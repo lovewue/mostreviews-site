@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,64 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2F80th-birthday-card-you-re-80-quotes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F3d%2Fc9c7-dcbd-4c4f-b255-682ecd04547c%2Foriginal_80th-birthday-card-you-re-80-quotes.jpg&amp;feedId=37219&amp;k=0040053cdf4273b5623d549062c16f8a2083e6f6" alt="Funny 80th Birthday Card, You're 80 Quotes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Funny 80th Birthday Card, You're 80 Quotes</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">4 reviews in 12 months · 43 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2F70th-birthday-card-you-re-70-quotes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F99%2Fca%2F4b7f-bf76-4d89-b09c-0fe3d998d976%2Foriginal_70th-birthday-card-you-re-70-quotes.jpg&amp;feedId=37219&amp;k=d83647a903ac6d93a31883c4a72e900dcd661850" alt="70th Birthday Card, You're 70 Quotes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">70th Birthday Card, You're 70 Quotes</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 83 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2F70th-birthday-card-you-re-70" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2Fc7%2F10b6-4fa0-4f8a-b203-351c859d9248%2Foriginal_70th-birthday-card-you-re-70.jpg&amp;feedId=37219&amp;k=2bc49f4563dff3a0ddb768847ca325b1006f060e" alt="Funny 70th Birthday Card, You're 70 Quotes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Funny 70th Birthday Card, You're 70 Quotes</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2F60th-birthday-card-you-re-60" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7a%2Fcb%2F3db9-b0b1-4151-9642-c4d020faf082%2Foriginal_60th-birthday-card-you-re-60.jpg&amp;feedId=37219&amp;k=6dfab8b300f19b16fb60423819ae97003881c0f0" alt="Funny 60th Birthday Card, You're 60 Quotes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Funny 60th Birthday Card, You're 60 Quotes</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 18 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fmotorbike-lover-gift-speed-demon-mug" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F74%2Fa9%2Ff5c8-9c6c-4ad7-8f97-c03a71701e70%2Foriginal_motorbike-lover-gift-speed-demon-mug.jpg&amp;feedId=37219&amp;k=a2c98cb04a32c227d19e27be3eb3fc00d5df84fc" alt="Motorbike Lover Gift Mug" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Motorbike Lover Gift Mug</div>
+    <div class="pick-price">£15.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fblack-labrador-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F33%2F6d%2F64ec-c7e9-4cd4-94f0-41eef1c38956%2Foriginal_doggy-birthday-card.jpg&amp;feedId=37219&amp;k=edb360f6236df937a6f0da9bbbb39f77dba7164f" alt="Black Labrador Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black Labrador Birthday Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fspace-geek-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0c%2F54%2Ffd1e-6564-45d8-8473-1d90b5bed7f4%2Foriginal_space-geek-mug.jpg&amp;feedId=37219&amp;k=e125f1a8fcf8b5683225910abbf436d8c2f7c3ce" alt="Space Geek Mug" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Space Geek Mug</div>
-    <div class="pick-price">£15.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fsister-card-my-sister-quotes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F84%2F80%2F8fd7-1421-46ae-9b1b-a1abbd792e81%2Foriginal_sister-card-my-sister-quotes.jpg&amp;feedId=37219&amp;k=e0507752beacad2b2a08502b7683f9808adf9bcb" alt="Sister Birthday Card, Sister Quotes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sister Birthday Card, Sister Quotes</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">53 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fson-birthday-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2F92%2Fa002-dd3e-4a8f-b1d3-8da8ea9b8ba2%2Foriginal_son-birthday-card.jpg&amp;feedId=37219&amp;k=cc5945afeb9c32e564f93815480dd3e868ec8dd1" alt="Son Birthday Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Son Birthday Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">1 review in 12 months · 30 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fnot-a-typical-good-luck-card-rose-gold-foil" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2c%2F9e%2F98bf-c0f2-4910-b613-4f6112357b5d%2Foriginal_not-a-typical-good-luck-card-rose-gold-foil.jpg&amp;feedId=37219&amp;k=6e5b9e24f49eb3a48a69d4e638cee22e16d52c21" alt="Good Luck Card In Rose Gold Foil" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Good Luck Card In Rose Gold Foil</div>
-    <div class="pick-price">£3.40</div>
+    <div class="pick-price">£3.49</div>
     <p class="pick-blurb">1 review in 12 months · 19 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fretirement-card-enjoy-retirement" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbd%2F68%2Fe987-58f2-46ce-92d0-2c83b2bc8c16%2Foriginal_retirement-card-enjoy-retirement.jpg&amp;feedId=37219&amp;k=3ab7f4df0b2ede997d891e72b7e2aa6929acdcc5" alt="Enjoy Retirement Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Enjoy Retirement Card</div>
-    <div class="pick-price">£3.64</div>
+    <div class="pick-price">£3.74</div>
     <p class="pick-blurb">17 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fhappy-valentines-day-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe4%2Ff5%2F98dd-29b7-4bf1-b17a-f0aa9dbdc723%2Foriginal_happy-valentines-day-card.jpg&amp;feedId=37219&amp;k=f7751cab5d9b15210255b02542d4b72244a4f836" alt="Happy Valentine's Day Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Happy Valentine's Day Card</div>
-    <div class="pick-price">£4.85</div>
+    <div class="pick-price">£4.99</div>
     <p class="pick-blurb">1 review in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcoulsonmacleod%2Fproduct%2Fbirthday-card-you-re-40" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe3%2F86%2Fa766-2680-4f83-95d3-65eb45d09ff8%2Foriginal_birthday-card-you-re-40.jpg&amp;feedId=37219&amp;k=eb79a2c31cebfc0b9d118bbfaae6cb33f4809d78" alt="Funny 40th Birthday Card Middle Age Quotes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Funny 40th Birthday Card Middle Age Quotes</div>
-    <div class="pick-price">£3.64</div>
+    <div class="pick-price">£3.74</div>
     <p class="pick-blurb">1 review in 12 months · 16 all time</p>
 </a></div>
 <p class="table-note">

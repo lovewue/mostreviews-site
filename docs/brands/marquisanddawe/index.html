@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Marquis &amp; Dawe</h1>
 <p>Marquis &amp; Dawe has been selling on Not On The High Street for 16 years, and 36 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>16 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>140K+</strong> orders</span><span><strong>267</strong> products</span><span><strong>45</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#229</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#84</strong> brand on NOTHS by all-time orders</li></ul>
+<ul class="brand-highlights"><li><strong>#230</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#84</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fmarquisanddawe" rel="sponsored noopener" target="_blank">Shop Marquis &amp; Dawe on NOTHS &rarr;</a></p>
 
 
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarquisanddawe%2Fproduct%2Flarge-gold-metal-oak-leaf-wreath" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F92%2F1e%2Fba27-3036-4ff9-b956-7f7a7aad55dc%2Foriginal_large-gold-metal-oak-leaf-wreath.jpg&amp;feedId=37219&amp;k=cb9e36173180a21ccae784953b41230b47e5a87c" alt="Large Gold Metal Oak Leaf Wreath" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Large Gold Metal Oak Leaf Wreath</div>
-    <div class="pick-price">£35.00</div>
+    <div class="pick-price">£17.50</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarquisanddawe%2Fproduct%2Fsilver-plated-fine-photoframe" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F59%2F4f%2Fad6e-7bbe-43a1-b3d9-4ec1a7630cde%2Foriginal_silver-plated-fine-photoframe.jpg&amp;feedId=37219&amp;k=919dc60fe7ff49e17f558995c7c4c7bc95770d9f" alt="Silver Plated Fine Photo Frame" width="200" height="200" loading="lazy" decoding="async">
@@ -94,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarquisanddawe%2Fproduct%2Flarge-antique-gold-and-brass-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F38%2Fa5%2Fafc9-6665-4ce9-8811-d041729986bd%2Foriginal_large-antique-gold-and-brass-bauble.jpg&amp;feedId=37219&amp;k=d518d8c28409853e71b0478e3e987fc35ea23302" alt="Large Antique Gold And Brass Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Large Antique Gold And Brass Bauble</div>
-    <div class="pick-price">£6.00</div>
+    <div class="pick-price">£4.80</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarquisanddawe%2Fproduct%2Fgrey-rattan-deep-rectangular-basket" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2F1b%2Fbb0f-8417-48a1-9c14-8869f420fa8d%2Foriginal_grey-rattan-deep-rectangular-basket.jpg&amp;feedId=37219&amp;k=d6693b34f2f6cdf7f1f9c97d82f9c9e7bf961257" alt="Rattan Deep Rectangular Basket" width="200" height="200" loading="lazy" decoding="async">
@@ -131,7 +152,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarquisanddawe%2Fproduct%2Fround-rattan-planter" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2Ff8%2Fbb1d-c47d-411d-b202-8eac9d03f784%2Foriginal_round-rattan-planter.jpg&amp;feedId=37219&amp;k=b8c696ed5687404d04d3f3469f13730cdd7651f7" alt="Round Rattan Planter" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Round Rattan Planter</div>
-    <div class="pick-price">£20.00</div>
+    <div class="pick-price">£16.00</div>
     <p class="pick-blurb">7 reviews all time</p>
 </a></div>
 <p class="table-note">

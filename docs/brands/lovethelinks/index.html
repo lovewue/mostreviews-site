@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -89,7 +110,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flovethelinks%2Fproduct%2Flined-paper-journal" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F1d%2Fbc4a-f5af-471f-b65e-523f37652324%2Foriginal_lined-paper-journal.jpg&amp;feedId=37219&amp;k=a77b51a826612ab02cac93079335e60d8a432860" alt="Rainbow Personalised Journal Notebook" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rainbow Personalised Journal Notebook</div>
-    <div class="pick-price">£9.99</div>
+    <div class="pick-price">£8.99</div>
     <p class="pick-blurb">7 reviews in 12 months · 26 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flovethelinks%2Fproduct%2Fvelvet-beautiful-friend-make-up-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F53%2F96%2F39f7-aded-402d-94d2-105163bd7068%2Foriginal_velvet-beautiful-friend-make-up-bag.jpg&amp;feedId=37219&amp;k=12bcf244f9baf5095d229c68302a5592ca5f5148" alt="Velvet 'Beautiful Friend' Make Up Bag" width="200" height="200" loading="lazy" decoding="async">
@@ -111,7 +132,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flovethelinks%2Fproduct%2Fmother-and-daughter-message-bangle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F527%2F135%2Foriginal_mother-and-daughter-message-bangle.jpg&amp;feedId=37219&amp;k=1047df9f66085dcbad497267ad534bcada7932c0" alt="Mother And Daughter Message Bangle" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mother And Daughter Message Bangle</div>
-    <div class="pick-price">£18.95</div>
+    <div class="pick-price">£9.48</div>
     <p class="pick-blurb">1,488 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flovethelinks%2Fproduct%2Fsilver-plated-sister-message-bangle" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe6%2Fa0%2F32a5-73a4-4d01-bb43-d8d00ab6ca02%2Foriginal_silver-plated-sister-message-bangle.jpg&amp;feedId=37219&amp;k=a60c9a1052f5c0b2dc1b140111d9cec8f587ba6a" alt="Sisters Message Bangles" width="200" height="200" loading="lazy" decoding="async">
@@ -131,12 +152,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flovethelinks%2Fproduct%2Fpersonalised-crystal-pen" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F33%2F4b%2F8253-7215-4ff2-8037-c3bec17df504%2Foriginal_personalised-crystal-pen.jpg&amp;feedId=37219&amp;k=ec27000ae8c88becd429f785ee6df72f74cd32ba" alt="Personalised Crystal Ballpoint Pen" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Crystal Ballpoint Pen</div>
-    <div class="pick-price">£10.36</div>
+    <div class="pick-price">£7.77</div>
     <p class="pick-blurb">5 reviews in 12 months · 216 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flovethelinks%2Fproduct%2Fdandelion-silver-foil-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2F23%2F204d-ea8e-4725-a6aa-411a8613b1ff%2Foriginal_dandelion-silver-foil-scarf.jpg&amp;feedId=37219&amp;k=19b15b5385386fd67a18abe3f394b534c175d578" alt="Dandelion Rose Gold And Silver Metallic Foil Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dandelion Rose Gold And Silver Metallic Foil Scarf</div>
-    <div class="pick-price">£10.17</div>
+    <div class="pick-price">£8.48</div>
     <p class="pick-blurb">1 review in 12 months · 175 all time</p>
 </a></div>
 <p class="table-note">

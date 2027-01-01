@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,8 +90,8 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Artbox</h1>
-<p>Artbox has been selling on Not On The High Street for 13 years, and 15 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>13 years</strong> on NOTHS</span><span><strong>4.5/5</strong> brand rating</span><span><strong>40K+</strong> orders</span><span><strong>94</strong> products</span><span><strong>19</strong> product reviews in the last 12 months</span></div>
+<p>Artbox has been selling on Not On The High Street for 13 years, and 16 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>13 years</strong> on NOTHS</span><span><strong>4.5/5</strong> brand rating</span><span><strong>40K+</strong> orders</span><span><strong>94</strong> products</span><span><strong>20</strong> product reviews in the last 12 months</span></div>
 
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fartbox" rel="sponsored noopener" target="_blank">Shop Artbox on NOTHS &rarr;</a></p>
 
@@ -91,6 +112,11 @@
     <div class="pick-name">Personalised Leather Photo Frame</div>
     <div class="pick-price">£6.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 14 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartbox%2Fproduct%2Fpersonalised-leather-scrapbook-album" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F30%2Fa0%2F1673-28e2-40c4-92d5-96447fcee1c4%2Foriginal_personalised-leather-scrapbook-album.jpg&amp;feedId=37219&amp;k=4f426f1548307bfc2cc0e6e1156212ca3368cb3a" alt="Personalised Leather Scrapbook Album" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Leather Scrapbook Album</div>
+    <div class="pick-price">£24.00</div>
+    <p class="pick-blurb">1 review in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartbox%2Fproduct%2Fartbox-a4-leather-books" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F210%2F418%2Foriginal_artbox-a4-leather-books.jpg&amp;feedId=37219&amp;k=46e596c56f9cea0880901b10caf431bb240467c4" alt="A4 Leather Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">A4 Leather Book</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Leather Bound Artist's Sketch Books</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">1 review in 12 months · 29 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartbox%2Fproduct%2Fleather-bookmark" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F03%2Fb4%2F0cf5-6420-4f43-b145-96b743133e58%2Foriginal_leather-bookmark.jpg&amp;feedId=37219&amp;k=dbaa734fb6f03c6455d97944467baca88f1ebbdb" alt="Leather Bookmark" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Leather Bookmark</div>
-    <div class="pick-price">£6.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fartbox%2Fproduct%2Fleather-flexiframe" rel="sponsored noopener" target="_blank">

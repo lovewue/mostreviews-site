@@ -3522,12 +3522,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "indymoonjewellery",
-    "seller_name": "Peeka Jewellery",
-    "product_count_month": 2,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "percyandpearl",
     "seller_name": "Percy and Pearl",
     "product_count_month": 3,
@@ -4347,6 +4341,12 @@
     "seller_slug": "oyzshop",
     "seller_name": "OyzShop",
     "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "peekajewellery",
+    "seller_name": "Peekajewellery",
+    "product_count_month": 1,
     "total_reviews_month": 3
   },
   {
@@ -7862,6 +7862,12 @@
   {
     "seller_slug": "pearlsoftheorientonline",
     "seller_name": "Pearls of the Orient Online",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "indymoonjewellery",
+    "seller_name": "Peeka Jewellery",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

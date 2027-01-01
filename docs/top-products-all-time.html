@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="index.html">
       <img src="static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -159,9 +180,9 @@ The products with the highest recorded Feefo review counts on Not On The High St
     <td class="rank">4</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarvlingbros%2Fproduct%2Fhot-stuff-in-a-matchbox" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc4%2Fe5%2F8aa3-bee2-4e56-9e3f-9fa49c1c342e%2Foriginal_hot-stuff-in-a-matchbox.jpg&amp;feedId=37219&amp;k=901d227d76935c19e1c3ca04a8d8325974215e8a" alt="Superhot Chilli Powders With Hot Stuff Message Gift" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc4%2Fe5%2F8aa3-bee2-4e56-9e3f-9fa49c1c342e%2Foriginal_hot-stuff-in-a-matchbox.jpg&amp;feedId=37219&amp;k=901d227d76935c19e1c3ca04a8d8325974215e8a" alt="Superhot Chilli Powders With Hot Stuff Message Gift" width="64" height="64" loading="lazy" decoding="async"></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmarvlingbros%2Fproduct%2Fhot-stuff-in-a-matchbox">Superhot Chilli Powders With Hot Stuff Message Gift</a>
+            Superhot Chilli Powders With Hot Stuff Message Gift <span class="theme-tag theme-tag-oos">No longer available</span>
             <div class="partner"><a class="brand-link" href="/brands/marvlingbros/">Marvling Bros Ltd.</a></div>
         </div>
     </div>
@@ -551,7 +572,7 @@ The products with the highest recorded Feefo review counts on Not On The High St
         <div class="product-cell">
         <div class="product-thumb product-thumb-empty"></div>
         <div class="product-text">
-            Birthstone And Bar Personalised Bracelet <span class="theme-tag theme-tag-oos">No longer available</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbloomboutique%2Fproduct%2Fpersonalised-birthstone-and-bar-bracelet">Birthstone And Bar Personalised Bracelet</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
             <div class="partner">Bloom Boutique</div>
         </div>
     </div>
@@ -774,7 +795,7 @@ The products with the highest recorded Feefo review counts on Not On The High St
     <td class="rank">45</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fharrowandgreen%2Fproduct%2Fpersonalised-christmas-sack-letterpress" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F20%2F6f6f-0573-465d-af7a-a6bdeb5bc655%2Foriginal_personalised-christmas-sack-letterpress.jpg&amp;feedId=37219&amp;k=b1f9b17418aac3198d6a61a246841ed50395b5e8" alt="Personalised Christmas Sack" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fharrowandgreen%2Fproduct%2Fpersonalised-christmas-sack-letterpress" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F319%2F022%2Foriginal_personalised-christmas-sack-letterpress.jpg&amp;feedId=37219&amp;k=adf4b8bb1ca62120d7fcc1f24f3322c2ba6e6296" alt="Personalised Christmas Sack" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
             <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fharrowandgreen%2Fproduct%2Fpersonalised-christmas-sack-letterpress">Personalised Christmas Sack</a>
             <div class="partner"><a class="brand-link" href="/brands/harrowandgreen/">Harrow & Green</a></div>
@@ -986,7 +1007,7 @@ The products with the highest recorded Feefo review counts on Not On The High St
         <div class="product-cell">
         <div class="product-thumb product-thumb-empty"></div>
         <div class="product-text">
-            Initial And Birthstone Personalised Necklace <span class="theme-tag theme-tag-oos">No longer available</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbloomboutique%2Fproduct%2Fpersonalised-initial-birthstone-necklace">Initial And Birthstone Personalised Necklace</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
             <div class="partner">Bloom Boutique</div>
         </div>
     </div>
@@ -1016,7 +1037,7 @@ The products with the highest recorded Feefo review counts on Not On The High St
         <div class="product-cell">
         <div class="product-thumb product-thumb-empty"></div>
         <div class="product-text">
-            Personalised Treasured Location Print <span class="theme-tag theme-tag-oos">No longer available</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbrambler%2Fproduct%2Fgiclee-bespoke-treasured-location">Personalised Treasured Location Print</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
             <div class="partner">Brambler</div>
         </div>
     </div>
@@ -1211,7 +1232,7 @@ The products with the highest recorded Feefo review counts on Not On The High St
         <div class="product-cell">
         <div class="product-thumb product-thumb-empty"></div>
         <div class="product-text">
-            Esme Name And Birthstone Personalised Necklace <span class="theme-tag theme-tag-oos">No longer available</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbloomboutique%2Fproduct%2Fesme-personalised-initial-birthstone-necklace">Esme Name And Birthstone Personalised Necklace</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
             <div class="partner">Bloom Boutique</div>
         </div>
     </div>
@@ -1391,7 +1412,7 @@ The products with the highest recorded Feefo review counts on Not On The High St
         <div class="product-cell">
         <div class="product-thumb product-thumb-empty"></div>
         <div class="product-text">
-            Initial Disc And Birthstone Personalised Bracelet <span class="theme-tag theme-tag-oos">No longer available</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbloomboutique%2Fproduct%2Fpersonalised-initial-disc-birthstone-bracelet">Initial Disc And Birthstone Personalised Bracelet</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
             <div class="partner">Bloom Boutique</div>
         </div>
     </div>

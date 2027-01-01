@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">Spring Flowers And Bees Bone China Jug</div>
     <div class="pick-price">£36.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 8 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fbrown-hare-and-bell-heather-bone-china-mug" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fda%2F54%2Fb7e8-0809-46c5-b69a-2c42258b329b%2Foriginal_brown-hare-and-bell-heather-bone-china-mug.jpg&amp;feedId=37219&amp;k=25fd27201fe23ffab929fe531c7b8380f8c591d9" alt="Brown Hare And Bell Heather Bone China Mug" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Brown Hare And Bell Heather Bone China Mug</div>
+    <div class="pick-price">£16.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fmarch-hare-and-primroses-easter-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa4%2F51%2Ff2d8-9d75-4576-80bf-0ff6b56fd18c%2Foriginal_march-hare-and-primroses-easter-card.jpg&amp;feedId=37219&amp;k=5581274b47c9e32009ccba380df607d7e7302cc7" alt="March Hare And Primroses Easter Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">March Hare And Primroses Easter Card</div>
@@ -99,16 +125,16 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fchristmas-robin-decoration-and-card-letter-box-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9e%2Fb6%2F941b-4477-4071-b896-8173a20bc1db%2Foriginal_christmas-robin-decoration-and-card-letter-box-gift.jpg&amp;feedId=37219&amp;k=023ac6709b3de31da4c48c482006a488b5230b74" alt="Christmas Robin Decoration And Card Letter Box Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Robin Decoration And Card Letter Box Gift</div>
-    <div class="pick-price">£15.00</div>
+    <div class="pick-price">£16.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fbone-china-tall-latte-owl-mug" rel="sponsored noopener" target="_blank">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fbone-china-tall-latte-owl-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0a%2F78%2F284e-5f4a-4201-9a7c-65268482995e%2Foriginal_bone-china-tall-latte-owl-mug.jpg&amp;feedId=37219&amp;k=8d6fd7d939ff40696c10cb75b0bec21b73ecf2f3" alt="Bone China Tall Latte Owl Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bone China Tall Latte Owl Mug</div>
     <div class="pick-price">£23.50</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fspring-wildlife-decorative-mini-wall-plates" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fspring-wildlife-decorative-mini-wall-plates" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9b%2Fb0%2Fbfc0-3af4-445e-a769-5ec1223b45e0%2Foriginal_spring-wildlife-decorative-mini-wall-plates.jpg&amp;feedId=37219&amp;k=14d6bddc8e3e718df8a72d455a8198c09bade4c3" alt="Spring Wildlife Decorative Mini Wall Plates" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Spring Wildlife Decorative Mini Wall Plates</div>
     <div class="pick-price">£38.00</div>
@@ -128,15 +154,10 @@
     <div class="pick-name">Bluebell And Bees Fine Bone China Farmhouse Jug</div>
     <div class="pick-price">£36.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Ffine-bone-china-bee-and-spring-flowers-cake-plate" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F44%2Fce%2Fa74d-2a02-4a66-a2be-117ed9d2df82%2Foriginal_fine-bone-china-bee-and-spring-flowers-cake-plate.jpg&amp;feedId=37219&amp;k=e5a937407f92206d785d665f71c194da76cbf663" alt="Fine Bone China Bee And Spring Flowers Cake Plate" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Fine Bone China Bee And Spring Flowers Cake Plate</div>
-    <div class="pick-price">£18.50</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fhare-bone-china-coaster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2Fb5%2Faca7-3de4-487e-8b7b-90455193d054%2Foriginal_hare-bone-china-coaster.jpg&amp;feedId=37219&amp;k=16b4bd268f07625c3cddac0f3f586e0c75402df3" alt="Hare Bone China Coaster" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Hare Bone China Coaster</div>
-    <div class="pick-price">£12.50</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlebirdydesigns%2Fproduct%2Fbirthday-perpetual-a5-seasonal-wildlife-wall-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2Fb5%2F2451-4a89-4060-8469-2aae55b286fe%2Foriginal_birthday-perpetual-a5-seasonal-wildlife-wall-calendar.jpg&amp;feedId=37219&amp;k=df1699ef6dd4ff5f45e52ab24379005ab39a8426" alt="Birthday/Perpetual A5 Seasonal Wildlife Wall Calendar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Birthday/Perpetual A5 Seasonal Wildlife Wall Calendar</div>
+    <div class="pick-price">£16.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,9 +90,9 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Chapel Cards</h1>
-<p>Chapel Cards has been selling on Not On The High Street for 15 years, and 26 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>15 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>93K+</strong> orders</span><span><strong>630</strong> products</span><span><strong>35</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#277</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#141</strong> brand on NOTHS by all-time orders</li></ul>
+<p>Chapel Cards has been selling on Not On The High Street for 15 years, and 28 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>15 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>93K+</strong> orders</span><span><strong>630</strong> products</span><span><strong>37</strong> product reviews in the last 12 months</span></div>
+<ul class="brand-highlights"><li><strong>#257</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#141</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fchapelcards" rel="sponsored noopener" target="_blank">Shop Chapel Cards on NOTHS &rarr;</a></p>
 
 
@@ -86,10 +107,15 @@
     <div class="pick-name">Cricket Hand Painted Wooden Sign</div>
     <div class="pick-price">£10.75</div>
     <p class="pick-blurb">3 reviews in 12 months · 21 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fpewter-labrador-head-cufflinks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F259%2F995%2Foriginal_pewter-labrador-head-cufflinks.jpg&amp;feedId=37219&amp;k=45a2afb1de5e6416a515d468ca6ff94a6451d8b4" alt="Pewter Labrador Head Cufflinks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Pewter Labrador Head Cufflinks</div>
+    <div class="pick-price">£32.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 15 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fblack-leather-wallet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6f%2F91%2F7f99-2d8e-4aea-87bf-9a33a5ac293c%2Foriginal_black-leather-wallet.jpg&amp;feedId=37219&amp;k=ce0763aee869a0047ddcdb9196e7c21559fafb09" alt="Leather Wallet ~ Rfid Protected" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Leather Wallet ~ Rfid Protected</div>
-    <div class="pick-price">£34.43</div>
+    <div class="pick-price">£40.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 116 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fhappy-40th-birthday-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F002%2F269%2F119%2Foriginal_happy-40th-birthday-socks.jpg&amp;feedId=37219&amp;k=79917d264ea02c4946c759f132d6bb6d62a7393b" alt="Happy 40th Birthday Socks" width="200" height="200" loading="lazy" decoding="async">
@@ -101,11 +127,6 @@
     <div class="pick-name">Cricket Socks</div>
     <div class="pick-price">£10.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 28 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fdrum-socks" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Ff5%2F044b-19cf-4d43-bfe4-f6656e54aa1c%2Foriginal_drum-socks.jpg&amp;feedId=37219&amp;k=a44915036b9db16721f5a10ef9c62820365397a6" alt="Drum Socks" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Drum Socks</div>
-    <div class="pick-price">£10.75</div>
-    <p class="pick-blurb">2 reviews in 12 months · 30 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fporcelain-pretty-things-trinket-dish" rel="sponsored noopener" target="_blank">
@@ -113,6 +134,11 @@
     <div class="pick-name">Porcelain 'Pretty Things' Trinket Dish ~ Boxed</div>
     <div class="pick-price">£12.75</div>
     <p class="pick-blurb">30 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fdrum-socks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2Ff5%2F044b-19cf-4d43-bfe4-f6656e54aa1c%2Foriginal_drum-socks.jpg&amp;feedId=37219&amp;k=a44915036b9db16721f5a10ef9c62820365397a6" alt="Drum Socks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Drum Socks</div>
+    <div class="pick-price">£10.75</div>
+    <p class="pick-blurb">2 reviews in 12 months · 30 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fspecial-daughter-handmade-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2Fa5%2F8a1b-78b2-4152-b05a-19ec49cd42b9%2Foriginal_special-daughter-handmade-card.jpg&amp;feedId=37219&amp;k=5c8acb8e35bf68f1113b79e4d2da3de7f040b763" alt="Special Daughter Handmade Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Special Daughter Handmade Card</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Happy Anniversary Heart Card</div>
     <div class="pick-price">£4.05</div>
     <p class="pick-blurb">19 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fchapelcards%2Fproduct%2Fpewter-wine-coaster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F002%2F297%2F362%2Foriginal_pewter-wine-coaster.jpg&amp;feedId=37219&amp;k=1b634f449b4d49b0c1dd624d0111897c189aba7f" alt="Pewter Wine Coaster" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Pewter Wine Coaster</div>
-    <div class="pick-price">£38.00</div>
-    <p class="pick-blurb">1 review in 12 months · 19 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

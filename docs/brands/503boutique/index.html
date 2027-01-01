@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -94,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2F503boutique%2Fproduct%2Fdiy-air-plant-terrarium-kit-hanging-terrarium-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4b%2Fd9%2F37ab-a841-45c8-8dd6-46fc64ff08d4%2Foriginal_diy-air-plant-terrarium-kit-hanging-terrarium-gift.jpg&amp;feedId=37219&amp;k=700745afeb72fbb4ad57d5cd2391eebd4240e0b3" alt="Diy Air Plant Terrarium Kit Hanging Terrarium Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Diy Air Plant Terrarium Kit Hanging Terrarium Gift</div>
-    <div class="pick-price">£18.99</div>
+    <div class="pick-price">£17.09</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2F503boutique%2Fproduct%2Fsmall-diy-moss-terrarium-kit-glass-biodome-with-live-plants" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F45%2F21%2Fb308-232a-49b2-88a9-b19125cad9b7%2Foriginal_small-diy-moss-terrarium-kit-glass-biodome-with-live-plants.jpg&amp;feedId=37219&amp;k=f9a3dbdcdf1293347a53339b7a1d0f7bda7b6363" alt="Diy Moss Terrarium Kit Glass Biodome With Live Plants" width="200" height="200" loading="lazy" decoding="async">
@@ -106,19 +127,19 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2F503boutique%2Fproduct%2Fblack-geometric-terrarium-kit-with-succulent-or-cactus" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2F61%2Faf4c-f2a9-4af4-9bf6-4cbe3e59c4d0%2Foriginal_black-geometric-terrarium-kit-with-succulent-or-cactus.jpg&amp;feedId=37219&amp;k=dbf44f3a8b419daf425bb10ca3fdbd6df691ad90" alt="Black Geometric Terrarium Kit With Succulent" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black Geometric Terrarium Kit With Succulent</div>
-    <div class="pick-price">£39.89</div>
+    <div class="pick-price">£37.79</div>
     <p class="pick-blurb">3 reviews all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2F503boutique%2Fproduct%2Ffull-japanese-zen-garden-with-rake-and-moss-meditation" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Full Japanese Zen Garden With Rake And Moss Meditation</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2F503boutique%2Fproduct%2Fceramic-whale-with-air-plant-air-plant-holder-gardner-gift-plant-gift-cute-desk-accessory" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Ceramic Whale With Air Plant Holder Gardner Gift Plant Gift Cute Desk Accessory</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

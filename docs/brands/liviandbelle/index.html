@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -89,13 +110,18 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fliviandbelle%2Fproduct%2Fpersonalised-luxury-velvet-stocking" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcb%2Fac%2F98c1-b229-49f4-9f70-e5aa9cf327d9%2Foriginal_personalised-luxury-velvet-stocking.jpg&amp;feedId=37219&amp;k=03b9a688c264d7bd79f282b90329df2ae90e512a" alt="Personalised Luxury Velvet Stocking" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Luxury Velvet Stocking</div>
-    <div class="pick-price">£19.50</div>
+    <div class="pick-price">£16.58</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fliviandbelle%2Fproduct%2Fheart-mirror" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2Fd8%2F250a-e6a8-4e66-96d9-2d9d67bfa700%2Foriginal_heart-mirror.jpg&amp;feedId=37219&amp;k=9dc80e911ada1d6bcae79b711bcfad54f73529eb" alt="Handmade Liberty Heart Mirror With Leather Pouch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Liberty Heart Mirror With Leather Pouch</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">1 review in 12 months · 18 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fliviandbelle%2Fproduct%2F1st-christmas-as-mr-mrs-reindeer-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2F19%2Fe78d-19d2-406f-ab5f-92323555b45c%2Foriginal_1st-christmas-as-mr-mrs-reindeer-decoration.jpg&amp;feedId=37219&amp;k=4e1327c2239958e2285ff87b9331f053c01268a9" alt="1st Christmas As Mr And Mrs Reindeer Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">1st Christmas As Mr And Mrs Reindeer Decoration</div>
+    <div class="pick-price">£12.95</div>
+    <p class="pick-blurb">1 review in 12 months · 6 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fliviandbelle%2Fproduct%2Fcontemporary-name-mug" rel="sponsored noopener" target="_blank">
@@ -116,7 +142,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fliviandbelle%2Fproduct%2Fhessian-reindeer-stocking" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F19%2F62%2F0936-ab42-437b-989d-c48e2f4631db%2Foriginal_hessian-reindeer-stocking.jpg&amp;feedId=37219&amp;k=25883416e48a6e2a8a4df7c10cd32492d32aede3" alt="Hessian Santa Stocking" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hessian Santa Stocking</div>
-    <div class="pick-price">£16.00</div>
+    <div class="pick-price">£13.60</div>
     <p class="pick-blurb">3 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fliviandbelle%2Fproduct%2Fpersonalised-leather-notebook" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F38%2Faaaa-fdb1-4ef8-9620-1a42161ed003%2Foriginal_personalised-leather-notebook.jpg&amp;feedId=37219&amp;k=5358c94787a1ea9eecea5d25ff7864a3681e6038" alt="Personalised Leather Notebook" width="200" height="200" loading="lazy" decoding="async">

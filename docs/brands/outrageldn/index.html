@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,12 +97,7 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Fring-sizer-unisex-for-men-woman" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/c0/6c/3f7f-95b9-4162-960f-d04c92ce95eb/original_ring-sizer-unisex-for-men-woman.jpg" alt="Ring Sizer Unisex For Men And Woman" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Ring Sizer Unisex For Men And Woman</div>
-    
-    <p class="pick-blurb">6 reviews in 12 months · 11 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Fgold-small-minimalistic-huggie-hoops-dainty-hoops" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Fgold-small-minimalistic-huggie-hoops-dainty-hoops" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2F60%2F8c44-a976-4953-8a93-47e9fb985a0f%2Foriginal_gold-small-minimalistic-huggie-hoops-dainty-hoops.jpg&amp;feedId=37219&amp;k=9ebfbad4061a5ee44ace4c220249c4d9c426d42f" alt="Gold Small Minimalistic Huggie Hoops, Dainty Hoops" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Gold Small Minimalistic Huggie Hoops, Dainty Hoops</div>
     <div class="pick-price">£9.00</div>
@@ -90,6 +106,11 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F84%2Fa5%2Fc0b9-2e56-4603-878f-183a24146a5b%2Foriginal_black-8mm-tungsten-band-ring-for-men-and-women.jpg&amp;feedId=37219&amp;k=0817cd4b87da1c55a0225b1ebca26503e0e70342" alt="Black 8 Mm Tungsten Band Ring For Men And Women" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black 8 Mm Tungsten Band Ring For Men And Women</div>
     <div class="pick-price">£36.99</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Fthick-12mm-silver-huggie-hoops-minimalistic-dainty-hoops" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2Fe6%2F1f88-9234-4eaa-8399-6fe6f44bd29b%2Foriginal_thick-12mm-silver-huggie-hoops-minimalistic-dainty-hoops.jpg&amp;feedId=37219&amp;k=f71e444aec2fc3cc9f0f7b317f1d2254d9555cc7" alt="Thick 12 Mm Silver Huggie Hoops, Minimalistic Dainty Hoops" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Thick 12 Mm Silver Huggie Hoops, Minimalistic Dainty Hoops</div>
+    <div class="pick-price">£10.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Fpersonalised-gold-st-christopher-pendant-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3a%2F86%2F0ccf-7511-44a4-a5f6-d552ef7b6da8%2Foriginal_personalised-gold-st-christopher-pendant-necklace.jpg&amp;feedId=37219&amp;k=40391dae0d3d981d1cbbbb2e782863a6729b8c67" alt="18k Gold St Christopher Pendant Necklace Chain" width="200" height="200" loading="lazy" decoding="async">
@@ -122,16 +143,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb9%2F45%2Ffc7e-781e-4a2d-bfff-eb6fc337a6b2%2Foriginal_personalised-leather-bracelet-in-black-or-brown.jpg&amp;feedId=37219&amp;k=28a600f48c5edf932d1b78887f3869aee6a77602" alt="Personalised Leather Bracelet In Black Or Brown" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Leather Bracelet In Black Or Brown</div>
     <div class="pick-price">£25.99</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Fpersonalised-silver-5mm-cuban-chain-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2F1e%2F1216-874d-4670-9ab7-02392f7cd417%2Foriginal_personalised-silver-5mm-chain-pendant-necklace.jpg&amp;feedId=37219&amp;k=2931af91ce2fd1921689d72e1698ab664b0eda7e" alt="Personalised Silver 5mm Cuban Chain Necklace" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Silver 5mm Cuban Chain Necklace</div>
-    <div class="pick-price">£34.99</div>
-    <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foutrageldn%2Fproduct%2Flarge-abalone-stone-statement-studs-abalone-shell-stone-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F51%2Fdd2a-1763-4963-a34f-8ba2697db015%2Foriginal_large-abalone-stone-statement-studs-abalone-shell-stone-earrings.jpg&amp;feedId=37219&amp;k=d58e842cb4e555c68774e4f0ae37865162fb68d1" alt="Large Abalone Stone Statement Studs, Abalone Shell Stone Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Large Abalone Stone Statement Studs, Abalone Shell Stone Earrings</div>
-    <div class="pick-price">£9.20</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">

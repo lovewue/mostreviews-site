@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,8 +90,8 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Paper High</h1>
-<p>Paper High has been selling on Not On The High Street for 18 years, and 131 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>18 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>240K+</strong> orders</span><span><strong>527</strong> products</span><span><strong>346</strong> product reviews in the last 12 months</span></div>
+<p>Paper High has been selling on Not On The High Street for 18 years, and 132 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>18 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>240K+</strong> orders</span><span><strong>527</strong> products</span><span><strong>348</strong> product reviews in the last 12 months</span></div>
 <ul class="brand-highlights"><li><strong>#69</strong> most-reviewed product on NOTHS of all time: Handmade Sari Pocket Notebook</li><li><strong>#47</strong> most-reviewed product of the last 12 months: Set Of Two Wire Robin Decorative Ornament</li><li><strong>#14</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#44</strong> brand on NOTHS by all-time orders</li><li><strong>3</strong> products in the <a href="../../months/2026-12.html">top 50 for December 2026</a></li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpaperhigh" rel="sponsored noopener" target="_blank">Shop Paper High on NOTHS &rarr;</a></p>
 
@@ -84,12 +105,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fwoollen-fairisle-handwarmer-gloves" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2Faf%2Fdd6d-3ae0-420f-bf12-b148e616cedf%2Foriginal_woollen-fairisle-handwarmer-gloves.jpg&amp;feedId=37219&amp;k=f9c53bc41f225ea67889fffbc5baa54474f77aa9" alt="Woollen Fair Isle Handwarmer Gloves" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Woollen Fair Isle Handwarmer Gloves</div>
-    <div class="pick-price">£13.77</div>
+    <div class="pick-price">£22.95</div>
     <p class="pick-blurb">24 reviews in 12 months · 66 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fpersonalised-black-buffalo-leather-handmade-wallet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F27%2F77%2F907a-fd33-4085-82dd-2de476050945%2Foriginal_personalised-black-buffalo-leather-handmade-wallet.jpg&amp;feedId=37219&amp;k=6f923309847349b19857cd991aa56cf9e6767d4b" alt="Personalised Handmade Black Buffalo Leather Wallet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Handmade Black Buffalo Leather Wallet</div>
-    <div class="pick-price">£17.37</div>
+    <div class="pick-price">£23.16</div>
     <p class="pick-blurb">14 reviews in 12 months · 191 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fhandmade-nordic-woollen-slipper-socks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2F5d%2F775e-8d90-49c6-bb5e-630e3ff939d2%2Foriginal_handmade-nordic-woollen-slipper-socks.jpg&amp;feedId=37219&amp;k=9d71550bef4733e9000db23b726b4165676dccdd" alt="Fair Trade Hand Knitted Fair Isle Woollen Slipper Socks" width="200" height="200" loading="lazy" decoding="async">
@@ -101,17 +122,17 @@
     <div class="pick-name">Large Round Recycled Cotton Birdhouse</div>
     <div class="pick-price">£19.96</div>
     <p class="pick-blurb">10 reviews in 12 months · 11 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fwoollen-rainbow-handwarmer-gloves-socks-set" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/11/cd/17c4-18df-42e6-bb47-c9b2ec73845a/original_woollen-rainbow-handwarmer-gloves-socks-set.jpg" alt="Woollen Rainbow Handwarmer Gloves And Socks Gift Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Woollen Rainbow Handwarmer Gloves And Socks Gift Set</div>
-    
-    <p class="pick-blurb">9 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fmetal-allium-flower-garden-stake-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa0%2Fc0%2F7487-ad79-4301-b317-400eae9e579a%2Foriginal_metal-allium-flower-garden-stake-decoration.jpg&amp;feedId=37219&amp;k=01518c8d4d6e35033f2dd318d75e2e9fecd7d3c9" alt="Metal Allium Flower Garden Stake Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Metal Allium Flower Garden Stake Decoration</div>
+    <div class="pick-price">£49.95</div>
+    <p class="pick-blurb">8 reviews in 12 months · 26 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Ffair_trade_sari_notebooks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9d%2F24%2Fa0e7-b597-4e55-9e07-a9d564f02a9e%2Foriginal_fair_trade_sari_notebooks.jpg&amp;feedId=37219&amp;k=875ad3012792b54754de28222630e25da25195ec" alt="Handmade Sari Pocket Notebook" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Sari Pocket Notebook</div>
-    <div class="pick-price">£6.36</div>
+    <div class="pick-price">£7.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 1,222 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Ffair_trade_sari_journals" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F38%2Fd9%2Fb8c0-8c8d-4a4c-a39c-d3baee9ef630%2Foriginal_fair_trade_sari_journals.jpg&amp;feedId=37219&amp;k=898cfcadc522941b9ce8b509e810219caf584faf" alt="Handmade Sari Journal" width="200" height="200" loading="lazy" decoding="async">
@@ -121,22 +142,22 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fhandmade-buffalo-leather-wallet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcb%2Fef%2Fbb16-7e76-469a-aff8-10b348d1b752%2Foriginal_handmade-buffalo-leather-wallet.jpg&amp;feedId=37219&amp;k=1c541428c9c4c81dc0de2de6ee1c98856742e1eb" alt="Personalised Handmade Buffalo Leather Billfold Wallet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Handmade Buffalo Leather Billfold Wallet</div>
-    <div class="pick-price">£17.37</div>
+    <div class="pick-price">£23.16</div>
     <p class="pick-blurb">3 reviews in 12 months · 404 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fpersonalised-distressed-leather-journal" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F20%2F89%2Fc82e-e5aa-418c-9c5d-411647054105%2Foriginal_personalised-distressed-leather-journal.jpg&amp;feedId=37219&amp;k=52af082abe090633fe156941dcc69c82cd6e26ed" alt="Personalised Distressed Leather Journal" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Distressed Leather Journal</div>
-    <div class="pick-price">£16.07</div>
+    <div class="pick-price">£22.95</div>
     <p class="pick-blurb">191 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Ffair_trade_sari_photo_albums" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff0%2F82%2Fd38a-10cc-47b0-b205-2cab02854cbb%2Foriginal_fair_trade_sari_photo_albums.jpg&amp;feedId=37219&amp;k=3618ddaa312e89fac601cd6dcac39d38a2369131" alt="Handmade Sari Photo Albums" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Sari Photo Albums</div>
-    <div class="pick-price">£13.27</div>
+    <div class="pick-price">£15.16</div>
     <p class="pick-blurb">1 review in 12 months · 129 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperhigh%2Fproduct%2Fpersonalised-distressed-leather-photo-album" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff1%2F9a%2Fdd0d-ff2f-49f1-b852-f927292f5939%2Foriginal_personalised-distressed-leather-photo-album.jpg&amp;feedId=37219&amp;k=c56a06bf2397f543ff5c1600bce85b10fc32b7ad" alt="Personalised Distressed Leather Photo Album" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Distressed Leather Photo Album</div>
-    <div class="pick-price">£23.07</div>
+    <div class="pick-price">£32.95</div>
     <p class="pick-blurb">121 reviews all time</p>
 </a></div>
 <p class="table-note">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,28 +105,28 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fpersonalised-easter-bunny-ears-craft-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F14%2F7d%2F2986-331d-4ed2-a89b-e3fa770a7cff%2Foriginal_personalised-easter-bunny-ears-craft-card.jpg&amp;feedId=37219&amp;k=95675f62055dc35f8f6ccd51e43ffb40117af709" alt="Personalised Easter Bunny Ears Craft Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Easter Bunny Ears Craft Card</div>
-    <div class="pick-price">£9.50</div>
+    <div class="pick-price">£8.55</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fred-gingham-christmas-wrapping-paper" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2F5a%2F96a5-e434-4e6e-9dbe-1dba0babc995%2Foriginal_red-gingham-christmas-wrapping-paper.jpg&amp;feedId=37219&amp;k=8338f71a7035c654215f066ef8119ca77b947268" alt="Red Gingham Christmas Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Red Gingham Christmas Wrapping Paper</div>
+    <div class="pick-price">£5.36</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fpastel-chicks-easter-wrapping-paper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2Faa%2F3ef9-7e5b-4c5d-abb7-6dd0fe6b27aa%2Foriginal_pastel-chicks-easter-wrapping-paper.jpg&amp;feedId=37219&amp;k=65aae0232f889ef2b50c85fb70a32da7db9a8193" alt="Pastel Chicks Easter Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pastel Chicks Easter Wrapping Paper</div>
-    <div class="pick-price">£5.95</div>
+    <div class="pick-price">£5.36</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fspinning-today-i-am-enamel-pin-badge" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbe%2Fcf%2F8db5-0603-4388-9477-cf3e36885d45%2Foriginal_spinning-today-i-am-enamel-pin-badge.jpg&amp;feedId=37219&amp;k=1e2324ccc96d29cc9ab74609dc9fc3341ef8d997" alt="Spinning 'Today I Am' Enamel Pin Badge" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Spinning 'Today I Am' Enamel Pin Badge</div>
-    <div class="pick-price">£11.50</div>
+    <div class="pick-price">£10.35</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fnutcracker-enamel-pin-badge" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F98%2Ff3%2F57f2-7a31-406e-9ed7-3f91c82ea67b%2Foriginal_nutcracker-enamel-pin-badge.jpg&amp;feedId=37219&amp;k=3496d9c14c140db667328253d4e02fbfa9eb0d30" alt="Nutcracker Enamel Pin Badge" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Nutcracker Enamel Pin Badge</div>
     <div class="pick-price">£11.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fnutcracker-green-christmas-wrapping-paper" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2e%2Fb2%2Fdde3-27f6-4f27-801b-7917df77c364%2Foriginal_nutcracker-green-christmas-wrapping-paper-set.jpg&amp;feedId=37219&amp;k=de1900e9f9c97f170a5a6488a61757fd047cb3a4" alt="Nutcracker Green Christmas Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Nutcracker Green Christmas Wrapping Paper</div>
-    <div class="pick-price">£5.95</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclaraandmacy%2Fproduct%2Fa-hug-from-mum-enamel-lapel-pin-badge" rel="sponsored noopener" target="_blank">

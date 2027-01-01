@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,12 +100,12 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fholiday-home-guest-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F18%2Fedf6-984a-41c4-8fe5-4a78414d0e92%2Foriginal_holiday-home-guest-book.jpg&amp;feedId=37219&amp;k=2b859065b9717416925206c54b1d330a4d055b61" alt="Holiday Home Guest Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Holiday Home Guest Book</div>
-    <div class="pick-price">£24.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">12 reviews in 12 months · 180 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-diamond-wedding-anniversary-guestbook" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb9%2Fb1%2Fe52d-bd18-4402-976b-00f395161e86%2Foriginal_personalised-diamond-wedding-anniversary-guestbook.jpg&amp;feedId=37219&amp;k=207db317f4c02b712b8bcf9553c9b9f30224dfad" alt="Personalised Diamond Wedding Anniversary Guestbook" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Diamond Wedding Anniversary Guestbook</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£21.00</div>
     <p class="pick-blurb">8 reviews in 12 months · 21 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-little-book-of-travel-notes" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2Ffc%2Fd307-023c-4209-b799-23c84fefe241%2Foriginal_personalised-little-book-of-travel-notes.jpg&amp;feedId=37219&amp;k=bfd92095af3a7e7cc4bd0aa892b897de442082bb" alt="Personalised Little Book Of Travel Notes" width="200" height="200" loading="lazy" decoding="async">
@@ -94,24 +115,24 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-in-loving-memory-guest-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F79%2Fd5%2F4a1e-16ea-45be-b088-1e9f2139aa20%2Foriginal_personalised-in-loving-memory-guest-book.jpg&amp;feedId=37219&amp;k=8825a02c860f1cf1bdac5d595848b1d43c391f50" alt="Personalised In Loving Memory Guest Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised In Loving Memory Guest Book</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£21.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fgold-50th-anniversary-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe5%2F01%2F45a9-5a67-45a1-a015-0e07afa145d9%2Foriginal_gold-50th-anniversary-book.jpg&amp;feedId=37219&amp;k=e3c020af7c409e7b5e137b201fa5bafe943b37a1" alt="Gold 50th Anniversary Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Gold 50th Anniversary Book</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£21.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-birthday-keepsake-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F66%2F6851-0957-4294-8037-9d57aeac6a08%2Foriginal_personalised-birthday-keepsake-book.jpg&amp;feedId=37219&amp;k=238a3829867f30c1918506be8cb8697fff8a9b60" alt="Personalised Birthday Keepsake Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Birthday Keepsake Book</div>
-    <div class="pick-price">£24.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 269 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised_hen_night_book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F96%2F9b%2F3b52-df4c-44bd-912b-233d15cc8175%2Foriginal_personalised_hen_night_book.jpg&amp;feedId=37219&amp;k=1ccac72a701ed88394728309b245b1843b6166b5" alt="Personalised Hen Party Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Hen Party Book</div>
-    <div class="pick-price">£24.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review in 12 months · 659 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-teacher-notebook" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fae%2Ff7%2Ffc18-6492-43bc-b154-96229afc64f3%2Foriginal_personalised-teacher-notebook.jpg&amp;feedId=37219&amp;k=fd6ab0695dc9e48ad73dcd78e774626114625ec6" alt="Personalised Teacher Notebook" width="200" height="200" loading="lazy" decoding="async">
@@ -121,22 +142,22 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-travel-journal" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2Fe2%2F30ee-0d0d-4102-a934-8b2fc5687e84%2Foriginal_personalised-travel-journal.jpg&amp;feedId=37219&amp;k=365fed9222cd7fd6759fefdb93e888901017ceac" alt="Personalised Travel Journal" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Travel Journal</div>
-    <div class="pick-price">£19.00</div>
+    <div class="pick-price">£21.00</div>
     <p class="pick-blurb">281 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised_grandparent_memory_album" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F4d%2F5eaf-6719-487f-b337-b3a6813d7d83%2Foriginal_personalised_grandparent_memory_album.jpg&amp;feedId=37219&amp;k=75a1efbe7b0cd3132552337a9a4298b64ed1edae" alt="Personalised Grandparent Album" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Grandparent Album</div>
-    <div class="pick-price">£24.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 208 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fguest_book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2Fbb%2Fa164-2fdb-4044-9b6a-afc50bdffe9b%2Foriginal_guest_book.jpg&amp;feedId=37219&amp;k=224e6a5cdfa1f33c41b98488e47ad794a0a95acc" alt="Personalised Guest Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Guest Book</div>
-    <div class="pick-price">£24.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review in 12 months · 206 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Famandahancocks%2Fproduct%2Fpersonalised-retirement-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3f%2F7e%2F59a4-c1af-4bbb-9238-9861b18eb44f%2Foriginal_personalised-retirement-book.jpg&amp;feedId=37219&amp;k=acce1aed2d84333a2acfbd63d42b8b3bbd09416c" alt="Personalised Retirement Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Retirement Book</div>
-    <div class="pick-price">£24.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">1 review in 12 months · 148 all time</p>
 </a></div>
 <p class="table-note">

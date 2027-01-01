@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Bombus</h1>
 <p>Bombus has been selling on Not On The High Street for 20 years, and 24 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>20 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>170K+</strong> orders</span><span><strong>580</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#68</strong> brand on NOTHS by all-time orders</li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#68</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fbombus" rel="sponsored noopener" target="_blank">Shop Bombus on NOTHS &rarr;</a></p>
 
 
@@ -133,11 +154,11 @@
     <div class="pick-name">Personalised Map Location Compact Pocket Mirror For Her</div>
     <div class="pick-price">£19.00</div>
     <p class="pick-blurb">1 review in 12 months · 201 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbombus%2Fproduct%2Fpersonalised-miniature-map-heart-framed-print" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2F65%2Fd0a2-58a2-41c3-8491-8ebad09131c8%2Foriginal_personalised-miniature-map-heart-framed-print.jpg&amp;feedId=37219&amp;k=4cfd3e896a31004b86a8ef2909c2d039411034e1" alt="Personalised Miniature Map Framed Heart Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Miniature Map Framed Heart Gift</div>
-    <div class="pick-price">£32.00</div>
-    <p class="pick-blurb">1 review in 12 months · 53 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbombus%2Fproduct%2Fpersonalised-map-hanging-bottle-christmas-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2F24%2Fd266-f540-427e-bcb5-a8a4a6837bfc%2Foriginal_personalised-map-hanging-bottle-christmas-bauble.jpg&amp;feedId=37219&amp;k=fa88f42ad96e8f13bbe4fa479c79f8ebc0900909" alt="Personalised Map Hanging Bottle Christmas Bauble" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Map Hanging Bottle Christmas Bauble</div>
+    <div class="pick-price">£16.00</div>
+    <p class="pick-blurb">1 review in 12 months · 62 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

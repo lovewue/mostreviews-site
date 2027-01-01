@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -104,16 +125,16 @@
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Featsleepdoodle%2Fproduct%2Ffairytale-pillowcase-kit-10-pens-colour-in-and-learn" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9b%2F94%2F910a-8145-43a5-9cd2-35cdec3df979%2Foriginal_fairytale-pillowcase-kit-10-pens-colour-in-and-learn.jpg&amp;feedId=37219&amp;k=3e4f896eec9e1d58bb85d5045ded162f280bdb76" alt="Fairytale Pillowcase Kit + 10 Pens, Colour In And Learn" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F03%2Fee23-0d0f-48aa-b8be-3ebeb5eced22%2Foriginal_fairytale-pillowcase-kit-10-pens-colour-in-and-learn.jpg&amp;feedId=37219&amp;k=bd3bb109a3ede62fb5e54f0d33edcdb273d8a5a4" alt="Fairytale Pillowcase Kit + 10 Pens, Colour In And Learn" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fairytale Pillowcase Kit + 10 Pens, Colour In And Learn</div>
-    <div class="pick-price">£17.95</div>
+    <div class="pick-price">£10.77</div>
     <p class="pick-blurb">20 reviews all time</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Featsleepdoodle%2Fproduct%2Fcolour-in-world-flags-tablecloth-kit-10-pens" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2Fce%2F011d-0d17-4bfb-a196-2005cc95c66d%2Foriginal_colour-in-world-flags-tablecloth-kit-10-pens.jpg&amp;feedId=37219&amp;k=448912ab1a7fef3ef8b0451578411da7319df47d" alt="Colour In World Flags Tablecloth Kit + 10 Pens" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Colour In World Flags Tablecloth Kit + 10 Pens</div>
-    
-    <p class="pick-blurb">5 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£24.95</div>
+    <p class="pick-blurb">5 reviews all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

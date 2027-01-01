@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,7 +105,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fpersonalised-40th-birthday-candle-funny-gift-for-40-years-old" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4f%2F93%2F9b0f-693f-479e-abfb-550489419ad2%2Foriginal_personalised-40th-birthday-candle-funny-gift-for-40-years-old.jpg&amp;feedId=37219&amp;k=4e343c1937a5f3c80745d53153d77900dd448eeb" alt="Personalised 40th Birthday Candle. Funny Gift For 40 Years Old" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 40th Birthday Candle. Funny Gift For 40 Years Old</div>
-    <div class="pick-price">£16.19</div>
+    <div class="pick-price">£17.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fpersonalised-30th-birthday-candle-funny-gift-for-30-years-old" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F51%2F65%2F19b9-1d26-4f25-b332-f4ef4697d3a7%2Foriginal_personalised-30th-birthday-candle-funny-gift-for-30-years-old.jpg&amp;feedId=37219&amp;k=31252d596dad97884a6f3b39787fb883f6c8d91d" alt="Personalised 30th Birthday Candle. Funny Gift For 30 Years Old" width="200" height="200" loading="lazy" decoding="async">
@@ -96,15 +117,15 @@
     <div class="pick-name">Make Up Bag With Personalised Message Inside</div>
     <div class="pick-price">£14.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fpersonalised-large-shopper-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2F15%2F6bb6-8dfd-49f6-8b1a-f5c816f8a2d7%2Foriginal_personalised-large-shopper-bag.jpg&amp;feedId=37219&amp;k=0c7b0a7bdf4d439309b988b492829c1332ecd08f" alt="Personalised Large Shopper Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Large Shopper Bag</div>
+    <div class="pick-price">£19.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fcustom-text-extra-large-tote-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2Ff2%2F6f88-9b42-4bd4-a3e0-6e95b3d766ab%2Foriginal_custom-text-extra-large-tote-bag.jpg&amp;feedId=37219&amp;k=e1b34cb6f4ff9e281f0993ffa5be9197f68db439" alt="Custom Text Extra Large Tote Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Custom Text Extra Large Tote Bag</div>
     <div class="pick-price">£36.50</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fextra-large-personalised-zip-tote-bag-with-custom-text" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F9c%2F6fdc-8c56-4fe0-a195-cbad4be410d3%2Foriginal_extra-large-personalised-tote-bag-with-custom-text.jpg&amp;feedId=37219&amp;k=02c24a1094c402348e2fd6f689a4c7a456dcde17" alt="Extra Large Personalised Zip Tote Bag With Custom Text" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Extra Large Personalised Zip Tote Bag With Custom Text</div>
-    <div class="pick-price">£38.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -123,6 +144,16 @@
     <div class="pick-name">Oversized Tote Bag. Extra Large Shopper Bag</div>
     <div class="pick-price">£36.50</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fextra-large-personalised-zip-tote-bag-with-custom-text" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F9c%2F6fdc-8c56-4fe0-a195-cbad4be410d3%2Foriginal_extra-large-personalised-tote-bag-with-custom-text.jpg&amp;feedId=37219&amp;k=02c24a1094c402348e2fd6f689a4c7a456dcde17" alt="Extra Large Personalised Zip Tote Bag With Custom Text" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Extra Large Personalised Zip Tote Bag With Custom Text</div>
+    <div class="pick-price">£38.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fputanameonitltd%2Fproduct%2Fpersonalised-yoga-mat-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F87%2F21%2F708e-76e6-4797-abec-730cbe0c1d76%2Foriginal_personalised-yoga-mat-bag.jpg&amp;feedId=37219&amp;k=941e06eb095d47163878efcc23c4e54eeb9f291d" alt="Personalised Yoga Mat Bag. Custom Text Yoga Mat Carrier" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Yoga Mat Bag. Custom Text Yoga Mat Carrier</div>
+    <div class="pick-price">£29.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

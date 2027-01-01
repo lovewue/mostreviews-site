@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,7 +117,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstompstamps%2Fproduct%2Fpersonalised-handmade-stamp" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2Fe7%2Fbac8-eaa9-4c05-834e-c555b60abeef%2Foriginal_personalised-handmade-stamp.jpg&amp;feedId=37219&amp;k=c2e57139df6afeb3ba8d948e7a5375af0bc2cd04" alt="Personalised Handmade Stamp" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Handmade Stamp</div>
-    <div class="pick-price">£17.95</div>
+    <div class="pick-price">£21.00</div>
     <p class="pick-blurb">11 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstompstamps%2Fproduct%2Faddress-stamp" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2F98%2Fc967-88be-44bd-83d0-8e116f89a943%2Foriginal_address-stamp.jpg&amp;feedId=37219&amp;k=54728591618e5f2e2135962f6be23cd2de1f48ce" alt="Address Stamp" width="200" height="200" loading="lazy" decoding="async">
@@ -106,12 +127,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstompstamps%2Fproduct%2Fhandwritten-address-stamp" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F96%2Ff2%2F046b-c674-44c6-bb1c-48d23117357a%2Foriginal_handwritten-address-stamp.jpg&amp;feedId=37219&amp;k=620da62f5a90469b678923d81f098336cd505605" alt="Handwritten Address Stamp" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handwritten Address Stamp</div>
-    <div class="pick-price">£19.50</div>
+    <div class="pick-price">£25.00</div>
     <p class="pick-blurb">3 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fstompstamps%2Fproduct%2Fpersonalised-homemade-stamp" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2F91%2F67bb-b7e7-4875-ae97-24d41afe56e3%2Foriginal_personalised-homemade-stamp.jpg&amp;feedId=37219&amp;k=94f397598148862a13bc47264916fcb409a58dd4" alt="Personalised Homemade Stamp" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Homemade Stamp</div>
-    <div class="pick-price">£17.95</div>
+    <div class="pick-price">£21.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a></div>
 <p class="table-note">

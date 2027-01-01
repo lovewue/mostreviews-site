@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,6 +122,11 @@
     <div class="pick-name">Premium Gin Advent Calendar 2025</div>
     <div class="pick-price">£99.95</div>
     <p class="pick-blurb">1 review in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmasterofmalt%2Fproduct%2Fthe-scotch-whisky-advent-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F95%2Ff0%2F7daa-31dc-4dc5-9b4d-c9c0dfdb65bc%2Foriginal_the-scotch-whisky-advent-calendar.jpg&amp;feedId=37219&amp;k=6bb09290048ea5936e2da6d530bf213729f0f4b5" alt="Scotch Whisky Advent Calendar – 25 Drams | Drinks By The Dram | Gift For Whisky Lovers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Scotch Whisky Advent Calendar – 25 Drams | Drinks By The Dram | Gift For Whisky Lovers</div>
+    <div class="pick-price">£134.95</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmasterofmalt%2Fproduct%2Fthe-bourbon-advent-calendar" rel="sponsored noopener" target="_blank">
@@ -108,6 +134,16 @@
     <div class="pick-name">Bourbon And American Whisky Advent Calendar 2025</div>
     <div class="pick-price">£134.95</div>
     <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmasterofmalt%2Fproduct%2Fthat-boutiquey-gin-company-uniquey-gin-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0f%2F60%2Fe8bb-f7c4-4e3e-91b2-d65f04ab0f7b%2Foriginal_that-boutiquey-gin-company-uniquey-gin-gift-set.jpg&amp;feedId=37219&amp;k=40524e950a27b1ff9b65d8dce1fb65c525467623" alt="Uniquey Gin Gift Set From That Boutiquey Gin Company" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Uniquey Gin Gift Set From That Boutiquey Gin Company</div>
+    <div class="pick-price">£28.95</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmasterofmalt%2Fproduct%2Fthe-rum-advent-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb9%2Fe4%2F0f61-61ec-4c15-892b-45b401287f4a%2Foriginal_the-rum-advent-calendar.jpg&amp;feedId=37219&amp;k=fcfa49829dce542f081310cfd1792759442e293e" alt="The Rum Advent Calendar 2026" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">The Rum Advent Calendar 2026</div>
+    <div class="pick-price">£124.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmasterofmalt%2Fproduct%2Fthe-very-old-rare-advent-calendar-maccassar-ebony" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F73%2F1fe2-25e3-4c5a-8ab9-4de229494ea2%2Foriginal_the-very-old-rare-advent-calendar-maccassar-ebony.jpg&amp;feedId=37219&amp;k=8954967530d9fde522166692896e07da9b2b02fd" alt="World Whisky Advent Calendar 2025" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">World Whisky Advent Calendar 2025</div>

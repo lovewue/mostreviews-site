@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,6 +112,11 @@
     <div class="pick-name">Personalised 50th Anniversary Acrylic Heart Plaque</div>
     <div class="pick-price">£13.99</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fsage-green-eucalyptus-botanical-prints-set-of-three" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2Fc5%2Fad02-34f5-4a04-bd8d-8e0ce5a4853e%2Foriginal_sage-green-eucalyptus-botanical-prints-set-of-three.jpg&amp;feedId=37219&amp;k=9553eb4db865d791ddf9dc4806d46010d9b7f19b" alt="Sage Green Eucalyptus Botanical Prints Set Of Three" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sage Green Eucalyptus Botanical Prints Set Of Three</div>
+    <div class="pick-price">£24.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fpersonalised-new-home-christmas-door-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F52%2F5f%2F15a0-3a87-490d-9f66-2675fccbaa65%2Foriginal_personalised-new-home-christmas-door-bauble.jpg&amp;feedId=37219&amp;k=7b038cf67cba976b5b4f14bd5ad567272e358aec" alt="Personalised New Home Christmas Door Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised New Home Christmas Door Bauble</div>
@@ -100,11 +126,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2F8c%2F3e31-5906-4846-ac33-957604d31dd5%2Foriginal_personalised-baby-s-first-year-milestone-photo-print.jpg&amp;feedId=37219&amp;k=9d7bbccb3d68b0e924bbecb23cbbe4c65b8b3376" alt="Personalised Baby’s First Year Milestone Photo Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Baby’s First Year Milestone Photo Print</div>
     <div class="pick-price">£34.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fpersonalised-30th-anniversary-acrylic-heart-plaque" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F73%2Ff69c-07cf-44be-88d1-06363fe0608e%2Foriginal_personalised-30th-anniversary-acrylic-heart-plaque.jpg&amp;feedId=37219&amp;k=e7b11423b2934d76982959021a23fd6ce3c3d6a9" alt="Personalised 30th Anniversary Acrylic Heart Plaque" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 30th Anniversary Acrylic Heart Plaque</div>
-    <div class="pick-price">£13.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -123,15 +144,20 @@
     <div class="pick-name">Personalised “First Christmas Married” Ceramic Bauble</div>
     <div class="pick-price">£14.95</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fpersonalised-best-mummy-ever-heart-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa9%2F4d%2F2c58-8294-44f6-a9f3-8ba9d6531e90%2Foriginal_personalised-best-mummy-ever-heart-bauble.jpg&amp;feedId=37219&amp;k=80688db3d5040bed84a2f0c2137282a6224fa39f" alt="Personalised Best Mummy Ever Heart Bauble" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Best Mummy Ever Heart Bauble</div>
+    <div class="pick-price">£14.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fpersonalised-30th-anniversary-acrylic-heart-plaque" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F73%2Ff69c-07cf-44be-88d1-06363fe0608e%2Foriginal_personalised-30th-anniversary-acrylic-heart-plaque.jpg&amp;feedId=37219&amp;k=e7b11423b2934d76982959021a23fd6ce3c3d6a9" alt="Personalised 30th Anniversary Acrylic Heart Plaque" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised 30th Anniversary Acrylic Heart Plaque</div>
+    <div class="pick-price">£13.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fpersonalised-60th-anniversary-acrylic-heart-plaque" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fae%2F9f%2Fcabe-a439-423c-aba5-bebbcb701443%2Foriginal_personalised-60th-anniversary-acrylic-heart-plaque.jpg&amp;feedId=37219&amp;k=378f44bf579fd57833e5e9879381abbf55a16842" alt="Personalised 60th Anniversary Acrylic Heart Plaque" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 60th Anniversary Acrylic Heart Plaque</div>
     <div class="pick-price">£13.99</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedesignparlour%2Fproduct%2Fpersonalised-21st-birthday-calendar-heart-ornament" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F64%2F2b%2F31d5-c1a0-44ad-a748-0996da0949a3%2Foriginal_personalised-21st-birthday-calendar-heart-ornament.jpg&amp;feedId=37219&amp;k=80f309406afbf35e3111e435d9c7c2ba0c1b5969" alt="Personalised 21st Birthday Calendar Heart Ornament" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 21st Birthday Calendar Heart Ornament</div>
-    <div class="pick-price">£14.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">

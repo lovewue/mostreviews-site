@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,38 +117,43 @@
     <div class="pick-name">Personalised Owl Engraved Notebook</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-norwegian-elkhound-engraved-acacia-serving-board" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7c%2Fe0%2F0068-b5e2-4572-8d50-e40acd628bce%2Foriginal_personalised-norwegian-elkhound-engraved-acacia-serving-board.jpg&amp;feedId=37219&amp;k=303ed03debd85f0e511287295d459cf3b269c8e0" alt="Personalised Norwegian Elkhound Engraved Acacia Serving Board" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Norwegian Elkhound Engraved Acacia Serving Board</div>
+    <div class="pick-price">£29.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-irish-terrier-engraved-serving-board" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2F76%2F47fa-8a38-4ad8-9482-5a59c4adc4ac%2Foriginal_personalised-irish-terrier-engraved-serving-board.jpg&amp;feedId=37219&amp;k=15fa0f23de0f464eab5e3d5234c73e58d438c4b0" alt="Personalised Irish Terrier Engraved Serving Board" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Irish Terrier Engraved Serving Board</div>
     <div class="pick-price">£29.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-female-golf-lady-golfer-sport-engraved-glass" rel="sponsored noopener" target="_blank">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-female-golf-lady-golfer-sport-engraved-glass" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd9%2F1b%2F19ef-ca77-4ce4-b683-a3eac5c3b8b7%2Foriginal_personalised-female-golf-lady-golfer-sport-engraved-glass.jpg&amp;feedId=37219&amp;k=a53dd8078fe410e8258461256f45576b08329a5a" alt="Personalised Female Golf Lady Golfer Sport Engraved Glass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Female Golf Lady Golfer Sport Engraved Glass</div>
     <div class="pick-price">£20.49</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-french-bulldog-engraved-glass" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-french-bulldog-engraved-glass" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe8%2F6a%2F02a4-49c6-40ef-9a79-687fb434d75b%2Foriginal_personalised-french-bulldog-engraved-glass.jpg&amp;feedId=37219&amp;k=c78bed17449ed98ed5b30fa2eecadd461486bc95" alt="Personalised French Bulldog Engraved Glass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised French Bulldog Engraved Glass</div>
     <div class="pick-price">£20.49</div>
     <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-german-spitz-engraved-acacia-serving-board" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fae%2Fb7%2F5ff3-fdd3-46e8-8b4e-59fed21bfe88%2Foriginal_women-s-sterling-silver-white-pearl-heirloom-stud-earrings.jpg&amp;feedId=37219&amp;k=45aa89c0caed42052760b6d6f58d3f932a6b9261" alt="Personalised German Spitz Engraved Acacia Serving Board" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised German Spitz Engraved Acacia Serving Board</div>
+    <div class="pick-price">£28.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-cockapoo-engraved-notebook-pen-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff5%2F01%2F00a3-f75a-4f0f-8874-29517712c079%2Foriginal_personalised-cockapoo-engraved-notebook-pen-set.jpg&amp;feedId=37219&amp;k=d061a45ee67f1e30337d4d2f41ee42c41bf564d3" alt="Personalised Cockapoo Engraved Notebook And Pen Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Cockapoo Engraved Notebook And Pen Set</div>
+    <div class="pick-price">£16.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-golden-retriever-engraved-brown-leather-wallet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F73%2Fa0%2F6f95-d6f8-4321-8436-93fb23c084b0%2Foriginal_personalised-golden-retriever-engraved-brown-leather-wallet.jpg&amp;feedId=37219&amp;k=cfa62c16225c06c0696983fbd0e7a96d7c8e2e5e" alt="Personalised Golden Retriever Engraved Brown Leather Wallet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Golden Retriever Engraved Brown Leather Wallet</div>
     <div class="pick-price">£45.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-chihuahua-dog-engraved-notebook" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2Fd1%2F1227-9dab-4521-8642-ce6b46bca784%2Foriginal_personalised-chihuahua-dog-engraved-notebook.jpg&amp;feedId=37219&amp;k=c4c915ddd516c15d9e9392a76a7d7f13c74551c8" alt="Personalised Chihuahua Dog Engraved Notebook" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Chihuahua Dog Engraved Notebook</div>
-    <div class="pick-price">£16.99</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsignaturemomentsuk%2Fproduct%2Fpersonalised-donkey-animal-engraved-glass" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2Fd8%2F1ee1-bf8d-467e-9cdb-716746fb5f6d%2Foriginal_personalised-donkey-animal-engraved-glass.jpg&amp;feedId=37219&amp;k=a53a0b189588e1cee3b1bf570500e8ee2ff60ade" alt="Personalised Donkey Animal Engraved Glass" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Donkey Animal Engraved Glass</div>
-    <div class="pick-price">£20.49</div>
-    <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

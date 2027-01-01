@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,6 +122,11 @@
     <div class="pick-name">Bamboo Toothbrush With Plant Based Bristles</div>
     <div class="pick-price">£4.70</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbattlegreen%2Fproduct%2Forganic-cotton-reusable-bread-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2F7a%2Fa097-9aef-4861-9558-270923843146%2Foriginal_organic-cotton-reusable-bread-bag.jpg&amp;feedId=37219&amp;k=c76d519057f3e7e5fe26157456073cfa5b408650" alt="Organic Cotton Reusable Bread Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Organic Cotton Reusable Bread Bag</div>
+    <div class="pick-price">£7.08</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbattlegreen%2Fproduct%2Fnatural-vegan-deodorant-100g-tin" rel="sponsored noopener" target="_blank">
@@ -113,6 +139,11 @@
     <div class="pick-name">Natural Vegan Clay Face Masks</div>
     <div class="pick-price">£8.50</div>
     <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbattlegreen%2Fproduct%2Feco-friendly-washing-up-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F39%2Fed%2Fa51c-7f5a-494b-9e52-4d16ded9cb89%2Foriginal_eco-friendly-washing-up-kit.jpg&amp;feedId=37219&amp;k=825fed365f2edb945e13e1c6e4d1eb6dc9c576ec" alt="Eco Friendly Washing Up Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Eco Friendly Washing Up Kit</div>
+    <div class="pick-price">£18.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbattlegreen%2Fproduct%2Fbamboo-cotton-buds-200-sticks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F7c%2F982c-af3e-407b-ac65-c05491845776%2Foriginal_bamboo-cotton-buds-200.jpg&amp;feedId=37219&amp;k=b3f2d8d58187a6ff68a1859626c064062fabb435" alt="Bamboo Cotton Buds 200 Sticks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bamboo Cotton Buds 200 Sticks</div>

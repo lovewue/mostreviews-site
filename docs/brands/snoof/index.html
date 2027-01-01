@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,36 +105,36 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsnoof%2Fproduct%2Fnova-by-snoof-wide-fit-memory-foam-slippers-arch-support-mules" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe5%2F58%2Ff876-78be-4399-8ea2-fc77a37a5a06%2Foriginal_nova-by-snoof-wide-fit-memory-foam-slippers-arch-support-mules.jpg&amp;feedId=37219&amp;k=d46b36cab4e9b54cb2bb0d6ca4737b1b25d1740c" alt="Luxury Soft Wide Fit Arch Support Memory Foam Mule Slippers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury Soft Wide Fit Arch Support Memory Foam Mule Slippers</div>
-    <div class="pick-price">£19.20</div>
+    <div class="pick-price">£14.40</div>
     <p class="pick-blurb">4 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsnoof%2Fproduct%2Fdawn-by-snoof-plush-chinchilla-soft-slingback-slippers-memory-foam" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff2%2Ff2%2F9866-a2e9-42c0-9130-eb5e14758f9c%2Foriginal_dawn-plush-slingback-slipper.jpg&amp;feedId=37219&amp;k=ceaf28590ae30c279c786848b1d21aaee8b58368" alt="Luxury Faux Fur Memory Foam Slingback Slippers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury Faux Fur Memory Foam Slingback Slippers</div>
-    <div class="pick-price">£24.00</div>
+    <div class="pick-price">£14.40</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsnoof%2Fproduct%2Fstorm-by-snoof-women-s-memory-foam-slipper-mules-faux-fur" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2F84%2F9fa3-7b91-4110-9823-d7733fb3c1cc%2Foriginal_storm-closed-toe-mule-slipper.jpg&amp;feedId=37219&amp;k=5a0e6d6e51fbc7d777110c1422d6f352965ea057" alt="Luxury Faux Fur Women's Memory Foam Mule Slippers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Luxury Faux Fur Women's Memory Foam Mule Slippers</div>
+    <div class="pick-price">£14.40</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsnoof%2Fproduct%2Fmulberry-silk-20-momme-adjustable-eye-mask-gift-boxed" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2Fd7%2Ff8b0-1654-4d71-a204-aac3d6df8508%2Foriginal_mulberry-silk-adjustable-eye-mask.jpg&amp;feedId=37219&amp;k=a5709d6fe234f0f266d8418901da7b138fd6d88e" alt="Mulberry Silk 20 Momme Adjustable Eye Mask Gift Boxed" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Mulberry Silk 20 Momme Adjustable Eye Mask Gift Boxed</div>
+    <div class="pick-price">£16.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsnoof%2Fproduct%2Fdrift-by-snoof-open-toe-crossover-slippers-lightweight-memory-foam" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa7%2Fe8%2Fca25-7128-4649-9b30-8f9c9c171a13%2Foriginal_drift-plush-crossover-mule-slipper.jpg&amp;feedId=37219&amp;k=2bfc1ac92539ac6d13c8d547d4b915167cb9940f" alt="Luxury Plush Memory Foam Open Toe Crossover Slippers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Luxury Plush Memory Foam Open Toe Crossover Slippers</div>
+    <div class="pick-price">£12.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Luxury Faux Fur Women's Memory Foam Mule Slippers</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Mulberry Silk 20 Momme Adjustable Eye Mask Gift Boxed</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Luxury Plush Memory Foam Open Toe Crossover Slippers</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsnoof%2Fproduct%2Fwide-fit-full-slippers-with-memory-foam-arch-support" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0b%2F03%2F1192-6c63-4031-9f7a-0d7f08a4fc3a%2Foriginal_wide-fit-full-slippers-with-memory-foam-arch-support.jpg&amp;feedId=37219&amp;k=683f03e2fcc450184d1c4dc339fde7cc6c5b92ae" alt="Wide Fit Full Slippers With Memory Foam And Arch Support" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wide Fit Full Slippers With Memory Foam And Arch Support</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£10.80</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

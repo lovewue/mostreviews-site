@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Hope and Halcyon</h1>
 <p>Hope and Halcyon has been selling on Not On The High Street for 10 years, and 33 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>10 years</strong> on NOTHS</span><span><strong>4.9/5</strong> brand rating</span><span><strong>23K+</strong> orders</span><span><strong>664</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fhopeandhalcyon" rel="sponsored noopener" target="_blank">Shop Hope and Halcyon on NOTHS &rarr;</a></p>
 
 
@@ -86,6 +107,11 @@
     <div class="pick-name">Personalised Photo Bridal Memorial Lace Bouquet Charm</div>
     <div class="pick-price">£24.50</div>
     <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-elephant-and-flowers-glasses-cloth" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F33%2F5978-05aa-4ba9-8892-454e0a9ee3ca%2Foriginal_personalised-elephant-and-flowers-glasses-cloth.jpg&amp;feedId=37219&amp;k=a3bf0cd80982ae42a819e5cc743d495e8b814ad7" alt="Personalised Elephant And Flowers Glasses Cloth" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Elephant And Flowers Glasses Cloth</div>
+    <div class="pick-price">£8.95</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-photo-bridal-memorial-bouquet-charm" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2Ff1%2F9a32-6b25-44e8-b526-48c7013d43bf%2Foriginal_personalised-photo-bridal-memorial-bouquet-charm.jpg&amp;feedId=37219&amp;k=1ba4a9df1e66b1ebfc56588d888240b12ba70841" alt="Personalised Photo Bridal Memorial Bouquet Charm" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Photo Bridal Memorial Bouquet Charm</div>
@@ -101,18 +127,23 @@
     <div class="pick-name">Personalised Photo Bridal Floral Memorial Bouquet Charm</div>
     <div class="pick-price">£29.99</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-photo-dad-walk-with-me-bouquet-charm" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9c%2F15%2F42f3-9c9a-4641-bcae-585e8ef1120c%2Foriginal_personalised-photo-dad-walk-with-me-bouquet-charm.jpg&amp;feedId=37219&amp;k=eb90c837d81c299498d04d231570f6024670a85a" alt="Personalised Photo 'Dad Walk With Me' Bouquet Charm" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Photo 'Dad Walk With Me' Bouquet Charm</div>
-    <div class="pick-price">£30.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-name-and-initial-golf-ball-marker" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-name-and-initial-metal-pill-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1b%2Fcc%2F324f-13a7-4f64-9dde-9cbe7edaca60%2Foriginal_personalised-name-and-initial-metal-pill-box.jpg&amp;feedId=37219&amp;k=75b31b94dc641f4eb506cceb38389da75b8425de" alt="Personalised Name And Initial Metal Pill Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Name And Initial Metal Pill Box</div>
+    <div class="pick-price">£18.00</div>
+    <p class="pick-blurb">26 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-name-and-initial-golf-ball-marker" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcf%2F42%2F0982-d2e8-4b70-bd98-d8886ab90ab5%2Foriginal_personalised-name-and-initial-golf-ball-marker.jpg&amp;feedId=37219&amp;k=9bd99d98fdcc8d5c63720d8779ab5bd3446e9b92" alt="Personalised Name And Initial Golf Ball Marker" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Name And Initial Golf Ball Marker</div>
     <div class="pick-price">£13.50</div>
     <p class="pick-blurb">1 review in 12 months · 25 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-he-asked-she-said-about-time-couple-mugs" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff9%2F37%2Fdbb6-af6f-4f9f-81ae-bc64ff187300%2Foriginal_personalised-he-asked-she-said-about-time-couple-mugs.jpg&amp;feedId=37219&amp;k=3b3ab5f16b6c280f0bbf737bdad3480192082deb" alt="Personalised Engagement Mugs He Asked / It's About Time" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Engagement Mugs He Asked / It's About Time</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">5 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonalised-elephant-floral-glasses-cloth" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F72%2F88%2Fae24-ba85-4acb-8de9-bf6188908cd5%2Foriginal_personalised-elephant-floral-glasses-cloth.jpg&amp;feedId=37219&amp;k=6eead13e8766fb2fbcd27af0666d48148ad5ba73" alt="Personalised Elephant Floral Glasses Cloth" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Elephant Floral Glasses Cloth</div>
@@ -128,11 +159,6 @@
     <div class="pick-name">Personalised 10 Years Being Mr And Mrs Decoration</div>
     <div class="pick-price">£13.50</div>
     <p class="pick-blurb">4 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhopeandhalcyon%2Fproduct%2Fpersonlised-future-daughter-in-law-wedding-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd0%2Fe1%2F63fd-86d2-49d4-9e6d-8fe4c47e745f%2Foriginal_personlised-future-daughter-in-law-wedding-gift.jpg&amp;feedId=37219&amp;k=f83f575d525b3404959fbfa0e461aea2e48ca7f8" alt="Personalised Future Daughter In Law Wedding Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Future Daughter In Law Wedding Gift</div>
-    <div class="pick-price">£13.75</div>
-    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

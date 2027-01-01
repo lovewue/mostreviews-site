@@ -3672,12 +3672,6 @@
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "indymoonjewellery",
-    "seller_name": "Peeka Jewellery",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
     "seller_slug": "sketchbysam",
     "seller_name": "Pen & Pearl Gifts",
     "product_count_month": 2,
@@ -5894,6 +5888,18 @@
   {
     "seller_slug": "gracefullygifted",
     "seller_name": "Pebble Poppy",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "indymoonjewellery",
+    "seller_name": "Peeka Jewellery",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "peekajewellery",
+    "seller_name": "Peekajewellery",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

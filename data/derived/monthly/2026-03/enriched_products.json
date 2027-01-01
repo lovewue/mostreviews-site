@@ -8315,7 +8315,7 @@
     "seller_slug": "myposhshop",
     "seller_name": "My Posh Shop",
     "product_url": "https://www.notonthehighstreet.com/myposhshop/product/stocking-filler-bamboo-print-scarf",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

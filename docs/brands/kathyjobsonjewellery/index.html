@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkathyjobsonjewellery%2Fproduct%2Fdaisy-heart-silver-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2F83%2F1ef0-969b-49ef-a2a7-1e77d5dabf46%2Foriginal_daisy-heart-silver-earrings.jpg&amp;feedId=37219&amp;k=a7957683f2552c2345bb007dcdff14f0adf81f41" alt="Daisy Heart Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Daisy Heart Earrings</div>
-    <div class="pick-price">£14.95</div>
+    <div class="pick-price">£7.48</div>
     <p class="pick-blurb">2 reviews in 12 months · 572 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkathyjobsonjewellery%2Fproduct%2Ffreshwater-pearl-classic-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F000%2F609%2F180%2Foriginal_IMG_0738.jpg&amp;feedId=37219&amp;k=a2056288c55c40387abf1a009c4c744a36402607" alt="Classic Ivory Freshwater Pearl Bracelet" width="200" height="200" loading="lazy" decoding="async">
@@ -96,7 +117,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkathyjobsonjewellery%2Fproduct%2Fgirls-pearl-heart-initial-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F38%2F91%2F8208-6d0b-4ece-b1ce-11b84450966c%2Foriginal_girls-pearl-heart-initial-bracelet.jpg&amp;feedId=37219&amp;k=5da0f9a9a61df5f34e47f49b32c436d3059fe4bb" alt="Girls Pearl And Heart Initial Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Girls Pearl And Heart Initial Bracelet</div>
-    <div class="pick-price">£21.00</div>
+    <div class="pick-price">£12.60</div>
     <p class="pick-blurb">27 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkathyjobsonjewellery%2Fproduct%2Fbaroque-freshwater-pearl-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2Fed%2F8ee2-c18d-4bde-9d8e-bb43f470a04e%2Foriginal_baroque-freshwater-pearl-necklace.jpg&amp;feedId=37219&amp;k=c5799ab18ef164016cccf2ded04e854581f38493" alt="Baroque And Freshwater Pearl Necklace" width="200" height="200" loading="lazy" decoding="async">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../index.html">
       <img src="../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -295,9 +316,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">13</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbrickbybrick23%2Fproduct%2Fpersonalized-lego-brick-photo-block-custom-heart-keepsake-gift" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F86%2Fd7%2F5098-7e9b-451c-b6dd-fd324079ba14%2Foriginal_personalized-lego-brick-photo-block-custom-heart-keepsake-gift.jpg&amp;feedId=37219&amp;k=64a8220750c1f166a57a230d6957b73e52aa773d" alt="Personalized Lego® Brick Photo Block – Custom Heart Keepsake Gift" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbrickbybrick23%2Fproduct%2Fpersonalized-lego-brick-photo-block-custom-heart-keepsake-gift">Personalized Lego® Brick Photo Block – Custom Heart Keepsake Gift</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbrickbybrick23%2Fproduct%2Fpersonalized-lego-brick-photo-block-custom-heart-keepsake-gift">Personalized Lego® Brick Photo Block – Custom Heart Keepsake Gift</a>
             <div class="partner"><a class="brand-link" href="/brands/brickbybrick23/">BrickByBrick23</a></div>
         </div>
     </div>
@@ -370,7 +391,7 @@ Products ranked by number of reviews received during the month.
     <td class="rank">16=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fgift-boxed-cashmere-tree-of-life-scarf" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2F5b%2F51f7-6040-401a-8c24-9d270b523773%2Foriginal_gift-boxed-cashmere-tree-of-life-scarf.jpg&amp;feedId=37219&amp;k=3fedffc488e18f147b98e96c937aa6d5329763d2" alt="Gift Boxed Cashmere Tree Of Life Scarf" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fgift-boxed-cashmere-tree-of-life-scarf" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffd%2F30%2F2c0c-260f-4b25-ae0f-f1e08556ca07%2Foriginal_gift-boxed-cashmere-tree-of-life-scarf.jpg&amp;feedId=37219&amp;k=8dbb2b78abd40a59f46bbfff5028490df35b25b3" alt="Gift Boxed Cashmere Tree Of Life Scarf" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
             <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fgift-boxed-cashmere-tree-of-life-scarf">Gift Boxed Cashmere Tree Of Life Scarf</a>
             <div class="partner"><a class="brand-link" href="/brands/myposhshop/">My Posh Shop</a></div>
@@ -490,7 +511,7 @@ Products ranked by number of reviews received during the month.
     <td class="rank">26</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ficoniccoasters%2Fproduct%2Fformula-one-f1-2024-calendar-track-mug-gift-for-him" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2Fbe%2F0490-0929-4f5b-9925-9ec198d0f251%2Foriginal_formula-one-f1-2024-calendar-track-mug-gift-for-him.jpg&amp;feedId=37219&amp;k=3b4595f9ed255f3280ab391137894552bd4db9c2" alt="Formula One F1 2025 Calendar Track Mug Gift For Him" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ficoniccoasters%2Fproduct%2Fformula-one-f1-2024-calendar-track-mug-gift-for-him" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F92%2F83%2Fcc7f-f45a-4a60-8b7f-41d9b4ec8ed9%2Foriginal_formula-one-f1-2024-calendar-track-mug-gift-for-him.jpg&amp;feedId=37219&amp;k=eab6ac9a14abfbe18271c8a7259eaf30be0408eb" alt="Formula One F1 2025 Calendar Track Mug Gift For Him" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
             <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ficoniccoasters%2Fproduct%2Fformula-one-f1-2024-calendar-track-mug-gift-for-him">Formula One F1 2025 Calendar Track Mug Gift For Him</a>
             <div class="partner"><a class="brand-link" href="/brands/iconiccoasters/">Iconic Coasters</a></div>
@@ -505,9 +526,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">26=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-wall-luxury-bouldering-themed-socks" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F4e%2F4c7c-52b4-4efe-8077-a30a26d50252%2Foriginal_the-wall-luxury-bouldering-themed-socks.jpg&amp;feedId=37219&amp;k=197dc928e7dd1f768d05db74962792560d821487" alt="The Wall - Luxury Bouldering Themed Socks" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-wall-luxury-bouldering-themed-socks">The Wall - Luxury Bouldering Themed Socks</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthelondonsockexchange%2Fproduct%2Fthe-wall-luxury-bouldering-themed-socks">The Wall - Luxury Bouldering Themed Socks</a>
             <div class="partner"><a class="brand-link" href="/brands/thelondonsockexchange/">The London Sock Exchange</a></div>
         </div>
     </div>
@@ -535,7 +556,7 @@ Products ranked by number of reviews received during the month.
     <td class="rank">26=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabouroflove%2Fproduct%2Fpersonalised-genuine-leather-box-washbag" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe2%2Faf%2F2289-f6e1-4769-901b-83fe91ba317b%2Foriginal_personalised-genuine-leather-box-washbag.jpg&amp;feedId=37219&amp;k=58e66f7aba583ad50c6dda307e9a82a08c30f2fc" alt="Personalised Leather Lay Flat Wash Bag" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabouroflove%2Fproduct%2Fpersonalised-genuine-leather-box-washbag" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2d%2Fc1%2F3381-0b3b-4033-8541-945ef5e92249%2Foriginal_personalised-genuine-leather-box-washbag.jpg&amp;feedId=37219&amp;k=303a09c777f08d9e115d4b63c5a2c77ee0652ffb" alt="Personalised Leather Lay Flat Wash Bag" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
             <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flabouroflove%2Fproduct%2Fpersonalised-genuine-leather-box-washbag">Personalised Leather Lay Flat Wash Bag</a>
             <div class="partner"><a class="brand-link" href="/brands/labouroflove/">Labouroflove</a></div>
@@ -550,9 +571,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">30</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-emmeline-the-suffragette-mouse-decoration" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc1%2Fe4%2F0ef1-8669-4548-bd1f-9ee5c43068bb%2Foriginal_handmade-emmeline-the-suffragette-mouse-decoration.jpg&amp;feedId=37219&amp;k=6784f9049ef4c7e9e1f189eaf417f18ef0a2b939" alt="Handmade Emmeline The Suffragette Mouse Decoration" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-emmeline-the-suffragette-mouse-decoration">Handmade Emmeline The Suffragette Mouse Decoration</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-emmeline-the-suffragette-mouse-decoration">Handmade Emmeline The Suffragette Mouse Decoration</a>
             <div class="partner"><a class="brand-link" href="/brands/feltsogood/">Felt so good</a></div>
         </div>
     </div>
@@ -610,7 +631,7 @@ Products ranked by number of reviews received during the month.
     <td class="rank">32=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fcashmere-tree-of-life-print-scarf" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2F96%2F00e7-2335-4705-9b54-3be10bc88a21%2Foriginal_cashmere-tree-of-life-print-scarf.jpg&amp;feedId=37219&amp;k=e0ad54ccbddaf882dcd9bd530ee2f4bf5efc3627" alt="Cashmere Mulberry Tree Of Life Print Scarf" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fcashmere-tree-of-life-print-scarf" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2Fda%2F1ed6-2a8b-4da9-9273-7c82391b53a3%2Foriginal_cashmere-tree-of-life-print-scarf.jpg&amp;feedId=37219&amp;k=8765d11d61069a253e422d42bbe02ddadce33ad4" alt="Cashmere Mulberry Tree Of Life Print Scarf" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
             <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fcashmere-tree-of-life-print-scarf">Cashmere Mulberry Tree Of Life Print Scarf</a>
             <div class="partner"><a class="brand-link" href="/brands/myposhshop/">My Posh Shop</a></div>
@@ -640,9 +661,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">35=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flineamasks%2Fproduct%2Fvelvet-jewelry-box-travel-jewellery-box-bridesmaid-proposal-small-earring-organizer-gifts-box-sister-friend-birthday-gift" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6a%2F69%2Fd5f6-07c8-4be3-9c6c-cf6f21befb27%2Foriginal_velvet-jewelry-box-travel-jewellery-box-bridesmaid-proposal-small-earring-organizer-gifts-box-sister-friend-birthday-gift.jpg&amp;feedId=37219&amp;k=b811180f236ccdbff9620959b390095c18c7d4bb" alt="Velvet Jewelry Box, Travel Jewellery Box, Bridesmaid Proposal, Small Earring Organizer, Gifts Box Sister, Friend, Birthday Gift" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flineamasks%2Fproduct%2Fvelvet-jewelry-box-travel-jewellery-box-bridesmaid-proposal-small-earring-organizer-gifts-box-sister-friend-birthday-gift">Velvet Jewelry Box, Travel Jewellery Box, Bridesmaid Proposal, Small Earring Organizer, Gifts Box Sister, Friend, Birthday Gift</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flineamasks%2Fproduct%2Fvelvet-jewelry-box-travel-jewellery-box-bridesmaid-proposal-small-earring-organizer-gifts-box-sister-friend-birthday-gift">Velvet Jewelry Box, Travel Jewellery Box, Bridesmaid Proposal, Small Earring Organizer, Gifts Box Sister, Friend, Birthday Gift</a>
             <div class="partner"><a class="brand-link" href="/brands/lineamasks/">Awristo</a></div>
         </div>
     </div>
@@ -730,7 +751,7 @@ Products ranked by number of reviews received during the month.
     <td class="rank">40=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-embroidered-initials-washbag" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2Fd3%2F72ff-4176-4135-8d87-8da768fd2379%2Foriginal_personalised-embroidered-initials-washbag.jpg&amp;feedId=37219&amp;k=58e3876e490cc5c7dac02b67e3ae144f5de7d98b" alt="Personalised Embroidered Initials Washbag" width="64" height="64" loading="lazy" decoding="async"></a></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-embroidered-initials-washbag" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2Ffd%2Fa6da-ff19-4a4f-9427-23ff5751a73b%2Foriginal_personalised-embroidered-initials-washbag.jpg&amp;feedId=37219&amp;k=38d784685d342dad9c2a2061c1a3f9e70befa756" alt="Personalised Embroidered Initials Washbag" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
             <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flisaangeljewellery%2Fproduct%2Fpersonalised-embroidered-initials-washbag">Personalised Embroidered Initials Washbag</a>
             <div class="partner"><a class="brand-link" href="/brands/lisaangeljewellery/">Lisa Angel</a></div>
@@ -805,9 +826,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">40=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fwomens-canvas-leather-travel-duffel-bag" tabindex="-1" aria-hidden="true"><img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F47%2Fe6%2F77a4-41cb-4601-be42-4b3dd5429f81%2Foriginal_womens-canvas-leather-travel-duffel-bag.jpg&amp;feedId=37219&amp;k=df7c37e30ab42dace8096440d7d44c59eadb302d" alt="Canvas Travel Duffel Bag" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fwomens-canvas-leather-travel-duffel-bag">Canvas Travel Duffel Bag</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fwomens-canvas-leather-travel-duffel-bag">Canvas Travel Duffel Bag</a>
             <div class="partner"><a class="brand-link" href="/brands/eazo/">EAZO</a></div>
         </div>
     </div>
@@ -880,9 +901,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">50=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmygivenname%2Fproduct%2Fmy-first-christmas-nursery-rhymes-and-personalised-poems-book" tabindex="-1" aria-hidden="true"><img src="https://cdn.notonthehighstreet.com/fs/92/3e/8ac1-549d-4bd8-9ea2-a515bc64f864/original_your-first-christmas-nursery-rhymes-and-personalised-poems-book.jpg" alt="My First Christmas Nursery Rhymes And Personalised Poems Book" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmygivenname%2Fproduct%2Fmy-first-christmas-nursery-rhymes-and-personalised-poems-book">My First Christmas Nursery Rhymes And Personalised Poems Book</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmygivenname%2Fproduct%2Fmy-first-christmas-nursery-rhymes-and-personalised-poems-book">My First Christmas Nursery Rhymes And Personalised Poems Book</a>
             <div class="partner">MY GIVEN NAME</div>
         </div>
     </div>
@@ -970,9 +991,9 @@ Products ranked by number of reviews received during the month.
     <td class="rank">50=</td>
     <td>
         <div class="product-cell">
-        <div class="product-thumb product-thumb-empty"></div>
+        <div class="product-thumb"><a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fself-watering-house-with-herb-garden-and-seeds" tabindex="-1" aria-hidden="true"><img src="https://cdn.notonthehighstreet.com/fs/eb/5b/5407-c834-48e2-bf8f-705cbf5524d6/original_self-watering-house-with-herb-garden-and-seeds.jpg" alt="Self Watering House With Herb Garden And Seeds" width="64" height="64" loading="lazy" decoding="async"></a></div>
         <div class="product-text">
-            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fself-watering-house-with-herb-garden-and-seeds">Self Watering House With Herb Garden And Seeds</a> <span class="theme-tag theme-tag-oos">Currently unavailable</span>
+            <a href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListProduct&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgiftrepublic%2Fproduct%2Fself-watering-house-with-herb-garden-and-seeds">Self Watering House With Herb Garden And Seeds</a>
             <div class="partner"><a class="brand-link" href="/brands/giftrepublic/">Gift Republic</a></div>
         </div>
     </div>
@@ -1013,7 +1034,7 @@ Products ranked by number of reviews received during the month.
 <tr>
     <td class="rank">3</td>
     <td><a href="/brands/paperhigh/">Paper High</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpaperhigh" target="_blank" rel="sponsored noopener" title="Shop Paper High on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">165</td>
+    <td class="reviews">167</td>
 </tr>
 
 <tr>
@@ -1031,7 +1052,7 @@ Products ranked by number of reviews received during the month.
 <tr>
     <td class="rank">6</td>
     <td><a href="/brands/thealphabetgiftshop/">The Alphabet Gift Shop</a> <a class="shop-direct" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendList&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fthealphabetgiftshop" target="_blank" rel="sponsored noopener" title="Shop The Alphabet Gift Shop on NOTHS">Shop&nbsp;&#8599;</a></td>
-    <td class="reviews">136</td>
+    <td class="reviews">138</td>
 </tr>
 
 <tr>

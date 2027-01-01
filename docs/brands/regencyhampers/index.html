@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,37 +97,17 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Downton Food And Drink Hamper With Red Wine</div>
-    
-    <p class="pick-blurb">3 reviews in 12 months · 14 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Cheese Board Selection Gift Set</div>
-    
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Montpellier Food Gift Hamper In Seagrass Tray</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Tea Time Treats Food Hamper In Seagrass Tray</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Christmas Eve Food Hamper With Red Wine</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fregencyhampers%2Fproduct%2Fchristmas-tea-time-treats-food-hamper" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc4%2Fc4%2Fc339-0e6e-46d8-9a1c-53efad40fc5c%2Foriginal_christmas-tea-time-treats-food-hamper.jpg&amp;feedId=37219&amp;k=6cc8db93d4835eec56ba37ef2a514a2476339a98" alt="Christmas Tea Time Treats Hamper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Tea Time Treats Hamper</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£40.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fregencyhampers%2Fproduct%2Fsleighbell-hamper-with-alcohol-free-presse" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2Fdd%2F6a3d-fd47-47c9-b1c4-dbf9cdea3fd2%2Foriginal_sleighbell-hamper-with-alcohol-free-presse.jpg&amp;feedId=37219&amp;k=e16680e55f5979cb78055ba8cf0a85e153a4ec71" alt="Sleighbell Hamper With Alcohol Free Pressé" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sleighbell Hamper With Alcohol Free Pressé</div>
+    <div class="pick-price">£30.40</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fregencyhampers%2Fproduct%2Ffestive-cheer-alcohol-free-christmas-food-hamper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6c%2Fb2%2F9434-b69d-4aa3-9b7d-34b1e923740b%2Foriginal_festive-cheer-alcohol-free-christmas-food-hamper.jpg&amp;feedId=37219&amp;k=a0ae4db2321908bc3daefbbb19deb77f8c551035" alt="Festive Cheer Christmas Hamper With Alcohol Free Pressé" width="200" height="200" loading="lazy" decoding="async">
@@ -116,7 +117,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fregencyhampers%2Fproduct%2Fchristmas-eve-food-hamper-with-alcohol-free-presse" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F98%2Fcf%2F32b8-111b-447e-85d1-c5fc75269d15%2Foriginal_christmas-eve-food-hamper-with-alcohol-free-presse.jpg&amp;feedId=37219&amp;k=339f8a58966f130385bfa49cae69749146827081" alt="Christmas Eve Alcohol Free Food Hamper With Pressé" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Eve Alcohol Free Food Hamper With Pressé</div>
-    <div class="pick-price">£56.40</div>
+    <div class="pick-price">£49.35</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

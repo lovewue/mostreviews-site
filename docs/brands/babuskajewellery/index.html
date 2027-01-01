@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbabuskajewellery%2Fproduct%2Fsilver-rainbow-hoop-earring-set-with-personalised-pouch" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbabuskajewellery%2Fproduct%2Feveryday-silver-earring-set-sterling-silver-ear-stack-set-with-personalised-gift-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2F1b%2F5953-505d-41dc-aa59-bc6579c04a65%2Foriginal_everyday-silver-earring-set-sterling-silver-ear-stack-set-with-personalised-gift-bag.jpg&amp;feedId=37219&amp;k=67b503a7d92ac97931d0e4fc88af839c155010ff" alt="Christmas Everyday Silver Earring Set, Silver Ear Stack Set With Personalised Gift Bag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Everyday Silver Earring Set, Silver Ear Stack Set With Personalised Gift Bag</div>
+    <div class="pick-price">£33.29</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbabuskajewellery%2Fproduct%2Fsilver-rainbow-hoop-earring-set-with-personalised-pouch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7a%2F8e%2F946e-195b-4288-b648-baa497d97aaa%2Foriginal_silver-earring-set-rainbow-ear-stack-silver-hoops-set.jpg&amp;feedId=37219&amp;k=daf26b3c81ed34d1a29b15b8e5d61487f2651c35" alt="Silver Hoop Earring Set , Silver Rainbow Huggie Earrings , Free Personalised Pouch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Silver Hoop Earring Set , Silver Rainbow Huggie Earrings , Free Personalised Pouch</div>
     <div class="pick-price">£35.09</div>

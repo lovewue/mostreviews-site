@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,14 +90,24 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Attic Room</h1>
-<p>Attic Room has been selling on Not On The High Street for 16 years, and 8 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>16 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>49K+</strong> orders</span><span><strong>253</strong> products</span><span><strong>8</strong> product reviews in the last 12 months</span></div>
+<p>Attic Room has been selling on Not On The High Street for 16 years, and 9 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>16 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>49K+</strong> orders</span><span><strong>253</strong> products</span><span><strong>9</strong> product reviews in the last 12 months</span></div>
 <ul class="brand-highlights"><li><strong>#261</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fatticroom" rel="sponsored noopener" target="_blank">Shop Attic Room on NOTHS &rarr;</a></p>
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fatticroom%2Fproduct%2Fenamel-tray" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fatticroom%2Fproduct%2Fchristmas-silver-star-wooden-advent-calendar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2F98%2Fc1d3-2819-4a72-9677-946372fec165%2Foriginal_christmas-silver-star-wooden-advent-calendar.jpg&amp;feedId=37219&amp;k=13ca6cbbfcc9f5081f433aaaa25fa5f1deab77ab" alt="Christmas Silver Star Wooden Advent Calendar" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Christmas Silver Star Wooden Advent Calendar</div>
+    <div class="pick-price">£17.60</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fatticroom%2Fproduct%2Fset-of-two-oil-dispenser-bottles" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2Fcb%2Fbdba-7864-4d5b-99cb-cf18592d3e3a%2Foriginal_set-of-two-oil-and-balsamic-vinegar-dispenser-bottles.jpg&amp;feedId=37219&amp;k=f0c8501abf6df863dd8f48c81fb0580d99efef47" alt="Set Of Two Oil Dispenser Bottles" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Set Of Two Oil Dispenser Bottles</div>
+    <div class="pick-price">£15.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fatticroom%2Fproduct%2Fenamel-tray" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6b%2Fba%2F53af-6aff-4a7e-a4f0-b18e0624cee8%2Foriginal_enamel-tray.jpg&amp;feedId=37219&amp;k=033bf2dcce30f7a75ae9119b03c78f5f8f659ea3" alt="Enamel Tray" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Enamel Tray</div>
     <div class="pick-price">£12.00</div>
@@ -84,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fatticroom%2Fproduct%2Fa-bundle-of-short-dinner-candles" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5a%2F8d%2F2244-fdce-406d-b14f-abfc7700c850%2Foriginal_a-bundle-of-short-dinner-candles.jpg&amp;feedId=37219&amp;k=84a2b141a330095718075877ca86936c21584d51" alt="A Bundle Of Six Short White Dinner Candles" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">A Bundle Of Six Short White Dinner Candles</div>
-    <div class="pick-price">£7.20</div>
+    <div class="pick-price">£9.00</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fatticroom%2Fproduct%2Fseagrass-pet-bowl-mat" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4a%2Fd5%2F9698-49d6-41b6-ab4e-70d8b981a5af%2Foriginal_seagrass-pet-bowl-mat.jpg&amp;feedId=37219&amp;k=eef3081e903563238e42b34d0a82b10ef0fbcd1d" alt="Seagrass Pet Bowl Mat" width="200" height="200" loading="lazy" decoding="async">

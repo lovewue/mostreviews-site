@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="index.html">
       <img src="static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -155,7 +176,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="45625">45,625</td>
     <td class="reviews col-tenure" data-v="192">16 years</td>
     <td class="reviews col-rating" data-v="4.6">4.6</td>
-    <td class="reviews col-reviews" data-v="398">398</td>
+    <td class="reviews col-reviews" data-v="399">399</td>
 </tr>
 
 <tr>
@@ -175,7 +196,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="32500">32,500</td>
     <td class="reviews col-tenure" data-v="192">16 years</td>
     <td class="reviews col-rating" data-v="4.8">4.8</td>
-    <td class="reviews col-reviews" data-v="272">272</td>
+    <td class="reviews col-reviews" data-v="273">273</td>
 </tr>
 
 <tr>
@@ -225,7 +246,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="24706">24,706</td>
     <td class="reviews col-tenure" data-v="204">17 years</td>
     <td class="reviews col-rating" data-v="4.7">4.7</td>
-    <td class="reviews col-reviews" data-v="339">339</td>
+    <td class="reviews col-reviews" data-v="341">341</td>
 </tr>
 
 <tr>
@@ -425,7 +446,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="21429">21,429</td>
     <td class="reviews col-tenure" data-v="168">14 years</td>
     <td class="reviews col-rating" data-v="4.6">4.6</td>
-    <td class="reviews col-reviews" data-v="45">45</td>
+    <td class="reviews col-reviews" data-v="46">46</td>
 </tr>
 
 <tr>
@@ -485,7 +506,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="16471">16,471</td>
     <td class="reviews col-tenure" data-v="204">17 years</td>
     <td class="reviews col-rating" data-v="4.7">4.7</td>
-    <td class="reviews col-reviews" data-v="229">229</td>
+    <td class="reviews col-reviews" data-v="230">230</td>
 </tr>
 
 <tr>
@@ -545,7 +566,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="13333">13,333</td>
     <td class="reviews col-tenure" data-v="216">18 years</td>
     <td class="reviews col-rating" data-v="4.8">4.8</td>
-    <td class="reviews col-reviews" data-v="346">346</td>
+    <td class="reviews col-reviews" data-v="348">348</td>
 </tr>
 
 <tr>
@@ -855,7 +876,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="9412">9,412</td>
     <td class="reviews col-tenure" data-v="204">17 years</td>
     <td class="reviews col-rating" data-v="4.6">4.6</td>
-    <td class="reviews col-reviews" data-v="82">82</td>
+    <td class="reviews col-reviews" data-v="83">83</td>
 </tr>
 
 <tr>
@@ -1055,7 +1076,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="8667">8,667</td>
     <td class="reviews col-tenure" data-v="180">15 years</td>
     <td class="reviews col-rating" data-v="4.8">4.8</td>
-    <td class="reviews col-reviews" data-v="280">280</td>
+    <td class="reviews col-reviews" data-v="281">281</td>
 </tr>
 
 <tr>
@@ -1105,7 +1126,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="10000">10,000</td>
     <td class="reviews col-tenure" data-v="156">13 years</td>
     <td class="reviews col-rating" data-v="4.7">4.7</td>
-    <td class="reviews col-reviews" data-v="94">94</td>
+    <td class="reviews col-reviews" data-v="95">95</td>
 </tr>
 
 <tr>
@@ -1175,7 +1196,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="8571">8,571</td>
     <td class="reviews col-tenure" data-v="168">14 years</td>
     <td class="reviews col-rating" data-v="4.7">4.7</td>
-    <td class="reviews col-reviews" data-v="261">261</td>
+    <td class="reviews col-reviews" data-v="262">262</td>
 </tr>
 
 <tr>
@@ -1185,7 +1206,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="9231">9,231</td>
     <td class="reviews col-tenure" data-v="156">13 years</td>
     <td class="reviews col-rating" data-v="4.7">4.7</td>
-    <td class="reviews col-reviews" data-v="119">119</td>
+    <td class="reviews col-reviews" data-v="120">120</td>
 </tr>
 
 <tr>
@@ -1425,7 +1446,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="7692">7,692</td>
     <td class="reviews col-tenure" data-v="156">13 years</td>
     <td class="reviews col-rating" data-v="4.8">4.8</td>
-    <td class="reviews col-reviews" data-v="132">132</td>
+    <td class="reviews col-reviews" data-v="133">133</td>
 </tr>
 
 <tr>
@@ -1515,7 +1536,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="6200">6,200</td>
     <td class="reviews col-tenure" data-v="180">15 years</td>
     <td class="reviews col-rating" data-v="4.8">4.8</td>
-    <td class="reviews col-reviews" data-v="35">35</td>
+    <td class="reviews col-reviews" data-v="37">37</td>
 </tr>
 
 <tr>
@@ -1705,7 +1726,7 @@ the top 200, 67%.
     <td class="reviews col-peryear" data-v="4765">4,765</td>
     <td class="reviews col-tenure" data-v="204">17 years</td>
     <td class="reviews col-rating" data-v="4.8">4.8</td>
-    <td class="reviews col-reviews" data-v="58">58</td>
+    <td class="reviews col-reviews" data-v="59">59</td>
 </tr>
 
 <tr>

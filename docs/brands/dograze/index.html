@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -85,6 +106,11 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2F5f%2F1fb1-1af2-4221-8dfa-da8e8aba3263%2Foriginal_the-dog-treat-barkuterie-board.jpg&amp;feedId=37219&amp;k=1d35476397a8e5e35a3fb9781bf2977d1d5070ce" alt="The Dog Treat Barkuterie Board" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">The Dog Treat Barkuterie Board</div>
     <div class="pick-price">£25.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdograze%2Fproduct%2Fhalloween-themed-grain-free-dog-biscuits" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2Fe1%2F02e8-1648-4484-94ba-7d5baf683828%2Foriginal_sterling-silver-chemistry-flask-16g-flat-back-earrings.jpg&amp;feedId=37219&amp;k=2fac3ae2711d4184170be03dbc4f41690f24f494" alt="Halloween Themed Grain Free Dog Biscuits" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Halloween Themed Grain Free Dog Biscuits</div>
+    <div class="pick-price">£15.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

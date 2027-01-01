@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -82,7 +103,7 @@
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F27%2F33f1-cba6-4654-a579-effe387fe00e%2Foriginal_continuous-line-portraits.jpg&amp;feedId=37219&amp;k=f748392a61d9c3c09721d32a0a36b47fbcfe553e" alt="Contemporary Line Portraits" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Contemporary Line Portraits</div>
     
     <p class="pick-blurb">1 review in 12 months · 12 all time</p><p class="pick-blurb">No longer available</p>
@@ -93,31 +114,31 @@
     <div class="pick-name">Black And White Wolf Portrait Giclee Art Print</div>
     <div class="pick-price">£25.00</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fadamregesterartandillustration%2Fproduct%2Fpersonalised-portrait-wine-labels" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Portrait Wine Labels</div>
+    
+    <p class="pick-blurb">6 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fadamregesterartandillustration%2Fproduct%2Fpersonalised-romantic-holding-hands-print" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Personalised Romantic Holding Hands Giclee Print</div>
+    
+    <p class="pick-blurb">2 reviews all time</p>
+</a><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F382%2F684%2Foriginal_pet-portrait-commissions.jpg&amp;feedId=37219&amp;k=0489687c95878f9c36a965d60dcf324d55b13317" alt="Personalised Pet Portraits" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Pet Portraits</div>
     
     <p class="pick-blurb">163 reviews all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F23%2F8b%2F17cb-64ea-4520-b74c-89761fdf2137%2Foriginal_wedding-venue-bespoke-hand-made-clocks.jpg&amp;feedId=37219&amp;k=34e04d9df15e7a8ba645f25a63c56b9ccfcc720b" alt="Wedding Venue Bespoke Hand Made Clocks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wedding Venue Bespoke Hand Made Clocks</div>
     
     <p class="pick-blurb">102 reviews all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff2%2Fff%2Ff6ae-481e-4bcc-bddc-2952a9dcedc5%2Foriginal_personalised-pet-portrait-line-drawings.jpg&amp;feedId=37219&amp;k=2a25b36057afa371a61719c807fd88819946080e" alt="Personalised Pet Portrait Drawings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Pet Portrait Drawings</div>
     
     <p class="pick-blurb">80 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised House Portrait Line Drawings</div>
-    
-    <p class="pick-blurb">33 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Best Ever Doctor Card</div>
-    
-    <p class="pick-blurb">10 reviews all time</p><p class="pick-blurb">No longer available</p>
 </div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

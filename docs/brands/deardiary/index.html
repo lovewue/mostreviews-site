@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,17 +102,12 @@
     <div class="pick-name">Magnetic Bookmarks Three Pck</div>
     <div class="pick-price">£9.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdeardiary%2Fproduct%2Fjournaling-card-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2F17%2F9bc9-0816-4a65-8a4a-e4d9a7dbb466%2Foriginal_journaling-card-set.jpg&amp;feedId=37219&amp;k=090e9aa45075b7b18652ce890d44433377e4c01e" alt="Journaling Card Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Journaling Card Set</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">2026 Daily Planner/Making It Happen</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdeardiary%2Fproduct%2Fballpoint-pen-personalised-pen-pouch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff9%2F3c%2F91ad-eddc-421b-83ba-602e9cb21b06%2Foriginal_ballpoint-pen-personalised-pen-pouch.jpg&amp;feedId=37219&amp;k=fad0ff5cd50bd57f0994f2511e1ac111fbfd54dc" alt="Ballpoint Pen/ Personalised Pen Pouch" width="200" height="200" loading="lazy" decoding="async">
@@ -101,7 +117,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdeardiary%2Fproduct%2Forganiser-portfolio-for-planners-and-notebooks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe8%2F0a%2F98ac-d969-49f4-a583-3a59dce9aa07%2Foriginal_organiser-portfolio-for-planners-and-notebooks.jpg&amp;feedId=37219&amp;k=4c9d8edc5fd81ff82c53874575ed0f67a440f266" alt="Organiser/Portfolio For Planners And Notebooks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Organiser/Portfolio For Planners And Notebooks</div>
-    <div class="pick-price">£26.40</div>
+    <div class="pick-price">£28.05</div>
     <p class="pick-blurb">4 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdeardiary%2Fproduct%2Fpen-holder-pen-clip-for-planners-and-notebooks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F78%2F005a-d589-4291-bd15-e2631f0b2035%2Foriginal_pen-holder-pen-clip-for-planners-and-notebooks.jpg&amp;feedId=37219&amp;k=9a4da5abae5054ea819f6d2fd46d910d1b6b1cc0" alt="Pen Holder/Pen Clip For Planners And Notebooks" width="200" height="200" loading="lazy" decoding="async">

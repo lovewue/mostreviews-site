@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">Personalised Grow Your Own Vegetable Garden Gift</div>
     <div class="pick-price">£8.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fseedsticks%2Fproduct%2Fpersonalised-wild-meadow-seedsticks-gift-pack" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd0%2F63%2Fe898-4e0e-48c1-833c-c76ba5a7a1a2%2Foriginal_personalised-wild-meadow-seedsticks-gift-pack.jpg&amp;feedId=37219&amp;k=4e767065490f0c9e9f1bfc64b5537fd7d296ac00" alt="Personalised Grow Your Own Wildflower Garden Gift For Bee Lovers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Grow Your Own Wildflower Garden Gift For Bee Lovers</div>
+    <div class="pick-price">£8.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fseedsticks%2Fproduct%2Fpersonalised-cocktail-bar-seedsticks-gift-pack" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff3%2F78%2Ff99a-2833-4f79-b366-b4b9188697c8%2Foriginal_personalised-cocktail-bar-seedsticks-gift-pack.jpg&amp;feedId=37219&amp;k=02610a048f1f06382f24494f66593dbbd9e2fa12" alt="Personalised Grow Your Own Cocktail Herb Garden Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Grow Your Own Cocktail Herb Garden Gift</div>
@@ -92,13 +118,6 @@
     <div class="pick-price">£11.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Grow Your Own Wildflower Garden Gift For Bee Lovers</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

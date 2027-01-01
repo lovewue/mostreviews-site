@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,22 +97,22 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemundanegiftshop%2Fproduct%2Fchilli-detachable-enamel-charm-hoop-earrings" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemundanegiftshop%2Fproduct%2Flondon-map-postcard-illustrated-london-souvenir" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7f%2F11%2F0d2b-4b18-4710-8eda-24c290242ece%2Foriginal_personalised-in-our-hearts-at-christmas-memorial-bauble.jpg&amp;feedId=37219&amp;k=9778240949a8bd209dcb017e459a9e28a4ca6252" alt="London Map Postcard Illustrated London Souvenir" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">London Map Postcard Illustrated London Souvenir</div>
+    <div class="pick-price">£13.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemundanegiftshop%2Fproduct%2Fchilli-detachable-enamel-charm-hoop-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fec%2Fcb%2F2da5-0691-4178-a574-7c8b23c3aeef%2Foriginal_chilli-detachable-enamel-charm-hoop-earrings.jpg&amp;feedId=37219&amp;k=2148f75c3e406e1b76a97f5c81f410c18cb33d1f" alt="Chilli Detachable Enamel Charm Hoop Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Chilli Detachable Enamel Charm Hoop Earrings</div>
     <div class="pick-price">£27.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">London Map Postcard Illustrated London Souvenir</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthemundanegiftshop%2Fproduct%2Fbrighton-west-pier-giclee-art-print" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6a%2Ff0%2Fff5e-1b2d-4db1-b5c0-ebb034f20b31%2Foriginal_lego-block-with-hat-personalised-birthday-card.jpg&amp;feedId=37219&amp;k=0cfdb8ef56cd5f4b7d4c199fc102d85cc792e025" alt="Brighton West Pier Giclée Art Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Brighton West Pier Giclée Art Print</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£4.94</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Fbooja-booja-gourmet-chocolate-truffles-loglets-289g" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Ftraditional-english-tea-biscuits-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffd%2Fc1%2F0ed3-c03b-4e6a-98e6-f5b393a6adcf%2Foriginal_traditional-english-tea-biscuits-gift-set.jpg&amp;feedId=37219&amp;k=3afce03711a62e5ca7ae5964b0b02121b50815ce" alt="Traditional English Tea And Biscuits Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Traditional English Tea And Biscuits Gift Set</div>
+    <div class="pick-price">£27.99</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Fbooja-booja-gourmet-chocolate-truffles-loglets-289g" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F28%2F16%2Fb2aa-e24a-47fd-a7eb-d344330182f5%2Foriginal_booja-booja-gourmet-chocolate-truffles-loglets-289g.jpg&amp;feedId=37219&amp;k=71e4a4003596101a3d5fb37e23ac73f1fba1949d" alt="Booja Booja Gourmet Chocolate Truffles And Loglets 289g" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Booja Booja Gourmet Chocolate Truffles And Loglets 289g</div>
     <div class="pick-price">£34.99</div>
@@ -91,14 +117,24 @@
     <div class="pick-name">Dalan Glycerin Soap With Organic Olive Oil 150g Pack Of Three</div>
     <div class="pick-price">£9.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Fshakespeare-english-breakfast-40-teabags" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Fseasons-greetings-tea-tin-40-afternoon-teabags" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2F1e%2Fd3e4-9806-4b50-8b41-5e53234eb7a2%2Foriginal_seasons-greetings-tea-tin-40-afternoon-teabags.jpg&amp;feedId=37219&amp;k=78e35d1756127c5cf9bffe795e9d2ee0ef18cc6d" alt="Seasons Greetings Tea Tin 40 Afternoon Teabags" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Seasons Greetings Tea Tin 40 Afternoon Teabags</div>
+    <div class="pick-price">£7.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Fbest-of-british-mini-tea-tin-set-of-six" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe0%2Fd6%2F99b1-507d-49b4-a194-e3881974d413%2Foriginal_best-of-british-mini-tea-tin-set-of-six.jpg&amp;feedId=37219&amp;k=de6a3ae39f88b145e10d4eba5f6e10c72ce65f11" alt="Best Of British Mini Tea Tin Set Of Six" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Best Of British Mini Tea Tin Set Of Six</div>
+    <div class="pick-price">£14.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Fshakespeare-english-breakfast-40-teabags" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2Fbb%2F733e-3c2c-4877-a356-b4009be8b2ab%2Foriginal_shakespeare-english-breakfast-40-teabags.jpg&amp;feedId=37219&amp;k=bfcfcf537ce4a91a594f70ee8db3e4bc3193abb8" alt="Shakespeare English Breakfast 40 Teabags" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Shakespeare English Breakfast 40 Teabags</div>
     <div class="pick-price">£6.99</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Foxford-university-40-tea-bags" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmorganicsbeauty%2Fproduct%2Foxford-university-40-tea-bags" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fac%2Fea%2F65e4-0e4b-4eb0-b347-d292a2a443c0%2Foriginal_oxford-university-40-tea-bags.jpg&amp;feedId=37219&amp;k=88bba12fe3e00ccd704612b297fe5410446089c5" alt="Oxford University 40 Tea Bags" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Oxford University 40 Tea Bags</div>
     <div class="pick-price">£6.99</div>

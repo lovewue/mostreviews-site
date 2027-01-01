@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,22 +97,24 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilkaddict%2Fproduct%2Fsilk-addict-100-mulberry-silk-sleep-mask-black" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilkaddict%2Fproduct%2Fsilk-addict-100-mulberry-silk-sleep-mask-navy" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2Fb0%2F8b89-343a-45e8-9112-687a0d75b38d%2Foriginal_silk-addict-100-mulberry-silk-sleep-mask-navy.jpg&amp;feedId=37219&amp;k=6ebb6fdbf9b8086d1cecf5cf3d7ea939e4472588" alt="Silk Addict 100% Mulberry Silk Sleep Mask Navy" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Silk Addict 100% Mulberry Silk Sleep Mask Navy</div>
+    <div class="pick-price">£39.20</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilkaddict%2Fproduct%2Fsilk-addict-100-mulberry-silk-sleep-mask-black" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F96%2Fa8%2F5436-ec88-4d89-a7fa-297e30f88c22%2Foriginal_silk-addict-100-mulberry-silk-sleep-mask-black.jpg&amp;feedId=37219&amp;k=f0a23ebc43d0c1085b4ae2dc18c703be0c36725c" alt="Silk Addict 100% Mulberry Silk Sleep Mask Black" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Silk Addict 100% Mulberry Silk Sleep Mask Black</div>
     <div class="pick-price">£49.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Silk Addict 100% Mulberry Silk Sleep Mask Navy</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilkaddict%2Fproduct%2Fsilk-addict-100-mulberry-silk-sleep-mask-pale-pink" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Silk Addict 100% Mulberry Silk Sleep Mask Pale Pink</div>
     
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

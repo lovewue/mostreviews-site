@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,44 +112,39 @@
     <div class="pick-name">United Oddsocks Funk Head Men's Gift Box Set</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-pick-n-mix-girls-gift-box-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4d%2Fe1%2F0af1-924f-4db5-b93e-f0e83fd2e9e1%2Foriginal_united-oddsocks-pick-n-mix-girls-gift-box-set.jpg&amp;feedId=37219&amp;k=f280d7ba4574b835b3f613000ce5d4e540f76311" alt="United Oddsocks Pick N Mix Girls Gift Box Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">United Oddsocks Pick N Mix Girls Gift Box Set</div>
-    <div class="pick-price">£12.99</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-catwalk-ladies-gift-box-set" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">United Oddsocks Catwalk Ladies Gift Box Set</div>
     
-    <p class="pick-blurb">3 reviews in 12 months · 4 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-on-your-bike-men-s-gift-box-set" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">United Oddsocks On Your Bike Men's Gift Box Set</div>
     
-    <p class="pick-blurb">3 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-kick-it-boys-gift-box-set" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">United Oddsocks Kick It Boys Gift Box Set</div>
     
-    <p class="pick-blurb">3 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-the-sock-exchange-weekend-men-s-gift-box-set" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">United Oddsocks The Sock Exchange Weekend Men's Gift Box Set</div>
     
-    <p class="pick-blurb">3 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-grump-men-s-gift-box-set" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">United Oddsocks Grump Men's Gift Box Set</div>
     
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Funitedoddsocks%2Fproduct%2Funited-oddsocks-loads-of-pollocks-men-s-gift-box-set" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">United Oddsocks Loads Of Pollocks Men's Gift Box Set</div>
     
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

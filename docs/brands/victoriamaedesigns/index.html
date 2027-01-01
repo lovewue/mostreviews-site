@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,15 +90,15 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>victoria mae designs</h1>
-<p>victoria mae designs has been selling on Not On The High Street for 14 years, and 29 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>14 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>15K+</strong> orders</span><span><strong>139</strong> products</span><span><strong>32</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#299</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<p>victoria mae designs has been selling on Not On The High Street for 14 years, and 30 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>14 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>15K+</strong> orders</span><span><strong>139</strong> products</span><span><strong>33</strong> product reviews in the last 12 months</span></div>
+<ul class="brand-highlights"><li><strong>#295</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fvictoriamaedesigns" rel="sponsored noopener" target="_blank">Shop victoria mae designs on NOTHS &rarr;</a></p>
 
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fretirement-tea-gift-set-retiring-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2F7d%2F980a-340e-4050-a1b5-e29d871c0cf6%2Foriginal_retirement-tea-gift-set-retiring-gift.jpg&amp;feedId=37219&amp;k=e99f227348909a4f15d658fcb3390cdab92680e6" alt="Retirement Gift: Tea Gift For Someone Retiring" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbe%2Fe6%2Fa6eb-e19f-46e1-9812-0cfc0abc11bf%2Foriginal_retirement-tea-gift-set-retiring-gift.jpg&amp;feedId=37219&amp;k=b8ff180c997ab96f7380ebfb82654eb553ab8d6c" alt="Retirement Gift: Tea Gift For Someone Retiring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Retirement Gift: Tea Gift For Someone Retiring</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 10 all time</p>
@@ -87,7 +108,7 @@
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fequestrian-gifts-horse-riders-tea-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8f%2Fb3%2Ffb34-a010-4fd5-9235-c85252132a89%2Foriginal_equestrian-gifts-horse-riders-tea-gift-set.jpg&amp;feedId=37219&amp;k=e236f2459b0b105e00840a66982d357452f1b0b5" alt="Equestrian Gifts: Horse Lover Tea Gift" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fce%2F72%2F7028-bb10-4c8f-a137-1a4610cbdd3f%2Foriginal_equestrian-gifts-horse-riders-tea-gift-set.jpg&amp;feedId=37219&amp;k=431093c89bd3d2b1713ffa68462f2f04282f313c" alt="Equestrian Gifts: Horse Lover Tea Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Equestrian Gifts: Horse Lover Tea Gift</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">1 review in 12 months · 8 all time</p>
@@ -101,25 +122,25 @@
     <div class="pick-name">I Miss You Tea Gift Set | Missing You Gifts | Letterbox Thinking Of You Gift</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fhighland-cow-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2F1c%2Ff996-a985-45c0-a49e-48127512d6b5%2Foriginal_highland-cow-gift-set.jpg&amp;feedId=37219&amp;k=db8b041549be2d545c941f314f3826b2cd87de01" alt="Highland Cow Gift Set" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Highland Cow Gift Set</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fsausage-dog-lovers-tea-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2Fca%2Fc75b-19d7-4252-8837-89a8d1ee3cdb%2Foriginal_sausage-dog-lovers-tea-gift-set.jpg&amp;feedId=37219&amp;k=6d0b6fd720dc3a0384ce2b560d06ee16ca519828" alt="Sausage Dog Gifts: Dachshund Lovers Tea Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sausage Dog Gifts: Dachshund Lovers Tea Gift Set</div>
     <div class="pick-price">£11.99</div>
-    <p class="pick-blurb">1 review in 12 months · 14 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Ffriendship-tea-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2F79%2Fd6b8-0c3c-44af-8e21-f3ee29d27e67%2Foriginal_friendship-tea-gift-set.jpg&amp;feedId=37219&amp;k=f6047fc4d7ecca043517b94eb6e02dbf1dc94314" alt="Friendship Gift - Friendship Tea Gift -Gift For Friends" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0d%2F21%2F6c18-b3e7-4fd0-ac14-9437ad7888ba%2Foriginal_friendship-tea-gift-set.jpg&amp;feedId=37219&amp;k=ed6196d10380b14f86746694b8aa49744d6ba61b" alt="Friendship Gift - Friendship Tea Gift -Gift For Friends" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Friendship Gift - Friendship Tea Gift -Gift For Friends</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">1 review in 12 months · 112 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fjane-austen-tea-gift-set-small" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2Fb2%2F5eb9-32f5-4b73-aa7f-e24615803071%2Foriginal_jane-austen-tea-gift-set-small.jpg&amp;feedId=37219&amp;k=7c30d7d1e7e4fa70db2f7620c0596e055004befd" alt="Jane Austen Tea Gift | Literary Gifts| Classic Gift" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2F13%2Fd55d-0e45-42d6-a662-fe19cf9fe1ed%2Foriginal_jane-austen-tea-gift-set-small.jpg&amp;feedId=37219&amp;k=c9bf41d01445e39b1b1643e2209bafab772f135a" alt="Jane Austen Tea Gift | Literary Gifts| Classic Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Jane Austen Tea Gift | Literary Gifts| Classic Gift</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">23 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fteacher-tea-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2F72%2Fa8f5-c918-48c5-96ba-e1da93d9c709%2Foriginal_teacher-tea-gift.jpg&amp;feedId=37219&amp;k=bf01b64f4d7dc827b9d482bf802ebaf1f48341a2" alt="Teachers Gift | End Of Year Gift | Teacher Thank You Gift" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd3%2Fdc%2Ffdf1-a3d6-422e-9192-c8aafdebe424%2Foriginal_teacher-tea-gift.jpg&amp;feedId=37219&amp;k=074b4f9ba3e751935e51f7cec3c0e9de324dc887" alt="Teachers Gift | End Of Year Gift | Teacher Thank You Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Teachers Gift | End Of Year Gift | Teacher Thank You Gift</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">1 review in 12 months · 22 all time</p>
@@ -133,11 +154,11 @@
     <div class="pick-name">Thank You Gift: Token Of Appreciation</div>
     <div class="pick-price">£11.99</div>
     <p class="pick-blurb">16 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fdog-lovers-tea-gift-set" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3b%2Fe5%2F1fdf-fcec-4c56-8341-d3cdeddf3038%2Foriginal_dog-lovers-tea-gift-set.jpg&amp;feedId=37219&amp;k=cbe69c9884480de4a6015ea740f6ed08e1111964" alt="Dog Lovers Tea Gift Set - Dog Mum Gift - Pet Gifts" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Dog Lovers Tea Gift Set - Dog Mum Gift - Pet Gifts</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvictoriamaedesigns%2Fproduct%2Fhighland-cow-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2F1c%2Ff996-a985-45c0-a49e-48127512d6b5%2Foriginal_highland-cow-gift-set.jpg&amp;feedId=37219&amp;k=db8b041549be2d545c941f314f3826b2cd87de01" alt="Highland Cow Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Highland Cow Gift Set</div>
     <div class="pick-price">£11.99</div>
-    <p class="pick-blurb">1 review in 12 months · 11 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 14 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

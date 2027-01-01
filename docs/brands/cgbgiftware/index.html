@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,64 +100,64 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fhand-blown-glass-sausage-dog-ornaments" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd6%2Ffa%2Face8-ee94-4363-98ab-f3aa678740d3%2Foriginal_hand-blown-glass-sausage-dog-ornaments.jpg&amp;feedId=37219&amp;k=4a7d5ad5fa71aff7391fab6ac39bbbbbc6e69f36" alt="Hand Blown Glass Sausage Dog Ornaments - Gift Boxed - Decoration - Collectable - Gift For Home" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hand Blown Glass Sausage Dog Ornaments - Gift Boxed - Decoration - Collectable - Gift For Home</div>
-    <div class="pick-price">£15.99</div>
+    <div class="pick-price">£19.99</div>
     <p class="pick-blurb">4 reviews in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fdapper-chap-set-of-4-guitar-spoons-gift-boxed-homeware-kitchen-accessory" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F64%2Fca%2F6fb6-d43e-4f53-b915-c2d9161e5f33%2Foriginal_dapper-chap-set-of-4-guitar-spoons-gift-boxed-homeware-kitchen-accessory.jpg&amp;feedId=37219&amp;k=1484ccd79e3bd2343ef00dedc2ea632ef335e1b6" alt="Dapper Chap Set Of Four Guitar Spoons | Gift Boxed | Homeware | Kitchen Accessory" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dapper Chap Set Of Four Guitar Spoons | Gift Boxed | Homeware | Kitchen Accessory</div>
-    <div class="pick-price">£19.16</div>
+    <div class="pick-price">£23.95</div>
     <p class="pick-blurb">4 reviews in 12 months · 9 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fcream-soup-bowl-and-plate-with-spoon-in-gift-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2Fde%2Fe2f6-b5e9-40e8-844e-6c6497606bc5%2Foriginal_cream-soup-bowl-and-plate-with-spoon-in-gift-box.jpg&amp;feedId=37219&amp;k=ee62ff7f41e69f29c8e59fb564101725ddacbb8c" alt="Cream Soup Bowl And Plate With Spoon In Gift Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cream Soup Bowl And Plate With Spoon In Gift Box</div>
+    <div class="pick-price">£33.50</div>
+    <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fjust-keep-swimming-oak-fish-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F28%2F4c%2F8344-2336-4b68-a4ae-a8bdbd410ede%2Foriginal_just-keep-swimming-oak-fish-keyring.jpg&amp;feedId=37219&amp;k=1604a46051a4c4f448bc5d4cd70e1ee2bddfe7b2" alt="'Just Keep Swimming' Oak Fish Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'Just Keep Swimming' Oak Fish Keyring</div>
-    <div class="pick-price">£11.99</div>
+    <div class="pick-price">£14.99</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fceramic-robin-and-letterbox-charm-with-gift-box" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/2d/af/c59b-effb-456b-ba45-31098774b62d/original_ceramic-robin-and-letterbox-charm-with-gift-box.jpg" alt="Ceramic Robin And Letterbox Charm With Gift Box" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Ceramic Robin And Letterbox Charm With Gift Box</div>
-    
-    <p class="pick-blurb">3 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fhumorous-slate-weather-reader" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/e5/4c/ccfb-edfe-4565-8855-9263a487e67d/original_humorous-slate-weather-reader.jpg" alt="Humorous Slate Weather Reader - Novelty Home Decor - Hanging Decoration - Gift For Home" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Humorous Slate Weather Reader - Novelty Home Decor - Hanging Decoration - Gift For Home</div>
-    
-    <p class="pick-blurb">3 reviews in 12 months · 44 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fbramble-farm-highland-cow-bracelet-on-gift-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F12%2F07%2F9c1d-1f6b-449e-b5a1-e16543682a74%2Foriginal_bramble-farm-highland-cow-bracelet-on-gift-card.jpg&amp;feedId=37219&amp;k=142604a78c676114809ce5f3586d8a055d835ec9" alt="Bramble Farm Highland Cow Bracelet On Gift Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bramble Farm Highland Cow Bracelet On Gift Card</div>
-    <div class="pick-price">£12.44</div>
+    <div class="pick-price">£15.55</div>
     <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fgrey-soup-bowl-and-plate-with-spoon-in-gift-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd0%2F2f%2Fc836-2924-4f20-b1a6-a38a106030e2%2Foriginal_grey-soup-bowl-and-plate-with-spoon-in-gift-box.jpg&amp;feedId=37219&amp;k=b07889e6328208eac8d1eef5bd30e18200121714" alt="Grey Soup Bowl And Plate With Spoon In Gift Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Grey Soup Bowl And Plate With Spoon In Gift Box</div>
+    <div class="pick-price">£33.50</div>
+    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fsmall-light-up-silver-angel-christmas-tree-topper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7d%2Fad%2Fcf66-cdc0-4905-b3b1-743d62ecffc4%2Foriginal_small-light-up-silver-angel-christmas-tree-topper.jpg&amp;feedId=37219&amp;k=9b2e9278cccde4b6d7dbb823a893b56d5b1578f8" alt="Silver Blonde Light Up Silver Angel Christmas Tree Topper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Silver Blonde Light Up Silver Angel Christmas Tree Topper</div>
-    <div class="pick-price">£19.99</div>
+    <div class="pick-price">£24.99</div>
     <p class="pick-blurb">19 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Flittle-bear-co-gold-teddy-bear-tree-topper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faa%2Fe8%2F5f28-1f4e-473a-878a-faea0d90c385%2Foriginal_little-bear-co-gold-teddy-bear-tree-topper.jpg&amp;feedId=37219&amp;k=8fca43dd8512302d6f1edb5bf43fbc29e7b4a668" alt="Little Bear Co. Gold Teddy Bear Tree Topper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Little Bear Co. Gold Teddy Bear Tree Topper</div>
-    <div class="pick-price">£19.99</div>
+    <div class="pick-price">£24.99</div>
     <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Flittle-bear-co-silver-teddy-bear-tree-topper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2F31%2Fb8e9-5607-4391-8cd3-715ec937ddf5%2Foriginal_little-bear-co-silver-teddy-bear-tree-topper.jpg&amp;feedId=37219&amp;k=f4e45b65b8d305bf234beab76151196f34a1cd75" alt="Little Bear Co. Silver Teddy Bear Tree Topper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Little Bear Co. Silver Teddy Bear Tree Topper</div>
-    <div class="pick-price">£19.99</div>
+    <div class="pick-price">£24.99</div>
     <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fpurple-bee-card-holder-wallet-purse-floral-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2F0d%2F5a61-b9f5-45f2-9df8-8915a608a224%2Foriginal_purple-bee-card-holder-wallet-purse-floral-print.jpg&amp;feedId=37219&amp;k=635954857369cc26998442e8f705c781229848a4" alt="Purple Bee Card Holder Wallet Purse • Floral Print • Ladies Accessory • Handbag Money Wallet • Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Purple Bee Card Holder Wallet Purse • Floral Print • Ladies Accessory • Handbag Money Wallet • Gift For Her</div>
-    <div class="pick-price">£14.39</div>
+    <div class="pick-price">£17.99</div>
     <p class="pick-blurb">9 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fbramble-farm-highland-cow-stoneware-mug-in-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9d%2Fe1%2F63d0-b71f-440d-8607-39204c7bb963%2Foriginal_bramble-farm-highland-cow-stoneware-mug-in-gift-box.jpg&amp;feedId=37219&amp;k=8b3cd3b0f68abe8ec3bc658fd9e2eafab2ef7f8b" alt="Bramble Farm Highland Cow Design Stoneware Mug - Gift Boxed - Artisan Coffee And Tea Cup - Country Farmhouse Design - Ideal Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bramble Farm Highland Cow Design Stoneware Mug - Gift Boxed - Artisan Coffee And Tea Cup - Country Farmhouse Design - Ideal Gift</div>
-    <div class="pick-price">£22.39</div>
+    <div class="pick-price">£27.99</div>
     <p class="pick-blurb">8 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcgbgiftware%2Fproduct%2Fyellow-bee-card-holder-wallet-purse-floral-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F33%2F1c%2Ff2f3-1f72-465c-b288-ccfd70439031%2Foriginal_yellow-bee-card-holder-wallet-purse-floral-print.jpg&amp;feedId=37219&amp;k=e4230a04602acbd2ffd942bf5904bce6a17c3a61" alt="Yellow Bee Card Holder Wallet Purse • Floral Print • Ladies Accessory • Handbag Money Wallet • Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Yellow Bee Card Holder Wallet Purse • Floral Print • Ladies Accessory • Handbag Money Wallet • Gift For Her</div>
-    <div class="pick-price">£14.39</div>
+    <div class="pick-price">£17.99</div>
     <p class="pick-blurb">7 reviews all time</p>
 </a></div>
 <p class="table-note">

@@ -18,7 +18,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -82,18 +103,18 @@
     <div class="pick-name">Flavoured Pork Crackling Selection Box</div>
     <div class="pick-price">£19.95</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthesnafflingpigco%2Fproduct%2Fpork-crackling-mega-advent-calendar" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Pork Crackling Mega Advent Calendar</div>
     
-    <p class="pick-blurb">206 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">206 reviews all time</p>
+</a><div class="pick-card pick-card-static">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Make Your Own Sausage Kit</div>
     
     <p class="pick-blurb">47 reviews all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2F3f%2F469e-2969-4c54-900c-71a5a126ac91%2Foriginal_pork-crackling-and-beer-hamper-a-very-pig-night-in.jpg&amp;feedId=37219&amp;k=376538145fb36562db3f19585abfa5606e09bf14" alt="Pork Crackling And Beer Hamper: A Very Pig Night In" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pork Crackling And Beer Hamper: A Very Pig Night In</div>
     
     <p class="pick-blurb">2 reviews all time</p><p class="pick-blurb">No longer available</p>

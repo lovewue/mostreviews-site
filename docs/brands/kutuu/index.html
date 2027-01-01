@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkutuu%2Fproduct%2Fpersonalised-birthday-charms-keyring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F38%2F84%2F044d-9ca5-454e-903c-1a7da8281ee0%2Foriginal_personalised-birthday-charms-keyring.jpg&amp;feedId=37219&amp;k=016ce9138ef3b78422667bd2518ccd2ddc8273dd" alt="Personalised Birthday Charms Keyring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Birthday Charms Keyring</div>
-    <div class="pick-price">£28.00</div>
+    <div class="pick-price">£23.80</div>
     <p class="pick-blurb">26 reviews in 12 months · 342 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fkutuu%2Fproduct%2Falways-with-you-pocket-heart-token" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb5%2F34%2Fffd1-c013-48b0-8ff0-f13016fb70ae%2Foriginal_always-with-you-pocket-heart-token.jpg&amp;feedId=37219&amp;k=a2673a162ed1b64c65844995ea1e567e371308b1" alt="'Always With You' Pocket Heart Token" width="200" height="200" loading="lazy" decoding="async">

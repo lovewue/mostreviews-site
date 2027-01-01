@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,11 +97,21 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fwhite-daisy-sun-flower-charms-summer-bracelet" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/97/39/f51b-2970-4672-8de2-6a92c65ce385/original_white-daisy-sun-flower-charms-summer-bracelet.jpg" alt="White Daisy Sun Flower Charms Summer Bracelet" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">White Daisy Sun Flower Charms Summer Bracelet</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 27 all time</p>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fblack-beaded-lanyard-detachable-chain" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F78%2F52%2F51a7-b55d-4994-a567-8382f3ce0f8d%2Foriginal_black-beaded-lanyard-detachable-chain.jpg&amp;feedId=37219&amp;k=e126f5ef6a40a0fa8214311921150abdd50916b4" alt="Black Beaded Lanyard Detachable Chain" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Black Beaded Lanyard Detachable Chain</div>
+    <div class="pick-price">£16.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fgold-plated-black-beaded-nazar-mangalsutra-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F45%2F8b54-70e0-4241-8b72-9aff9e0d720c%2Foriginal_gold-plated-black-beaded-nazar-mangalsutra-bracelet.jpg&amp;feedId=37219&amp;k=823c5ea0c0311c8b907e086cf81c7a4d8fa1db1a" alt="Gold Plated Black Beaded Nazar Mangalsutra Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Gold Plated Black Beaded Nazar Mangalsutra Bracelet</div>
+    <div class="pick-price">£17.60</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Findian-nazaria-five-white-ball-mangalsutra-beaded-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd2%2F33%2F5cd3-1335-4202-8c85-032b550fecc1%2Foriginal_indian-nazaria-five-white-ball-mangalsutra-beaded-bracelet.jpg&amp;feedId=37219&amp;k=9ad22dfe4619269b395953820ba5797652f5fd49" alt="Modern Nazaria Gold Plated Beaded Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Modern Nazaria Gold Plated Beaded Bracelet</div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fsterling-silver-solid-ball-studs-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc8%2F51%2F8496-2e54-4e1c-9709-8348b2ae4a3b%2Foriginal_pure-silver-solid-ball-studs-earrings.jpg&amp;feedId=37219&amp;k=d34f3b4fb7e8102373c3a6464abd692b8f994f72" alt="Sterling Silver Solid Ball Studs Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Solid Ball Studs Earrings</div>
@@ -88,37 +119,37 @@
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fcolourful-rainbow-sun-flower-charms-summer-anklet" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Colourful Rainbow Sun Flower Charms Summer Anklet</div>
     
-    <p class="pick-blurb">46 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">46 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fwhite-daisy-sun-flower-charms-summer-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://cdn.notonthehighstreet.com/fs/97/39/f51b-2970-4672-8de2-6a92c65ce385/original_white-daisy-sun-flower-charms-summer-bracelet.jpg" alt="White Daisy Sun Flower Charms Summer Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">White Daisy Sun Flower Charms Summer Bracelet</div>
+    
+    <p class="pick-blurb">1 review in 12 months · 27 all time</p><p class="pick-blurb">Currently unavailable</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fcolourful-rainbow-flower-charms-choker-summer-necklace" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Colourful Rainbow Flower Charms Choker Summer Necklace</div>
     
-    <p class="pick-blurb">24 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">24 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Frose-gold-cat-kitten-bracelet-for-animal-lovers" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Rose Gold Plated Cat Kitten Bracelet For Animal Lovers</div>
     
-    <p class="pick-blurb">1 review in 12 months · 15 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months · 15 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fsterling-silver-tree-leaf-slim-cuff-band-vine-ring" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Sterling Silver Tree Leaf Slim Cuff Band Vine Ring</div>
     
-    <p class="pick-blurb">8 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">8 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthecolourfulaura%2Fproduct%2Fadjustable-thick-hammered-silver-irregular-wave-ring" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Adjustable Thick Hammered Irregular Wave Ring</div>
     
-    <p class="pick-blurb">6 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Silver Plated Boho Chunky Cross Adjustable Ring</div>
-    
-    <p class="pick-blurb">5 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <p class="pick-blurb">6 reviews all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

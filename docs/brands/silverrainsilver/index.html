@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Sterling Silver Genuine Freshwater Pearl Necklace</div>
     <div class="pick-price">£29.95</div>
     <p class="pick-blurb">9 reviews in 12 months · 14 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Fsterling-silver-chilling-capybara-stud-earrings" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2F76%2F902a-fef1-4fef-8119-6a3c5f5be225%2Foriginal_sterling-silver-chilling-capybara-stud-earrings.jpg&amp;feedId=37219&amp;k=557a38890381b852de9919b982da2062a1380a0d" alt="Sterling Silver Chilling Capybara Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Chilling Capybara Stud Earrings</div>
+    <div class="pick-price">£15.95</div>
+    <p class="pick-blurb">9 reviews in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Fsterling-silver-enamel-bluebell-flower-drop-hook-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F76%2Feb0b-1176-4722-8cb5-fbfb181c86cf%2Foriginal_sterling-silver-enamel-bluebell-flower-drop-hook-earrings.jpg&amp;feedId=37219&amp;k=b5a3fa512f07741efc5da44f427cc65dc017f476" alt="Sterling Silver Enamel Bluebell Flower Drop Hook Earrings" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Enamel Bluebell Flower Drop Hook Earrings</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Sterling Silver Genuine Droplet Freshwater Pearl Drop Hook Earrings</div>
     <div class="pick-price">£15.95</div>
     <p class="pick-blurb">5 reviews in 12 months · 12 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Fart-deco-inspired-small-rhombus-drop-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/74/d9/a983-5c9d-44a5-9b98-5865a58c58cb/original_art-deco-inspired-small-rhombus-drop-earrings.jpg" alt="Sterling Silver Art Deco Inspired Small Rhombus Drop Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver Art Deco Inspired Small Rhombus Drop Earrings</div>
-    <div class="pick-price">£19.95</div>
-    <p class="pick-blurb">5 reviews in 12 months · 28 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Frobin-bird-stud-earrings-in-sterling-silver" rel="sponsored noopener" target="_blank">
@@ -128,16 +149,16 @@
     <div class="pick-name">Tiny Sterling Silver Highland Cow Stud Earrings</div>
     <div class="pick-price">£13.95</div>
     <p class="pick-blurb">1 review in 12 months · 29 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Fart-deco-inspired-small-rhombus-drop-earrings" rel="sponsored noopener" target="_blank">
+    <img src="https://cdn.notonthehighstreet.com/fs/74/d9/a983-5c9d-44a5-9b98-5865a58c58cb/original_art-deco-inspired-small-rhombus-drop-earrings.jpg" alt="Sterling Silver Art Deco Inspired Small Rhombus Drop Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Art Deco Inspired Small Rhombus Drop Earrings</div>
+    <div class="pick-price">£19.95</div>
+    <p class="pick-blurb">5 reviews in 12 months · 28 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Fsnowdrop-flower-drop-earrings-in-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/c0/69/feca-f669-4ecd-8fae-d9ca225fe311/original_snowdrop-flower-drop-earrings-in-sterling-silver.jpg" alt="Snowdrop Flower Drop Earrings In Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Snowdrop Flower Drop Earrings In Sterling Silver</div>
     <div class="pick-price">£18.95</div>
     <p class="pick-blurb">1 review in 12 months · 27 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsilverrainsilver%2Fproduct%2Fkawaii-hammerhead-shark-and-manta-ray-stud-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F09%2Fdd%2F641e-c5ad-42bf-8da9-fee5af3d82b6%2Foriginal_kawaii-hammerhead-shark-and-manta-ray-stud-earrings.jpg&amp;feedId=37219&amp;k=330e080915ce2ffdf93d56a637a12d73d5fce780" alt="Kawaii Hammerhead Shark And Manta Ray Stud Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Kawaii Hammerhead Shark And Manta Ray Stud Earrings</div>
-    <div class="pick-price">£12.95</div>
-    <p class="pick-blurb">2 reviews in 12 months · 26 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

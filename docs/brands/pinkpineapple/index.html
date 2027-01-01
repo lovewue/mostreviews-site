@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,9 +90,9 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Pink Pineapple Home &amp; Gifts</h1>
-<p>Pink Pineapple Home &amp; Gifts has been selling on Not On The High Street for 13 years, and 98 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>13 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>120K+</strong> orders</span><span><strong>1,262</strong> products</span><span><strong>119</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#80</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#103</strong> brand on NOTHS by all-time orders</li></ul>
+<p>Pink Pineapple Home &amp; Gifts has been selling on Not On The High Street for 13 years, and 99 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>13 years</strong> on NOTHS</span><span><strong>4.7/5</strong> brand rating</span><span><strong>120K+</strong> orders</span><span><strong>1,262</strong> products</span><span><strong>120</strong> product reviews in the last 12 months</span></div>
+<ul class="brand-highlights"><li><strong>#79</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#103</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fpinkpineapple" rel="sponsored noopener" target="_blank">Shop Pink Pineapple Home &amp; Gifts on NOTHS &rarr;</a></p>
 
 
@@ -86,10 +107,15 @@
     <div class="pick-name">Hand Blown Glass Gonks In Tall Hats</div>
     <div class="pick-price">£13.00</div>
     <p class="pick-blurb">3 reviews in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpinkpineapple%2Fproduct%2Fhand-blown-little-glass-gonks-in-tall-hats" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F13%2Ff9%2Fbf32-49ad-4cbf-a3be-23426648cca3%2Foriginal_hand-blown-little-glass-gonks-in-tall-hats.jpg&amp;feedId=37219&amp;k=07e02dded3c42af0bcf78272e7d6fb97e778456d" alt="Hand Blown Little Glass Gonks In Tall Hats" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Hand Blown Little Glass Gonks In Tall Hats</div>
+    <div class="pick-price">£13.00</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpinkpineapple%2Fproduct%2Fhand-blown-christmas-gonk-pair" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2Fd1%2Fa4d9-4ef8-4829-b75e-26cf0ff0e92f%2Foriginal_hand-blown-christmas-gonk-pair.jpg&amp;feedId=37219&amp;k=a33ed8142166a98e9e5d9916ca0dbee2e5e4a440" alt="Hand Blown Christmas Gonk Pair" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hand Blown Christmas Gonk Pair</div>
-    <div class="pick-price">£13.00</div>
+    <div class="pick-price">£11.05</div>
     <p class="pick-blurb">2 reviews in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpinkpineapple%2Fproduct%2Ffelt-mouse-in-knitted-dress" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2F25%2Fb222-8d87-4327-a16d-5d0562af53a5%2Foriginal_felt-mouse-in-knitted-dress.jpg&amp;feedId=37219&amp;k=4266b0503020f3f42bda91d69a50d039911d3aa8" alt="Felt Mouse In Knitted Dress" width="200" height="200" loading="lazy" decoding="async">
@@ -99,11 +125,6 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpinkpineapple%2Fproduct%2Fhand-blown-little-glass-snowman" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2Fb1%2Fbd8a-64f2-4b4c-b73c-ffac8f20d7f0%2Foriginal_hand-blown-little-glass-snowman.jpg&amp;feedId=37219&amp;k=8fbe264868a7920c01f5c1fbf556dbf3e79c3939" alt="Hand Blown Little Glass Snowman" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hand Blown Little Glass Snowman</div>
-    <div class="pick-price">£10.00</div>
-    <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpinkpineapple%2Fproduct%2Fwooden-british-bird-keyring" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbf%2Fa7%2Fc72a-8aa7-44f4-b22a-85c83d3d98fc%2Foriginal_wooden-british-bird-keyring.jpg&amp;feedId=37219&amp;k=a2d050b00cbd91a13728ccd749deb6043219a753" alt="Wooden British Bird Keyring" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Wooden British Bird Keyring</div>
     <div class="pick-price">£9.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>

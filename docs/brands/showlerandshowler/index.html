@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,11 +107,26 @@
     <div class="pick-name">Speech Bubble Sticker Sheets</div>
     <div class="pick-price">£1.49</div>
     <p class="pick-blurb">2 reviews in 12 months · 9 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshowlerandshowler%2Fproduct%2Fbicycle-postcard-sky-blue" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F30%2F89%2F81a7-d487-4f0e-a310-62437489e9c5%2Foriginal_bicycle-postcard-sky-blue.jpg&amp;feedId=37219&amp;k=501d0168f9074ec65e3c5e3287d64c4ffa5222c7" alt="Bicycle Postcard Choice Of Colours" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Bicycle Postcard Choice Of Colours</div>
+    <div class="pick-price">£0.93</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshowlerandshowler%2Fproduct%2Fseagull-postcard-blue" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fac%2F67%2F288c-a4e9-407f-9db7-42f60bf7aec4%2Foriginal_seagull-postcard-blue.jpg&amp;feedId=37219&amp;k=d3581ab6694bd4a78de382cf32d5e981de406801" alt="Seagull Postcard Blue" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Seagull Postcard Blue</div>
+    <div class="pick-price">£0.93</div>
+    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshowlerandshowler%2Fproduct%2Flove-doves-postcard-grey" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2Fa5%2F601f-caea-4995-84aa-65d0a4d17c41%2Foriginal_love-doves-postcard-grey.jpg&amp;feedId=37219&amp;k=3232ad6daf0a309699bf7cb36571cb8fec1cb5d8" alt="Love Doves Postcard Grey" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Love Doves Postcard Grey</div>
     <div class="pick-price">£0.93</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshowlerandshowler%2Fproduct%2Fzoo-escape-postcard" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2Fb7%2Fcbdd-8624-4d58-b504-dad522507bf1%2Foriginal_zoo-escape-postcard.jpg&amp;feedId=37219&amp;k=b4bfe23042369fb75c72d91b4df105fa0c38d6a5" alt="Zoo Escape Postcard" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Zoo Escape Postcard</div>
+    <div class="pick-price">£0.93</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshowlerandshowler%2Fproduct%2Fthree-stripe-lolly-postcard" rel="sponsored noopener" target="_blank">
@@ -98,32 +134,12 @@
     <div class="pick-name">Three Stripe Lolly Postcard</div>
     <div class="pick-price">£0.93</div>
     <p class="pick-blurb">5 reviews all time</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Pack Of Four Festive Animal Christmas Cards</div>
-    
-    <p class="pick-blurb">21 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Seagull Postcard Blue</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 10 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Zoo Escape Postcard</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 4 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshowlerandshowler%2Fproduct%2Ffire-engine-postcard" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2Fff%2F544b-b40f-456c-b621-d4d38c7f9d09%2Foriginal_fire-engine-postcard.jpg&amp;feedId=37219&amp;k=9382498f77ff8d348e2d616affc568dcf553d171" alt="Fire Engine Postcard" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fire Engine Postcard</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 4 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Hello Balloon Postcard Blue</div>
-    
-    <p class="pick-blurb">4 reviews all time</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£0.93</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

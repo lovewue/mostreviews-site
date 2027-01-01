@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,20 +102,30 @@
     <div class="pick-name">Genuine Leather Multi Coloured Leather Handbag, Shoulder Bag</div>
     <div class="pick-price">£40.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fmen-s-tan-leather-wallet-rfid-blocking" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2F38%2F7226-2589-4f5b-9fd3-95878a9362d5%2Foriginal_men-s-tan-leather-wallet-rfid-blocking.jpg&amp;feedId=37219&amp;k=22bb4a99652a4c722852b7329023eaeea491d095" alt="Men's Tan Genuine Leather Wallet Rfid Blocking" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Men's Tan Genuine Leather Wallet Rfid Blocking</div>
+    <div class="pick-price">£35.75</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fwomen-s-black-and-cream-leather-purse" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F68%2F5c%2F9d9b-7dc7-4849-86d9-1b832122fa73%2Foriginal_women-s-black-and-cream-leather-purse.jpg&amp;feedId=37219&amp;k=a4e21530513a52c988b3832c05a1633b8fe2bf06" alt="Women's Black And Cream Genuine Leather Purse" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Women's Black And Cream Genuine Leather Purse</div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fmen-s-soft-black-leather-rfid-wallet-gift-boxes" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb3%2F77%2F5afc-8431-4ada-aed5-65d720360ab4%2Foriginal_men-s-soft-black-leather-rfid-wallet-gift-boxes.jpg&amp;feedId=37219&amp;k=d0ca196c15f6044d82b448143ac5ae0024719fd7" alt="Tan Leather Wallet With Rfid Protection" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Tan Leather Wallet With Rfid Protection</div>
+    <div class="pick-price">£21.60</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fgenuine-leather-small-shoulder-bag-cross-body-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2F4f%2F6be3-000e-4030-8cee-48fd858697ec%2Foriginal_genuine-leather-small-shoulder-bag-cross-body-bag.jpg&amp;feedId=37219&amp;k=e8ccd1652061441cf7517e5dda5a9ab6d86cd3f8" alt="Genuine Leather Small Shoulder Bag, Cross Body Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Genuine Leather Small Shoulder Bag, Cross Body Bag</div>
     <div class="pick-price">£39.99</div>
     <p class="pick-blurb">1 review in 12 months · 7 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fwomen-s-leather-shoulder-bag-cross-body-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F23%2F8b%2F4227-2d62-4a48-86ac-ab6638ea1ee0%2Foriginal_women-s-leather-shoulder-bag-cross-body-bag.jpg&amp;feedId=37219&amp;k=b2a91117112d7dad6a0550b612a1467545f57e5b" alt="Women's Leather Shoulder Bag, Cross Body Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Women's Leather Shoulder Bag, Cross Body Bag</div>
-    <div class="pick-price">£38.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fgenuine-leather-large-shoulder-bag-cross-body-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2F79%2F03fd-469c-48db-9b6b-a0e777831c85%2Foriginal_genuine-leather-large-shoulder-bag-cross-body-bag.jpg&amp;feedId=37219&amp;k=46be173bbf4b3f9f3c45d1797302bb653bf72732" alt="Genuine Leather Backpack" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Genuine Leather Backpack</div>
-    <div class="pick-price">£41.99</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fmens-soft-leather-wallet-40-off" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4e%2Fb9%2Fcd6f-032c-4eb2-95d5-65f58533abe6%2Foriginal_mens-soft-leather-wallet-40-off.jpg&amp;feedId=37219&amp;k=a32f0720025670584a786fcb5e1621d4f99d9307" alt="Men's Black Leather Wallet With Coin Pouch" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Men's Black Leather Wallet With Coin Pouch</div>
+    <div class="pick-price">£27.00</div>
     <p class="pick-blurb">1 review in 12 months · 12 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -103,11 +134,11 @@
     <div class="pick-name">Luxury Buffalo Leather Travel Bag, Holdall, Gym Bag</div>
     <div class="pick-price">£129.60</div>
     <p class="pick-blurb">17 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fwomen-s-genuine-leather-shopper-handbag-shoulder-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/a0/12/ca82-eac8-4f6e-8802-8f80e172bf45/original_women-s-genuine-leather-shopper-handbag-shoulder-bag.jpg" alt="Women's Genuine Leather Shopper, Handbag, Shoulder Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Women's Genuine Leather Shopper, Handbag, Shoulder Bag</div>
-    
-    <p class="pick-blurb">12 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fgenuine-leather-large-shoulder-bag-cross-body-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2F79%2F03fd-469c-48db-9b6b-a0e777831c85%2Foriginal_genuine-leather-large-shoulder-bag-cross-body-bag.jpg&amp;feedId=37219&amp;k=46be173bbf4b3f9f3c45d1797302bb653bf72732" alt="Genuine Leather Backpack" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Genuine Leather Backpack</div>
+    <div class="pick-price">£41.99</div>
+    <p class="pick-blurb">1 review in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhandbagsdirect2u%2Fproduct%2Fwomen-s-leather-purse-rfid-secure" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2F4c%2Feff5-c51d-4102-bcba-aef4dfe3e751%2Foriginal_women-s-leather-purse-rfid-secure.jpg&amp;feedId=37219&amp;k=5a61e4845e462d9c70d3919f1f8f1c8c77f7a8a8" alt="Women's Leather Purse Rfid Secure" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Women's Leather Purse Rfid Secure</div>

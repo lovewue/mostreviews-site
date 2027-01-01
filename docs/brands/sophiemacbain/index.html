@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,11 +112,21 @@
     <div class="pick-name">Faux Bison Wall Decor Large And Extra Large</div>
     <div class="pick-price">£129.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsophiemacbain%2Fproduct%2Fgold-hare-ornament" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F45%2F4218-1ef3-428e-898d-b73d53d4c02d%2Foriginal_gold-hare-ornament.jpg&amp;feedId=37219&amp;k=b92052d0a0114767ba4af16de81cb96d219dab76" alt="Gold Hare Ornament" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Gold Hare Ornament</div>
+    <div class="pick-price">£27.95</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsophiemacbain%2Fproduct%2Fparrot-candle-hodler" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4b%2Fa2%2Fe6be-a1f6-4f1e-b4bb-2286926c1589%2Foriginal_parrot-candle-hodler.jpg&amp;feedId=37219&amp;k=115064f22a14a9fafa2313f78bd1747722a044d8" alt="Parrot Candle Holder" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Parrot Candle Holder</div>
     <div class="pick-price">£29.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsophiemacbain%2Fproduct%2Fsilver-robin-bird-ornament" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe9%2F23%2F0373-4cdf-4bd4-898a-05aa2d734a6c%2Foriginal_silver-robin-bird-ornament.jpg&amp;feedId=37219&amp;k=cc4922fb541b808bba71463c4344572475b5a93c" alt="Silver Robin Bird Ornament" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Silver Robin Bird Ornament</div>
+    <div class="pick-price">£17.99</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsophiemacbain%2Fproduct%2Fhare-door-hooks" rel="sponsored noopener" target="_blank">

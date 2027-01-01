@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,11 +122,11 @@
     <div class="pick-name">Personalised Pirate Boy Any Occasion Card</div>
     <div class="pick-price">£4.95</div>
     <p class="pick-blurb">1 review in 12 months · 6 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizajdesign%2Fproduct%2Fpersonalised-penguin-couple-valentine-s-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F28%2F3a%2Fd978-7558-427b-9e4b-c5934b41ef32%2Foriginal_personalised-penguin-couple-valentine-s-card.jpg&amp;feedId=37219&amp;k=70cf80530a3b1b7c6c956b1175855984823e5266" alt="Personalised Penguin Couple Valentine's Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Penguin Couple Valentine's Card</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizajdesign%2Fproduct%2Fpersonalised-reindeer-baby-1st-christmas-card" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F82%2Fbf%2F4257-6b41-455d-b089-6eaf994e1590%2Foriginal_personalised-reindeer-baby-1st-christmas-card.jpg&amp;feedId=37219&amp;k=36a1264155bf30be609b703398451c45e73ba421" alt="Personalised Reindeer Baby 1st Christmas Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Reindeer Baby 1st Christmas Card</div>
     <div class="pick-price">£5.95</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizajdesign%2Fproduct%2Fpersonalised-unicorn-relation-birthday-card" rel="sponsored noopener" target="_blank">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Gold Bobble Charm Hoop Earrings</div>
     <div class="pick-price">£48.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmuchv%2Fproduct%2Fsmall-silver-hoop-earrings-with-cubic-zirconia" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2b%2Fef%2Fba6d-8a50-498c-abf5-74f68f90db66%2Foriginal_small-silver-hoop-earrings-with-cubic-zirconia.jpg&amp;feedId=37219&amp;k=20c8f0c2e9e410b5f9a564319485025ed891ce02" alt="Women's Sterling Silver Small Hoop Earrings With Cubic Zirconia Charm" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Women's Sterling Silver Small Hoop Earrings With Cubic Zirconia Charm</div>
+    <div class="pick-price">£42.25</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmuchv%2Fproduct%2Fbutterfly-necklace-18ct-gold-plated" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2F0a%2F393a-1b64-4378-bc03-75155d64e936%2Foriginal_butterfly-necklace-18ct-gold-plated.jpg&amp;feedId=37219&amp;k=082e55986316a56f9dc58cc8bba80c38f26b200a" alt="Butterfly Necklace 18ct Gold Plated" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Butterfly Necklace 18ct Gold Plated</div>
     <div class="pick-price">£24.80</div>
     <p class="pick-blurb">1 review in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmuchv%2Fproduct%2Fsilver-wave-ring-18ct-white-gold-plated" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2F44%2F699a-17f1-4ac5-8450-585bc0a45e4e%2Foriginal_silver-wave-ring-18ct-white-gold-plated.jpg&amp;feedId=37219&amp;k=9adad2ed3a1429a75ce236652b695e3c07c28481" alt="Sterling Silver Adjustable Ring, Women's Everyday Jewellery" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver Adjustable Ring, Women's Everyday Jewellery</div>
-    <div class="pick-price">£44.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmuchv%2Fproduct%2Fstacking-eternity-ring-in-gold" rel="sponsored noopener" target="_blank">
@@ -133,11 +154,11 @@
     <div class="pick-name">Gold Or Silver Hoop Earrings, Women's Star Jewellery Gift</div>
     <div class="pick-price">£33.75</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmuchv%2Fproduct%2Fgold-emerald-green-hoop-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1c%2F13%2F2f55-84bb-46eb-ab21-32e54dcb8367%2Foriginal_gold-emerald-green-hoop-earrings.jpg&amp;feedId=37219&amp;k=36bbcae73434fb65bdda992f855d5820ee185cb0" alt="Women's Small Hoop Earrings With Emerald Green Stones In 18k Gold" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Women's Small Hoop Earrings With Emerald Green Stones In 18k Gold</div>
-    <div class="pick-price">£29.25</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmuchv%2Fproduct%2Fsilver-wave-ring-18ct-white-gold-plated" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2F44%2F699a-17f1-4ac5-8450-585bc0a45e4e%2Foriginal_silver-wave-ring-18ct-white-gold-plated.jpg&amp;feedId=37219&amp;k=9adad2ed3a1429a75ce236652b695e3c07c28481" alt="Sterling Silver Adjustable Ring, Women's Everyday Jewellery" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Adjustable Ring, Women's Everyday Jewellery</div>
+    <div class="pick-price">£44.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

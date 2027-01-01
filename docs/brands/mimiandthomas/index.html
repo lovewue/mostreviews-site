@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,6 +112,11 @@
     <div class="pick-name">Personalised Kids Sherpa Hoodie Oodies</div>
     <div class="pick-price">£30.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmimiandthomas%2Fproduct%2Fpersonalised-large-premium-fitness-gym-towel" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7a%2Fb3%2Fba6f-e81f-4ce6-98a3-9c5abf4044d4%2Foriginal_personalised-large-premium-fitness-gym-towel.jpg&amp;feedId=37219&amp;k=5c5ccb3cf785e58d56def3375f7dac43c2df1f2b" alt="Personalised Premium Cotton Sports Gym Towel" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Premium Cotton Sports Gym Towel</div>
+    <div class="pick-price">£19.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmimiandthomas%2Fproduct%2Fnautical-cotton-drawstring-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2F05%2F198d-1045-4f03-9a9a-276ebfaf2d16%2Foriginal_nautical-cotton-drawstring-bag.jpg&amp;feedId=37219&amp;k=3900c8c6938309d4aa7689ee6e9794fad5374cf8" alt="Nautical Stripe Cotton Drawstring Gym Bag Backpack" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Nautical Stripe Cotton Drawstring Gym Bag Backpack</div>
@@ -100,11 +126,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F69%2F5837-258a-4515-936d-4f81ef24d167%2Foriginal_personalised-xl-plush-fleece-blanket-throw.jpg&amp;feedId=37219&amp;k=881f44f6dc15eed98f53aa925a603e52bb47f524" alt="Personalised Extra Large Plush Fleece Blanket Throw" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Extra Large Plush Fleece Blanket Throw</div>
     <div class="pick-price">£31.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmimiandthomas%2Fproduct%2Fpersonalised-velvet-travel-jewellery-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2F78%2F49ba-a7f9-4314-ba87-50a7e46e48c4%2Foriginal_personalised-velvet-travel-jewellery-bag.jpg&amp;feedId=37219&amp;k=ae5eaddd3ea175bb014de358e8ba49d986fb4f30" alt="Velvet Travel Jewellery Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Velvet Travel Jewellery Bag</div>
-    <div class="pick-price">£26.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -118,6 +139,11 @@
     <div class="pick-name">Personalised Organic Cotton Tea Towel</div>
     <div class="pick-price">£12.45</div>
     <p class="pick-blurb">5 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmimiandthomas%2Fproduct%2Funisex-pure-cashmere-dip-dye-woven-scarf" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2Fbd%2Fd20e-dd32-49e9-8fc0-515adf7c654e%2Foriginal_unisex-pure-cashmere-dip-dye-woven-scarf.jpg&amp;feedId=37219&amp;k=9b0f98384b0f8bb9aa0b7105484969111c2179d2" alt="Personalised Unisex Pure Cashmere Woven Scarf" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Unisex Pure Cashmere Woven Scarf</div>
+    <div class="pick-price">£49.46</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmimiandthomas%2Fproduct%2Fbold-colours-cashmere-poncho-button-wrap-in-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8b%2Ff2%2F7bee-b5da-4db3-a5a8-004cd2e68bba%2Foriginal_bold-colours-cashmere-poncho-button-wrap-in-gift-box.jpg&amp;feedId=37219&amp;k=7b52242324167aeba646fce8be725a956669bfc5" alt="Black 100% Cashmere Multi Ways Button Poncho Gift Boxed" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black 100% Cashmere Multi Ways Button Poncho Gift Boxed</div>
@@ -132,11 +158,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9d%2Ff2%2Fa507-dbbb-4be4-8f2f-4f38f0e68838%2Foriginal_personalised-cotton-guest-hand-bath-sheet-towel.jpg&amp;feedId=37219&amp;k=34f0fa2ee8ff4830d1ec7bdaa3ec986cb4410512" alt="Personalised Cotton Guest Hand Bath Sheet Towel" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Cotton Guest Hand Bath Sheet Towel</div>
     <div class="pick-price">£15.95</div>
-    <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmimiandthomas%2Fproduct%2Fpersonalised-children-hooded-all-in-one-onesie" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2Ff7%2F20e6-1c61-4b89-9bc9-97332d4858ae%2Foriginal_personalised-children-hooded-all-in-one-onesie.jpg&amp;feedId=37219&amp;k=ae77e73d090dede2e5e8ab925fabedb509794d72" alt="Personalised Children Hooded All In One Onesie" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Children Hooded All In One Onesie</div>
-    <div class="pick-price">£32.95</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a></div>
 <p class="table-note">

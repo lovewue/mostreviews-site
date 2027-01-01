@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,67 +98,67 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fwomens-canvas-leather-travel-duffel-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F75%2Fe9%2Fe489-cb8b-4efb-aa1f-24bdb99c3a00%2Foriginal_womens-canvas-leather-travel-duffel-bag.jpg&amp;feedId=37219&amp;k=750a9bd584cd004e08d49062d02b29c5c5d32962" alt="Canvas Travel Duffel Bag" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F47%2Fe6%2F77a4-41cb-4601-be42-4b3dd5429f81%2Foriginal_womens-canvas-leather-travel-duffel-bag.jpg&amp;feedId=37219&amp;k=df7c37e30ab42dace8096440d7d44c59eadb302d" alt="Canvas Travel Duffel Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Canvas Travel Duffel Bag</div>
-    <div class="pick-price">£31.50</div>
+    <div class="pick-price">£35.00</div>
     <p class="pick-blurb">18 reviews in 12 months · 53 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fclassic-traveller-genuine-leather-holdall" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2Ffd%2F2be4-5501-4026-8060-dc4bf5a880c6%2Foriginal_classic-traveller-genuine-leather-holdall.jpg&amp;feedId=37219&amp;k=b8b2819759fec569b21b6ea7de34991304b55080" alt="Classic Traveller Genuine Leather Holdall" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Classic Traveller Genuine Leather Holdall</div>
-    <div class="pick-price">£115.00</div>
+    <div class="pick-price">£138.00</div>
     <p class="pick-blurb">5 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fvintage-look-genuine-leather-holdall-with-zip-detail" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2F4c%2F70d2-2ee1-4b5f-909a-0798e22b3b29%2Foriginal_vintage-look-genuine-leather-holdall-with-zip-detail.jpg&amp;feedId=37219&amp;k=42b4c9c2763f6b0435a0fa0e25ecfc5cf3ace16e" alt="Vintage Look Genuine Leather Holdall With Zip Detail" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Vintage Look Genuine Leather Holdall With Zip Detail</div>
+    <div class="pick-price">£142.80</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fleather-weekend-bag-with-cloth-compartment" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F65%2Fb2%2F707d-1944-41c4-8d25-8214b8da7f05%2Foriginal_leather-weekend-bag-with-cloth-compartment.jpg&amp;feedId=37219&amp;k=2b12291347092ea0387166f49bc6f5e896a06b5e" alt="Genuine Leather Weekend Bag With Shoes Pocket" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Genuine Leather Weekend Bag With Shoes Pocket</div>
+    <div class="pick-price">£147.00</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fgenuine-leather-holdall-luggage" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/52/eb/ba87-55c1-4d92-9bbf-a1862201831b/original_genuine-leather-holdall-luggage.jpg" alt="Genuine Leather Holdall Luggage" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Genuine Leather Holdall Luggage</div>
-    <div class="pick-price">£120.00</div>
+    <div class="pick-price">£144.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 8 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fcanvas-holdall-duffel" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2F1f%2F41c7-14b7-49f2-9980-34cd01ed09e6%2Foriginal_canvas-holdall-duffel.jpg&amp;feedId=37219&amp;k=ac8ceb047c78e3ef601a0817b87fc4d10a35ff45" alt="Canvas Holdall Duffel" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Canvas Holdall Duffel</div>
-    <div class="pick-price">£21.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 18 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fmilitary-style-genuine-leather-backpack-in-worn-brown" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2Ffa%2Fd358-9ec7-4249-b619-5c51ccfe3b69%2Foriginal_military-style-genuine-leather-backpack-in-worn-brown.jpg&amp;feedId=37219&amp;k=cc6f0cdda8870a80ad72c6b91393126ad57d6c1f" alt="Military Style Genuine Leather Backpack In Worn Brown" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Military Style Genuine Leather Backpack In Worn Brown</div>
-    <div class="pick-price">£126.00</div>
-    <p class="pick-blurb">2 reviews in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fgenuine-leather-weekend-bag-with-leather-straps-detail" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F06%2F2a%2F6333-a7b9-4677-ba52-72eff845d18a%2Foriginal_genuine-leather-weekend-bag-with-leather-straps-detail.jpg&amp;feedId=37219&amp;k=a24f03ed67684fb891682c173a78ea51d60f7e23" alt="Genuine Leather Laptop Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Genuine Leather Laptop Bag</div>
-    <div class="pick-price">£121.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fgenuine-leather-shopper-tote-overnight-bag" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbd%2F4c%2F2e5e-0ed9-4912-a1cb-f49f27b4b074%2Foriginal_genuine-leather-shopper-tote-overnight-bag.jpg&amp;feedId=37219&amp;k=be8a4b4c4020b819378a711e8154c0c4707e0b56" alt="Genuine Leather Holdall Weekend Bag With Luggage Tag" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Genuine Leather Holdall Weekend Bag With Luggage Tag</div>
+    <div class="pick-price">£138.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fzip-backpack" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fcanvas-holdall-duffel" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2F1f%2F41c7-14b7-49f2-9980-34cd01ed09e6%2Foriginal_canvas-holdall-duffel.jpg&amp;feedId=37219&amp;k=ac8ceb047c78e3ef601a0817b87fc4d10a35ff45" alt="Canvas Holdall Duffel" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Canvas Holdall Duffel</div>
+    <div class="pick-price">£35.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 18 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fzip-backpack" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa4%2Fca%2Fc00c-ba18-4b2a-b54a-38957a484f28%2Foriginal_zip-backpack.jpg&amp;feedId=37219&amp;k=0014b345cb9b5e59c8f3ab367289c4552d09235c" alt="Zip Backpack" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Zip Backpack</div>
-    <div class="pick-price">£28.00</div>
+    <div class="pick-price">£31.50</div>
     <p class="pick-blurb">1 review in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fhand-woven-genuine-leather-shopping-bag-large" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2F98%2F087b-781f-4c04-b6d2-4d385b4bc764%2Foriginal_hand-woven-genuine-leather-shopping-bag-large.jpg&amp;feedId=37219&amp;k=f0bd41bf4d65ddb287f4e28af9d8c7d35e0b90a1" alt="Handmade Woven Leather Tote Shopping Bag" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Woven Leather Tote Shopping Bag</div>
-    <div class="pick-price">£70.00</div>
+    <div class="pick-price">£80.00</div>
     <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fzip-detail-genuine-leather-holdall" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8b%2Fa3%2F556d-3bab-49d7-9e48-23a8fb7853ac%2Foriginal_zip-detail-genuine-leather-holdall.jpg&amp;feedId=37219&amp;k=3a4994851f31ff9a3aebb78e0e4d6cd21ee94bfb" alt="Zip Detail Genuine Leather Holdall" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Zip Detail Genuine Leather Holdall</div>
-    <div class="pick-price">£119.00</div>
+    <div class="pick-price">£142.80</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Feazo-minimalist-premier-leather-backpack-personalised" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7e%2Fd7%2F6355-bf37-4ef3-a7e3-e7a521413559%2Foriginal_eazo-minimalist-premier-leather-backpack-personalised.jpg&amp;feedId=37219&amp;k=571bf4ccce68646539a48416d3fa716ccad4e2bc" alt="Worn Look Leather Backpack For Ladies" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Worn Look Leather Backpack For Ladies</div>
-    <div class="pick-price">£72.00</div>
+    <div class="pick-price">£64.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fcolourway-canvas-backpack-rucksack" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc9%2F4c%2Feee7-4c22-4924-a6d6-871536b4c435%2Foriginal_colourway-canvas-backpack-rucksack.jpg&amp;feedId=37219&amp;k=67e6c4a57026753bea1a47d37483d0f1fea44da4" alt="Colourway Canvas Backpack Rucksack" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Colourway Canvas Backpack Rucksack</div>
     <div class="pick-price">£28.00</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Feazo%2Fproduct%2Fgenuine-leather-holdall-with-straps-detail-in-green" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2F8c%2F063c-782f-4660-ba2d-2978a8a119ca%2Foriginal_genuine-leather-holdall-with-straps-detail-in-green.jpg&amp;feedId=37219&amp;k=a5401c953c7699b0c0769774aaa2e8e8c0a2de71" alt="Genuine Leather Holdall Duffel Weekender" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Genuine Leather Holdall Duffel Weekender</div>
-    <div class="pick-price">£127.40</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

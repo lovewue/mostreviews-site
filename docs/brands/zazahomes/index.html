@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">Round Ball Stainless Steel Garden Oil Lamp</div>
     <div class="pick-price">£39.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 14 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fzazahomes%2Fproduct%2Fartisan-slate-and-marble-chopping-board" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2F6d%2Fd80b-d610-4316-b316-a91704dac191%2Foriginal_artisan-slate-and-marble-chopping-board.jpg&amp;feedId=37219&amp;k=6137ad6a6cc564e7341ce3149701a90d06821886" alt="Artisan Slate And Marble Chopping Board" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Artisan Slate And Marble Chopping Board</div>
+    <div class="pick-price">£32.99</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fzazahomes%2Fproduct%2Frose-gold-candle-lantern" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F32%2F2b%2F18f4-9170-4a8d-9ee7-b6492ee9d5cd%2Foriginal_rose-gold-candle-lantern.jpg&amp;feedId=37219&amp;k=9d1760265195ec79986cbef47a53a85db9ba19ab" alt="Copper Candle Lantern Two Sizes" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Copper Candle Lantern Two Sizes</div>
@@ -98,29 +124,24 @@
     <div class="pick-name">Antique Copper Coasters Set Of Four</div>
     <div class="pick-price">£34.99</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fzazahomes%2Fproduct%2Fwood-stool-ardennes" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
-    <div class="pick-name">Artisan Slate And Marble Chopping Board</div>
+    <div class="pick-name">Seagrass Wicker Stool</div>
     
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fzazahomes%2Fproduct%2Fhand-hammered-copper-fire-pit" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
+    <div class="pick-name">Hand Hammered Copper Fire Pit</div>
+    
+    <p class="pick-blurb">1 review all time</p>
+</a><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0e%2F46%2F4829-d2f3-4f65-bb62-66d1fe453574%2Foriginal_antique-copper-tray-round.jpg&amp;feedId=37219&amp;k=5854a80119548daf0189c75755dfe33a39ea24fc" alt="Antique Copper Tray Round" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Antique Copper Tray Round</div>
     
     <p class="pick-blurb">1 review in 12 months · 2 all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe3%2F1f%2F1364-60b9-44bd-a320-4073796e9e18%2Foriginal_chunky-wood-chopping-board.jpg&amp;feedId=37219&amp;k=6d32881fa1775edbc4535986c814cc26cfa17ee1" alt="Chunky Wood Chopping Board" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Chunky Wood Chopping Board</div>
-    
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Seagrass Wicker Stool</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Hand Hammered Copper Fire Pit</div>
     
     <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
 </div></div>

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -111,17 +132,22 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnoordinarygiftcompany%2Fproduct%2Fpersonalised-family-christmas-sign-post-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa6%2F07%2F6932-df40-4eea-9f27-7b331c6602bf%2Foriginal_personalised-family-christmas-sign-post-bauble.jpg&amp;feedId=37219&amp;k=c6f15c501fb164cfe90cba046eb4856d88cd0970" alt="Personalised Family Christmas Sign Post Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Family Christmas Sign Post Bauble</div>
-    <div class="pick-price">£27.00</div>
+    <div class="pick-price">£30.00</div>
     <p class="pick-blurb">1 review in 12 months · 709 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnoordinarygiftcompany%2Fproduct%2Fengraved-tree-slice-keepsake-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb6%2Fd0%2F3a03-dc77-4e54-8173-5ec3d62d7329%2Foriginal_engraved-tree-slice-keepsake-card.jpg&amp;feedId=37219&amp;k=656c2f7fd95945e2abbdc70f7c6e657e569c1d60" alt="Engraved Tree Slice Keepsake Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Engraved Tree Slice Keepsake Card</div>
     <div class="pick-price">£12.50</div>
     <p class="pick-blurb">221 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnoordinarygiftcompany%2Fproduct%2Fmetallic-family-christmas-tree-bauble" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2F99%2Fe035-6396-48d3-945d-416856c0840d%2Foriginal_metallic-family-christmas-tree-bauble.jpg&amp;feedId=37219&amp;k=63e7acfbe2cadab9b9d82809fd9fade7437dd52d" alt="Metallic Family Christmas Tree Bauble" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Metallic Family Christmas Tree Bauble</div>
+    <div class="pick-price">£30.00</div>
+    <p class="pick-blurb">1 review in 12 months · 179 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnoordinarygiftcompany%2Fproduct%2Fpersonalised-family-door-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2F05%2Fd7bb-8d49-4ddb-be63-73c181354ca0%2Foriginal_personalised-family-door-bauble.jpg&amp;feedId=37219&amp;k=f2ac4f8aff517238f91c9b6574266f9624d1663d" alt="Personalised Family Door Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Family Door Bauble</div>
-    <div class="pick-price">£27.00</div>
+    <div class="pick-price">£30.00</div>
     <p class="pick-blurb">1 review in 12 months · 172 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnoordinarygiftcompany%2Fproduct%2Fengraved-leather-anniversary-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb1%2Ff9%2F91e1-0559-4723-b317-f9840e3266db%2Foriginal_engraved-leather-anniversary-card.jpg&amp;feedId=37219&amp;k=f190ba5b2486d193c638ac726b4e81c46f080e3c" alt="Engraved Leather Anniversary Card" width="200" height="200" loading="lazy" decoding="async">
@@ -133,11 +159,6 @@
     <div class="pick-name">Wedding Vows Or Song Lyrics Linen Anniversary Print</div>
     <div class="pick-price">£35.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 115 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnoordinarygiftcompany%2Fproduct%2Four-five-year-journey-3d-signpost-framed-print" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4e%2F2c%2Ff999-c3dc-47e9-9600-b1fa1f1c03e3%2Foriginal_our-five-year-journey-3d-signpost-framed-print.jpg&amp;feedId=37219&amp;k=092884e82a6e434c2c16099a290337a1595a82b6" alt="'Our Journey' 3D Personalised Signpost Frame" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">'Our Journey' 3D Personalised Signpost Frame</div>
-    <div class="pick-price">£63.00</div>
-    <p class="pick-blurb">1 review in 12 months · 114 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

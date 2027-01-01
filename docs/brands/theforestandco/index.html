@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fpersonalised-birth-flower-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2Fd8%2Fa705-ed32-4dba-8f1e-587be7571a63%2Foriginal_personalised-birth-flower-scarf.jpg&amp;feedId=37219&amp;k=74b9d384c5e2f9c0328d86f78605890a129cc995" alt="Personalised Birth Flower Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Birth Flower Scarf</div>
-    <div class="pick-price">£27.00</div>
+    <div class="pick-price">£25.20</div>
     <p class="pick-blurb">47 reviews in 12 months · 584 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fbirth-flower-scarf-and-card-in-a-gift-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F6c%2Ffb46-ebe9-479f-95f4-2ff43c3483d2%2Foriginal_embroidered-birth-flower-scarf-in-a-gift-box.jpg&amp;feedId=37219&amp;k=2e6435ea90d7c919f3b7818c4fb896a26fbced5f" alt="Birth Flower Scarf And Card In A Gift Box" width="200" height="200" loading="lazy" decoding="async">
@@ -89,7 +110,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fgold-jewell-inlay-hoop-earrings" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F58%2Fee%2Ffa1e-bd64-44db-8625-490fab152ee9%2Foriginal_gold-jewell-inlay-hoop-earrings.jpg&amp;feedId=37219&amp;k=be1a2c0175f090e1b8f7218e47045a129f76b7de" alt="Gold Jewel Inlay Hoop Earrings In A Gift Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Gold Jewel Inlay Hoop Earrings In A Gift Box</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£14.00</div>
     <p class="pick-blurb">12 reviews in 12 months · 63 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fperonalised-muted-bird-print-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2F41%2Fd114-d146-4973-93b1-8f1d200c3fde%2Foriginal_peronalised-muted-bird-print-scarf.jpg&amp;feedId=37219&amp;k=e23b7108ce6131bfb32600406ef0e7ea5003d2d9" alt="Personalised Robin Print Scarf" width="200" height="200" loading="lazy" decoding="async">
@@ -99,7 +120,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fpersonalised-orange-to-lilic-blanket-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F00%2F76%2Fa06e-da39-4eb6-aa66-bb6816e9821f%2Foriginal_personalised-orange-to-lilic-blanket-scarf.jpg&amp;feedId=37219&amp;k=de06d46e6749462229ad596bcba566d3068e8141" alt="Personalised Orange To Grey Cashmere Mix Blanket Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Orange To Grey Cashmere Mix Blanket Scarf</div>
-    <div class="pick-price">£27.20</div>
+    <div class="pick-price">£23.80</div>
     <p class="pick-blurb">10 reviews in 12 months · 69 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fbeaded-cockatoo-wash-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F59%2F3f%2F4671-ff6a-419a-abec-4327c6207299%2Foriginal_beaded-cockatoo-wash-bag.jpg&amp;feedId=37219&amp;k=297e359873aa1b57a667bb00855eebe457fbf700" alt="Personalised Hobbies Wash Bag" width="200" height="200" loading="lazy" decoding="async">
@@ -131,12 +152,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fset-of-two-deco-cocktail-glasses" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F39%2Fca%2F5265-04da-4c2f-ba07-c4ceb85813b2%2Foriginal_set-of-two-deco-cocktail-glasses.jpg&amp;feedId=37219&amp;k=f6dc8ac9b1c06539fa6b061621bc1a66e092bcf9" alt="Set Of Two Deco Cocktail Glasses" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Set Of Two Deco Cocktail Glasses</div>
-    <div class="pick-price">£19.20</div>
+    <div class="pick-price">£24.00</div>
     <p class="pick-blurb">1 review in 12 months · 282 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheforestandco%2Fproduct%2Fpersonalised-orange-and-grey-colour-block-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F57%2Ff5%2F9cd9-2e78-42b5-b6c9-655a9e39c85f%2Foriginal_personalised-orange-and-grey-colour-block-scarf.jpg&amp;feedId=37219&amp;k=1bb5eca15d4d14073d98394d989bac2e9e7a9e40" alt="Personalised Burnt Orange To Grey Cashmere Blend Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Burnt Orange To Grey Cashmere Blend Scarf</div>
-    <div class="pick-price">£34.00</div>
+    <div class="pick-price">£23.80</div>
     <p class="pick-blurb">2 reviews in 12 months · 106 all time</p>
 </a></div>
 <p class="table-note">

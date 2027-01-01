@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fdaisy-pendant-necklace-in-sterling-silver" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fsterling-silver-twisted-beaded-chain-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdc%2Fa0%2F3a7a-6e4f-4f6a-86ee-44235cd344d2%2Foriginal_sterling-silver-twisted-beaded-chain-bracelet.jpg&amp;feedId=37219&amp;k=df09b590a758b6c65ea66aa6863ce393ac232db1" alt="Sterling Silver Twisted Beaded Chain Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Twisted Beaded Chain Bracelet</div>
+    <div class="pick-price">£46.40</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fdaisy-pendant-necklace-in-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F67%2Fc3%2F1666-0840-4278-babd-8e3b4e5239ba%2Foriginal_sterling-silver-daisy-pendant-necklace.jpg&amp;feedId=37219&amp;k=fae351795dd4d6a36caf09ab9d45a5d1452a1e76" alt="Daisy Pendant Necklace In Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Daisy Pendant Necklace In Sterling Silver</div>
     <div class="pick-price">£46.40</div>
@@ -89,7 +115,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Ffine-opal-tennis-bracelet-in-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F46%2F57%2F1d57-4248-499a-912d-f807328775e2%2Foriginal_fine-opal-tennis-bracelet-in-sterling-silver.jpg&amp;feedId=37219&amp;k=a58abe94e2527bbfc04ca6767aa143ed9ac06d9e" alt="Fine Opal Tennis Bracelet In Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fine Opal Tennis Bracelet In Sterling Silver</div>
-    <div class="pick-price">£53.95</div>
+    <div class="pick-price">£66.40</div>
     <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fsterling-silver-jewelled-mini-safety-pin-stud-earring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F61%2F84%2F631c-44a8-4b0c-9dbb-59a74bcc8bd6%2Foriginal_sterling-silver-jewelled-mini-safety-pin-stud-earring.jpg&amp;feedId=37219&amp;k=ee4c751c9b7a2ada6194c14fb67f18378fbfcf43" alt="Sterling Silver Jewelled Mini Safety Pin Stud Earring" width="200" height="200" loading="lazy" decoding="async">
@@ -101,11 +127,6 @@
     <div class="pick-name">9ct Solid Gold Freshwater Pearl Stud Earrings</div>
     <div class="pick-price">£86.25</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fblue-opal-northernstar-sterling-silver-pendant-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fab%2F81%2F9f12-9041-4f41-82b8-fc38d9a681d1%2Foriginal_blue-opal-northernstar-sterling-silver-pendant-necklace.jpg&amp;feedId=37219&amp;k=a7cac1a1fd9dd4ec7b212221f8c17eddaa028b98" alt="Blue Opal Northernstar Sterling Silver Pendant Necklace" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Blue Opal Northernstar Sterling Silver Pendant Necklace</div>
-    <div class="pick-price">£51.75</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Ftwisted-chain-necklace-in-sterling-silver" rel="sponsored noopener" target="_blank">
@@ -113,6 +134,11 @@
     <div class="pick-name">Half Twisted Sterling Silver Necklace Singapore Silver</div>
     <div class="pick-price">£40.50</div>
     <p class="pick-blurb">2 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fblue-opal-northernstar-sterling-silver-pendant-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fab%2F81%2F9f12-9041-4f41-82b8-fc38d9a681d1%2Foriginal_blue-opal-northernstar-sterling-silver-pendant-necklace.jpg&amp;feedId=37219&amp;k=a7cac1a1fd9dd4ec7b212221f8c17eddaa028b98" alt="Blue Opal Northernstar Sterling Silver Pendant Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Blue Opal Northernstar Sterling Silver Pendant Necklace</div>
+    <div class="pick-price">£51.75</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Fchunky-bold-basic-ear-cuff-no-piercing" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F24%2Fcedf-4b1f-45bf-9128-8f8eab4341b6%2Foriginal_chunky-bold-basic-ear-cuff-no-piercing.jpg&amp;feedId=37219&amp;k=a73629609de9a2379dc0d1c2c5bbc67f3b7a4252" alt="Chunky Bold Basic Ear Cuff No Piercing Sterling Silver" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Chunky Bold Basic Ear Cuff No Piercing Sterling Silver</div>
@@ -132,11 +158,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F56%2F8c%2F5043-6161-429c-a30c-2fcecf007edb%2Foriginal_northern-star-polaris-sterling-silver-necklace.jpg&amp;feedId=37219&amp;k=562d5f8ec2c221037e368e79f7f95f303bbed93f" alt="Northern Star Polaris Sterling Silver Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Northern Star Polaris Sterling Silver Necklace</div>
     <div class="pick-price">£33.00</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsperolondon%2Fproduct%2Feye-stud-earring-sterling-silver-gold-plated" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6b%2F62%2F239e-3810-43ab-bac0-327799e270dc%2Foriginal_eye-stud-earring-sterling-silver-gold-plated.jpg&amp;feedId=37219&amp;k=3635e5c3e6fa3086f1afc27ea26c394d2813caa3" alt="Eye Stud Earring Sterling Silver Gold Plated" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Eye Stud Earring Sterling Silver Gold Plated</div>
-    <div class="pick-price">£23.80</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

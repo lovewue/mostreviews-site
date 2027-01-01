@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -91,6 +112,11 @@
     <div class="pick-name">Personalised Retro Dog Dad Mug Gift For Him</div>
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsydandco%2Fproduct%2Fpersonalised-merry-woofmas-dog-lover-christmas-jumper" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fef%2Fda%2F1c71-cf7f-452b-85a5-23eba22b81b6%2Foriginal_blue-frenchie-christmas-card.jpg&amp;feedId=37219&amp;k=fca581b9cc5b40063684aba0cbb31c6cac8e2c6b" alt="Personalised Merry Woofmas Dog Lover Christmas Jumper" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Merry Woofmas Dog Lover Christmas Jumper</div>
+    <div class="pick-price">£3.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsydandco%2Fproduct%2Fpersonalised-dog-pawprint-puppaccino-pup-cup" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F76%2F83%2Fe8f3-52af-48d7-a018-797daab6ab83%2Foriginal_personalised-dog-pawprint-puppaccino-pup-cup.jpg&amp;feedId=37219&amp;k=48d03a92afe68bef57590feb8e949b9af339a013" alt="Personalised Dog Pawprint Puppaccino Pup Cup" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Dog Pawprint Puppaccino Pup Cup</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">Personalised Dog Mum Beanie</div>
     <div class="pick-price">£24.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsydandco%2Fproduct%2Flife-is-better-with-your-dog-canvas-tote-bag" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F10%2F18%2F53fb-ccaa-4f09-879d-5dd42d183b2f%2Foriginal_life-is-better-with-your-dog-canvas-tote-bag-with-zip-pocket.jpg&amp;feedId=37219&amp;k=d386f447c53c5ef76e80ff80b1dd75005b5f496d" alt="Life Is Better With Your Dog Canvas Tote Bag" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Life Is Better With Your Dog Canvas Tote Bag</div>
-    <div class="pick-price">£29.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsydandco%2Fproduct%2Fmiss-smart-personalised-teacher-pencil-case" rel="sponsored noopener" target="_blank">
@@ -126,7 +147,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsydandco%2Fproduct%2Fi-just-want-to-hang-with-my-dog-christmas-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc0%2Fa3%2Fdb38-9a26-4b8f-94b4-be60f124e254%2Foriginal_i-just-want-to-hang-with-my-dog-christmas-mug.jpg&amp;feedId=37219&amp;k=555aef70180eb1566964552c360e1f3211581bc4" alt="I Just Want To Hang With My Dog Christmas Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">I Just Want To Hang With My Dog Christmas Mug</div>
-    <div class="pick-price">£14.40</div>
+    <div class="pick-price">£18.00</div>
     <p class="pick-blurb">9 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsydandco%2Fproduct%2Fpersonalised-dogs-before-dudes-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff6%2F92%2Ff3c2-0697-48a2-8b58-7d492f0a82f6%2Foriginal_personalised-dogs-before-dudes-mug.jpg&amp;feedId=37219&amp;k=19286e9f4dcc9843f020e7a4823fe98e2f7ce34a" alt="Personalised Dog Mum Mug Dog Lover Gift" width="200" height="200" loading="lazy" decoding="async">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -69,8 +90,8 @@
     
 <p class="brand-crumb"><a href="../../brands.html">All brands</a></p>
 <h1>Wisdom and Wonder Designs</h1>
-<p>Wisdom and Wonder Designs has been selling on Not On The High Street for 1 year, and 4 of its products have been reviewed in the last 12 months.</p>
-<div class="brand-facts"><span><strong>1 year</strong> on NOTHS</span><span><strong>4.2/5</strong> brand rating</span><span><strong>1.1K+</strong> orders</span><span><strong>63</strong> products</span><span><strong>6</strong> product reviews in the last 12 months</span></div>
+<p>Wisdom and Wonder Designs has been selling on Not On The High Street for 1 year, and 5 of its products have been reviewed in the last 12 months.</p>
+<div class="brand-facts"><span><strong>1 year</strong> on NOTHS</span><span><strong>4.2/5</strong> brand rating</span><span><strong>1.1K+</strong> orders</span><span><strong>63</strong> products</span><span><strong>7</strong> product reviews in the last 12 months</span></div>
 
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fwisdomandwonderdesigns" rel="sponsored noopener" target="_blank">Shop Wisdom and Wonder Designs on NOTHS &rarr;</a></p>
 
@@ -98,31 +119,31 @@
     <div class="pick-name">Welcome To The Shit Show Wall Print - Black And Cream</div>
     <div class="pick-price">£9.10</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwisdomandwonderdesigns%2Fproduct%2Fnight-night-love-you-wall-print-olive-green-and-cream" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
     <div class="pick-name">Night Night Love You See You In The Morning Bedroom Print</div>
     
-    <p class="pick-blurb">3 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fwisdomandwonderdesigns%2Fproduct%2Fwhat-the-fuck-over-wall-print-cream" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
+    <div class="pick-name">What The Fuck, Over Wall Print | Cream</div>
+    
+    <p class="pick-blurb">1 review all time</p>
+</a><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb8%2Fb3%2Fd9ab-531e-4ada-9ab3-919259c770b4%2Foriginal_i-don-t-like-being-told-what-to-do-unless-i-m-naked-wall-print-black-and-cream.jpg&amp;feedId=37219&amp;k=bf7a0cf95d7b5b57529d5d98eedaf894968d2b39" alt="I Don't Like Being Told What To Do Unless I'm Naked Wall Print | Black And Cream" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">I Don't Like Being Told What To Do Unless I'm Naked Wall Print | Black And Cream</div>
     
     <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">What The Fuck, Over Wall Print | Cream</div>
-    
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa1%2F90%2Fdf08-771e-49ef-bd9a-d00392caa1f5%2Foriginal_welcome-we-have-wine-wall-print-red-and-cream-art-print.jpg&amp;feedId=37219&amp;k=e3dae6ff62140d23dabe41f3fa9a617248353af1" alt="Welcome We Have Wine Wall Print - Red And Cream - Art Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Welcome We Have Wine Wall Print - Red And Cream - Art Print</div>
     
     <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
     <div class="brand-card-noimg"></div>
-    <div class="pick-name">Turns Out These Are My Monkeys Wall Print | Olive Green And Cream</div>
+    <div class="pick-name">Please Leave By 9pm | Cream And Charcoal | Door Mat</div>
     
-    <p class="pick-blurb">1 review all time</p><p class="pick-blurb">No longer available</p>
+    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
 </div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

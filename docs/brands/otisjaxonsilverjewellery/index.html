@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">Mesh Heart Sterling Silver Stud Earrings</div>
     <div class="pick-price">£29.75</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fotisjaxonsilverjewellery%2Fproduct%2Fgold-plated-silver-long-chain-drop-hoop-threader-earrings" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff8%2Ffc%2F2114-769b-4068-aabb-a0a8def5b417%2Foriginal_gold-chain-long-drop-hoop-threader-earrings.jpg&amp;feedId=37219&amp;k=37cbc78ced552af7dde4e87b9df9794d1a13da20" alt="Gold Plated Silver Long Chain Drop Hoop Threader Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Gold Plated Silver Long Chain Drop Hoop Threader Earrings</div>
+    <div class="pick-price">£26.75</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fotisjaxonsilverjewellery%2Fproduct%2Fholly-leaf-sterling-silver-christmas-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F01%2F29%2F69f2-b851-4fa8-8427-52287773ca03%2Foriginal_holly-leaf-sterling-silver-christmas-necklace.jpg&amp;feedId=37219&amp;k=1cc9127b66f05739785adca525ed76740f0c6761" alt="Holly Leaf Sterling Silver Christmas Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Holly Leaf Sterling Silver Christmas Necklace</div>
@@ -96,16 +122,11 @@
     <div class="pick-name">Organic Heart Silver Bangle With Pearl Cluster</div>
     <div class="pick-price">£129.75</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fotisjaxonsilverjewellery%2Fproduct%2Fgeometric-diamond-art-deco-silver-drop-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0a%2Fb9%2Ffc99-623a-4a8d-bbe6-e4cf1a7700d0%2Foriginal_geometric-diamond-deco-silver-drop-earrings.jpg&amp;feedId=37219&amp;k=b72d3469297c0f4a9b9dc4f56b418848a40e8f1a" alt="Geometric Diamond Art Deco Silver Drop Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Geometric Diamond Art Deco Silver Drop Earrings</div>
-    <div class="pick-price">£54.75</div>
-    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fotisjaxonsilverjewellery%2Fproduct%2Fsaturn-sterling-silver-sphere-drop-earrings" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2F5a%2F47a7-52cb-478f-b2b5-302aebd30384%2Foriginal_saturn-sterling-silver-sphere-drop-earrings.jpg&amp;feedId=37219&amp;k=a20730715d39dd13fe3d473ca908172f4fc12bcb" alt="Sterling Silver Sphere Drop Earrings" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver Sphere Drop Earrings</div>
-    <div class="pick-price">£44.75</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fotisjaxonsilverjewellery%2Fproduct%2Fsterling-silver-rings-of-saturn-earrings" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F002%2F102%2F118%2Foriginal_sterling-silver-rings-of-saturn-earrings.jpg&amp;feedId=37219&amp;k=2de50db46da3df12cc17f9c2c4db9d7b5f2fc8c2" alt="Rings Silver Drop Earrings" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Rings Silver Drop Earrings</div>
+    <div class="pick-price">£69.75</div>
+    <p class="pick-blurb">1 review in 12 months · 11 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fotisjaxonsilverjewellery%2Fproduct%2Fbar-sterling-silver-linear-drop-earrings" rel="sponsored noopener" target="_blank">

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Personalised Teething Bunny</div>
     <div class="pick-price">£13.49</div>
     <p class="pick-blurb">1 review in 12 months · 20 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-wood-and-silicone-dummy-clip" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F17%2F15%2F3630-0513-4aa7-8ea2-63d17d1b2ab9%2Foriginal_personalised-wood-and-silicone-dummy-clip.jpg&amp;feedId=37219&amp;k=4f1836d9a3c235220c6f20eb69f33118d9de8030" alt="Personalised Wood And Silicone Dummy Clip" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Wood And Silicone Dummy Clip</div>
+    <div class="pick-price">£14.99</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-teething-toy" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd0%2F3a%2Ffd7e-b553-43ff-bbcd-750b61da73e3%2Foriginal_personalised-teething-toy.jpg&amp;feedId=37219&amp;k=16868ab08cdebfbbd1ad3868f2ae400f28fc15a2" alt="Personalised Teething Toy" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Teething Toy</div>
     <div class="pick-price">£19.99</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-pastel-dummy-clip-and-teething-rattle" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd1%2F6c%2Fc2ba-2553-4d97-8f2f-140c08637715%2Foriginal_personalised-pastel-dummy-clip-and-teething-rattle.jpg&amp;feedId=37219&amp;k=e8de0190e9518fe866827748e69e09ee3f79bd39" alt="Personalised Pastel Dummy Clip / Teething Rattle" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Pastel Dummy Clip / Teething Rattle</div>
-    <div class="pick-price">£14.99</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-silicone-and-wood-baby-teething-toy" rel="sponsored noopener" target="_blank">
@@ -128,15 +149,15 @@
     <div class="pick-name">Personalised Children's Flower Sunglasses</div>
     <div class="pick-price">£14.99</div>
     <p class="pick-blurb">4 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-pastel-dummy-clip-and-teething-rattle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd1%2F6c%2Fc2ba-2553-4d97-8f2f-140c08637715%2Foriginal_personalised-pastel-dummy-clip-and-teething-rattle.jpg&amp;feedId=37219&amp;k=e8de0190e9518fe866827748e69e09ee3f79bd39" alt="Personalised Pastel Dummy Clip / Teething Rattle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Pastel Dummy Clip / Teething Rattle</div>
+    <div class="pick-price">£14.99</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-children-s-round-sunglasses" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F46%2F72cf-cd8a-44a5-bd2e-0e5ebe9d2f7d%2Foriginal_personalised-children-s-round-sunglasses.jpg&amp;feedId=37219&amp;k=1213942b13627af128e12f3df8f8a488f119bc51" alt="Personalised Children's Round Sunglasses" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Children's Round Sunglasses</div>
     <div class="pick-price">£14.99</div>
-    <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpopsanddudes%2Fproduct%2Fpersonalised-silicone-dummy-clip" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F34%2Fe1%2F61a1-9e67-482b-93bd-ff3bf613e70b%2Foriginal_personalised-silicone-dummy-clip.jpg&amp;feedId=37219&amp;k=764cfa48e345418ecb1f8ae2610cab5a67475bb9" alt="Personalised Silicone Dummy Clip" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Silicone Dummy Clip</div>
-    <div class="pick-price">£12.99</div>
     <p class="pick-blurb">3 reviews all time</p>
 </a></div>
 <p class="table-note">

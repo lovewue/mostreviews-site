@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flifeofspice%2Fproduct%2Famerican-bbq-spice-rub-gift-set-with-recipe-cards" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flifeofspice%2Fproduct%2Fgreat-with-steak-five-gourmet-bbq-rubs-gift-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F72%2F5a80-eeed-4c23-b96f-76b545686cc0%2Foriginal_great-with-steak-five-gourmet-bbq-rubs-gift-set.jpg&amp;feedId=37219&amp;k=3636788dd935bc47d506ac75838d86dc0375d1d9" alt="Great With Steak! Five Gourmet BBQ Rubs Gift Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Great With Steak! Five Gourmet BBQ Rubs Gift Set</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 8 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flifeofspice%2Fproduct%2Famerican-bbq-spice-rub-gift-set-with-recipe-cards" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2F29%2F67c2-3e16-4ade-8946-319843295690%2Foriginal_american-bbq-spice-rub-gift-set-with-recipe-cards.jpg&amp;feedId=37219&amp;k=d6bc5758f89aeeefecf48218950d125f9951939a" alt="American BBQ Spice Rub Gift Set With Recipe Cards" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">American BBQ Spice Rub Gift Set With Recipe Cards</div>
     <div class="pick-price">£20.00</div>
@@ -86,6 +112,11 @@
     <div class="pick-name">Street Food Rubs Gift Set With Recipe Cards</div>
     <div class="pick-price">£20.00</div>
     <p class="pick-blurb">1 review in 12 months · 16 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flifeofspice%2Fproduct%2Fclassic-spice-rub-collection-with-recipe-cards" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fea%2F2a%2Fee17-7626-49f7-bf26-9e05974116cf%2Foriginal_classic-spice-rub-collection-with-recipe-cards.jpg&amp;feedId=37219&amp;k=05618456434f72301f7f4b0816a755c139205057" alt="Classic Spice Rub Collection With Recipe Cards" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Classic Spice Rub Collection With Recipe Cards</div>
+    <div class="pick-price">£20.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flifeofspice%2Fproduct%2Fgourmet-salt-collection" rel="sponsored noopener" target="_blank">

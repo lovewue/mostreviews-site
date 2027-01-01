@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,11 +102,6 @@
     <div class="pick-name">60th Birthday Necklace - Birthstone And Initial Gift For Her</div>
     <div class="pick-price">£47.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 11 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Felephant-gift-14th-ivory-anniversary-gift-idea" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/c8/a8/e3dd-e3a4-4ac2-91f2-20b87faa3874/original_elephant-gift-14th-ivory-anniversary-gift-idea.jpg" alt="Elephant Gift, 14th Ivory Anniversary Gift Idea" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Elephant Gift, 14th Ivory Anniversary Gift Idea</div>
-    
-    <p class="pick-blurb">5 reviews in 12 months · 17 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fgraduation-gift-for-her-sterling-silver-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3e%2F56%2F4b47-7db6-4bf6-9859-1dcdb4de6b70%2Foriginal_graduation-gift-for-her-sterling-silver-bracelet.jpg&amp;feedId=37219&amp;k=9b16e93c97880048f93f910d6247bc29619908f8" alt="Graduation Gift For Her, Sterling Silver Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Graduation Gift For Her, Sterling Silver Bracelet</div>
@@ -94,7 +110,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fbirthstone-bracelet-silver-or-gold-birthday-gift-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2a%2Fd3%2Fcd01-c95f-40c6-bfc9-7ab05dc08075%2Foriginal_birthstone-bracelet-silver-or-gold-birthday-gift-for-her.jpg&amp;feedId=37219&amp;k=35fb7a3815a5a1044021a1794f2986aab69dad73" alt="Birthstone Bracelet - Silver Or Gold Birthday Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Birthstone Bracelet - Silver Or Gold Birthday Gift For Her</div>
-    <div class="pick-price">£31.20</div>
+    <div class="pick-price">£39.00</div>
     <p class="pick-blurb">4 reviews in 12 months · 12 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2F70th-birthday-bracelet-birthstone-initial-gift-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb5%2F67%2Fb9d0-4196-475c-869d-72837c8c42e8%2Foriginal_70th-birthday-bracelet-birthstone-initial-gift-for-her.jpg&amp;feedId=37219&amp;k=0f34f5ef1f513d845b9e55a57b9c848bedd9b34e" alt="70th Birthday Bracelet - Birthstone And Initial Gift For Her" width="200" height="200" loading="lazy" decoding="async">
@@ -104,34 +120,39 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fcat-bracelet-in-sterling-silver-cat-mum-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff5%2F7e%2Fc626-b957-4b5e-b104-3ba848a054e3%2Foriginal_cat-bracelet-in-sterling-silver-cat-mum-gift.jpg&amp;feedId=37219&amp;k=637c182dca73036774127850724ba904a98bf970" alt="Cat Bracelet In Sterling Silver, Cat Mum Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cat Bracelet In Sterling Silver, Cat Mum Gift</div>
-    <div class="pick-price">£30.40</div>
+    <div class="pick-price">£38.00</div>
     <p class="pick-blurb">3 reviews in 12 months · 6 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fbirthstone-initial-bracelet-personalised-gift-for-her" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcf%2F9b%2F890f-0cca-4525-a6eb-849b24cb97b1%2Foriginal_birthstone-initial-bracelet-personalised-gift-for-her.jpg&amp;feedId=37219&amp;k=39548dcf09a1c4c737024571bfada003b3c0f898" alt="Birthstone And Initial Bracelet - Personalised Gift For Her" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Birthstone And Initial Bracelet - Personalised Gift For Her</div>
+    <div class="pick-price">£47.00</div>
+    <p class="pick-blurb">3 reviews in 12 months · 5 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fpersonalised-birthday-necklace-birthstone-initial-gift-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0a%2Fd2%2Fb899-ae5c-4178-8cb7-679e71afd5ac%2Foriginal_birthday-necklace-birthstone-jewelry.jpg&amp;feedId=37219&amp;k=a0a1fec8e99b66edc1ae02e6be6de053100b48f8" alt="Personalised Birthday Necklace - Birthstone And Initial Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Birthday Necklace - Birthstone And Initial Gift For Her</div>
-    <div class="pick-price">£39.20</div>
+    <div class="pick-price">£49.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2F40th-birthday-bracelet-birthstone-initial-gift-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2F5c%2F20cc-c127-411c-83a7-f66224d28724%2Foriginal_40th-birthday-bracelet-birthstone-initial-gift-for-her.jpg&amp;feedId=37219&amp;k=09d2ee1ce63e0224d953ddaba15f2a48a9d3f52f" alt="40th Birthday Bracelet - Birthstone And Initial Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">40th Birthday Bracelet - Birthstone And Initial Gift For Her</div>
-    <div class="pick-price">£39.95</div>
+    <div class="pick-price">£47.00</div>
     <p class="pick-blurb">1 review in 12 months · 8 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fcat-necklace-in-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2Fea%2Fbc2b-9edb-4ba1-9796-f464c41129f7%2Foriginal_cat-necklace-in-sterling-silver.jpg&amp;feedId=37219&amp;k=20230cde50f8abb352ee1591b9fca94d2e2b0101" alt="Sterling Silver Origami Cat Necklace, Gift For Cat Lovers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Origami Cat Necklace, Gift For Cat Lovers</div>
-    <div class="pick-price">£29.75</div>
+    <div class="pick-price">£35.00</div>
     <p class="pick-blurb">8 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fhorse-necklace-in-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2Fd4%2Ff854-25e8-41db-9c85-58adaa22c5aa%2Foriginal_horse-necklace-in-sterling-silver.jpg&amp;feedId=37219&amp;k=f53f84accca282faf001dc0f12915dd42f92fe7f" alt="Sterling Silver Horse Necklace - Gift For Horse Lovers, Equestrian Birthday Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Horse Necklace - Gift For Horse Lovers, Equestrian Birthday Gift</div>
-    <div class="pick-price">£29.60</div>
+    <div class="pick-price">£37.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fmap-compass-necklace-travel-necklace-gift-for-her" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F81%2F17%2Ffac9-2452-45cb-a7d2-43ed470c80f2%2Foriginal_map-compass-necklace-travel-necklace-gift-for-her.jpg&amp;feedId=37219&amp;k=4b21751e23b75b4ab83890e0ddab440d0bbdb66b" alt="Map And Compass Necklace, Travel Necklace Gift For Her" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Map And Compass Necklace, Travel Necklace Gift For Her</div>
-    <div class="pick-price">£36.00</div>
+    <div class="pick-price">£45.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fdiamondrosegifts%2Fproduct%2Fbreast-cancer-ribbon-necklace-in-sterling-silver" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F37%2F91%2Fe393-14e5-4d03-b368-bde96890d62f%2Foriginal_breast-cancer-ribbon-necklace-in-sterling-silver.jpg&amp;feedId=37219&amp;k=d4417b27d6bf2221ad485d39c3a57536d922f32a" alt="Breast Cancer Ribbon Necklace In Sterling Silver" width="200" height="200" loading="lazy" decoding="async">

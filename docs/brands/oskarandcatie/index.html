@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Oskar &amp; Catie</h1>
 <p>Oskar &amp; Catie has been selling on Not On The High Street for 18 years, and 18 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>18 years</strong> on NOTHS</span><span><strong>4.6/5</strong> brand rating</span><span><strong>36K+</strong> orders</span><span><strong>178</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Foskarandcatie" rel="sponsored noopener" target="_blank">Shop Oskar &amp; Catie on NOTHS &rarr;</a></p>
 
 
@@ -104,7 +125,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foskarandcatie%2Fproduct%2Fpersonalised-wooden-tractor" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F36%2Fe1%2F0dc0-722a-4798-abd3-5a2b96ec0091%2Foriginal_personalised-wooden-tractor.jpg&amp;feedId=37219&amp;k=70fd1040c57575088acf0d0a878e8362f8e4e7e5" alt="Personalised Wooden Tractor" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Wooden Tractor</div>
-    <div class="pick-price">£11.04</div>
+    <div class="pick-price">£10.39</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -119,9 +140,9 @@
     <div class="pick-price">£6.99</div>
     <p class="pick-blurb">13 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foskarandcatie%2Fproduct%2Fanimal-block-puzzle" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F87%2Fdd%2F368a-ad68-4a96-a0b1-84c777af112d%2Foriginal_animal-block-puzzle.jpg&amp;feedId=37219&amp;k=7079d009a91a83e64a470f8c8d5da0649cf92ad6" alt="Selection Of Fun Blocks And Puzzles" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F9e%2F5bf0-5c45-4132-add9-400841025ab4%2Foriginal_animal-block-puzzle.jpg&amp;feedId=37219&amp;k=d8b77d71328984263778a5093b223f160d67294b" alt="Selection Of Fun Blocks And Puzzles" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Selection Of Fun Blocks And Puzzles</div>
-    <div class="pick-price">£18.70</div>
+    <div class="pick-price">£17.60</div>
     <p class="pick-blurb">12 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Foskarandcatie%2Fproduct%2Fpersonalised-metal-watering-can-in-blue-or-green" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1d%2Fa5%2F2dff-92d9-4493-8c87-8d64290145bf%2Foriginal_personalised-metal-watering-can-in-blue-or-green.jpg&amp;feedId=37219&amp;k=076d9d092e3aa5eab46af0efb9edf0a8724cad4b" alt="Personalised Metal Watering Can In Blue Or Green Or Gardening Set" width="200" height="200" loading="lazy" decoding="async">

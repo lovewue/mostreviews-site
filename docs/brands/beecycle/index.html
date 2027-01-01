@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,22 +105,22 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Fpersonalised-name-message-seeds" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F72%2F9a%2F091d-6899-4840-b18d-ce2842215b87%2Foriginal_personalised-name-message-seeds.jpg&amp;feedId=37219&amp;k=f0b65f832256500ada8426c4f2248441e4a3229b" alt="Personalised Name Bean Seeds - Growing Gift With Your Name" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Name Bean Seeds - Growing Gift With Your Name</div>
-    <div class="pick-price">£5.40</div>
+    <div class="pick-price">£6.00</div>
     <p class="pick-blurb">7 reviews in 12 months · 167 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Fgrow-your-own-cucamelon-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1f%2F07%2F1509-b209-4027-953b-8441e60339b2%2Foriginal_grow-your-own-cucamelon-set.jpg&amp;feedId=37219&amp;k=bbf0825bb8d460df060b939797de61f5dc5d6bf7" alt="Grow Your Own Mini Melons Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Grow Your Own Mini Melons Set</div>
-    <div class="pick-price">£7.20</div>
+    <div class="pick-price">£8.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 325 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Fsave-the-bee-s-wildflower-grow-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7e%2Fd9%2F49db-bace-488f-88a8-4b7b39d8183f%2Foriginal_save-the-bee-s-wildflower-grow-set.jpg&amp;feedId=37219&amp;k=01ff32cfa8e7e8662422bb5c3ca28198161a7fdc" alt="Save The Bee's Wildflower Jute Bag Grow Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Save The Bee's Wildflower Jute Bag Grow Set</div>
-    <div class="pick-price">£7.20</div>
+    <div class="pick-price">£8.00</div>
     <p class="pick-blurb">6 reviews in 12 months · 45 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Fgrow-your-own-bug-eating-plant" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2F87%2F3ef3-9d41-483f-9829-86728a7ee835%2Foriginal_grow-your-own-bug-eating-plant.jpg&amp;feedId=37219&amp;k=201a5a75931f9225c39561bbf9100ad8e649c522" alt="Bug Eating Plant Jute Bag Grow Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bug Eating Plant Jute Bag Grow Set</div>
-    <div class="pick-price">£7.20</div>
+    <div class="pick-price">£8.00</div>
     <p class="pick-blurb">4 reviews in 12 months · 155 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Ftomato-jute-bag-grow-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F20%2F6c%2F6a23-72d4-4e69-b9db-998f5765d6fa%2Foriginal_tomato-jute-bag-grow-set.jpg&amp;feedId=37219&amp;k=1ba927965f76ec419b328db5ab3ff43f1fd481f3" alt="Cherry Tomato Jute Bag Grow Set" width="200" height="200" loading="lazy" decoding="async">
@@ -111,7 +132,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Fbeanstalk-magic-talking-seeds" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F640%2F089%2Foriginal_beanstalk-magic-talking-seeds.jpg&amp;feedId=37219&amp;k=04fdc14d96fb6aac700a381c51ee5f23c1a750a5" alt="Pack Of Five Message Beanstalk Seeds" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Pack Of Five Message Beanstalk Seeds</div>
-    <div class="pick-price">£5.40</div>
+    <div class="pick-price">£6.00</div>
     <p class="pick-blurb">1,259 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbeecycle%2Fproduct%2Fpersonalised-leather-rock-guitar-pick-holder" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2Ffd%2F8606-a12e-4bfc-a706-9123785fdf59%2Foriginal_personalised-leather-rock-guitar-pick-holder.jpg&amp;feedId=37219&amp;k=619913c8b74f068a657bba43731ad6b53f063dc1" alt="Personalised Rock Guitar Pick Tin" width="200" height="200" loading="lazy" decoding="async">

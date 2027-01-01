@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -118,16 +139,6 @@
     <div class="pick-name">Personalised House Portrait</div>
     <div class="pick-price">£45.90</div>
     <p class="pick-blurb">1,926 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fletterfest%2Fproduct%2Fbespoke-date-art-print" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/38/be/7619-f3c4-445a-acc8-7d0c4979c39f/original_bespoke-date-art-print.jpg" alt="Personalised Date Art Print" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Date Art Print</div>
-    
-    <p class="pick-blurb">1,636 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fletterfest%2Fproduct%2Fpersonalised-daddy-and-me-book" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/dd/c0/806c-a62f-4874-be5c-c5b4f79e93e4/original_personalised-daddy-and-me-book.jpg" alt="Personalised Daddy And Me Book" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Daddy And Me Book</div>
-    
-    <p class="pick-blurb">1 review in 12 months · 682 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fletterfest%2Fproduct%2Fhouse-pencil-sketch" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2e%2F3c%2F7778-d13e-43b6-99fb-d4f214699781%2Foriginal_house-pencil-sketch.jpg&amp;feedId=37219&amp;k=bd2578c65cb5e69c3a3342f2eeeccb9cb0637b6e" alt="Hand Drawn Bespoke House Sketch" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hand Drawn Bespoke House Sketch</div>
@@ -138,6 +149,16 @@
     <div class="pick-name">Personalised Pet Dog Lover Portrait</div>
     <div class="pick-price">£39.95</div>
     <p class="pick-blurb">405 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fletterfest%2Fproduct%2Fpersonalised-christening-story-book" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2Fe8%2F4dbc-2ebc-49c1-83f2-5ca830a879b7%2Foriginal_personalised-christening-story-book.jpg&amp;feedId=37219&amp;k=e327e6e2b45c66a09ebc45641ca1195faec3ec36" alt="Personalised Christening Story Book" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Christening Story Book</div>
+    <div class="pick-price">£21.21</div>
+    <p class="pick-blurb">4 reviews in 12 months · 316 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fletterfest%2Fproduct%2Fwatercolour-house-portrait" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F19%2F89%2Fe1a9-9caf-454a-98da-e58d92289fd0%2Foriginal_watercolour-house-portrait.jpg&amp;feedId=37219&amp;k=c40894f3cda131ca11c37cc9f5a472f9405a9ce2" alt="Watercolour House Portrait" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Watercolour House Portrait</div>
+    <div class="pick-price">£51.85</div>
+    <p class="pick-blurb">2 reviews in 12 months · 272 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

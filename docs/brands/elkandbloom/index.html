@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Felkandbloom%2Fproduct%2Fdainty-gold-18k-star-choker-gold-star-necklace" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Felkandbloom%2Fproduct%2Fgold-plated-dainty-tiny-heart-bracelet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F0e%2F5b39-2220-4b1d-8a61-5f3208568f13%2Foriginal_gold-plated-dainty-tiny-heart-bracelet.jpg&amp;feedId=37219&amp;k=62784103a379236f39dc505ca81b269b99f8ddc5" alt="Gold Tiny Heart Bracelet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Gold Tiny Heart Bracelet</div>
+    <div class="pick-price">£31.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Felkandbloom%2Fproduct%2Fdainty-gold-18k-star-choker-gold-star-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd6%2Fa1%2F046e-81f0-44fb-82f5-852d143fe9af%2Foriginal_dainty-gold-18k-star-choker-gold-star-necklace.jpg&amp;feedId=37219&amp;k=4aed8439c385a43e8b08cc166b096bf89ceffde7" alt="Dainty 18k Gold Or Silver Star Choker" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dainty 18k Gold Or Silver Star Choker</div>
     <div class="pick-price">£38.50</div>
@@ -89,7 +115,7 @@
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Felkandbloom%2Fproduct%2Fdainty-18-k-gold-plated-disc-coin-choker-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2F2d%2Fd182-cad1-4256-acc6-11fd27d81b58%2Foriginal_dainty-18-k-gold-plated-disc-coin-choker-necklace.jpg&amp;feedId=37219&amp;k=4763662f6b8ff86b7159ec186ea35b8ee7b52f11" alt="Dainty 18 K Gold Plated Disc Coin Choker Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa7%2Fff%2F6828-50f0-47ab-af95-2ddbca475832%2Foriginal_dainty-18-k-gold-plated-disc-coin-choker-necklace.jpg&amp;feedId=37219&amp;k=afe120eb48e4f1b919e4cf932c47b8a2c4f522d0" alt="Dainty 18 K Gold Plated Disc Coin Choker Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Dainty 18 K Gold Plated Disc Coin Choker Necklace</div>
     <div class="pick-price">£42.00</div>
     <p class="pick-blurb">5 reviews all time</p>
@@ -109,7 +135,7 @@
     <div class="pick-price">£31.50</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Felkandbloom%2Fproduct%2Fdelicate-14k-gold-coin-anklet" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbe%2Fe1%2F9e1e-4e12-4fe1-9f39-266d33e4dc0f%2Foriginal_delicate-14k-gold-coin-anklet.jpg&amp;feedId=37219&amp;k=81056ebca8d02a61cfd3d307f12e39706f7fb23a" alt="Delicate 14 K Gold Coin Anklet" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F59%2Ffa%2F9554-044c-436e-9b36-b0b251b37711%2Foriginal_delicate-14k-gold-coin-anklet.jpg&amp;feedId=37219&amp;k=d1b121bc1675dd2aca6d8123e576ee5cb3742c2d" alt="Delicate 14 K Gold Coin Anklet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Delicate 14 K Gold Coin Anklet</div>
     <div class="pick-price">£31.50</div>
     <p class="pick-blurb">1 review all time</p>

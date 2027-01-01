@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -98,31 +119,31 @@
     <div class="pick-name">Christmas Six Brownie Letterbox Gift</div>
     <div class="pick-price">£15.00</div>
     <p class="pick-blurb">1 review all time</p>
-</a><div class="pick-card pick-card-static">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshortbreadgiftcompany%2Fproduct%2Fchristmas-brownie-advent-calander" rel="sponsored noopener" target="_blank">
     <div class="brand-card-noimg"></div>
+    <div class="pick-name">Christmas Brownie Advent Calendar</div>
+    
+    <p class="pick-blurb">4 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshortbreadgiftcompany%2Fproduct%2Feaster-four-mini-egg-white-chocolate-brownies" rel="sponsored noopener" target="_blank">
+    <div class="brand-card-noimg"></div>
+    <div class="pick-name">Easter Four Mini Egg And White Chocolate Brownies</div>
+    
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><div class="pick-card pick-card-static">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F12%2Fac%2F73c0-f6d8-45bd-a1c0-18e56238a4c5%2Foriginal_chocolate-brownie-subscription-monthly.jpg&amp;feedId=37219&amp;k=d5d4f1397b88b98efe454aa23af8c9604616cb9c" alt="Six Mini Chocolate Brownies Letterbox Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Six Mini Chocolate Brownies Letterbox Gift</div>
     
     <p class="pick-blurb">2 reviews in 12 months · 166 all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F18%2F4a%2F96ea-7969-4bab-8d48-9be00efa5cbc%2Foriginal_gluten-free-family-6-brownie-subscription-for-a-year.jpg&amp;feedId=37219&amp;k=3ba4c7580a62f0006ffe979041d5ab7d64adbdc7" alt="Four Mini Brownie Letterbox Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Four Mini Brownie Letterbox Gift</div>
     
     <p class="pick-blurb">1 review in 12 months · 97 all time</p><p class="pick-blurb">No longer available</p>
 </div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Christmas Brownie Advent Calendar</div>
-    
-    <p class="pick-blurb">4 reviews in 12 months · 5 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd5%2F35%2F620d-9a2e-4348-bbb1-0875ae2bfb06%2Foriginal_four-cookie-brownies-letterbox-gift.jpg&amp;feedId=37219&amp;k=01b8f2da640faf0782c8eda33876b84c5d417f3b" alt="Four Cookie Brownies Letterbox Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Four Cookie Brownies Letterbox Gift</div>
     
     <p class="pick-blurb">1 review in 12 months · 4 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Four Brownies Mixed Flavours Letterbox Gift Gluten Free</div>
-    
-    <p class="pick-blurb">4 reviews all time</p><p class="pick-blurb">No longer available</p>
 </div></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

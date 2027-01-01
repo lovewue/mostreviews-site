@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,12 +105,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fengraved-bookmark" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd4%2Fe5%2F91f9-a676-4d12-acf2-ba5461c5ffa9%2Foriginal_engraved-bookmark.jpg&amp;feedId=37219&amp;k=c9c5b88c443b9832e18624c4993892545a0fe5b7" alt="Engraved Bookmark" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Engraved Bookmark</div>
-    <div class="pick-price">£19.50</div>
+    <div class="pick-price">£22.10</div>
     <p class="pick-blurb">8 reviews in 12 months · 56 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fpersonalised-bookmark" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc6%2Fee%2F3ae3-400c-4787-a41e-8c0d5cb5f002%2Foriginal_personalised-bookmark.jpg&amp;feedId=37219&amp;k=4789a18c125da36e146c8496bae7d660ba04df7c" alt="Personalised Bookmark" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Bookmark</div>
-    <div class="pick-price">£19.50</div>
+    <div class="pick-price">£22.10</div>
     <p class="pick-blurb">6 reviews in 12 months · 63 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fpersonalised-sterling-silver-heart-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5f%2F38%2Fb113-6208-49a7-98ae-ccba6f5658c3%2Foriginal_personalised-sterling-silver-heart-necklace.jpg&amp;feedId=37219&amp;k=626608eb153a87e134fa6da56948bbc513ad2ab4" alt="Personalised Sterling Silver Heart Necklace" width="200" height="200" loading="lazy" decoding="async">
@@ -99,7 +120,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fpersonalised-rugby-ball-cufflinks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff7%2Fad%2F4e64-60cd-4a93-af31-44c0ee377d70%2Foriginal_personalised-rugby-ball-cufflinks.jpg&amp;feedId=37219&amp;k=e0d38a96c044edf906cf72d64723c77fe1d9c2ba" alt="Personalised Rugby Ball Cufflinks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Rugby Ball Cufflinks</div>
-    <div class="pick-price">£25.60</div>
+    <div class="pick-price">£32.00</div>
     <p class="pick-blurb">4 reviews in 12 months · 340 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fjess_bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2F07%2Fe99b-1eec-43c3-b741-f1d56c463641%2Foriginal_jess_bracelet.jpg&amp;feedId=37219&amp;k=168855fd52a210a91efc0608823ae25eae8bd4d6" alt="Freshwater Pearl Initial Bracelet" width="200" height="200" loading="lazy" decoding="async">
@@ -111,12 +132,12 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fpersonalised-initial-cufflinks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2Ff9%2Ff60e-0e30-43b2-8318-ba7aae9f424e%2Foriginal_personalised-initial-cufflinks.jpg&amp;feedId=37219&amp;k=13a0dd146fccbc40454002fa5afaa636d036f883" alt="Initial Cufflinks" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Initial Cufflinks</div>
-    <div class="pick-price">£19.20</div>
+    <div class="pick-price">£24.00</div>
     <p class="pick-blurb">1 review in 12 months · 1,414 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fpersonalised-collar-stiffeners" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faf%2F5d%2F3d53-4309-4538-979d-1edd6ca14a9b%2Foriginal_personalised-collar-stiffeners.jpg&amp;feedId=37219&amp;k=a4711bf1d10005c1548a0db250f9694b9ae8b0c4" alt="Personalised Collar Stiffeners" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Collar Stiffeners</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£24.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 1,113 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fcarriagetrade%2Fproduct%2Fengraved-oval-cufflinks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc9%2F12%2F4c46-0926-4f25-a820-7af656df9278%2Foriginal_engraved-oval-cufflinks.jpg&amp;feedId=37219&amp;k=34ea5a7feb8512da2b71a5ae437c2d7960d572bd" alt="Engraved Oval Cufflinks" width="200" height="200" loading="lazy" decoding="async">

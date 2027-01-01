@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,22 +102,22 @@
     <div class="pick-name">Scratch Map® Deluxe World Map Poster</div>
     <div class="pick-price">£34.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 158 all time</p>
-</a><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fluckies%2Fproduct%2Fapocalypse-kit-six-piece-survival-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F06%2Fcf%2Ff8fc-523b-4320-b54b-2395adf613b6%2Foriginal_apocalypse-kit-six-piece-survival-set.jpg&amp;feedId=37219&amp;k=3bc3411cdeef080a9b34cb1d97aaad1361e740ef" alt="Personalised Apocalypse Kit Six Piece Survival Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Apocalypse Kit Six Piece Survival Set</div>
-    
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£16.95</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fluckies%2Fproduct%2Firon-glory-double-axis-globe" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd1%2F69%2Fd985-1256-4bcc-8e8f-a1f8ee1fe5b8%2Foriginal_iron-glory-double-axis-globe.jpg&amp;feedId=37219&amp;k=23e9080901c3a13a5a8bab3a74be680b901a6105" alt="Black And Gold Double Axis Globe" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black And Gold Double Axis Globe</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£79.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fluckies%2Fproduct%2Frealistic-cosy-cat-hot-water-bottle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F65%2Fc0%2Fa509-1861-4859-bb71-07713fe77419%2Foriginal_realistic-cosy-cat-hot-water-bottle.jpg&amp;feedId=37219&amp;k=5f8da12d69b8e4872a6f6a444ffa8c5d39d36997" alt="Realistic Cosy Cat Hot Water Bottle" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Realistic Cosy Cat Hot Water Bottle</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£24.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fluckies%2Fproduct%2Fscratch-map-poster" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F317%2F656%2Foriginal_scratch-map-poster.jpg&amp;feedId=37219&amp;k=644cf3e0839b24b7a4cc1f9b66b1a6cfe8b65a71" alt="Scratch Off 'Push Pin' World Map" width="200" height="200" loading="lazy" decoding="async">

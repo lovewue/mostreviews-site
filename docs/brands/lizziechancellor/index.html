@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -101,14 +122,19 @@
     <div class="pick-name">Strawberry Birthday Card With Gold Foil</div>
     <div class="pick-price">£3.25</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizziechancellor%2Fproduct%2Fpersonalised-calligraphy-correspondence-cards" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc0%2F0d%2F5bec-1671-412a-b39d-30a0c9d1ba25%2Foriginal_personalised-calligraphy-correspondence-cards.jpg&amp;feedId=37219&amp;k=80e4aa9cad868aa35c9c8304db2e3ea8f11e1359" alt="Personalised Calligraphy Correspondence Cards" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Calligraphy Correspondence Cards</div>
-    <div class="pick-price">£19.96</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizziechancellor%2Fproduct%2Fgreat-tit-bird-correspondence-cards" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2Fad%2Fa26e-6f4f-4776-96c5-7e0a5e0bb8af%2Foriginal_great-tit-bird-correspondence-cards.jpg&amp;feedId=37219&amp;k=2a1bd75f15c80b29ac46fe555d7687582f5e8c4c" alt="Great Tit Bird Correspondence Cards" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Great Tit Bird Correspondence Cards</div>
+    <div class="pick-price">£24.95</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizziechancellor%2Fproduct%2Ftractor-birthday-card-with-personalised-name-and-age" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizziechancellor%2Fproduct%2Fpersonalised-thank-you-cards" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0c%2F7d%2Fe59d-b3a0-4b43-b58b-17e947bf9958%2Foriginal_personalised-thank-you-cards.jpg&amp;feedId=37219&amp;k=f737c798aff86728bb4e0a25442b8f733c28d3f7" alt="Personalised Photo Card" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Photo Card</div>
+    <div class="pick-price">£6.50</div>
+    <p class="pick-blurb">1 review in 12 months · 12 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizziechancellor%2Fproduct%2Ftractor-birthday-card-with-personalised-name-and-age" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3a%2Fd0%2F3699-dce7-43af-8a0d-a35c5e066516%2Foriginal_tractor-birthday-card-with-personalised-name-and-age.jpg&amp;feedId=37219&amp;k=fdea57e2aeff7f30b2846f8d167d3372b4c9fd95" alt="Tractor Birthday Card With Personalised Name And Age" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Tractor Birthday Card With Personalised Name And Age</div>
     <div class="pick-price">£3.85</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Tiger Birthday Card With Name And Age</div>
     <div class="pick-price">£3.85</div>
     <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flizziechancellor%2Fproduct%2Fmini-figures-birthday-boy-card" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbe%2Fb1%2Ff06a-1107-41cf-a032-5a9b0f5fd73f%2Foriginal_mini-figures-birthday-boy-card.jpg&amp;feedId=37219&amp;k=baf5b20a60d8f8cb698d169b0327558102e5d98c" alt="Mini Figure Birthday Boy Card" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Mini Figure Birthday Boy Card</div>
-    <div class="pick-price">£3.85</div>
-    <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

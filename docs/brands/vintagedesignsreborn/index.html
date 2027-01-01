@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Vintage Designs Reborn</h1>
 <p>Vintage Designs Reborn has been selling on Not On The High Street for 14 years, and 16 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>14 years</strong> on NOTHS</span><span><strong>4.9/5</strong> brand rating</span><span><strong>76K+</strong> orders</span><span><strong>75</strong> products</span><span><strong>35</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#92</strong> most-reviewed product on NOTHS of all time: Personalised Lyrics Cushion</li><li><strong>#277</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#172</strong> brand on NOTHS by all-time orders</li></ul>
+<ul class="brand-highlights"><li><strong>#92</strong> most-reviewed product on NOTHS of all time: Personalised Lyrics Cushion</li><li><strong>#278</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#172</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fvintagedesignsreborn" rel="sponsored noopener" target="_blank">Shop Vintage Designs Reborn on NOTHS &rarr;</a></p>
 
 
@@ -92,14 +113,14 @@
     <div class="pick-price">£29.00</div>
     <p class="pick-blurb">4 reviews in 12 months · 5 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvintagedesignsreborn%2Fproduct%2Fpersonalised-song-lyrics-print-wedding-anniversary-gift-for-couples" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2Fc8%2Ff1af-c9f2-4e17-aae6-d7977b024b9e%2Foriginal_personalised-song-lyrics-print-wedding-anniversary-gift-for-couples.jpg&amp;feedId=37219&amp;k=a3e4a7f0c6e38ee16a221974bbebbe1788c4cc61" alt="Personalised Song Lyrics Print - Wedding Anniversary Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F16%2F2d%2F74ed-ae1f-4ab6-be91-da7d1aa1c3c1%2Foriginal_personalised-song-lyrics-print-wedding-anniversary-gift-for-couples.jpg&amp;feedId=37219&amp;k=6b02554158939cde7c8568fcd34be9b42511341b" alt="Personalised Song Lyrics Print - Wedding Anniversary Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Song Lyrics Print - Wedding Anniversary Gift For Couples</div>
     <div class="pick-price">£25.95</div>
     <p class="pick-blurb">3 reviews in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvintagedesignsreborn%2Fproduct%2Fpersonalised-watercolour-birth-month-flower-cushion" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5d%2F70%2F619d-a515-4b47-917c-e82abcb4c2a3%2Foriginal_personalised-watercolour-birth-month-flower-cushion.jpg&amp;feedId=37219&amp;k=d3dd79e49bdef11ae273d10ddcb6ea86a3ac0817" alt="Personalised Watercolour Birth Month Flower Cushion" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Watercolour Birth Month Flower Cushion</div>
-    <div class="pick-price">£29.00</div>
+    <div class="pick-price">£24.65</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvintagedesignsreborn%2Fproduct%2Fpersonalised-song-cushion-cover" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7d%2Fc5%2F58be-82b0-4966-80bc-a6320df80f72%2Foriginal_personalised-song-cushion-cover.jpg&amp;feedId=37219&amp;k=997d7dcd974b72aece2353ecf084ebcfe6758d7e" alt="Personalised Heart Song Lyrics Cushion" width="200" height="200" loading="lazy" decoding="async">
@@ -121,7 +142,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvintagedesignsreborn%2Fproduct%2Fbirth-month-flower-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2Fcf%2F0ad2-59d4-4436-8ef6-93ff77b2b5c1%2Foriginal_birth-month-flower-print.jpg&amp;feedId=37219&amp;k=bbaacd2745d366be2299e240ac00440a5aba986c" alt="Birth Month Flower Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Birth Month Flower Print</div>
-    <div class="pick-price">£24.95</div>
+    <div class="pick-price">£19.95</div>
     <p class="pick-blurb">1 review in 12 months · 56 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fvintagedesignsreborn%2Fproduct%2Ffamily-birth-month-flower-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F48%2F71c6-9109-40f5-9f3e-9bd1a58a4ed2%2Foriginal_family-birth-month-flower-print.jpg&amp;feedId=37219&amp;k=fb2eced2525751dca1bfbad10fbfa739e8e0d922" alt="Family Birth Month Flower Print" width="200" height="200" loading="lazy" decoding="async">

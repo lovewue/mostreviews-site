@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,17 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fchristmas-gardening-trowel-decoration" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fdisney-hundred-acre-wood-adult-short-garden-gloves" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F13%2Fa21e-79e4-49e6-922d-6c099f24c79e%2Foriginal_disney-hundred-acre-wood-adult-short-garden-gloves.jpg&amp;feedId=37219&amp;k=3938f46c3436e0973fc70322d73347b28262ce06" alt="Burgon And Ball Gingham Gardening Gloves" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Burgon And Ball Gingham Gardening Gloves</div>
+    <div class="pick-price">£28.95</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fglass-plant-watering-mister" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F20%2Fbc%2Fa68e-0565-4889-bbfb-8a2b347d0695%2Foriginal_glass-coloured-plant-watering-misters.jpg&amp;feedId=37219&amp;k=eae73507cc336ce38d0ee6206192a2c7454591bc" alt="Glass Plant Watering Mister" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Glass Plant Watering Mister</div>
+    <div class="pick-price">£7.48</div>
+    <p class="pick-blurb">2 reviews in 12 months · 13 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fchristmas-gardening-trowel-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F41%2Fd1%2Fb21b-b13b-47cd-8ffb-d001fd5c3236%2Foriginal_christmas-gardening-trowel-decoration.jpg&amp;feedId=37219&amp;k=697d32d5fb7349025514179b649cebecda396a3d" alt="Personalised Christmas Gardening Trowel Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Christmas Gardening Trowel Decoration</div>
     <div class="pick-price">£12.95</div>
@@ -86,26 +117,16 @@
     <div class="pick-name">Its Spritz O Clock Embroidered Slippers</div>
     <div class="pick-price">£28.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fpersonalised-unisex-white-leather-garden-gloves" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6a%2Ff1%2F17d7-6482-4708-8df0-8355c09ba1ef%2Foriginal_personalised-unisex-white-leather-garden-gloves.jpg&amp;feedId=37219&amp;k=8f21c708a07ab785fc733a12db0978c4872a4de4" alt="Personalised Green Leather Gauntlet Garden Gloves" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Green Leather Gauntlet Garden Gloves</div>
-    <div class="pick-price">£34.95</div>
-    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fchristmas-avocado-hanging-decoration-set-of-three" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1d%2F70%2F9412-1629-477f-803b-ab11b89c65ee%2Foriginal_christmas-avocado-hanging-decoration.jpg&amp;feedId=37219&amp;k=3c1434aaa24e6e8ab621b7422a7cd214dbd03488" alt="Christmas Avocado Hanging Decoration Set Of Three" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Christmas Avocado Hanging Decoration Set Of Three</div>
-    <div class="pick-price">£15.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fpersonalised-garden-letterbox-hamper-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F41%2Ffa%2F4611-8a09-4a8a-b921-f8c4d67cbe35%2Foriginal_personalised-garden-letterbox-hamper-gift.jpg&amp;feedId=37219&amp;k=615f62eefca0dc03f7e6e2f34ea7d51ed01c0aac" alt="Personalised Garden Letterbox Hamper Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Garden Letterbox Hamper Gift</div>
-    <div class="pick-price">£18.95</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fpersonalised-silver-leaf-cross-bible" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2Fdf%2F65bf-3abd-408c-a047-7007f89d0eee%2Foriginal_personalised-silver-leaf-page-bible.jpg&amp;feedId=37219&amp;k=3a09b6cecfa6b361a7be00233dfa7f977927db58" alt="Personalised Silver Leaf Cross Bible" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Silver Leaf Cross Bible</div>
-    <div class="pick-price">£38.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fpersonallised-football-boot-moneybox" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd1%2F00%2Fb04b-3288-4764-80c5-66fc2d3334ec%2Foriginal_personallised-football-boot-moneybox.jpg&amp;feedId=37219&amp;k=d0e1b464902e0069400a351e7d95fb9711827851" alt="Personalised Tractor Silver Plated Money Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Tractor Silver Plated Money Box</div>
+    <div class="pick-price">£44.95</div>
+    <p class="pick-blurb">2 reviews in 12 months · 9 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fpersonalised-penguin-hot-water-bottle" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc5%2F2d%2Fbf3b-3c29-4665-acc6-3958332efc8a%2Foriginal_personalised-rabbit-hot-water-bottle.jpg&amp;feedId=37219&amp;k=fe88093bee70225d6b2964072e42ceb75c1facf0" alt="Personalised Penguin Hot Water Bottle" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Penguin Hot Water Bottle</div>
+    <div class="pick-price">£28.95</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fhellolovely%2Fproduct%2Fscratch-map" rel="sponsored noopener" target="_blank">

@@ -2280,12 +2280,6 @@
     "total_reviews_month": 3
   },
   {
-    "seller_slug": "indymoonjewellery",
-    "seller_name": "Peeka Jewellery",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
     "seller_slug": "perfectpersonalisedgifts",
     "seller_name": "Perfect Personalised Gifts",
     "product_count_month": 3,
@@ -3050,6 +3044,12 @@
   {
     "seller_slug": "oldfieldforge",
     "seller_name": "Oldfield Forge Experience Days",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "indymoonjewellery",
+    "seller_name": "Peeka Jewellery",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
@@ -5138,6 +5138,12 @@
   {
     "seller_slug": "emmarandallillustration",
     "seller_name": "Pear Tree Press",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "peekajewellery",
+    "seller_name": "Peekajewellery",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

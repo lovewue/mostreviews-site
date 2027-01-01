@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,50 +105,40 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Four-first-christmas-in-new-home-personalised-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2F94%2Fe991-58ec-46db-acc8-e81e00b413b0%2Foriginal_our-first-christmas-in-new-home-personalised-bauble.jpg&amp;feedId=37219&amp;k=b68d29b41884463548f8c0d29618bfeee8985a2a" alt="Our First Christmas In New Home Personalised Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Our First Christmas In New Home Personalised Bauble</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£13.60</div>
     <p class="pick-blurb">6 reviews in 12 months · 71 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fpersonalised-family-first-christmas-ornament-2025" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8a%2Fca%2F969b-65a5-4787-b99c-8212a7770698%2Foriginal_personalised-family-first-christmas-ornament-2025.jpg&amp;feedId=37219&amp;k=47d68cd5f165464de9172379b295a3004aca1775" alt="Personalised Family First Christmas Ornament 2025" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Family First Christmas Ornament 2025</div>
+    <div class="pick-price">£13.60</div>
+    <p class="pick-blurb">5 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fbaby-boy-s-first-christmas-personalised-ceramic-bauble" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe1%2F0b%2F8483-3432-404b-8a7e-6a4588e850af%2Foriginal_baby-boy-s-first-christmas-personalised-ceramic-bauble.jpg&amp;feedId=37219&amp;k=18a4cadc9ede1ee5b5f08e02132aa28485c2df68" alt="Baby Boy's First Christmas Personalised Ceramic Bauble" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Baby Boy's First Christmas Personalised Ceramic Bauble</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£13.60</div>
     <p class="pick-blurb">4 reviews in 12 months · 25 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fbaby-s-first-christmas-ornament-2025-ceramic-keepsake" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6a%2F2b%2Fc950-e5f0-4330-bca8-e5822798a00a%2Foriginal_baby-s-first-christmas-ornament-2025-ceramic-keepsake.jpg&amp;feedId=37219&amp;k=7cfaeb38ca91f3172c0ddc0005b8dc0634372f51" alt="Baby's First Christmas Ornament 2025 Ceramic Keepsake" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Baby's First Christmas Ornament 2025 Ceramic Keepsake</div>
+    <div class="pick-price">£13.60</div>
+    <p class="pick-blurb">4 reviews in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fbaby-girl-s-first-christmas-tree-decoration" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F59%2Fd7%2F249b-4c3a-4c84-829d-c92285ece64a%2Foriginal_baby-girl-s-first-christmas-tree-decoration.jpg&amp;feedId=37219&amp;k=68f2ed6d371024eabc5c03b7b2ebd30a89fe21db" alt="Baby Girl's First Christmas Tree Decoration" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Baby Girl's First Christmas Tree Decoration</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£13.60</div>
     <p class="pick-blurb">4 reviews in 12 months · 18 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Ffirst-christmas-married-personalised-bauble-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3b%2F0f%2Fb043-cccc-416e-840c-19c09fb2cf08%2Foriginal_first-christmas-married-personalised-bauble-decoration.jpg&amp;feedId=37219&amp;k=93746b7440be87aac70888ce5e343d537c15df09" alt="First Christmas Married Personalised Bauble Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">First Christmas Married Personalised Bauble Decoration</div>
-    <div class="pick-price">£11.20</div>
-    <p class="pick-blurb">2 reviews in 12 months · 11 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fpersonalised-dog-memorial-picture-frame-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fae%2F3f%2F6c26-5f9a-41f3-9f9f-c25b7102df6e%2Foriginal_personalised-dog-memorial-picture-frame-gift.jpg&amp;feedId=37219&amp;k=b936b6a30fc61651261df95e63bb89c7c8b3cebc" alt="Personalised Dog Memorial Picture Frame Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Dog Memorial Picture Frame Gift</div>
-    <div class="pick-price">£12.74</div>
-    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fpersonalised-pet-memorial-photo-ornament-personlised-name" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Ffirst-christmas-married-personalised-bauble-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3b%2F0f%2Fb043-cccc-416e-840c-19c09fb2cf08%2Foriginal_first-christmas-married-personalised-bauble-decoration.jpg&amp;feedId=37219&amp;k=93746b7440be87aac70888ce5e343d537c15df09" alt="First Christmas Married Personalised Bauble Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">First Christmas Married Personalised Bauble Decoration</div>
+    <div class="pick-price">£13.60</div>
+    <p class="pick-blurb">2 reviews in 12 months · 11 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fpersonalised-pet-memorial-photo-ornament-personlised-name" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4c%2F7c%2Fb9b7-43c1-460a-a9e9-ccdcbae0a5f5%2Foriginal_personalised-pet-memorial-photo-ornament-personlised-name.jpg&amp;feedId=37219&amp;k=cc194c0bf0500a8a42aeb3ab8f1d47a4fde610bb" alt="Personalised Pet Memorial Photo Ornament Personlised Name" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Pet Memorial Photo Ornament Personlised Name</div>
-    <div class="pick-price">£11.20</div>
+    <div class="pick-price">£13.60</div>
     <p class="pick-blurb">1 review in 12 months · 6 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fpersonalised-christmas-dog-memorial-gift-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2F75%2Fa3cf-910c-4c3c-a699-72e4f307b600%2Foriginal_personalised-christmas-dog-memorial-gift-decoration.jpg&amp;feedId=37219&amp;k=25901c85fb71ce43cc85d3f02ff39024429411e9" alt="Personalised Pet Loss Dog Memorial Gift Ornament" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Pet Loss Dog Memorial Gift Ornament</div>
-    <div class="pick-price">£11.20</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Fsave-the-dates-magnet-sage-green-wedding-cards" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F55%2F5a%2F6233-dba9-4719-8f37-a1ed41298155%2Foriginal_save-the-dates-magnet-sage-green-wedding-cards.jpg&amp;feedId=37219&amp;k=5a042974c0ff91f7fbabe97ff4943b6ec514e37a" alt="Save The Dates Magnet Sage Green Wedding Cards" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Save The Dates Magnet Sage Green Wedding Cards</div>
-    <div class="pick-price">£4.24</div>
-    <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsecretcreation%2Fproduct%2Four-first-christmas-engaged-ornament-gift-for-couples" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F91%2F67%2F7b62-4f04-435c-93ef-2d6780ef410f%2Foriginal_our-first-christmas-engaged-ornament-gift-for-couples.jpg&amp;feedId=37219&amp;k=172c0500892071b8f1ca57881055c874765b4b6f" alt="Our First Christmas Engaged Bauble Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Our First Christmas Engaged Bauble Gift For Couples</div>
-    <div class="pick-price">£11.20</div>
-    <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

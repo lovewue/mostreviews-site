@@ -18,7 +18,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,17 +98,17 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frocjewellery%2Fproduct%2Famethyst-heart-necklace-real-18k-gold-plated" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1f%2F9b%2F9969-47c1-4744-8bd8-451a61e4148d%2Foriginal_amethyst-heart-necklace-real-18k-gold-plated.jpg&amp;feedId=37219&amp;k=c5beb8a62f2733e3b612bb3775f5e5a41a9ab3e5" alt="Amethyst Heart Necklace, 18k Gold Plated" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Amethyst Heart Necklace, 18k Gold Plated</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£28.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frocjewellery%2Fproduct%2Famethyst-heart-earrings-real-18k-gold-plated" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F56%2F33%2Fd501-6b62-40cb-bb7d-82487946ec48%2Foriginal_amethyst-heart-earrings-real-18k-gold-plated.jpg&amp;feedId=37219&amp;k=0af5f8728bf994bbb203d19c06ad3c511fb30056" alt="Amethyst Heart Earrings, 18k Gold Plated" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Amethyst Heart Earrings, 18k Gold Plated</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£28.95</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frocjewellery%2Fproduct%2Frose-quartz-nugget-gemstone-earrings-18k-gold-plated-christmas-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9e%2F49%2Fe27f-4baa-4934-afed-8289d957f3c3%2Foriginal_rose-quartz-nugget-gemstone-earrings-real-18k-gold-plated-christmas-gift-present.jpg&amp;feedId=37219&amp;k=190563858b87c395915854d42ff1c9e2c2c6e7de" alt="Rose Quartz Nugget Gemstone Hook Earrings Real 18k Gold Plated Gift" width="200" height="200" loading="lazy" decoding="async">
@@ -95,9 +116,9 @@
     <div class="pick-price">£19.95</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Frocjewellery%2Fproduct%2Frose-quartz-nugget-necklace-18k-gold-plated" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1d%2Fb1%2Fbc11-a351-4468-a0d0-dffe9250d955%2Foriginal_rose-quartz-nugget-necklace-18k-gold-plated.jpg&amp;feedId=37219&amp;k=baa2a46a34f848630cbd12fe85a7e8efcff3d2c8" alt="Rose Quartz Nugget Necklace Real 18k Gold Plated Gift" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2Fa7%2Fd530-b015-41c8-be89-969f072fac42%2Foriginal_rose-quartz-nugget-necklace-18k-gold-plated.jpg&amp;feedId=37219&amp;k=0f76e89d9ec87b3f73cdc5d265e6543abde5a439" alt="Rose Quartz Nugget Necklace Real 18k Gold Plated Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Rose Quartz Nugget Necklace Real 18k Gold Plated Gift</div>
-    <div class="pick-price">£15.26</div>
+    <div class="pick-price">£19.95</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

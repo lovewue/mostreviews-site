@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -107,11 +128,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa8%2F75%2Ff66f-6a1d-4d03-9b60-d8c3d8a82b42%2Foriginal_unisex-coffee-socks-gift-set.jpg&amp;feedId=37219&amp;k=909be76bb1669161d335bbfd991d7281bab2a6aa" alt="Unisex Coffee Socks Gift Set" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Unisex Coffee Socks Gift Set</div>
     <div class="pick-price">£8.76</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Furbaneccentric%2Fproduct%2Funisex-not-all-maths-is-awful-just-sum-socks" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2Fda%2F55ea-6997-4afc-aa71-9761013d24b6%2Foriginal_unisex-not-all-maths-is-awful-just-sum-socks.jpg&amp;feedId=37219&amp;k=e31ac891544860174c07daee98dad20d597fde94" alt="Unisex Not All Maths Is Awful Just Sum Socks" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Unisex Not All Maths Is Awful Just Sum Socks</div>
-    <div class="pick-price">£7.99</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

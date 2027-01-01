@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,17 +105,17 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlecherubdesign%2Fproduct%2Funiversity-personalised-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7e%2F04%2F5417-2285-422f-9bf8-47e8d8ccd470%2Foriginal_university-personalised-mug.jpg&amp;feedId=37219&amp;k=e6fb22b99ebc697cd176ab885bcd25e858f550f9" alt="University Personalised Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">University Personalised Mug</div>
-    <div class="pick-price">£15.00</div>
+    <div class="pick-price">£16.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlecherubdesign%2Fproduct%2F60th-birthday-personalised-mug" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2F2b%2F5a3a-fc59-4514-a323-e0bebfe543f1%2Foriginal_60th-birthday-personalised-mug.jpg&amp;feedId=37219&amp;k=0419af2def6cb9cedb200528ed39fe8ee50072f1" alt="60th Birthday Personalised Mug" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">60th Birthday Personalised Mug</div>
-    <div class="pick-price">£15.00</div>
+    <div class="pick-price">£16.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlecherubdesign%2Fproduct%2Fpersonalised-party-stickers-set-of-24" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F580%2F667%2Foriginal_personalised-party-stickers-set-of-24.jpg&amp;feedId=37219&amp;k=6e2dcddfae377318af4da465547fc4d7f32acb84" alt="Personalised Party Stickers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Party Stickers</div>
-    <div class="pick-price">£10.00</div>
+    <div class="pick-price">£9.00</div>
     <p class="pick-blurb">1 review in 12 months · 30 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlecherubdesign%2Fproduct%2Fpersonalised-silver-wedding-anniversary-metallic-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff0%2F66%2F14e8-90b8-4cca-bea2-719c1be82472%2Foriginal_silver-wedding-anniversary-personalised-card.jpg&amp;feedId=37219&amp;k=b2e76f3d47afe1d635e60374b33d7b6432fad774" alt="Personalised Silver Wedding Anniversary Metallic Card" width="200" height="200" loading="lazy" decoding="async">

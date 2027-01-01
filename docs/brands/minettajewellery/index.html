@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -96,16 +117,16 @@
     <div class="pick-name">Men's Personalised Cord Washer Bracelet</div>
     <div class="pick-price">£52.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 21 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fminettajewellery%2Fproduct%2Fpersonalised-men-s-silver-family-links-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F47%2F17%2F1549-75d4-4898-a8fd-a0ea14c97a57%2Foriginal_personalised-men-s-silver-family-links-necklace.jpg&amp;feedId=37219&amp;k=dd76620a6dbf16ea1e9b27ce07a6caac312d44ce" alt="Personalised Men's Silver Family Links Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Men's Silver Family Links Necklace</div>
+    <div class="pick-price">£48.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fminettajewellery%2Fproduct%2Fmen-s-personalised-silver-cord-washer-necklace" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2Fab%2F80bc-23c5-42ca-8c90-3a9698197aa6%2Foriginal_men-s-personalised-silver-cord-washer-necklace.jpg&amp;feedId=37219&amp;k=9f7d9334533f6fb561fca0bccb3ab0c63210b84c" alt="Men's Personalised Silver Cord Washer Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Men's Personalised Silver Cord Washer Necklace</div>
     <div class="pick-price">£52.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fminettajewellery%2Fproduct%2Fmen-s-personalised-vertical-silver-bar-necklace" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F61%2Fa801-464b-476e-9351-a2c37d57709c%2Foriginal_men-s-personalised-vertical-silver-bar-necklace.jpg&amp;feedId=37219&amp;k=041b2d2c3b75a785339d4ea50aabffcb8011e82f" alt="Men's Personalised Vertical Silver Bar Necklace" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Men's Personalised Vertical Silver Bar Necklace</div>
-    <div class="pick-price">£56.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 13 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fminettajewellery%2Fproduct%2Fpersonalised-tiny-heart-charm-necklace" rel="sponsored noopener" target="_blank">
@@ -133,11 +154,11 @@
     <div class="pick-name">Personalised Hammered Gold Fill Disc Necklace</div>
     <div class="pick-price">£62.00</div>
     <p class="pick-blurb">20 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fminettajewellery%2Fproduct%2Fpersonalised-handwriting-half-cuff-bracelet" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F06%2F70%2Ff5e6-a594-4413-b1cd-6c252d37f38b%2Foriginal_personalised-handwriting-half-cuff-bracelet.jpg&amp;feedId=37219&amp;k=d7073444ae224876004171d3a9987cd84473de73" alt="Personalised Handwriting Half Cuff Bracelet" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Handwriting Half Cuff Bracelet</div>
-    <div class="pick-price">£110.00</div>
-    <p class="pick-blurb">7 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fminettajewellery%2Fproduct%2Fmen-s-personalised-vertical-silver-bar-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2F61%2Fa801-464b-476e-9351-a2c37d57709c%2Foriginal_men-s-personalised-vertical-silver-bar-necklace.jpg&amp;feedId=37219&amp;k=041b2d2c3b75a785339d4ea50aabffcb8011e82f" alt="Men's Personalised Vertical Silver Bar Necklace" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Men's Personalised Vertical Silver Bar Necklace</div>
+    <div class="pick-price">£56.00</div>
+    <p class="pick-blurb">2 reviews in 12 months · 13 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,24 +98,24 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fgift-boxed-cashmere-tree-of-life-scarf" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2F5b%2F51f7-6040-401a-8c24-9d270b523773%2Foriginal_gift-boxed-cashmere-tree-of-life-scarf.jpg&amp;feedId=37219&amp;k=3fedffc488e18f147b98e96c937aa6d5329763d2" alt="Gift Boxed Cashmere Tree Of Life Scarf" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffd%2F30%2F2c0c-260f-4b25-ae0f-f1e08556ca07%2Foriginal_gift-boxed-cashmere-tree-of-life-scarf.jpg&amp;feedId=37219&amp;k=8dbb2b78abd40a59f46bbfff5028490df35b25b3" alt="Gift Boxed Cashmere Tree Of Life Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Gift Boxed Cashmere Tree Of Life Scarf</div>
-    <div class="pick-price">£45.00</div>
+    <div class="pick-price">£33.75</div>
     <p class="pick-blurb">121 reviews in 12 months · 213 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fcashmere-tree-of-life-print-scarf" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2F96%2F00e7-2335-4705-9b54-3be10bc88a21%2Foriginal_cashmere-tree-of-life-print-scarf.jpg&amp;feedId=37219&amp;k=e0ad54ccbddaf882dcd9bd530ee2f4bf5efc3627" alt="Cashmere Mulberry Tree Of Life Print Scarf" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc2%2Fda%2F1ed6-2a8b-4da9-9273-7c82391b53a3%2Foriginal_cashmere-tree-of-life-print-scarf.jpg&amp;feedId=37219&amp;k=8765d11d61069a253e422d42bbe02ddadce33ad4" alt="Cashmere Mulberry Tree Of Life Print Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cashmere Mulberry Tree Of Life Print Scarf</div>
     <div class="pick-price">£39.00</div>
     <p class="pick-blurb">38 reviews in 12 months · 135 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fmetallic-gold-dragonfly-scarf-and-sparkle-brooch-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2F7a%2F78e8-6ff1-43d1-98d2-278322c4c95a%2Foriginal_metallic-gold-dragonfly-scarf-and-sparkle-brooch-set.jpg&amp;feedId=37219&amp;k=7376bb4c88e4931f0f18e8d2e5e7046708752a87" alt="Klimt Art Tree Of Life Print Silk Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Klimt Art Tree Of Life Print Silk Scarf</div>
-    <div class="pick-price">£31.50</div>
+    <div class="pick-price">£28.00</div>
     <p class="pick-blurb">24 reviews in 12 months · 28 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2F60th-birthday-sterling-silver-ball-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F45%2F9b%2F239e-28c4-4034-b7c5-ae14962831ff%2Foriginal_60th-birthday-sterling-silver-ball-bracelet.jpg&amp;feedId=37219&amp;k=c45b63f5977cb9b9c4806c5f68faffea49ed8283" alt="60th Birthday Sterling Silver Ball Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">60th Birthday Sterling Silver Ball Bracelet</div>
-    <div class="pick-price">£34.20</div>
+    <div class="pick-price">£30.40</div>
     <p class="pick-blurb">17 reviews in 12 months · 38 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2F18th-birthday-star-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F59%2Ff2%2F6cd8-849f-42df-8046-44b1b72ca247%2Foriginal_18th-birthday-star-bracelet.jpg&amp;feedId=37219&amp;k=29bb77e19c5fffecf09c6c1a6b65ebb05ad099ff" alt="18th Birthday Star Bracelet" width="200" height="200" loading="lazy" decoding="async">
@@ -116,27 +137,27 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Frobin-sketch-print-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6a%2Fe4%2F9120-32cd-40e6-9d3b-c54a3a0ed42b%2Foriginal_robin-sketch-print-scarf.jpg&amp;feedId=37219&amp;k=5f219d5984c3fba677c2d226c1a12433fd990f15" alt="Personalised Robin Sketch Print Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Robin Sketch Print Scarf</div>
-    <div class="pick-price">£18.95</div>
+    <div class="pick-price">£17.06</div>
     <p class="pick-blurb">10 reviews in 12 months · 360 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fmetallic-silver-bee-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fef%2Fa4%2Ffbff-5680-4f9d-92c9-d564b36125a3%2Foriginal_metallic-silver-bee-scarf.jpg&amp;feedId=37219&amp;k=d9542d8541df55aadf990c8d67beb727f0f0cd54" alt="Metallic Silver Bee Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Metallic Silver Bee Scarf</div>
-    <div class="pick-price">£19.95</div>
+    <div class="pick-price">£16.96</div>
     <p class="pick-blurb">232 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fbee-print-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff6%2F4a%2F547b-928f-47ce-8f18-129deae7e240%2Foriginal_bee-print-scarf.jpg&amp;feedId=37219&amp;k=f4225fc1226d5e996d46fb2522139b20a6d9c7c1" alt="Personalised Bee Print Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Bee Print Scarf</div>
-    <div class="pick-price">£19.95</div>
+    <div class="pick-price">£16.96</div>
     <p class="pick-blurb">230 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2Fcashmere-tree-of-life-scarf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd8%2Ff1%2Fa605-d007-4ca4-9536-6cd71d9781e0%2Foriginal_cashmere-tree-of-life-scarf.jpg&amp;feedId=37219&amp;k=46ddee07594108142b05ac789b280859bf57548a" alt="Mulberry Tree Of Life Reversible Scarf" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mulberry Tree Of Life Reversible Scarf</div>
-    <div class="pick-price">£34.00</div>
+    <div class="pick-price">£27.20</div>
     <p class="pick-blurb">2 reviews in 12 months · 199 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmyposhshop%2Fproduct%2F60th-birthday-solid-sterling-silver-six-star-bracelet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F48%2F7b%2Ffce1-8e2a-4b67-8d60-4188918d3bcb%2Foriginal_60th-birthday-solid-sterling-silver-six-star-bracelet.jpg&amp;feedId=37219&amp;k=358c85fd033a9d492b274b7b70ec8471215f8dda" alt="60th Birthday Solid Sterling Silver Six Star Bracelet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">60th Birthday Solid Sterling Silver Six Star Bracelet</div>
-    <div class="pick-price">£30.00</div>
+    <div class="pick-price">£25.50</div>
     <p class="pick-blurb">6 reviews in 12 months · 178 all time</p>
 </a></div>
 <p class="table-note">

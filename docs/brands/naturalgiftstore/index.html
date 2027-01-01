@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>Natural Gift Store</h1>
 <p>Natural Gift Store has been selling on Not On The High Street for 14 years, and 28 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>14 years</strong> on NOTHS</span><span><strong>4.5/5</strong> brand rating</span><span><strong>60K+</strong> orders</span><span><strong>422</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#220</strong> brand on NOTHS by all-time orders</li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>#220</strong> brand on NOTHS by all-time orders</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fnaturalgiftstore" rel="sponsored noopener" target="_blank">Shop Natural Gift Store on NOTHS &rarr;</a></p>
 
 
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fluxury-personalised-wooden-chopsticks-gift" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0f%2F74%2F6d9e-032f-434a-b087-ac8f8d59e3f9%2Foriginal_luxury-personalised-wooden-chopsticks-gift.jpg&amp;feedId=37219&amp;k=58f1b2685f6af10f820efa24629d2905035085b3" alt="Luxury Personalised Wooden Chopsticks Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Luxury Personalised Wooden Chopsticks Gift</div>
-    <div class="pick-price">£12.74</div>
+    <div class="pick-price">£14.99</div>
     <p class="pick-blurb">5 reviews in 12 months · 11 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fluxury-amber-oak-tree" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe8%2F5e%2F2efc-e0b2-4ceb-8d82-c8a4335b0c5d%2Foriginal_luxury-amber-oak-tree.jpg&amp;feedId=37219&amp;k=308f0205856526e7fc51e8e3933c1bb4aca1713d" alt="Luxury Amber Tree" width="200" height="200" loading="lazy" decoding="async">
@@ -96,16 +117,16 @@
     <div class="pick-name">Luxury Reusable Personalised Metal Straw</div>
     <div class="pick-price">£9.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fhorses-crafted-bookends" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F90%2Fd5%2F1759-351b-4d32-a27c-ddd8bd52e0be%2Foriginal_horses-crafted-bookends.jpg&amp;feedId=37219&amp;k=1f400d79d233cb77423a87fa764621dc9c5df712" alt="Horses Crafted Bookends" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Horses Crafted Bookends</div>
+    <div class="pick-price">£24.99</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fcartoon-animal-children-spoon" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5b%2F75%2F059d-acc0-434b-af62-2202b7490994%2Foriginal_cartoon-animal-children-spoon.jpg&amp;feedId=37219&amp;k=9998cacfdf278a5541e5fca88deb57d214862769" alt="Personalised Cartoon Animal Children Spoon" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Cartoon Animal Children Spoon</div>
     <div class="pick-price">£12.99</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fpersonalised-silver-tone-stainless-steel-chopsticks" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2Fcf%2Ff6ea-0e18-4123-a3cf-ca555f31be4b%2Foriginal_personalised-silver-tone-stainless-steel-chopsticks.jpg&amp;feedId=37219&amp;k=4964d82e326fa55117ddcfd72ef9678ddb55cc72" alt="Personalised Luxury Silver Tone Stainless Steel Chopsticks" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Luxury Silver Tone Stainless Steel Chopsticks</div>
-    <div class="pick-price">£14.99</div>
-    <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fpersonalised-wooden-money-wedding-gift-envelopes" rel="sponsored noopener" target="_blank">
@@ -134,9 +155,9 @@
     <div class="pick-price">£29.00</div>
     <p class="pick-blurb">1 review in 12 months · 26 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fnaturalgiftstore%2Fproduct%2Fpersonalised-multi-tool-pocket-knife-11-functions" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F56%2F75%2F044a-8bd0-4f40-9062-f7e50a5eaabf%2Foriginal_personalised-multi-tool-pocket-knife-11-functions.jpg&amp;feedId=37219&amp;k=7c90aa3fb8836c8df2960a9e7d643ef8f05321c5" alt="Personalised Multi Tool Pocket Knife 11 Functions" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F47%2F83%2F9a77-11a2-4ad7-b767-fcca726d0315%2Foriginal_personalised-multi-tool-pocket-knife-11-functions.jpg&amp;feedId=37219&amp;k=bd70a23a0454548804d8f8db0eeb0f15ba7e5fee" alt="Personalised Multi Tool Pocket Knife 11 Functions" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Multi Tool Pocket Knife 11 Functions</div>
-    <div class="pick-price">£16.99</div>
+    <div class="pick-price">£19.99</div>
     <p class="pick-blurb">1 review in 12 months · 22 all time</p>
 </a></div>
 <p class="table-note">

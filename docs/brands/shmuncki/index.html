@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -82,7 +103,7 @@
     <div class="pick-price">£15.30</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshmuncki%2Fproduct%2Fpersonalised-bedtime-story-poem-gift-for-a-child" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0c%2F57%2F87d1-24e6-40b8-89c3-e9cc3ccaee27%2Foriginal_personalised-bedtime-story-poem-gift-for-a-child.jpg&amp;feedId=37219&amp;k=8f448d84f11e6aa1db8a8e47462bd663142ee174" alt="Personalised Engagement Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2c%2Fce%2Fa8c6-363a-4cce-aa96-32b5e0ef629e%2Foriginal_personalised-bedtime-story-poem-gift-for-a-child.jpg&amp;feedId=37219&amp;k=3ded2576db80d196cbde5d3d85917fd0dc1d7423" alt="Personalised Engagement Gift For Couples" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Engagement Gift For Couples</div>
     <div class="pick-price">£15.30</div>
     <p class="pick-blurb">2 reviews all time</p>
@@ -92,12 +113,12 @@
     <div class="pick-price">£15.30</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshmuncki%2Fproduct%2Fpersonalised-funny-love-print-with-us-poem" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb2%2F6a%2F926b-73c0-48ff-8b57-55b6c4bd3d17%2Foriginal_personalised-funny-love-print-with-us-poem.jpg&amp;feedId=37219&amp;k=958c4dd8a08987922021e7e489321a7de08934ae" alt="Personalised Grandad Poem Print - Father's Day Gift From Grandchildren" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fde%2F58%2F9ff6-807f-4879-bc74-623521443ddf%2Foriginal_personalised-funny-love-print-with-us-poem.jpg&amp;feedId=37219&amp;k=33f0a9a5dc0fd9804478357235a71bc9a4337471" alt="Personalised Grandad Poem Print - Father's Day Gift From Grandchildren" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Grandad Poem Print - Father's Day Gift From Grandchildren</div>
     <div class="pick-price">£15.30</div>
     <p class="pick-blurb">1 review all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fshmuncki%2Fproduct%2Fvalentines-gift-love-poem" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff9%2Fd0%2F658e-2281-46a6-9107-8a8d5085b54c%2Foriginal_valentines-gift-love-poem.jpg&amp;feedId=37219&amp;k=b07cb071d32097569d2e38dbaa2f7b7fac7cb738" alt="Personalised Christmas Poem For Mum – Heartfelt Verse Gift" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff6%2F08%2F37e4-8247-4eba-a6b6-d1c90578eb78%2Foriginal_valentines-gift-love-poem.jpg&amp;feedId=37219&amp;k=97ac3c7c23c3c008dc624864675ae5f696b8e863" alt="Personalised Christmas Poem For Mum – Heartfelt Verse Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Christmas Poem For Mum – Heartfelt Verse Gift</div>
     <div class="pick-price">£15.30</div>
     <p class="pick-blurb">1 review all time</p>

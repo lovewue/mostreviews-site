@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -128,16 +149,6 @@
     <div class="pick-name">Personalised Cross Baptism Abc Money Box Reduced</div>
     <div class="pick-price">£38.99</div>
     <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbellapersonalisedgiftsltd%2Fproduct%2Fpersonalised-wooden-pen-and-pencil-set-gift" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F42%2Fe0%2Fa7ab-8812-4d5e-9746-3c4edb87e11d%2Foriginal_personalised-wooden-pen-and-pencil-set-gift.jpg&amp;feedId=37219&amp;k=17be62880e1f3bbbd6c06c2c839db1e7ea94efb6" alt="Personalised Wooden Pen And Pencil Set Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Wooden Pen And Pencil Set Gift</div>
-    <div class="pick-price">£33.99</div>
-    <p class="pick-blurb">2 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbellapersonalisedgiftsltd%2Fproduct%2Fpersonalised-home-outdoor-solar-light" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6d%2Fbb%2Fa82a-11d4-4378-98c3-9ecc4b4b79fb%2Foriginal_personalised-home-outdoor-solar-light.jpg&amp;feedId=37219&amp;k=c2d2a4fe5e2121c565c660b120c2feb767963e3c" alt="Personalised 'Home' Outdoor Solar Light" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 'Home' Outdoor Solar Light</div>
-    <div class="pick-price">£39.99</div>
-    <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

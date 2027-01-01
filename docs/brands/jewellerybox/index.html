@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Personalised Sterling Silver Name Necklace</div>
     <div class="pick-price">£60.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjewellerybox%2Fproduct%2F9ct-solid-gold-trace-anklet" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5c%2F46%2Fafec-2c4b-4393-a8cc-cb451b605c77%2Foriginal_9ct-solid-gold-trace-anklet.jpg&amp;feedId=37219&amp;k=3b9b63693b62afef44b21ee19e3e9dedf6349ad6" alt="9ct Solid Gold Trace Anklet" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">9ct Solid Gold Trace Anklet</div>
+    <div class="pick-price">£75.00</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjewellerybox%2Fproduct%2Fsterling-silver-crystal-bead-drop-dangle-anklet" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8b%2Fd5%2Fa0bf-d1e6-4dbf-9fa7-19be89bad1e1%2Foriginal_sterling-silver-crystal-bead-drop-dangle-anklet.jpg&amp;feedId=37219&amp;k=686bfd27efa698f1e3456112e95eb05ea211141e" alt="Sterling Silver Crystal Bead Drop Dangle Anklet" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Crystal Bead Drop Dangle Anklet</div>
@@ -100,11 +126,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Faa%2F0c%2F4b88-00f8-4a1e-b92c-af2e8c5dc4f3%2Foriginal_personalised-sterling-silver-d-shaped-wedding-band-ring.jpg&amp;feedId=37219&amp;k=dd4858d822b6072a887dc08546ec8d2f10c326eb" alt="Personalised Sterling Silver D Shaped Wedding Band Ring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Sterling Silver D Shaped Wedding Band Ring</div>
     <div class="pick-price">£42.00</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjewellerybox%2Fproduct%2Fsterling-silver-5mm-d-shaped-wedding-band-ring" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F74%2Fdf%2F809c-cded-4af2-a61d-5677bb9a3b48%2Foriginal_sterling-silver-5mm-d-shaped-wedding-band-ring.jpg&amp;feedId=37219&amp;k=04c0896cc55c8c1babd582b1fb0c101593d1ae10" alt="Sterling Silver 5mm D Shaped Wedding Band Ring" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sterling Silver 5mm D Shaped Wedding Band Ring</div>
-    <div class="pick-price">£40.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
@@ -123,6 +144,11 @@
     <div class="pick-name">Sterling Silver Open Heart Rolo Chain Bracelet</div>
     <div class="pick-price">£13.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjewellerybox%2Fproduct%2Fsterling-silver-rolo-adjustable-bracelet-with-cross" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3c%2F31%2F3475-90f4-4677-96aa-e2433c35ec56%2Foriginal_sterling-silver-rolo-adjustable-bracelet-with-cross.jpg&amp;feedId=37219&amp;k=64b433c3b61d23fef6544df6b50a808fab2f8913" alt="Sterling Silver Rolo Adjustable Bracelet With Cross" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sterling Silver Rolo Adjustable Bracelet With Cross</div>
+    <div class="pick-price">£37.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjewellerybox%2Fproduct%2Fsterling-silver-7-crystal-paved-10mm-nose-ring" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F24%2F90%2F67fa-c481-4bf5-b1a5-6d499ca3896d%2Foriginal_sterling-silver-7-crystal-paved-10mm-nose-ring.jpg&amp;feedId=37219&amp;k=d40f89a1c6bcebdf653f3c89d63381488464f6ba" alt="Sterling Silver Seven Crystal Pave 10mm Nose Ring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Seven Crystal Pave 10mm Nose Ring</div>
@@ -132,11 +158,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd4%2F03%2F5a55-9567-429d-b705-f2d9a57db0af%2Foriginal_sterling-silver-5-cz-pave-septum-nose-ring.jpg&amp;feedId=37219&amp;k=2f545b87c1d783219a670832c0ff022cf4d2a9d1" alt="Sterling Silver Five Cz Pave Septum Helix Nose Ring" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sterling Silver Five Cz Pave Septum Helix Nose Ring</div>
     <div class="pick-price">£15.00</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fjewellerybox%2Fproduct%2F9ct-solid-gold-6mm-helix-nose-ring" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2Fc2%2F06b3-87ef-4b1f-bfd0-d1b06709b8b2%2Foriginal_9ct-solid-gold-6mm-helix-nose-ring.jpg&amp;feedId=37219&amp;k=5cfc811567fdcba6b5f7ef7d4580ef764b84bcbe" alt="9ct Solid Gold 6mm Helix Nose Ring" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">9ct Solid Gold 6mm Helix Nose Ring</div>
-    <div class="pick-price">£60.00</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

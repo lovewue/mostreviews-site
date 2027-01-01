@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,29 +100,39 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fcat-mugs-in-assorted-colours" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdc%2F69%2Ff255-ca0e-4d65-a8e5-afec42ca9085%2Foriginal_cat-mugs-in-assorted-colours.jpg&amp;feedId=37219&amp;k=87cfea72ca55067b15f2103f7d2c4131ecaf2635" alt="Cat Mugs Ceramic Tea Coffee In Assorted Colours G Decor" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cat Mugs Ceramic Tea Coffee In Assorted Colours G Decor</div>
-    <div class="pick-price">£14.99</div>
+    <div class="pick-price">£15.99</div>
     <p class="pick-blurb">5 reviews in 12 months · 255 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fg-decor-set-of-two-solid-chrome-lizard-wall-coat-hooks" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4b%2F1e%2F02c5-2beb-484c-bf10-ae3d9c23a72e%2Foriginal_g-decor-set-of-two-solid-chrome-lizard-wall-coat-hooks.jpg&amp;feedId=37219&amp;k=d315c88f1982a0f24a97a159231135979c4accac" alt="Lizard Wall Hooks Set Of Two Silver Coat Hooks" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Lizard Wall Hooks Set Of Two Silver Coat Hooks</div>
+    <div class="pick-price">£12.59</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fg-decor-black-marble-and-wood-chopping-board" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1c%2Fad%2Fe952-4f76-4ada-907d-8710e6ecc9e5%2Foriginal_g-decor-black-marble-and-wood-chopping-board.jpg&amp;feedId=37219&amp;k=50efcd51c6593a3f1be9e94f87fc668dd9750049" alt="Marble And Wood Chopping Board Housewarming Gift" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Marble And Wood Chopping Board Housewarming Gift</div>
+    <div class="pick-price">£13.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fceramic-alphabet-and-numbers-coat-hooks" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F57%2F16%2F1be4-eabd-4bb9-9e32-d9bb1dcee9b3%2Foriginal_ceramic-alphabet-and-numbers-coat-hooks.jpg&amp;feedId=37219&amp;k=20ba45e07ce97507cffd81ffacde18bef08d2231" alt="Personalised Alphabet Wall Hook Ceramic Initial Letter Coat Hook" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Alphabet Wall Hook Ceramic Initial Letter Coat Hook</div>
-    <div class="pick-price">£16.99</div>
+    <div class="pick-price">£17.99</div>
     <p class="pick-blurb">1 review in 12 months · 22 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fhand-forged-hammered-beaten-cupboard-door-knobs-handles" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F27%2F02%2F6de5-a565-40c6-8296-a8bdc82fc7a7%2Foriginal_hand-forged-hammered-beaten-cupboard-door-knobs-handles.jpg&amp;feedId=37219&amp;k=7baf1347b0db2a2ef5497414992baa97877a7a46" alt="Hand Forged Hammered Iron Cupboard Knob Black Drawer Knob" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Hand Forged Hammered Iron Cupboard Knob Black Drawer Knob</div>
+    <div class="pick-price">£8.09</div>
+    <p class="pick-blurb">1 review in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fplain-metal-ceramic-door-knobs-cupboard-handles" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F98%2Fdc%2F8e9a-917f-464d-bf89-5daae199e3de%2Foriginal_plain-metal-ceramic-door-knobs-cupboard-handles.jpg&amp;feedId=37219&amp;k=f366b08b6ec31af483c3cb8006be85ca5c7add33" alt="G Decor Stylish Ceramic And Metal Door Knob And Handle" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">G Decor Stylish Ceramic And Metal Door Knob And Handle</div>
-    <div class="pick-price">£5.99</div>
+    <div class="pick-price">£7.99</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fg-decor-sicily-lime-and-basil-scented-soy-large-jar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3f%2Fff%2F35b5-9062-4156-9366-c61ee76038fe%2Foriginal_g-decor-sicily-lime-and-basil-scented-soy-large-jar.jpg&amp;feedId=37219&amp;k=e2dc25488337f4ec9b8f7782f1ceaf78130eb82f" alt="Sandalwood And Lime Soy Candle Large Jar Gift For Her" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sandalwood And Lime Soy Candle Large Jar Gift For Her</div>
-    <div class="pick-price">£10.99</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fmilano-collection-ceramic-door-knobs-cupboard-handles" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F47%2Fad%2F1cee-c9da-44a6-a1af-694eb845b73c%2Foriginal_milano-collection-ceramic-door-knobs-cupboard-handles.jpg&amp;feedId=37219&amp;k=ed32833de9c39621db95da5e77c8f8e1f348e3f1" alt="G Decor Milano Signature Handmade Ceramic Knob Decorative Door Handles" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">G Decor Milano Signature Handmade Ceramic Knob Decorative Door Handles</div>
-    <div class="pick-price">£9.99</div>
+    <div class="pick-price">£11.99</div>
     <p class="pick-blurb">17 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fbirds-ceramic-cupboard-door-handle-drawer-pull-knob" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff8%2Fc1%2F4707-10d5-4f69-98b2-777e28321d7e%2Foriginal_birds-ceramic-cupboard-door-handle-drawer-pull-knob.jpg&amp;feedId=37219&amp;k=050b3054b6937922eff7ccbbb9e187d220925c3f" alt="Birds Garden Ceramic Door Knobs" width="200" height="200" loading="lazy" decoding="async">
@@ -113,11 +144,11 @@
     <div class="pick-name">Crystal Cabinet Knobs Glass Kitchen Cupboard Knobs</div>
     <div class="pick-price">£5.99</div>
     <p class="pick-blurb">11 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fg-decor-flower-pattern-photo-frame" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2Fa4%2Fc23c-78ce-4d66-8874-bc4fd5b701cb%2Foriginal_g-decor-flower-pattern-photo-frame.jpg&amp;feedId=37219&amp;k=6b32e7156231db457c18abd8627b9ec941c8edb6" alt="G Decor Jolie Handcrafted Grey Floral Bone Inlay Photo Frame Elegant Picture Display" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">G Decor Jolie Handcrafted Grey Floral Bone Inlay Photo Frame Elegant Picture Display</div>
-    <div class="pick-price">£27.99</div>
-    <p class="pick-blurb">1 review all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fceramicdoorknobs%2Fproduct%2Fg-decor-sicily-lime-and-basil-scented-soy-large-jar" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3f%2Fff%2F35b5-9062-4156-9366-c61ee76038fe%2Foriginal_g-decor-sicily-lime-and-basil-scented-soy-large-jar.jpg&amp;feedId=37219&amp;k=e2dc25488337f4ec9b8f7782f1ceaf78130eb82f" alt="Sandalwood And Lime Soy Candle Large Jar Gift For Her" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sandalwood And Lime Soy Candle Large Jar Gift For Her</div>
+    <div class="pick-price">£10.99</div>
+    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

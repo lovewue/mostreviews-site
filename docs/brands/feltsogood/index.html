@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,12 +92,17 @@
 <h1>Felt so good</h1>
 <p>Felt so good has been selling on Not On The High Street for 14 years, and 21 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>14 years</strong> on NOTHS</span><span><strong>4.6/5</strong> brand rating</span><span><strong>16K+</strong> orders</span><span><strong>428</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>1</strong> product in the <a href="../../months/2026-12.html">top 50 for December 2026</a></li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li><li><strong>1</strong> product in the <a href="../../months/2026-12.html">top 50 for December 2026</a></li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Ffeltsogood" rel="sponsored noopener" target="_blank">Shop Felt so good on NOTHS &rarr;</a></p>
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-tree-rex-christmas-tree-topper" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-emmeline-the-suffragette-mouse-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc1%2Fe4%2F0ef1-8669-4548-bd1f-9ee5c43068bb%2Foriginal_handmade-emmeline-the-suffragette-mouse-decoration.jpg&amp;feedId=37219&amp;k=6784f9049ef4c7e9e1f189eaf417f18ef0a2b939" alt="Handmade Emmeline The Suffragette Mouse Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Handmade Emmeline The Suffragette Mouse Decoration</div>
+    <div class="pick-price">£13.55</div>
+    <p class="pick-blurb">14 reviews in 12 months · 15 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-tree-rex-christmas-tree-topper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe8%2F04%2Fcd94-1a32-4b9e-ba63-4067c047e15e%2Foriginal_handmade-felt-tree-rex-christmas-tree-topper.jpg&amp;feedId=37219&amp;k=d25f8aa0617bc44cd05bb6e1251032c038494b12" alt="Handmade Felt Tree Rex Christmas Tree Topper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Felt Tree Rex Christmas Tree Topper</div>
     <div class="pick-price">£22.75</div>
@@ -91,24 +117,24 @@
     <div class="pick-name">Handmade Felt Santa Jaws Christmas Tree Topper</div>
     <div class="pick-price">£19.10</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-snowy-the-owl-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8c%2F86%2F3791-1db0-460f-aeef-e43fbd5120b1%2Foriginal_handmade-felt-snowy-the-owl-decoration.jpg&amp;feedId=37219&amp;k=14359ae1e5e8d702eb5e53d840cedbb897e3719f" alt="Handmade Felt Snowy The Owl Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Handmade Felt Snowy The Owl Decoration</div>
-    <div class="pick-price">£13.50</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-festive-yeti-christmas-tree-topper" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fef%2F67%2F72c0-c2e7-47dd-95b3-82f45de5cec9%2Foriginal_handmade-felt-festive-yeti-christmas-tree-topper.jpg&amp;feedId=37219&amp;k=e96ba64fd7c1526d4de19dca6b2324b95ffb4222" alt="Handmade Felt Festive Yeti Christmas Tree Topper" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Handmade Felt Festive Yeti Christmas Tree Topper</div>
+    <div class="pick-price">£19.10</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-sweetshop-house-christmas-hanging-dec" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa1%2F4d%2F2098-e6b8-45cc-8067-42810a0897bb%2Foriginal_handmade-felt-sweetshop-house-christmas-hanging-dec.jpg&amp;feedId=37219&amp;k=7e08b4f106c779b0ccc17a9e5c01a1c779004475" alt="Handmade Felt Sweetshop House Christmas Hanging Dec" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Handmade Felt Sweetshop House Christmas Hanging Dec</div>
-    <div class="pick-price">£17.05</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-rudy-the-dachshund-dog-decoration" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2Fa1%2F7e39-b6f3-4e26-8789-6857db23f87c%2Foriginal_handmade-felt-rudy-the-dachshund-dog-decoration.jpg&amp;feedId=37219&amp;k=18c9357d0920d7465d5aafc44f2eadc1fa61e5b1" alt="Handmade Felt Rudy The Dachshund Dog Decoration" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Handmade Felt Rudy The Dachshund Dog Decoration</div>
+    <div class="pick-price">£14.31</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fstripealicious-bag" rel="sponsored noopener" target="_blank">
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fstripealicious-bag" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbf%2Fe1%2F6499-ca92-4391-aa67-e86eb08ef835%2Foriginal_stripealicious-bag.jpg&amp;feedId=37219&amp;k=390bc422d7d8c1f41e5194bb8f438357c290a881" alt="Handmade Felt Easter Eggs Decoration, Set Of Five" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Handmade Felt Easter Eggs Decoration, Set Of Five</div>
     <div class="pick-price">£12.45</div>
     <p class="pick-blurb">1 review in 12 months · 12 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-christmas-angel" rel="sponsored noopener" target="_blank">
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-felt-christmas-angel" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff8%2Fe1%2Fe291-0170-421e-b383-ebd628c60676%2Foriginal_handmade-felt-christmas-angel.jpg&amp;feedId=37219&amp;k=a16964b3fba5fa5d57d2b22ec39176b3105185f0" alt="Christmas Angel Fair Trade Handmade Felt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Christmas Angel Fair Trade Handmade Felt</div>
     <div class="pick-price">£10.45</div>
@@ -133,11 +159,6 @@
     <div class="pick-name">Handmade Felt Delilah Bunny Easter Decoration</div>
     <div class="pick-price">£12.45</div>
     <p class="pick-blurb">1 review in 12 months · 4 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ffeltsogood%2Fproduct%2Fhandmade-flying-black-cat-fair-trade" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2Ff2%2Fcc29-fd7e-4e10-8f24-363e97e812bc%2Foriginal_handmade-flying-black-cat-fair-trade.jpg&amp;feedId=37219&amp;k=ba5d1911bce8b3d4ab1dbe6b21d9218e0597a817" alt="Handmade Flying Black Cat Fair Trade" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Handmade Flying Black Cat Fair Trade</div>
-    <div class="pick-price">£11.95</div>
-    <p class="pick-blurb">3 reviews all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

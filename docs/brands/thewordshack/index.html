@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -82,27 +103,27 @@
     <div class="pick-price">£18.99</div>
     <p class="pick-blurb">82 reviews in 12 months · 188 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2Fpersonalised-50th-golden-wedding-anniversary-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe4%2F49%2F5086-2b33-49e6-947e-1d285a850181%2Foriginal_personalised-50th-golden-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=b88e090c6b698916c7e826ff00c2ac46660ac90b" alt="1975 Personalised 50th Golden Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbb%2Fc1%2F62a9-392a-4ef8-81f8-703736f432b8%2Foriginal_personalised-50th-golden-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=2670d26cfa634be006ead9dc6e0536f4def03850" alt="1975 Personalised 50th Golden Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1975 Personalised 50th Golden Wedding Anniversary Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">22 reviews in 12 months · 40 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2F1952-personalised-70th-birthday-fact-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb2%2Fb7%2F7255-3c8e-4734-94e9-a093c2004aa8%2Foriginal_1952-personalised-70th-birthday-fact-poster.jpg&amp;feedId=37219&amp;k=51d0da0aa92a7775a659b8df1d4226b12c84c27f" alt="1955 Personalised 70th Birthday Fact Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa5%2F3c%2F90fa-87e5-49f6-90b8-7a2ca2129e0c%2Foriginal_1952-personalised-70th-birthday-fact-poster.jpg&amp;feedId=37219&amp;k=947ad8601e9554c77fd20fc52605e244a305555e" alt="1955 Personalised 70th Birthday Fact Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1955 Personalised 70th Birthday Fact Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">12 reviews in 12 months · 26 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2Fpersonalised-60th-diamond-wedding-anniversary-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2F20%2F4a86-bb86-41b9-afb1-a57c0a7057aa%2Foriginal_personalised-60th-diamond-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=2adee10c864b34e7b093dcb54d2d62f5bf34c076" alt="1965 Personalised 60th Diamond Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3d%2F4b%2F1c17-485c-46de-8eb5-c3e8c28eb68c%2Foriginal_personalised-60th-diamond-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=b67c17bc38b7f85b8b762e32e5bd1da83f5c1a8c" alt="1965 Personalised 60th Diamond Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1965 Personalised 60th Diamond Wedding Anniversary Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">9 reviews in 12 months · 21 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2F1982-personalised-40th-birthday-fact-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F50%2F8b%2F27a1-4ec4-4399-80a2-feefd5b57b1f%2Foriginal_1982-personalised-40th-birthday-fact-poster.jpg&amp;feedId=37219&amp;k=7fa744f440fb9374497565bab6ad0cc807ba2c31" alt="1985 Personalised 40th Birthday Fact Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F99%2Fee%2F39aa-a8dc-4272-a655-0c4fcad34aa8%2Foriginal_1982-personalised-40th-birthday-fact-poster.jpg&amp;feedId=37219&amp;k=a50d91b37bd975abd1f4c9252689842da665ac7d" alt="1985 Personalised 40th Birthday Fact Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1985 Personalised 40th Birthday Fact Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">7 reviews in 12 months · 21 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2Fpersonalised-40th-ruby-wedding-anniversary-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F25%2F03%2Fe34a-d9d4-4398-b60f-22bb12945f22%2Foriginal_personalised-40th-ruby-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=91733ee54d64e5cac0d6919a7d214e7609382300" alt="1985 Personalised 40th Ruby Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1e%2F24%2Ff3f6-18fa-4d59-80b3-b0edbf48beba%2Foriginal_personalised-40th-ruby-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=378cf73f783077e7036415f29c13a5ae69ba838d" alt="1985 Personalised 40th Ruby Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1985 Personalised 40th Ruby Wedding Anniversary Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">7 reviews in 12 months · 15 all time</p>
@@ -124,17 +145,17 @@
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">21 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2Fpersonalised-10th-tin-wedding-anniversary-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2Fd4%2F07ea-95d7-4cd3-be72-76fdda852f26%2Foriginal_personalised-10th-tin-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=7d9ec1ea28c0e06bb449c73782fd35d113525ffe" alt="2015 Personalised 10th Tin Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F02%2Fdb%2F2b78-2886-4f46-8da9-ef3d4a908f79%2Foriginal_personalised-10th-tin-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=831e360bb96319f0d4d9c64bb2f5f4d8dd4640a9" alt="2015 Personalised 10th Tin Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">2015 Personalised 10th Tin Wedding Anniversary Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">2 reviews in 12 months · 17 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2Fborn-in-1974-personalised-50th-birthday-fact-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F19%2F90%2Fe8ec-ad2c-4041-8eae-43e7a95b0963%2Foriginal_born-in-1974-personalised-50th-birthday-fact-poster.jpg&amp;feedId=37219&amp;k=9f4cf847e5e3d27862920fc29b5eb5115c48a5d7" alt="Born In 1975 Personalised 50th Birthday Fact Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F3c%2Fea%2F46a7-2112-47b4-ab3e-0180ef40385d%2Foriginal_born-in-1974-personalised-50th-birthday-fact-poster.jpg&amp;feedId=37219&amp;k=87b427741203de84e14e0beb25b85c9b4231bdcf" alt="Born In 1975 Personalised 50th Birthday Fact Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Born In 1975 Personalised 50th Birthday Fact Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">4 reviews in 12 months · 13 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthewordshack%2Fproduct%2Fpersonalised-30th-pearl-wedding-anniversary-poster" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2F33%2F2140-9a08-4130-af3b-df948ba59390%2Foriginal_personalised-30th-pearl-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=6476803cb34903042a06df4c1c09429f356a3e27" alt="1995 Personalised 30th Pearl Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe4%2F55%2Fe16a-003d-4a24-b271-6de32a6cb90c%2Foriginal_personalised-30th-pearl-wedding-anniversary-poster.jpg&amp;feedId=37219&amp;k=8610cf2ba0de78f4957d0aad434889224b80ba77" alt="1995 Personalised 30th Pearl Wedding Anniversary Poster" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">1995 Personalised 30th Pearl Wedding Anniversary Poster</div>
     <div class="pick-price">£16.99</div>
     <p class="pick-blurb">5 reviews in 12 months · 11 all time</p>

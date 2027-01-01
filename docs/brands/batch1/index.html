@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,16 @@
     <div class="pick-name">That's How I Roll Men's Bicycle T Shirt</div>
     <div class="pick-price">£24.00</div>
     <p class="pick-blurb">1 review in 12 months · 66 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbatch1%2Fproduct%2Fnamasleigh-yoga-santa-women-s-christmas-jumper" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F28%2F68%2F432a-8b79-4ae1-89d6-5c9a262d0c48%2Foriginal_namasleigh-yoga-santa-women-s-christmas-jumper.jpg&amp;feedId=37219&amp;k=fe4f185888fe15f39a93e17c674c616c321c141e" alt="Namasleigh Yoga Santa Women's Christmas Jumper" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Namasleigh Yoga Santa Women's Christmas Jumper</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbatch1%2Fproduct%2Fkitchen-disco-women-s-slogan-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2F10%2F070f-3cb7-4d6a-acab-7b483bcd0c36%2Foriginal_kitchen-disco-women-s-christmas-t-shirt.jpg&amp;feedId=37219&amp;k=6104a708473c425522d0ee92ddc5cb1631be7e0e" alt="Kitchen Disco Women's Slogan T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Kitchen Disco Women's Slogan T Shirt</div>
+    <div class="pick-price">£24.00</div>
+    <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbatch1%2Fproduct%2Fi-m-over-it-women-s-slogan-sweatshirt" rel="sponsored noopener" target="_blank">
@@ -111,7 +142,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbatch1%2Fproduct%2Fyule-got-this-women-s-christmas-jumper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F56%2Fd6%2Fa8c7-4e25-443f-85d8-dcdafd80a3b0%2Foriginal_yule-got-this-women-s-christmas-jumper.jpg&amp;feedId=37219&amp;k=d9199a35cf6458ac5c8c3a623f6fc43c040bf07c" alt="Yule Got This Women's Christmas Jumper" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Yule Got This Women's Christmas Jumper</div>
-    <div class="pick-price">£45.00</div>
+    <div class="pick-price">£27.00</div>
     <p class="pick-blurb">38 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbatch1%2Fproduct%2Fkitchen-disco-women-s-slogan-sweatshirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcb%2Fe0%2Fc2ec-fdb1-4b37-a392-eea2b597f8e3%2Foriginal_kitchen-disco-women-s-slogan-sweatshirt.jpg&amp;feedId=37219&amp;k=8093075d03260c06bade2b6c0cf0360d9006f165" alt="Kitchen Disco Women's Slogan Sweatshirt" width="200" height="200" loading="lazy" decoding="async">

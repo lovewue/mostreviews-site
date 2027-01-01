@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -71,7 +92,7 @@
 <h1>The Danes</h1>
 <p>The Danes has been selling on Not On The High Street for 6 years, and 25 of its products have been reviewed in the last 12 months.</p>
 <div class="brand-facts"><span><strong>6 years</strong> on NOTHS</span><span><strong>4.8/5</strong> brand rating</span><span><strong>15K+</strong> orders</span><span><strong>279</strong> products</span><span><strong>36</strong> product reviews in the last 12 months</span></div>
-<ul class="brand-highlights"><li><strong>#266</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
+<ul class="brand-highlights"><li><strong>#267</strong> brand on NOTHS by reviews in the last 12 months</li></ul>
 <p><a class="brand-shop" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpartners%2Fthedanes" rel="sponsored noopener" target="_blank">Shop The Danes on NOTHS &rarr;</a></p>
 
 
@@ -116,7 +137,7 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedanes%2Fproduct%2Fwooden-nordic-christmas-advent-countdown-calender" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F1b%2F86%2Ffdce-27c5-464b-b538-b85618891c16%2Foriginal_wooden-nordic-christmas-advent-countdown-calender.jpg&amp;feedId=37219&amp;k=c9277b7a296501aa521b8235231eaba9e8cebb45" alt="Wooden Nordic Christmas Advent Countdown Calender" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wooden Nordic Christmas Advent Countdown Calender</div>
-    <div class="pick-price">£28.50</div>
+    <div class="pick-price">£21.38</div>
     <p class="pick-blurb">6 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedanes%2Fproduct%2Fmoss-wreath-ring-8-or-10inch-to-decorate" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd6%2Fd4%2F45aa-4d74-4b75-b688-1bf0246fb0a6%2Foriginal_moss-wreath-ring-8-or-10inch-to-decorate.jpg&amp;feedId=37219&amp;k=72f9db0665615c8bbafe4a732b0c24e3cf21f4b2" alt="Moss Wreath Ring - Eight Or 10inch To Decorate" width="200" height="200" loading="lazy" decoding="async">
@@ -128,16 +149,16 @@
     <div class="pick-name">Three Very Large Natural Pine Cones</div>
     <div class="pick-price">£12.50</div>
     <p class="pick-blurb">4 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedanes%2Fproduct%2Fhand-dipped-beeswax-candles-uk-made" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7e%2F20%2F134a-e281-4bd5-ac8c-0ffee9820651%2Foriginal_hand-dipped-beeswax-candles-uk-made.jpg&amp;feedId=37219&amp;k=ed82d90ff649993ad92c8735bfdb10b2065c1a8e" alt="Hand Dipped Beeswax Candles British" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Hand Dipped Beeswax Candles British</div>
+    <div class="pick-price">£6.95</div>
+    <p class="pick-blurb">1 review in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedanes%2Fproduct%2Fblack-metal-candle-holders-on-spike-set-of-four" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2Fc5%2F7a81-75c6-44e4-9751-8f139f7f2c83%2Foriginal_black-metal-candle-holders-on-spike-set-of-four.jpg&amp;feedId=37219&amp;k=126507c8b2539c079cf137fab5803eb29382cf5d" alt="Black Metal Candle Holders On Spike Set Of Four" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Black Metal Candle Holders On Spike Set Of Four</div>
     <div class="pick-price">£10.00</div>
     <p class="pick-blurb">3 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fthedanes%2Fproduct%2Fgrowing-through-the-season-2022-lino-print-calendar" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F45%2Fa0%2F22a3-6095-4721-bb2a-ec58e4de9f93%2Foriginal_growing-through-the-season-2022-lino-print-calendar.jpg&amp;feedId=37219&amp;k=b527676a3adde4e5831e0e7c7a250221937dd98b" alt="Growing Through The Season 2026 Lino Print Calendar" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Growing Through The Season 2026 Lino Print Calendar</div>
-    <div class="pick-price">£24.00</div>
-    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

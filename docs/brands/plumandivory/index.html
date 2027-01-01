@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -77,7 +98,7 @@
 
 <h2>Most reviewed in the last 12 months</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplumandivory%2Fproduct%2Fcashmere-triangle-neck-tie-scarf" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2F9a%2F0f99-a98d-40cc-afd1-e9ac1bbe5bdd%2Foriginal_cashmere-triangle-neck-tie-scarf.jpg&amp;feedId=37219&amp;k=fc5f70c0911205bdea986b004930e5a1fa78f2cb" alt="Cashmere Triangle Ticking Stripe Neck Scarves" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2Fa0%2Fb6c9-f423-4c59-9b6e-66de0c2c5caf%2Foriginal_cashmere-triangle-neck-tie-scarf.jpg&amp;feedId=37219&amp;k=62c97f848603a213086d95a414f2d9551e55523f" alt="Cashmere Triangle Ticking Stripe Neck Scarves" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Cashmere Triangle Ticking Stripe Neck Scarves</div>
     <div class="pick-price">£31.20</div>
     <p class="pick-blurb">1 review in 12 months</p>
@@ -99,7 +120,7 @@
     <div class="pick-price">£47.20</div>
     <p class="pick-blurb">15 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fplumandivory%2Fproduct%2Fcashmere-baby-blanket" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2Fd1%2F94ea-c8e7-4380-9a93-25c8e137a536%2Foriginal_cashmere-baby-blanket.jpg&amp;feedId=37219&amp;k=f8e2e19de86259417820b5041505bb8a293108a3" alt="New Baby Cashmere Knitted Baby Blanket" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F45%2F39%2Fd70f-997a-4056-8c72-991a0ceff64f%2Foriginal_cashmere-baby-blanket.jpg&amp;feedId=37219&amp;k=ada612f593ad168ea7cbeaec01ab30b8d4653e74" alt="New Baby Cashmere Knitted Baby Blanket" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">New Baby Cashmere Knitted Baby Blanket</div>
     <div class="pick-price">£88.00</div>
     <p class="pick-blurb">6 reviews all time</p>

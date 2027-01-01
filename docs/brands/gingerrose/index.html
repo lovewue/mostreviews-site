@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,7 +100,7 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fleather_cufflink_box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F317%2F602%2Foriginal_leather_cufflink_box.jpg&amp;feedId=37219&amp;k=a1b76e7d4f33803a88e6e84ed9bdecdf9356b54d" alt="Personalised Leather Cufflink Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Leather Cufflink Box</div>
-    <div class="pick-price">£85.50</div>
+    <div class="pick-price">£95.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 316 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fminiature-solid-bronze-wren-sculpture" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fad%2Fc8%2F3942-fb16-4b7d-9d04-666fb443dbeb%2Foriginal_miniature-solid-bronze-wren-sculpture.jpg&amp;feedId=37219&amp;k=f663a33e6acab20fe818b0e5b3ff01ed00bb40e0" alt="Miniature Bronze Wren Sculpture 8th Anniversary Gift" width="200" height="200" loading="lazy" decoding="async">
@@ -94,49 +115,49 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fmonogram-leather-stud-box-more-styles" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F9f%2F45%2F8200-533a-4921-a80c-da1ba9241c43%2Foriginal_monogram-leather-stud-box.jpg&amp;feedId=37219&amp;k=daf633239a4f108076f6156c6586c117eb578ec5" alt="Monogram Leather Stud Box, More Styles" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Monogram Leather Stud Box, More Styles</div>
-    <div class="pick-price">£53.10</div>
+    <div class="pick-price">£59.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Flittle-bronze-running-hare-statue" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6d%2F35%2Fd0e0-9dfb-4722-871a-f04934fb8c0f%2Foriginal_little-bronze-running-hare-statue.jpg&amp;feedId=37219&amp;k=bf9c466889107f78da4de5ddf528732a659cf8e3" alt="8th Wedding Anniversary Bronze Gift" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">8th Wedding Anniversary Bronze Gift</div>
     <div class="pick-price">£47.95</div>
     <p class="pick-blurb">1 review in 12 months · 16 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fminiature-bronze-stag-statue" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2F5b%2F71a0-f7af-4786-9013-1bc59e77f7a7%2Foriginal_miniature-bronze-stag-statue.jpg&amp;feedId=37219&amp;k=731802a0fc664240dd518939c9a0920136820439" alt="Miniature Bronze Stag Sculpture 8th Anniversary Gift" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Miniature Bronze Stag Sculpture 8th Anniversary Gift</div>
-    <div class="pick-price">£47.95</div>
-    <p class="pick-blurb">1 review in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fmen-s-manicure-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2F96%2Fcc0a-7805-4e46-9578-7c46a5f1460f%2Foriginal_men-s-manicure-set.jpg&amp;feedId=37219&amp;k=81a520999b7166df7aeb73050269fcade8efa033" alt="Personalised Gent's Classic Manicure Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Gent's Classic Manicure Set</div>
+    <div class="pick-price">£39.95</div>
+    <p class="pick-blurb">1 review in 12 months · 138 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fpersonalised-ladies-manicure-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fc7%2Fb6%2F5a13-1df9-477c-bab9-530e033cad70%2Foriginal_personalised-ladies-manicure-set.jpg&amp;feedId=37219&amp;k=7a90d6ba3722e2f52ed45ca8b323065a0dc924f9" alt="Personalised Ladies Rose Gold Manicure Set, More Colours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ladies Rose Gold Manicure Set, More Colours</div>
-    <div class="pick-price">£31.96</div>
+    <div class="pick-price">£39.95</div>
     <p class="pick-blurb">69 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fpersonalised-make-up-brush-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F35%2F44%2Fa2f0-5d7b-49a9-97ae-fdb0b2c8489e%2Foriginal_personalised-make-up-brush-set.jpg&amp;feedId=37219&amp;k=3d03fab22d0d0a8d3afbf7d1641c58dd63402201" alt="Personalised Make Up Brush Set Rose Gold" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Make Up Brush Set Rose Gold</div>
-    <div class="pick-price">£27.97</div>
+    <div class="pick-price">£39.95</div>
     <p class="pick-blurb">20 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fpersonalised-mini-manicure-set-for-her-emerald-green" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F11%2Fda%2F5c7c-9f8f-41de-8fcf-a48f356b6462%2Foriginal_personalised-mini-manicure-set-for-her-emerald-green.jpg&amp;feedId=37219&amp;k=977d33e607e25cd3b87bb83b7911453e13b9eb10" alt="Personalised Ladies Manicure Set, More Colours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ladies Manicure Set, More Colours</div>
-    <div class="pick-price">£23.96</div>
+    <div class="pick-price">£29.95</div>
     <p class="pick-blurb">1 review in 12 months · 13 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fa4-leather-desk-tray" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F85%2F61%2Fe271-b22b-4404-92ed-4c8e6b0f3723%2Foriginal_a4-leather-desk-tray.jpg&amp;feedId=37219&amp;k=dbfa74413d4d5963aa21a68247717611846e2154" alt="Leather Desk Tray Two Colours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Leather Desk Tray Two Colours</div>
-    <div class="pick-price">£94.50</div>
+    <div class="pick-price">£105.00</div>
     <p class="pick-blurb">10 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Fpersonalised-mini-manicure-set-for-her-silver-pearl" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F52%2F3c%2F7fe1-8a69-4204-8f8d-f3278f5ab7db%2Foriginal_personalised-mini-manicure-set-for-her-silver-pearl.jpg&amp;feedId=37219&amp;k=90aff76f7943e3e23e420361d3e2f57e7593c6d4" alt="Personalised Ladies Manicure Set Silver Pearl" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Ladies Manicure Set Silver Pearl</div>
-    <div class="pick-price">£23.96</div>
+    <div class="pick-price">£29.95</div>
     <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgingerrose%2Fproduct%2Funisex-single-leather-watch-box" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fec%2Fe5%2Fcd9b-2083-4231-a356-943719a9f4d8%2Foriginal_unisex-single-leather-watch-box.jpg&amp;feedId=37219&amp;k=2a677460efa4282ef5efe5baebe2ccd9bfd63ee0" alt="Personalised Leather Watch Box Single" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Leather Watch Box Single</div>
-    <div class="pick-price">£67.50</div>
+    <div class="pick-price">£75.00</div>
     <p class="pick-blurb">7 reviews all time</p>
 </a></div>
 <p class="table-note">

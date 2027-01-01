@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,7 +97,12 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlelulubel%2Fproduct%2Fmini-jelly-beans-machine" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlelulubel%2Fproduct%2Fquiz-night-darts-game" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe6%2Fb3%2Fba4e-0249-4ec4-81d5-9df1e3aa3bc2%2Foriginal_quiz-night-darts-game.jpg&amp;feedId=37219&amp;k=ba35755bbbd811e9076081e5e666245456c62367" alt="Quiz Night Darts Game" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Quiz Night Darts Game</div>
+    <div class="pick-price">£22.00</div>
+    <p class="pick-blurb">3 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlelulubel%2Fproduct%2Fmini-jelly-beans-machine" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F001%2F820%2F148%2Foriginal_mini-jelly-beans-machine.jpg&amp;feedId=37219&amp;k=2bccab5b26871e0e77e64c15b3f13dd84a2a8ae1" alt="Mini Jelly Beans Machine" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mini Jelly Beans Machine</div>
     <div class="pick-price">£5.95</div>
@@ -100,11 +126,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fbc%2F05%2Fe91c-cf5f-4fec-a9ae-a433fb7a584c%2Foriginal_colour-your-own-princess-cape.jpg&amp;feedId=37219&amp;k=67d790da08b5f22f2da176b5809c224a543b2d49" alt="Colour Your Own Princess Cape" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Colour Your Own Princess Cape</div>
     <div class="pick-price">£35.95</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Flittlelulubel%2Fproduct%2Fhoneycomb-owls-decorations-pack-of-three" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2c%2Ff7%2Fef78-3753-43aa-825e-2c0d6e5bbf80%2Foriginal_honeycomb-owls-decorations-pack-of-three.jpg&amp;feedId=37219&amp;k=9edc92ea9746282519dcf42a8ade6a09de728f95" alt="Owls Paper Party Decorations, Pack Of Three" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Owls Paper Party Decorations, Pack Of Three</div>
-    <div class="pick-price">£29.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

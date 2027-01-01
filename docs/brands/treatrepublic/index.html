@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,69 +97,69 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-golf-pewter-whisky-glass" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-silver-plated-pram-money-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2Fdd%2F7e12-df33-481b-bd10-b546befc8776%2Foriginal_personalised-silver-plated-pram-money-box.jpg&amp;feedId=37219&amp;k=df81037f4101315da35b3b6d25134533d6d52c26" alt="Personalised Silver Plated Pram Money Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Silver Plated Pram Money Box</div>
+    <div class="pick-price">£27.29</div>
+    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-golf-pewter-whisky-glass" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F30%2F18%2F2f9b-2089-4e4b-a7a3-f232d4fe53b0%2Foriginal_personalised-golf-pewter-whisky-glass.jpg&amp;feedId=37219&amp;k=fb47ed37f515339c930efd60df580ddce51aa746" alt="Personalised Golf Pewter Whisky Glass" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Golf Pewter Whisky Glass</div>
     <div class="pick-price">£30.59</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-kids-cute-dinosaur-dinner-set" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F07%2F92%2F59f4-5c5e-4b05-a501-54707b051727%2Foriginal_personalised-kids-cute-dinosaur-dinner-set.jpg&amp;feedId=37219&amp;k=b9f2c192068a5137218b5b62718f7200979ef00b" alt="Personalised Kids Cute Dinosaur Dinner Set" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Kids Cute Dinosaur Dinner Set</div>
+    <div class="pick-price">£27.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fi-used-to-be-a-truck-tyre-pencil-case" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff5%2Fd3%2Ff3e3-b25e-4d93-ad82-7a195c1c3100%2Foriginal_i-used-to-be-a-truck-tyre-pencil-case.jpg&amp;feedId=37219&amp;k=0a664f272d1360d8cec04de2b35c71cd4455f79f" alt="I Used To Be A Truck Tyre Rubber Pencil Case" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">I Used To Be A Truck Tyre Rubber Pencil Case</div>
-    <div class="pick-price">£14.40</div>
+    <div class="pick-price">£8.00</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-wedding-party-memory-box" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2F98%2F67f1-4790-4377-a412-acb4c615fb3f%2Foriginal_personalised-wedding-party-memory-box.jpg&amp;feedId=37219&amp;k=eee87132aba45a4c8afe8c1f626c3fe379001a24" alt="Personalised Wedding Party Memory Box" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Wedding Party Memory Box</div>
-    <div class="pick-price">£20.24</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-tape-measure" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fff%2Fa0%2F3a82-87d5-401d-8245-1fbecd431698%2Foriginal_personalised-tape-measure.jpg&amp;feedId=37219&amp;k=55de6513bc382a9b6e3a60bf835cf1b4d0a983aa" alt="Personalised Tape Measure" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Tape Measure</div>
+    <div class="pick-price">£16.99</div>
     <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-oval-christmas-decoration" rel="sponsored noopener" target="_blank">
-    <img src="https://cdn.notonthehighstreet.com/fs/3a/38/b1e5-8bc5-405e-be8b-d716cc87d9ea/original_personalised-oval-christmas-decoration.jpg" alt="Personalised Oval Christmas Decoration" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Oval Christmas Decoration</div>
-    <div class="pick-price">£14.40</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-40oz-statement-tumbler-travel-mug" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F60%2F17%2Fd0b6-f0e8-4564-b2cc-a39fc5344441%2Foriginal_personalised-40oz-statement-tumbler-travel-mug.jpg&amp;feedId=37219&amp;k=69380edad39bfc129ac9e8000851931b577b6b3e" alt="Personalised 40oz Statement Tumbler Travel Mug" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised 40oz Statement Tumbler Travel Mug</div>
-    <div class="pick-price">£24.75</div>
-    <p class="pick-blurb">1 review in 12 months</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-tapered-spiral-barrel-vase-with-crystals" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F88%2Ffa%2Fd618-dea1-4bf6-a3e5-1d341ce309cb%2Foriginal_personalised-tapered-spiral-barrel-vase-with-crystals.jpg&amp;feedId=37219&amp;k=541679b49a4299d0200d176b505364a53fd8e391" alt="Personalised Tapered Spiral Barrel Vase With Crystals" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Tapered Spiral Barrel Vase With Crystals</div>
-    <div class="pick-price">£49.49</div>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-silver-plated-lucky-sixpence-tie-clip" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F80%2F02%2F97ab-c847-43da-908f-cdb2dca0c041%2Foriginal_personalised-silver-plated-lucky-sixpence-tie-clip.jpg&amp;feedId=37219&amp;k=a4385cd0c689f07230ef8c2c0a7acdca407f70a8" alt="Personalised Silver Plated Lucky Sixpence Tie Clip" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Silver Plated Lucky Sixpence Tie Clip</div>
+    <div class="pick-price">£22.49</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Silver Plated Pram Money Box</div>
-    
-    <p class="pick-blurb">2 reviews in 12 months · 3 all time</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Kids Cute Dinosaur Dinner Set</div>
-    
-    <p class="pick-blurb">2 reviews in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Tape Measure</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
-    <div class="pick-name">Personalised Silver Plated Lucky Sixpence Tie Clip</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-playing-reindeers-christmas-eve-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffb%2F35%2F580e-4d7c-49e4-8cc1-b4f7b6fe6f40%2Foriginal_personalised-playing-reindeers-christmas-eve-box.jpg&amp;feedId=37219&amp;k=5cf4f90a93c073fd4cfc53f3c0a6d382a59c8e72" alt="Personalised Playing Reindeers Christmas Eve Box" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Playing Reindeers Christmas Eve Box</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div><div class="pick-card pick-card-static">
-    <div class="brand-card-noimg"></div>
+    <div class="pick-price">£26.09</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-baby-feet-necklace" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2Fb7%2Fcaab-7796-499a-8c99-e11e6ed58076%2Foriginal_personalised-baby-feet-necklace.jpg&amp;feedId=37219&amp;k=b355988d537030fb5f07a41015fd25efee272d28" alt="Personalised Baby Feet Crystal Necklace" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Baby Feet Crystal Necklace</div>
-    
-    <p class="pick-blurb">1 review in 12 months</p><p class="pick-blurb">No longer available</p>
-</div></div>
+    <div class="pick-price">£32.40</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fmonogrammed-barrel-gym-bag-in-black-fuchsia" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F57%2F36%2F6145-329b-4ff5-bb6d-33b6309ed445%2Foriginal_monogrammed-barrel-gym-bag-in-black-fuchsia.jpg&amp;feedId=37219&amp;k=9916e62d34452833f0ae357bb1b427a07c75ff8a" alt="Monogrammed Barrel Gym Bag In Black And Fuchsia" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Monogrammed Barrel Gym Bag In Black And Fuchsia</div>
+    <div class="pick-price">£30.59</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-spiral-champagne-flute-with-crystals" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F22%2F48%2Fdc5e-d9c2-4b56-84a5-478751734d69%2Foriginal_personalised-spiral-champagne-flute-with-crystals.jpg&amp;feedId=37219&amp;k=3fa1568b151bd32d34159e919948623620a5246f" alt="Personalised Spiral Champagne Flute With Crystals" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Spiral Champagne Flute With Crystals</div>
+    <div class="pick-price">£29.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-kids-green-tractor-bookends" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F97%2F03%2Fd79b-86cc-4146-bc8f-230caa1fe9f3%2Foriginal_personalised-kids-green-tractor-bookends.jpg&amp;feedId=37219&amp;k=7201aff76b49e01881071593bb3f276fea4fe64e" alt="Personalised Kids Green Tractor Bookends" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Kids Green Tractor Bookends</div>
+    <div class="pick-price">£28.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftreatrepublic%2Fproduct%2Fpersonalised-wedding-party-memory-box" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2F98%2F67f1-4790-4377-a412-acb4c615fb3f%2Foriginal_personalised-wedding-party-memory-box.jpg&amp;feedId=37219&amp;k=eee87132aba45a4c8afe8c1f626c3fe379001a24" alt="Personalised Wedding Party Memory Box" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Wedding Party Memory Box</div>
+    <div class="pick-price">£24.29</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,
 rating and years are from the brand's NOTHS page; NOTHS rounds orders (e.g.

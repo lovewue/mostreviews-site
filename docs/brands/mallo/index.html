@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -79,65 +100,65 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fi-paused-my-game-to-be-here-t-shirt-for-gamers" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fed%2Fbb%2Fc0ff-73ac-4a5e-a617-6f8b32592995%2Foriginal_i-paused-my-game-to-be-here-t-shirt-for-gamers.jpg&amp;feedId=37219&amp;k=ebcac51f072fc0c5fef43ed6ff2934f61aca438b" alt="'I Paused My Game To Be Here' Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'I Paused My Game To Be Here' Cotton T Shirt</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">4 reviews in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-60th-birthday-milestone-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Feb%2Fc7%2F4211-e21a-4942-b82e-fa1b5df16925%2Foriginal_organic-cotton-60th-birthday-milestone-t-shirt.jpg&amp;feedId=37219&amp;k=0d0a8d6e971f9c21c70dad7d8486d0a043a81d6d" alt="60th Birthday Milestone T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">60th Birthday Milestone T Shirt</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">2 reviews in 12 months · 5 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fbee-kind-t-shirt-for-bee-lovers" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F70%2F0e%2Fa791-ade1-492a-b0d7-d43676bf4fea%2Foriginal_bee-kind-t-shirt-for-bee-lovers.jpg&amp;feedId=37219&amp;k=7c0ca79251e9bdad3c1a3c67386fce36ef214066" alt="‘Bee Kind’ T Shirt For Bee Lovers" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">‘Bee Kind’ T Shirt For Bee Lovers</div>
+    <div class="pick-price">£17.97</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-40th-birthday-milestone-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa6%2Fd5%2Fdc98-3557-4d99-aa50-86ebb1ea6f36%2Foriginal_organic-cotton-40th-birthday-milestone-t-shirt.jpg&amp;feedId=37219&amp;k=ad25b438c0cfafff4b89aca139a20784ed4b0a63" alt="40th Birthday Milestone T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">40th Birthday Milestone T Shirt</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-40th-birthday-t-shirt-for-gamers" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F94%2F97%2Fd236-5c80-4f4d-a9cc-cdbdf1427345%2Foriginal_organic-cotton-40th-birthday-t-shirt-for-gamers.jpg&amp;feedId=37219&amp;k=3738263c15736bc24374fe3a37dd6f968d7e04ba" alt="40th Birthday T Shirt For Gamers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">40th Birthday T Shirt For Gamers</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-70th-birthday-milestone-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2F33%2F43c6-32eb-4e4f-bc23-78ec404f594d%2Foriginal_organic-cotton-70th-birthday-milestone-t-shirt.jpg&amp;feedId=37219&amp;k=f222ca5ac6bf599e61162f022aa8554d3bc6211a" alt="70th Birthday Milestone T Shirt" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">70th Birthday Milestone T Shirt</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">2 reviews in 12 months · 3 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fdon-t-worry-bike-happy-t-shirt-for-cyclists" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6c%2F0b%2F74ed-b99e-4125-9a4b-38ca3fee7ba7%2Foriginal_don-t-worry-bike-happy-t-shirt-for-cyclists.jpg&amp;feedId=37219&amp;k=b15f9a014e0eb09e533143479ac210dbb6e14dac" alt="Don't Worry, Bike Happy Cotton T Shirt For Bike Riders" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Don't Worry, Bike Happy Cotton T Shirt For Bike Riders</div>
-    <div class="pick-price">£14.98</div>
-    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fi-d-rather-be-gaming-slogan-t-shirt" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fdon-t-worry-bike-happy-t-shirt-for-cyclists" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6c%2F0b%2F74ed-b99e-4125-9a4b-38ca3fee7ba7%2Foriginal_don-t-worry-bike-happy-t-shirt-for-cyclists.jpg&amp;feedId=37219&amp;k=b15f9a014e0eb09e533143479ac210dbb6e14dac" alt="Don't Worry, Bike Happy Cotton T Shirt For Bike Riders" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Don't Worry, Bike Happy Cotton T Shirt For Bike Riders</div>
+    <div class="pick-price">£17.97</div>
+    <p class="pick-blurb">1 review in 12 months · 10 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fi-d-rather-be-golfing-slogan-t-shirt" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcc%2F83%2Fc6c6-e928-4bae-808a-a2daa6c64eff%2Foriginal_i-d-rather-be-golfing-slogan-t-shirt.jpg&amp;feedId=37219&amp;k=c4642419e39f144b8d4c7f8844d14383a405c692" alt="'I'd Rather Be Golfing' Slogan Cotton T Shirt" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">'I'd Rather Be Golfing' Slogan Cotton T Shirt</div>
+    <div class="pick-price">£17.97</div>
+    <p class="pick-blurb">1 review in 12 months · 8 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Fi-d-rather-be-gaming-slogan-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2F4a%2Fe163-a9fb-44bb-8a54-5b3d654e3429%2Foriginal_i-d-rather-be-gaming-slogan-t-shirt.jpg&amp;feedId=37219&amp;k=4e76bb505e95452d8c9d8346ebf55eb778457a10" alt="'I'd Rather Be Gaming' Slogan T Shirt For Gamers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">'I'd Rather Be Gaming' Slogan T Shirt For Gamers</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">7 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-guitar-graphic-tee" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcd%2Fb8%2Fb319-f1cc-4edc-a5ef-198738a2221a%2Foriginal_organic-cotton-guitar-graphic-tee.jpg&amp;feedId=37219&amp;k=b162cddfc2d7d0feee73c7c8d2714ca6834efab3" alt="Guitar Graphic Tee For Music Lovers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Guitar Graphic Tee For Music Lovers</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">1 review in 12 months · 7 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Ffishing-lover-t-shirt" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb7%2F7e%2F5d54-ddec-49a7-87e4-832014edefbf%2Foriginal_fishing-lover-t-shirt.jpg&amp;feedId=37219&amp;k=b03a2cd5125c72858a40ceba6da202916145d1d2" alt="Fishing Lover T Shirt For Him" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Fishing Lover T Shirt For Him</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">6 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-30th-birthday-t-shirt-for-gamers" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fef%2F04%2F243d-b98e-4ed4-8462-bf802f75a0e9%2Foriginal_organic-cotton-30th-birthday-t-shirt-for-gamers.jpg&amp;feedId=37219&amp;k=6b424be08e46d77c59090f713918f5f4e847191e" alt="30th Birthday T Shirt For Gamers" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">30th Birthday T Shirt For Gamers</div>
-    <div class="pick-price">£14.98</div>
+    <div class="pick-price">£17.97</div>
     <p class="pick-blurb">1 review in 12 months · 6 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-80th-birthday-milestone-t-shirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe7%2Ff8%2F941d-df26-4cee-9b32-3215bd0938a2%2Foriginal_organic-cotton-80th-birthday-milestone-t-shirt.jpg&amp;feedId=37219&amp;k=fed55395366c933f3a8981cb24eea7fd07334061" alt="80th Birthday Milestone T Shirt" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">80th Birthday Milestone T Shirt</div>
-    <div class="pick-price">£14.98</div>
-    <p class="pick-blurb">5 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fmallo%2Fproduct%2Forganic-cotton-i-d-rather-be-reading-slogan-t-shirt" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5f%2F07%2F23ca-700e-45e8-b7e9-826e0c46cf7d%2Foriginal_organic-cotton-i-d-rather-be-reading-slogan-t-shirt.jpg&amp;feedId=37219&amp;k=01f3b575103b1bf2da89eb7db2ae855dc2f5e445" alt="'I'd Rather Be Reading' Slogan T Shirt For Book Lovers" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">'I'd Rather Be Reading' Slogan T Shirt For Book Lovers</div>
-    <div class="pick-price">£14.98</div>
-    <p class="pick-blurb">1 review in 12 months · 5 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

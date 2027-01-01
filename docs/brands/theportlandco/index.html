@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -128,15 +149,15 @@
     <div class="pick-name">Personalised First Dance Papercut</div>
     <div class="pick-price">£31.50</div>
     <p class="pick-blurb">14 reviews all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheportlandco%2Fproduct%2Fpersonalised-wooden-beer-flight" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F44%2F85%2F0f55-8484-4ba9-ab73-def907addb2d%2Foriginal_personalised-wooden-beer-flight.jpg&amp;feedId=37219&amp;k=b3b5a69c242931e8a04fd537a333bc8da14e6181" alt="Personalised Wooden Beer Flight" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Personalised Wooden Beer Flight</div>
+    <div class="pick-price">£34.20</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheportlandco%2Fproduct%2Fpersonalised-travel-destination-stamp-print" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fb0%2F3f%2Fe79b-27b4-40b9-a034-0e7ded74d2a8%2Foriginal_personalised-travel-destination-stamp-print.jpg&amp;feedId=37219&amp;k=bdbe83510c33fd1d067809cb4f285d0d6d4261a2" alt="Personalised Travel Destination Stamp Print" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised Travel Destination Stamp Print</div>
     <div class="pick-price">£22.50</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Ftheportlandco%2Fproduct%2Fpersonalised-alphabet-letter-name-children-s-print" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4a%2Fe5%2Fe6a3-ef64-4125-b57a-5a476b331147%2Foriginal_personalised-alphabet-letter-name-children-s-print.jpg&amp;feedId=37219&amp;k=da10a68ed169e94540f77b75f94067d78a33dfae" alt="Personalised Alphabet Letter Name Children's Print" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Personalised Alphabet Letter Name Children's Print</div>
-    <div class="pick-price">£19.80</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

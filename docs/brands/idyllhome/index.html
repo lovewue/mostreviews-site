@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -84,12 +105,12 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fmushy-lamp" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F71%2F3b%2Fb59f-86ad-4690-bbc7-276bd6fe60cd%2Foriginal_mushy-lamp.jpg&amp;feedId=37219&amp;k=d4e712da1071f453ba7dbc24f1d8621cd68b5a08" alt="Mushy Lamp In Various Colours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Mushy Lamp In Various Colours</div>
-    <div class="pick-price">£35.00</div>
+    <div class="pick-price">£31.50</div>
     <p class="pick-blurb">3 reviews in 12 months · 6 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Frecycled-sari-wreath" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F4d%2F39%2F0ba3-3af0-4697-91b1-a1d31a184a3d%2Foriginal_recycled-sari-wreath.jpg&amp;feedId=37219&amp;k=38c6a5b90e5b88e1447264bde5bb32d66172fcb6" alt="Recycled Sari Wreath" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Recycled Sari Wreath</div>
-    <div class="pick-price">£35.00</div>
+    <div class="pick-price">£29.75</div>
     <p class="pick-blurb">3 reviews in 12 months · 4 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fvintage-cocktail-glasses-set" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fcc%2F5a%2Fc50c-3caa-4e36-bc81-587b8cf90f1a%2Foriginal_vintage-cocktail-glasses-set.jpg&amp;feedId=37219&amp;k=e5151f8e617274856e95755dc1e5e4fd2ab6609b" alt="Vintage Cocktail Glasses Set" width="200" height="200" loading="lazy" decoding="async">
@@ -101,43 +122,43 @@
     <div class="pick-name">Folklore Fairy Lights</div>
     <div class="pick-price">£29.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 9 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fwool-fleece-coldbreaker-vest" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F7b%2F01%2F2fb2-c7dd-4428-9419-969810589d2f%2Foriginal_wool-fleece-coldbreaker-vest.jpg&amp;feedId=37219&amp;k=493ff5998cc96b7da053bfb42950e0887a0fd6cc" alt="Wool Fleece Coldbreaker Vest In Beige, Ivory Or Light Grey" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Wool Fleece Coldbreaker Vest In Beige, Ivory Or Light Grey</div>
+    <div class="pick-price">£79.00</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a></div>
+<h2>All-time favourites</h2>
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Ftea-cup-bird-feeder" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Fsystem%2Fproduct_images%2Fimages%2F002%2F262%2F369%2Foriginal_tea-cup-bird-feeder.jpg&amp;feedId=37219&amp;k=332bcb3839728e91412fa4d543d70ebef1b52361" alt="Teacup Bird Feeder" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Teacup Bird Feeder</div>
+    <div class="pick-price">£14.95</div>
+    <p class="pick-blurb">1 review in 12 months · 44 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fsheepskin-mittens" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5e%2F7e%2F92a2-8bf8-4ba4-9dc7-1360c30224dc%2Foriginal_sheepskin-mittens.jpg&amp;feedId=37219&amp;k=1067343c34b7dec26ffb92e709877a8ae729a79e" alt="Sheepskin Mittens In Autumn Shades" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Sheepskin Mittens In Autumn Shades</div>
+    <div class="pick-price">£25.46</div>
+    <p class="pick-blurb">1 review in 12 months · 31 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fcopper-cookie-cutter-christmas-lights" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fec%2F7d%2Fd5dd-f1cb-4e7d-b9a7-3fddf5bb896f%2Foriginal_copper-cookie-cutter-christmas-lights.jpg&amp;feedId=37219&amp;k=2a43a6000ad8d1d2092ccf38a5daa4cf169ea5ff" alt="Silver Or Copper Cluster Wire Lights" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Silver Or Copper Cluster Wire Lights</div>
     <div class="pick-price">£19.95</div>
     <p class="pick-blurb">2 reviews in 12 months · 27 all time</p>
-</a></div>
-<h2>All-time favourites</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fsheepskin-mittens" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F5e%2F7e%2F92a2-8bf8-4ba4-9dc7-1360c30224dc%2Foriginal_sheepskin-mittens.jpg&amp;feedId=37219&amp;k=1067343c34b7dec26ffb92e709877a8ae729a79e" alt="Sheepskin Mittens In Autumn Shades" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Sheepskin Mittens In Autumn Shades</div>
-    <div class="pick-price">£29.95</div>
-    <p class="pick-blurb">1 review in 12 months · 31 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Ftaupe-sheepskin-rug" rel="sponsored noopener" target="_blank">
     <img src="https://cdn.notonthehighstreet.com/fs/bd/bd/3bfd-aff6-44e4-b20a-0898fbfe5e2c/original_taupe-sheepskin-rug.jpg" alt="Sheepskin Rug Various Colours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Sheepskin Rug Various Colours</div>
-    <div class="pick-price">£55.00</div>
+    <div class="pick-price">£49.50</div>
     <p class="pick-blurb">25 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Ftweedmill-wool-blankets" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fca%2F13%2F1281-ca26-4dca-90f2-5dbb5c40e1aa%2Foriginal_tweedmill-wool-blankets.jpg&amp;feedId=37219&amp;k=345dd864252b279eadf383f99d976beaf985a258" alt="Wool Throw In Assorted Colours" width="200" height="200" loading="lazy" decoding="async">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F45%2Ff5%2Fa410-1eee-47c0-a3f1-683f6f5f3e11%2Foriginal_tweedmill-wool-blankets.jpg&amp;feedId=37219&amp;k=771190683ab664a0080b374aea4e0cce65328d1a" alt="Wool Throw In Assorted Colours" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wool Throw In Assorted Colours</div>
     <div class="pick-price">£79.00</div>
     <p class="pick-blurb">1 review in 12 months · 15 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Flog-carrier" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F93%2Fd3%2F2f90-7ebd-4a6c-95ca-12c5d8d167bc%2Foriginal_log-carrier.jpg&amp;feedId=37219&amp;k=d1de11c97316b49cf084ef402e56a73f87251018" alt="Log Carrier" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Log Carrier</div>
-    <div class="pick-price">£39.95</div>
+    <div class="pick-price">£35.96</div>
     <p class="pick-blurb">1 review in 12 months · 12 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Fset-of-terracotta-plant-pots" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe5%2F2c%2F882a-083d-48ca-8e02-e75f128706ac%2Foriginal_set-of-terracotta-plant-pots.jpg&amp;feedId=37219&amp;k=7310acb79a9a6be6418ba9325b863f48314168e3" alt="Set Of Terracotta Plant Pots" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Set Of Terracotta Plant Pots</div>
-    <div class="pick-price">£29.95</div>
-    <p class="pick-blurb">12 reviews all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fidyllhome%2Fproduct%2Ffelt-grey-slippers" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F05%2Fe6%2Fb6a5-ef3b-4615-afd6-1276cfbcfe96%2Foriginal_felt-grey-slippers.jpg&amp;feedId=37219&amp;k=231caaa77a873c8ce7760c0fa984be0cb6c13269" alt="Shepherd Annsofie Ladies Felt Slippers" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Shepherd Annsofie Ladies Felt Slippers</div>
-    <div class="pick-price">£69.00</div>
-    <p class="pick-blurb">1 review in 12 months · 9 all time</p>
 </a></div>
 <p class="table-note">
 Review counts are Feefo product reviews on Not On The High Street. Orders,

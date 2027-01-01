@@ -150,6 +150,12 @@
     "total_reviews_month": 16
   },
   {
+    "seller_slug": "dibor",
+    "seller_name": "Dibor",
+    "product_count_month": 14,
+    "total_reviews_month": 16
+  },
+  {
     "seller_slug": "lucysworld",
     "seller_name": "FromLucy&Co",
     "product_count_month": 13,
@@ -162,9 +168,15 @@
     "total_reviews_month": 16
   },
   {
-    "seller_slug": "dibor",
-    "seller_name": "Dibor",
-    "product_count_month": 13,
+    "seller_slug": "silkpursesowsear",
+    "seller_name": "Silk Purse, Sow's Ear",
+    "product_count_month": 12,
+    "total_reviews_month": 16
+  },
+  {
+    "seller_slug": "charlieboots",
+    "seller_name": "Charlie Boots",
+    "product_count_month": 11,
     "total_reviews_month": 15
   },
   {
@@ -172,18 +184,6 @@
     "seller_name": "Me and My Car",
     "product_count_month": 6,
     "total_reviews_month": 15
-  },
-  {
-    "seller_slug": "silkpursesowsear",
-    "seller_name": "Silk Purse, Sow's Ear",
-    "product_count_month": 11,
-    "total_reviews_month": 15
-  },
-  {
-    "seller_slug": "charlieboots",
-    "seller_name": "Charlie Boots",
-    "product_count_month": 10,
-    "total_reviews_month": 14
   },
   {
     "seller_slug": "hallby",
@@ -522,6 +522,12 @@
     "total_reviews_month": 8
   },
   {
+    "seller_slug": "pinkpineapple",
+    "seller_name": "Pink Pineapple Home & Gifts",
+    "product_count_month": 8,
+    "total_reviews_month": 8
+  },
+  {
     "seller_slug": "potiega",
     "seller_name": "Potiega",
     "product_count_month": 6,
@@ -549,6 +555,12 @@
     "seller_slug": "wickandessence",
     "seller_name": "Wickandessence",
     "product_count_month": 4,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "xanderkostroma",
+    "seller_name": "Xander Kostroma",
+    "product_count_month": 7,
     "total_reviews_month": 8
   },
   {
@@ -618,12 +630,6 @@
     "total_reviews_month": 7
   },
   {
-    "seller_slug": "pinkpineapple",
-    "seller_name": "Pink Pineapple Home & Gifts",
-    "product_count_month": 7,
-    "total_reviews_month": 7
-  },
-  {
     "seller_slug": "steepletone",
     "seller_name": "Steepletone",
     "product_count_month": 5,
@@ -663,12 +669,6 @@
     "seller_slug": "vidavida",
     "seller_name": "Vida Vida",
     "product_count_month": 7,
-    "total_reviews_month": 7
-  },
-  {
-    "seller_slug": "xanderkostroma",
-    "seller_name": "Xander Kostroma",
-    "product_count_month": 6,
     "total_reviews_month": 7
   },
   {
@@ -834,6 +834,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "clarityblendaromatherapy",
+    "seller_name": "Clarity Blend Aromatherapy",
+    "product_count_month": 2,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "craftheaven",
     "seller_name": "Craft Heaven Designs",
     "product_count_month": 4,
@@ -866,6 +872,12 @@
   {
     "seller_slug": "heatheralsteaddesign",
     "seller_name": "Heather Alstead Design",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "homieestudio",
+    "seller_name": "HomieeStudio",
     "product_count_month": 5,
     "total_reviews_month": 5
   },
@@ -1020,12 +1032,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "clarityblendaromatherapy",
-    "seller_name": "Clarity Blend Aromatherapy",
-    "product_count_month": 1,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "crank",
     "seller_name": "Crank",
     "product_count_month": 4,
@@ -1040,6 +1046,12 @@
   {
     "seller_slug": "forgeandfoundry",
     "seller_name": "FORGE & FOUNDRY",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "feelsilkstudio",
+    "seller_name": "Feel Silk Studio",
     "product_count_month": 4,
     "total_reviews_month": 4
   },
@@ -1076,12 +1088,6 @@
   {
     "seller_slug": "haveagander",
     "seller_name": "Have a Gander",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
-    "seller_slug": "homieestudio",
-    "seller_name": "HomieeStudio",
     "product_count_month": 4,
     "total_reviews_month": 4
   },
@@ -1260,6 +1266,18 @@
     "total_reviews_month": 4
   },
   {
+    "seller_slug": "victoriamaedesigns",
+    "seller_name": "victoria mae designs",
+    "product_count_month": 4,
+    "total_reviews_month": 4
+  },
+  {
+    "seller_slug": "auraque",
+    "seller_name": "AURA QUE",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
     "seller_slug": "alteredchic",
     "seller_name": "Altered Chic",
     "product_count_month": 3,
@@ -1382,12 +1400,6 @@
   {
     "seller_slug": "fromyoutome",
     "seller_name": "FROM YOU TO ME",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
-    "seller_slug": "feelsilkstudio",
-    "seller_name": "Feel Silk Studio",
     "product_count_month": 3,
     "total_reviews_month": 3
   },
@@ -1752,20 +1764,14 @@
     "total_reviews_month": 3
   },
   {
-    "seller_slug": "victoriamaedesigns",
-    "seller_name": "victoria mae designs",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
     "seller_slug": "ayearofdates",
     "seller_name": "A Year of Dates",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "auraque",
-    "seller_name": "AURA QUE",
+    "seller_slug": "anatoliacraft",
+    "seller_name": "ANATOLIACRAFT",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
@@ -2046,6 +2052,12 @@
     "total_reviews_month": 2
   },
   {
+    "seller_slug": "igstudioceramics",
+    "seller_name": "IGstudio Ceramics",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
     "seller_slug": "islasilver",
     "seller_name": "Isla Silver",
     "product_count_month": 2,
@@ -2168,6 +2180,12 @@
   {
     "seller_slug": "collardmanson",
     "seller_name": "Maitri",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "marcopaul",
+    "seller_name": "Marco Paul",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
@@ -2550,12 +2568,6 @@
     "total_reviews_month": 1
   },
   {
-    "seller_slug": "anatoliacraft",
-    "seller_name": "ANATOLIACRAFT",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
     "seller_slug": "amaebridal",
     "seller_name": "Amae Bridal",
     "product_count_month": 1,
@@ -2834,6 +2846,12 @@
   {
     "seller_slug": "craftyourown",
     "seller_name": "Craft Your Own",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "craftly",
+    "seller_name": "Craftly Ltd",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -3168,12 +3186,6 @@
     "total_reviews_month": 1
   },
   {
-    "seller_slug": "igstudioceramics",
-    "seller_name": "IGstudio Ceramics",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
     "seller_slug": "impandmaker",
     "seller_name": "IMP & MAKER",
     "product_count_month": 1,
@@ -3464,12 +3476,6 @@
   {
     "seller_slug": "marbletree",
     "seller_name": "Marbletree",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "marcopaul",
-    "seller_name": "Marco Paul",
     "product_count_month": 1,
     "total_reviews_month": 1
   },
@@ -4250,6 +4256,12 @@
   {
     "seller_slug": "windowcards",
     "seller_name": "Window Cards",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "wisdomandwonderdesigns",
+    "seller_name": "Wisdom and Wonder Designs",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,6 +102,11 @@
     <div class="pick-name">Personalised Oval Sterling Silver Large Locket Necklace</div>
     <div class="pick-price">£55.00</div>
     <p class="pick-blurb">14 reviews in 12 months · 23 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgraceandvalour%2Fproduct%2Fscarf-ring-in-silver-gold-or-rosegold" rel="sponsored noopener" target="_blank">
+    <img src="https://cdn.notonthehighstreet.com/fs/07/43/6c82-3c2f-4117-9bb6-e4f752e217f9/original_personalised-croissant-birthday-card.jpg" alt="Scarf Ring In Silver, Gold Or Rosegold" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Scarf Ring In Silver, Gold Or Rosegold</div>
+    
+    <p class="pick-blurb">9 reviews in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgraceandvalour%2Fproduct%2Fbow-gold-or-silver-modesty-or-lapel-pin" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F73%2Fa6%2F4cd8-16fa-460e-a4f6-4f395ae25eeb%2Foriginal_bow-gold-or-silver-modesty-or-lapel-pin.jpg&amp;feedId=37219&amp;k=80ac02a805e7732b6168c3de25bf0238f738117d" alt="Bow Gold Or Silver Colour Modesty Pin" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Bow Gold Or Silver Colour Modesty Pin</div>
@@ -101,11 +127,6 @@
     <div class="pick-name">White Enamel Flower Modesty Pin Or Button</div>
     <div class="pick-price">£5.00</div>
     <p class="pick-blurb">2 reviews in 12 months · 7 all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgraceandvalour%2Fproduct%2Fdual-birthflower-personalised-sterling-silver-oval-locket" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F49%2F81%2F6d02-7da5-44b6-8c29-ec3ca7614db6%2Foriginal_dual-birthflower-personalised-sterling-silver-oval-locket.jpg&amp;feedId=37219&amp;k=ab152557ec47a9e8313a6fcf4db5d9f493cc66f6" alt="Dual Birthflower Personalised Sterling Silver Oval Locket" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Dual Birthflower Personalised Sterling Silver Oval Locket</div>
-    <div class="pick-price">£55.00</div>
-    <p class="pick-blurb">2 reviews in 12 months · 4 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fgraceandvalour%2Fproduct%2Fcute-alphabet-initial-letter" rel="sponsored noopener" target="_blank">

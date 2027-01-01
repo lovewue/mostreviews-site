@@ -18,7 +18,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -80,12 +101,12 @@
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbluebellsandbumblebees%2Fproduct%2Fhe-did-it-she-did-it-twin-baby-vests" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffe%2Feb%2F578a-ab13-43aa-829a-dcb3d363d484%2Foriginal_he-did-it-she-did-it-twin-baby-vests.jpg&amp;feedId=37219&amp;k=666183b8c1fe0641be5ef060687d8de82e0ed6c6" alt="He Did It, She Did It Twin Baby Vests" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">He Did It, She Did It Twin Baby Vests</div>
-    <div class="pick-price">£18.00</div>
+    <div class="pick-price">£19.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fbluebellsandbumblebees%2Fproduct%2Fstory-of-a-lifetime-journal-memory-journal" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ffc%2F3f%2Facdc-4df1-4d01-9cbf-5a103ec0524a%2Foriginal_story-of-a-lifetime-journal-memory-journal.jpg&amp;feedId=37219&amp;k=d894d5f0e783a75934eeee230c84b6b95f3b7422" alt="Tell Me Your Story Journal | Life Story Memory Journal" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Tell Me Your Story Journal | Life Story Memory Journal</div>
-    <div class="pick-price">£23.40</div>
+    <div class="pick-price">£26.00</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a></div>
 <h2>All-time favourites</h2>

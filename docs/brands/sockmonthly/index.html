@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -86,6 +107,11 @@
     <div class="pick-name">Cricket Lover Gift Periodic Table Print | Cricket Fan Coach Wall Art Poster</div>
     <div class="pick-price">£14.00</div>
     <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsockmonthly%2Fproduct%2Ffunny-dog-bookmark-whippet-greyhound-book-mark-with-tassel" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F99%2F36%2Fdc45-43de-4157-8cff-2fddfbf03b5e%2Foriginal_funny-dog-bookmark-whippet-greyhound-book-mark-with-tassel.jpg&amp;feedId=37219&amp;k=6b5ee288b1e9b54362a8e8240dc3791a56bb07c7" alt="Funny Dog Bookmark, Whippet Greyhound Book Mark With Tassel" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Funny Dog Bookmark, Whippet Greyhound Book Mark With Tassel</div>
+    <div class="pick-price">£4.75</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsockmonthly%2Fproduct%2Fone-year-one-bereaved-sympathy-thinking-of-you-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F2f%2Fc3%2F1fab-77bf-444e-adfe-4c77cb75258e%2Foriginal_one-year-one-bereaved-sympathy-thinking-of-you-card.jpg&amp;feedId=37219&amp;k=033d527463924dbd1200bc8b67cfa6a8453ce12a" alt="One Year One, Bereaved Sympathy Thinking Of You Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">One Year One, Bereaved Sympathy Thinking Of You Card</div>
@@ -122,11 +148,6 @@
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F0c%2F8a%2F2bdb-586b-43ea-a04d-43f3632fed6a%2Foriginal_never-forget-the-difference-you-make-hanging-decor.jpg&amp;feedId=37219&amp;k=bedd4a96de7624e018fc28caa912092b375eed9b" alt="Never Forget The Difference You Make Hanging Decor" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Never Forget The Difference You Make Hanging Decor</div>
     <div class="pick-price">£6.50</div>
-    <p class="pick-blurb">1 review all time</p>
-</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fsockmonthly%2Fproduct%2Ffunny-sewing-gift-witty-sewing-room-wall-art-for-a-sewciopath-mum-grandma-friend" rel="sponsored noopener" target="_blank">
-    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F21%2F2b%2F4c45-20f7-491f-ac91-83166b8eea4a%2Foriginal_funny-sewing-gift-witty-sewing-room-wall-art-for-a-sewciopath-mum-grandma-friend.jpg&amp;feedId=37219&amp;k=ccb42c1368d038d9c18a6dcdc61a1fe411df85e0" alt="Funny Sewing Gift; Witty Sewing Room Wall Art For A Sewciopath Mum, Grandma, Friend" width="200" height="200" loading="lazy" decoding="async">
-    <div class="pick-name">Funny Sewing Gift; Witty Sewing Room Wall Art For A Sewciopath Mum, Grandma, Friend</div>
-    <div class="pick-price">£14.00</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

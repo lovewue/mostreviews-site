@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -76,27 +97,47 @@
 
 
 <h2>Most reviewed in the last 12 months</h2>
-<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcreate-your-own-snappy-shark" rel="sponsored noopener" target="_blank">
+<div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Forigami-sharks-create-and-display-kit" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F66%2Ff7%2F1b9d-9de0-4efb-a2d8-0ff54913d885%2Foriginal_origami-sharks-create-and-display-kit.jpg&amp;feedId=37219&amp;k=153a231dd6902c86f123d9f8f2fbec9f0166106e" alt="Origami Sharks Create And Display Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Origami Sharks Create And Display Kit</div>
+    <div class="pick-price">£12.50</div>
+    <p class="pick-blurb">2 reviews in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcreate-your-own-gentle-giraffe-head" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F53%2Fd1%2F0411-6c8e-42db-b5c6-b6e1beba77fb%2Foriginal_create-your-own-gentle-giraffe-head.jpg&amp;feedId=37219&amp;k=59bb3cb83ca88f8e89ac5498cc5d0ef0964ed5f1" alt="Create Your Own Gentle Giraffe Head Paper Craft Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Create Your Own Gentle Giraffe Head Paper Craft Kit</div>
+    <div class="pick-price">£12.00</div>
+    <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcreate-your-own-snappy-shark" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F31%2F1f%2Fe5dc-cf89-4a7f-911a-3c56d5020771%2Foriginal_create-your-own-snappy-shark.jpg&amp;feedId=37219&amp;k=8359e03f269ac0e85f0c3b7220851101156d4674" alt="Create Your Own Snappy Shark Paper Craft Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Create Your Own Snappy Shark Paper Craft Kit</div>
-    <div class="pick-price">£9.60</div>
+    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">1 review in 12 months · 16 all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fwetland-wildlife-origami" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Ff4%2Fd4%2F2af0-f6f5-489e-a1ad-bce752566b2c%2Foriginal_wetland-wildlife-origami.jpg&amp;feedId=37219&amp;k=5fb273ceb79f127916f6ca17ee24d1d3ce355f82" alt="Wetland Wildlife Origami" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Wetland Wildlife Origami</div>
-    <div class="pick-price">£10.00</div>
+    <div class="pick-price">£12.50</div>
     <p class="pick-blurb">1 review in 12 months · 2 all time</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcool-cats-and-smitten-kittens-card-game" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F8d%2F92%2F637e-936a-494f-bc53-4f27383f54fb%2Foriginal_cool-cats-and-smitten-kittens-card-game.jpg&amp;feedId=37219&amp;k=0572482a129dfe91f83f1f0872e8d4ebbcc1f08f" alt="Cool Cats And Smitten Kittens Card Game" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Cool Cats And Smitten Kittens Card Game</div>
+    <div class="pick-price">£7.50</div>
+    <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcreate-your-own-deep-blue-seascape" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F6d%2F71%2Fc63b-793a-4c31-be78-c5c6e9da9cc4%2Foriginal_create-your-own-deep-blue-seascape.jpg&amp;feedId=37219&amp;k=d1131928bdd35227f6c9e4d01d5a8ae107af4b9a" alt="Create Your Own Deep Blue Seascape Paper Activity Kit" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Create Your Own Deep Blue Seascape Paper Activity Kit</div>
+    <div class="pick-price">£12.00</div>
+    <p class="pick-blurb">1 review in 12 months · 19 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fdesign-your-own-superhero-comic-book" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa3%2Fbd%2Fb801-1758-46ab-ae3a-3bfc2dea423c%2Foriginal_design-your-own-superhero-comic-book.jpg&amp;feedId=37219&amp;k=60fa1059d1c77e80f2a1fda59a1336952026f8d8" alt="Design Your Own Superhero Comic Book" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Design Your Own Superhero Comic Book</div>
-    <div class="pick-price">£12.00</div>
+    <div class="pick-price">£15.00</div>
     <p class="pick-blurb">70 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fdinosaur-puppets" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fa2%2Ffb%2Ff4fc-e79a-4f7a-901e-52a6fff6656f%2Foriginal_dinosaur-puppets.jpg&amp;feedId=37219&amp;k=51940ce21fbca23ef532be9ce1c434a5377011e4" alt="Create Your Own Dinosaur Puppets Kit" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Create Your Own Dinosaur Puppets Kit</div>
-    <div class="pick-price">£8.00</div>
+    <div class="pick-price">£10.00</div>
     <p class="pick-blurb">63 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcreate-your-own-world-flick-golf" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F62%2F4c%2F50bd-a0bb-4ab5-8a6e-1a23d4b669d9%2Foriginal_create-your-own-world-flick-golf.jpg&amp;feedId=37219&amp;k=8bca1fe52e75c44d37f3b52ee65424aa306b19eb" alt="Create Your Own World Flick Golf" width="200" height="200" loading="lazy" decoding="async">
@@ -106,17 +147,17 @@
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fbuild-your-own-local-pub" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F52%2F47%2Fded1-0ac0-4e12-8fcb-00a453ce983a%2Foriginal_build-your-own-local-pub.jpg&amp;feedId=37219&amp;k=54dee381b0b36e90ae35a3dcfff4e269f6e95e37" alt="Build Your Own Local Pub" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Build Your Own Local Pub</div>
-    <div class="pick-price">£9.60</div>
+    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fcreate-your-own-magical-unicorn-friend" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd9%2F48%2F76cf-3f5d-4292-94be-10e2cef4ed10%2Foriginal_create-your-own-magical-unicorn-friend.jpg&amp;feedId=37219&amp;k=4f6963f688798771eb905c2d7a29606b161c3e51" alt="Create Your Own Magical Unicorn Friend" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Create Your Own Magical Unicorn Friend</div>
-    <div class="pick-price">£9.60</div>
+    <div class="pick-price">£12.00</div>
     <p class="pick-blurb">2 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fclockworksoldier%2Fproduct%2Fbuild-your-own-fire-engine" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fe1%2F26%2F21c7-283d-4456-813a-5136170fe55c%2Foriginal_build-your-own-fire-engine.jpg&amp;feedId=37219&amp;k=7ad30c560be1ab06ba481711c00bdc0fc28eae06" alt="Build Your Own Fire Engine" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Build Your Own Fire Engine</div>
-    <div class="pick-price">£10.00</div>
+    <div class="pick-price">£12.50</div>
     <p class="pick-blurb">1 review all time</p>
 </a></div>
 <p class="table-note">

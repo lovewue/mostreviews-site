@@ -17,7 +17,28 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <script>
+/* Product images come through Awin's image service, which sometimes fails.
+   When one does, load the same picture from NOTHS instead: the 350px copy
+   first, then the full-size original. Must stay above every product image. */
+document.addEventListener('error', function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== 'IMG') return;
+  var original = img.getAttribute('data-noths-image');
+  if (original) {
+    img.removeAttribute('data-noths-image');
+    img.src = original;
+    return;
+  }
+  if (img.src.indexOf('https://images2.productserve.com/') !== 0) return;
+  var path = (new URL(img.src).searchParams.get('url') || '').replace(/^ssl:/, '');
+  if (path.indexOf('cdn.notonthehighstreet.com/') !== 0) return;
+  original = 'https://' + path;
+  img.setAttribute('data-noths-image', original);
+  img.src = original.replace('/original_', '/normal_');
+}, true);
+</script>
+<header class="site-header">
   <div class="header-logo">
     <a href="../../index.html">
       <img src="../../static/img/The-Trend-List-Logo.jpg" alt="The Trend List logo">
@@ -81,22 +102,27 @@
     <div class="pick-name">Vintage Retro Name Personalised Wrapping Paper</div>
     <div class="pick-price">£2.90</div>
     <p class="pick-blurb">1 review in 12 months</p>
+</a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperandinc%2Fproduct%2Fstar-patchwork-little-women-paper-fibre-wrapping-paper" rel="sponsored noopener" target="_blank">
+    <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F74%2Fe8%2F127c-f68d-4ba4-861e-e9636c73e6a6%2Foriginal_yin-yang-black-oud-and-coconut-incense-stick-gift-set.jpg&amp;feedId=37219&amp;k=ea6818ade45177c20f4cdb8b68a987cd9fa75d53" alt="Star Patchwork 'Little Women' Paper Fibre Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
+    <div class="pick-name">Star Patchwork 'Little Women' Paper Fibre Wrapping Paper</div>
+    <div class="pick-price">£9.99</div>
+    <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperandinc%2Fproduct%2Fhand-drawn-venue-illustration-save-the-date" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fd6%2F1d%2F0e3a-b2a7-4aae-905b-4a3422a5070f%2Foriginal_hand-drawn-venue-illustration-save-the-date.jpg&amp;feedId=37219&amp;k=8afeefbf2826631a8f93e36051ceb3a675eac3c4" alt="Hand Drawn Venue Illustration Save The Date" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Hand Drawn Venue Illustration Save The Date</div>
-    <div class="pick-price">£1.80</div>
+    <div class="pick-price">£3.50</div>
     <p class="pick-blurb">1 review in 12 months</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperandinc%2Fproduct%2Fpersonalised-to-my-husband-on-our-wedding-day-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2F59%2F56%2F8103-42dc-44fe-9b80-d157f3d204b3%2Foriginal_personalised-to-my-husband-on-our-wedding-day-card.jpg&amp;feedId=37219&amp;k=8c30ee5489767f3fc69c43a8b0793626dfe9c359" alt="Personalised 'To My Husband On Our Wedding Day Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Personalised 'To My Husband On Our Wedding Day Card</div>
-    <div class="pick-price">£5.95</div>
+    <div class="pick-price">£7.95</div>
     <p class="pick-blurb">1 review in 12 months · 57 all time</p>
 </a></div>
 <h2>All-time favourites</h2>
 <div class="picks-grid"><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperandinc%2Fproduct%2Fto-son-and-daughter-in-law-wedding-day-card" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdf%2Fbf%2Fcced-9dcc-4c4f-99cf-b6590de4dea7%2Foriginal_to-son-and-daughter-in-law-wedding-day-card.jpg&amp;feedId=37219&amp;k=ae90ec34e46620403d4d8a7a3c8f6c9c0bd8065b" alt="Son Or Daughter In Law Wedding Day Card" width="200" height="200" loading="lazy" decoding="async">
     <div class="pick-name">Son Or Daughter In Law Wedding Day Card</div>
-    <div class="pick-price">£5.95</div>
+    <div class="pick-price">£7.95</div>
     <p class="pick-blurb">19 reviews all time</p>
 </a><a class="pick-card" href="https://www.awin1.com/cread.php?awinmid=18484&awinaffid=1018637&clickref=TrendListBrand&ued=https%3A%2F%2Fwww.notonthehighstreet.com%2Fpaperandinc%2Fproduct%2Fchristmas-wonderland-wrapping-paper" rel="sponsored noopener" target="_blank">
     <img src="https://images2.productserve.com/?w=200&amp;h=200&amp;bg=white&amp;trim=5&amp;t=letterbox&amp;url=ssl%3Acdn.notonthehighstreet.com%2Ffs%2Fdb%2Fc4%2F7416-8372-4ff7-ab1a-88389bda5d08%2Foriginal_christmas-wonderland-wrapping-paper.jpg&amp;feedId=37219&amp;k=79c86d633f01a69dbcee7ea54228ebe15957fb03" alt="Christmas Wonderland Wrapping Paper" width="200" height="200" loading="lazy" decoding="async">
