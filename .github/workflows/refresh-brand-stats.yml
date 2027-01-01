@@ -92,7 +92,7 @@ jobs:
           git config --global user.name "github-actions"
           git config --global user.email "github-actions@github.com"
 
-          git add data/cache/brand_stats.json
+          git add data/cache/brand_stats.json data/history/
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
