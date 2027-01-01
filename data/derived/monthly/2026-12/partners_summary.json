@@ -498,9 +498,9 @@
     "total_reviews_month": 24
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 15,
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 13,
     "total_reviews_month": 24
   },
   {
@@ -540,15 +540,15 @@
     "total_reviews_month": 23
   },
   {
-    "seller_slug": "seedball",
-    "seller_name": "Seedball",
-    "product_count_month": 6,
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 14,
     "total_reviews_month": 23
   },
   {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 12,
+    "seller_slug": "seedball",
+    "seller_name": "Seedball",
+    "product_count_month": 6,
     "total_reviews_month": 23
   },
   {
@@ -2634,12 +2634,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 3,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "thehappyhippiebus",
     "seller_name": "The Happy Hippie Bus",
     "product_count_month": 3,
@@ -2787,6 +2781,12 @@
     "seller_slug": "birminghambrewingcompany",
     "seller_name": "Birmingham Brewing Company",
     "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 3,
     "total_reviews_month": 3
   },
   {
@@ -3330,6 +3330,12 @@
     "total_reviews_month": 3
   },
   {
+    "seller_slug": "mixpixie",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
     "seller_slug": "chapterful",
     "seller_name": "The Handmade Christmas Co.",
     "product_count_month": 2,
@@ -3590,12 +3596,6 @@
   {
     "seller_slug": "blumeandbrave",
     "seller_name": "Blumeandbrave",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
     "product_count_month": 2,
     "total_reviews_month": 2
   },

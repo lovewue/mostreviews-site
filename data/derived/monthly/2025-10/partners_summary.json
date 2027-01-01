@@ -276,12 +276,6 @@
     "total_reviews_month": 20
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 14,
-    "total_reviews_month": 20
-  },
-  {
     "seller_slug": "sparksanddaughters",
     "seller_name": "Sparks And Daughters",
     "product_count_month": 20,
@@ -303,6 +297,12 @@
     "seller_slug": "paperscene",
     "seller_name": "Paper Scene",
     "product_count_month": 18,
+    "total_reviews_month": 19
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 13,
     "total_reviews_month": 19
   },
   {
@@ -1494,6 +1494,12 @@
     "total_reviews_month": 4
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 3,
+    "total_reviews_month": 4
+  },
+  {
     "seller_slug": "bobandolive",
     "seller_name": "Bob + Olive",
     "product_count_month": 4,
@@ -1935,12 +1941,6 @@
     "seller_slug": "blushandgold",
     "seller_name": "Blush and Gold",
     "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
-    "product_count_month": 2,
     "total_reviews_month": 3
   },
   {

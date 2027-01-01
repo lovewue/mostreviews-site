@@ -1,6 +1,6 @@
 {
   "leaderboard": "last_12_months",
-  "generated_at": "2027-01-01T11:09:34+00:00",
+  "generated_at": "2027-01-01T14:45:37+00:00",
   "product_count": 23685,
   "total_products_reviewed": 23685,
   "total_reviews": 44249,
@@ -10045,7 +10045,7 @@
       "seller_slug": "graceandvalour",
       "seller_name": "Grace & Valour",
       "product_url": "https://www.notonthehighstreet.com/graceandvalour/product/statement-daisy-gold-and-silver-brooch",
-      "available": false,
+      "available": true,
       "reviews": 7,
       "rating": 4.0,
       "metadata_source": "cache"
@@ -45112,7 +45112,7 @@
       "seller_slug": "culinaryconceptslondon",
       "seller_name": "Culinary Concepts London",
       "product_url": "https://www.notonthehighstreet.com/culinaryconceptslondon/product/mouse-picks-and-holder-silver",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -75569,7 +75569,7 @@
       "seller_slug": "bluebirdteaco",
       "seller_name": "Bird & Blend Tea Co.",
       "product_url": "https://www.notonthehighstreet.com/bluebirdteaco/product/matcha-advent-calendar",
-      "available": false,
+      "available": true,
       "reviews": 2,
       "rating": 3.0,
       "metadata_source": "cache"
@@ -112997,7 +112997,7 @@
       "seller_slug": "culinaryconceptslondon",
       "seller_name": "Culinary Concepts London",
       "product_url": "https://www.notonthehighstreet.com/culinaryconceptslondon/product/cricket-ball-clock-with-marble-base",
-      "available": false,
+      "available": true,
       "reviews": 1,
       "rating": 5.0,
       "metadata_source": "cache"
@@ -252377,7 +252377,7 @@
       "seller_slug": "xanderkostroma",
       "seller_name": "Xander Kostroma",
       "product_url": "https://www.notonthehighstreet.com/xanderkostroma/product/navy-blue-vintage-butterfly-tassel-pashmina-scarf",
-      "available": false,
+      "available": true,
       "reviews": 1,
       "rating": 4.0,
       "metadata_source": "cache"
@@ -271997,7 +271997,7 @@
       "seller_slug": "meandmycar",
       "seller_name": "Me and My Car",
       "product_url": "https://www.notonthehighstreet.com/meandmycar/product/porsche-911-advent-calendar",
-      "available": false,
+      "available": true,
       "reviews": 1,
       "rating": 2.0,
       "metadata_source": "cache"
@@ -276881,7 +276881,7 @@
       "seller_slug": "studiohop",
       "seller_name": "Studio Hop",
       "product_url": "https://www.notonthehighstreet.com/studiohop/product/vintage-floral-butterfly-silky-neck-tie-scarf",
-      "available": false,
+      "available": true,
       "reviews": 1,
       "rating": 1.0,
       "metadata_source": "cache"

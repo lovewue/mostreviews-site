@@ -618,12 +618,6 @@
     "total_reviews_month": 7
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 6,
-    "total_reviews_month": 7
-  },
-  {
     "seller_slug": "sascreative",
     "seller_name": "SAS Creative",
     "product_count_month": 7,
@@ -768,6 +762,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "boldlywhittle",
     "seller_name": "Boldly Whittle",
     "product_count_month": 5,
@@ -830,6 +830,12 @@
   {
     "seller_slug": "ottiedesign",
     "seller_name": "Ottie Design",
+    "product_count_month": 5,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
     "product_count_month": 5,
     "total_reviews_month": 5
   },
@@ -897,6 +903,12 @@
     "seller_slug": "thedepartmentofgifting",
     "seller_name": "The Department Of Gifting",
     "product_count_month": 4,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 5,
     "total_reviews_month": 5
   },
   {
@@ -1170,12 +1182,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "thelovelygiftgroup",
     "seller_name": "The Lovely Gift Group",
     "product_count_month": 4,
@@ -1287,12 +1293,6 @@
     "seller_slug": "bettycassiedjango",
     "seller_name": "Betty Cassie Django",
     "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
-    "product_count_month": 2,
     "total_reviews_month": 3
   },
   {
@@ -4142,12 +4142,6 @@
   {
     "seller_slug": "thecornishlarder",
     "seller_name": "The Cornish Larder",
-    "product_count_month": 1,
-    "total_reviews_month": 1
-  },
-  {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

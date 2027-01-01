@@ -282,12 +282,6 @@
     "total_reviews_month": 23
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 14,
-    "total_reviews_month": 23
-  },
-  {
     "seller_slug": "thelyndoncompany",
     "seller_name": "Deyongs Ltd",
     "product_count_month": 8,
@@ -315,6 +309,12 @@
     "seller_slug": "madeforyougifts",
     "seller_name": "Made For You Gifts",
     "product_count_month": 6,
+    "total_reviews_month": 20
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 13,
     "total_reviews_month": 20
   },
   {
@@ -1292,6 +1292,12 @@
   {
     "seller_slug": "bigstitch",
     "seller_name": "Big Stitch",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
     "product_count_month": 3,
     "total_reviews_month": 5
   },
@@ -2540,12 +2546,6 @@
   {
     "seller_slug": "bluebelleandco",
     "seller_name": "Bluebelle and Co",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
     "product_count_month": 2,
     "total_reviews_month": 2
   },

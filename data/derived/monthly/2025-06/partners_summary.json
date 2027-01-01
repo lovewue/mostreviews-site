@@ -420,12 +420,6 @@
     "total_reviews_month": 13
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 10,
-    "total_reviews_month": 13
-  },
-  {
     "seller_slug": "spokengifts",
     "seller_name": "Spoken Gifts LTD",
     "product_count_month": 10,
@@ -477,6 +471,12 @@
     "seller_slug": "meandmycar",
     "seller_name": "Me and My Car",
     "product_count_month": 8,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 9,
     "total_reviews_month": 12
   },
   {
@@ -714,6 +714,12 @@
     "total_reviews_month": 8
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 3,
+    "total_reviews_month": 8
+  },
+  {
     "seller_slug": "boldlywhittle",
     "seller_name": "Boldly Whittle",
     "product_count_month": 8,
@@ -777,12 +783,6 @@
     "seller_slug": "alicepalace",
     "seller_name": "Alice Palace",
     "product_count_month": 7,
-    "total_reviews_month": 7
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
-    "product_count_month": 2,
     "total_reviews_month": 7
   },
   {

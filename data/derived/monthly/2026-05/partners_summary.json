@@ -330,12 +330,6 @@
     "total_reviews_month": 9
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 8,
-    "total_reviews_month": 9
-  },
-  {
     "seller_slug": "carriagetrade",
     "seller_name": "The Carriage Trade Company Ltd",
     "product_count_month": 7,
@@ -513,6 +507,12 @@
     "seller_slug": "madeyours",
     "seller_name": "Made Yours",
     "product_count_month": 5,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 7,
     "total_reviews_month": 7
   },
   {
@@ -1479,6 +1479,12 @@
     "seller_slug": "bigstitch",
     "seller_name": "Big Stitch",
     "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 1,
     "total_reviews_month": 2
   },
   {

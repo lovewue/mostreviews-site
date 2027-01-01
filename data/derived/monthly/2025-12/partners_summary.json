@@ -294,12 +294,6 @@
     "total_reviews_month": 61
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 25,
-    "total_reviews_month": 60
-  },
-  {
     "seller_slug": "charlieboots",
     "seller_name": "Charlie Boots",
     "product_count_month": 34,
@@ -316,6 +310,12 @@
     "seller_name": "MijMoj Design",
     "product_count_month": 25,
     "total_reviews_month": 58
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 24,
+    "total_reviews_month": 57
   },
   {
     "seller_slug": "showstoppersupplies",
@@ -1836,6 +1836,12 @@
     "total_reviews_month": 9
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 6,
+    "total_reviews_month": 9
+  },
+  {
     "seller_slug": "boldlywhittle",
     "seller_name": "Boldly Whittle",
     "product_count_month": 9,
@@ -2421,12 +2427,6 @@
     "seller_slug": "blushandgold",
     "seller_name": "Blush and Gold",
     "product_count_month": 3,
-    "total_reviews_month": 6
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
-    "product_count_month": 5,
     "total_reviews_month": 6
   },
   {

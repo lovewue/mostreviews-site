@@ -342,12 +342,6 @@
     "total_reviews_month": 19
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 13,
-    "total_reviews_month": 19
-  },
-  {
     "seller_slug": "nappyhead",
     "seller_name": "Yeah Boo",
     "product_count_month": 8,
@@ -363,6 +357,12 @@
     "seller_slug": "hopeandlove",
     "seller_name": "Hope and Love",
     "product_count_month": 15,
+    "total_reviews_month": 18
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 12,
     "total_reviews_month": 18
   },
   {
@@ -834,6 +834,12 @@
     "total_reviews_month": 9
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 7,
+    "total_reviews_month": 8
+  },
+  {
     "seller_slug": "charlottesweb",
     "seller_name": "Charlotte's Web Jewellery",
     "product_count_month": 7,
@@ -945,12 +951,6 @@
     "seller_slug": "ayrshiregifts",
     "seller_name": "Ayrshire Gifts",
     "product_count_month": 5,
-    "total_reviews_month": 7
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
-    "product_count_month": 6,
     "total_reviews_month": 7
   },
   {

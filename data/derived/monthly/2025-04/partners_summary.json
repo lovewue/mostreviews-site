@@ -44,8 +44,8 @@
   {
     "seller_slug": "mixpixie",
     "seller_name": "The Gift Edit",
-    "product_count_month": 22,
-    "total_reviews_month": 31
+    "product_count_month": 21,
+    "total_reviews_month": 30
   },
   {
     "seller_slug": "sophiejonesjewellery",
@@ -624,6 +624,12 @@
     "total_reviews_month": 6
   },
   {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 4,
+    "total_reviews_month": 6
+  },
+  {
     "seller_slug": "theimageindustry",
     "seller_name": "The Image Industry",
     "product_count_month": 6,
@@ -753,12 +759,6 @@
     "seller_slug": "thefireshack",
     "seller_name": "The Fire Shack",
     "product_count_month": 5,
-    "total_reviews_month": 5
-  },
-  {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 3,
     "total_reviews_month": 5
   },
   {

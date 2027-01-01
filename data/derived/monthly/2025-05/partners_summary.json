@@ -486,12 +486,6 @@
     "total_reviews_month": 7
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 7,
-    "total_reviews_month": 7
-  },
-  {
     "seller_slug": "spincollective",
     "seller_name": "Spin Collective",
     "product_count_month": 6,
@@ -572,6 +566,12 @@
   {
     "seller_slug": "nest",
     "seller_name": "Nest Gifts",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
     "product_count_month": 6,
     "total_reviews_month": 6
   },
@@ -1038,6 +1038,12 @@
     "total_reviews_month": 3
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
     "seller_slug": "carodesign",
     "seller_name": "Caro London",
     "product_count_month": 3,
@@ -1496,12 +1502,6 @@
   {
     "seller_slug": "bigstitch",
     "seller_name": "Big Stitch",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
     "product_count_month": 2,
     "total_reviews_month": 2
   },

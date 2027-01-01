@@ -7605,7 +7605,7 @@
     "seller_slug": "bluebirdteaco",
     "seller_name": "Bird & Blend Tea Co.",
     "product_url": "https://www.notonthehighstreet.com/bluebirdteaco/product/matcha-advent-calendar",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

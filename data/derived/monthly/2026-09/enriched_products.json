@@ -2315,7 +2315,7 @@
     "seller_slug": "graceandvalour",
     "seller_name": "Grace & Valour",
     "product_url": "https://www.notonthehighstreet.com/graceandvalour/product/statement-daisy-gold-and-silver-brooch",
-    "available": false,
+    "available": true,
     "review_count_month": 2,
     "rating_month": 3.5
   },

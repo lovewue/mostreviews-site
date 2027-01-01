@@ -162,16 +162,16 @@
     "total_reviews_month": 32
   },
   {
-    "seller_slug": "potiega",
-    "seller_name": "Potiega",
-    "product_count_month": 21,
-    "total_reviews_month": 31
-  },
-  {
     "seller_slug": "therusticdish",
     "seller_name": "The Rustic Dish®",
     "product_count_month": 16,
     "total_reviews_month": 30
+  },
+  {
+    "seller_slug": "potiega",
+    "seller_name": "Potiega",
+    "product_count_month": 20,
+    "total_reviews_month": 29
   },
   {
     "seller_slug": "attic",
@@ -1308,6 +1308,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "boarandsew",
+    "seller_name": "Boar and Sew",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "carolinerees",
     "seller_name": "Caroline Rees",
     "product_count_month": 5,
@@ -1892,12 +1898,6 @@
   {
     "seller_slug": "bellapersonalisedgiftsltd",
     "seller_name": "Bella Personalised Gifts",
-    "product_count_month": 2,
-    "total_reviews_month": 3
-  },
-  {
-    "seller_slug": "boarandsew",
-    "seller_name": "Boar and Sew",
     "product_count_month": 2,
     "total_reviews_month": 3
   },

@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T11:11:38+00:00",
+ "generated_at": "2027-01-01T14:47:51+00:00",
  "source": "awin:18484:37219",
  "feed_rows": 257111,
  "short_feed": {
@@ -8,8 +8,8 @@
  },
  "skus_wanted": 2342,
  "skus_matched": 2005,
- "skus_carried_over": 369,
- "skus_noths_images": 11,
+ "skus_carried_over": 380,
+ "skus_noths_images": 0,
  "bestsellers": [
   "469358",
   "1249874",
