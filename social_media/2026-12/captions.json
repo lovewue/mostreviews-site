@@ -1,0 +1,98 @@
+{
+  "month": "2026-12",
+  "generated_at": "2027-01-01T11:16:39+00:00",
+  "cover_image": "00_cover.jpg",
+  "total_reviews_month": 8901,
+  "products": [
+    {
+      "rank": 1,
+      "sku": "1181236",
+      "image_file": "01_1181236.jpg",
+      "name": "Steak And Chips Dinner Kit",
+      "seller_name": "Ross & Ross Gifts",
+      "review_count_month": 48,
+      "product_url": "https://www.notonthehighstreet.com/rossandross/product/steak-chips-kit"
+    },
+    {
+      "rank": 2,
+      "sku": "1353406",
+      "image_file": "02_1353406.jpg",
+      "name": "F1 Formula One 2025 / 2026 Calendar Track T Shirt Gift For Him",
+      "seller_name": "Yeah Boo",
+      "review_count_month": 40,
+      "product_url": "https://www.notonthehighstreet.com/nappyhead/product/formula-1-track-t-shirt-gift-for-him"
+    },
+    {
+      "rank": 3,
+      "sku": "1413835",
+      "image_file": "03_1413835.jpg",
+      "name": "A5 2026 Plantable Desk Calendar By The Rhs And Willsow",
+      "seller_name": "Willsow",
+      "review_count_month": 35,
+      "product_url": "https://www.notonthehighstreet.com/willsow/product/a5-plantable-desk-calendar-by-the-rhs-willsow"
+    },
+    {
+      "rank": 4,
+      "sku": "1521177",
+      "image_file": "04_1521177.jpg",
+      "name": "Cinnamon Bun Baking Kit",
+      "seller_name": "Baker Boxx",
+      "review_count_month": 32,
+      "product_url": "https://www.notonthehighstreet.com/bakerboxx/product/cinnamon-bun-baking-kit"
+    },
+    {
+      "rank": 5,
+      "sku": "963254",
+      "image_file": "05_963254.jpg",
+      "name": "Personalised Hooded Sherpa Blanket",
+      "seller_name": "Duncan Stewart",
+      "review_count_month": 27,
+      "product_url": "https://www.notonthehighstreet.com/duncanstewarttextiles/product/personalised-hooded-sherpa-blanket"
+    },
+    {
+      "rank": 6,
+      "sku": "1030998",
+      "image_file": "06_1030998.jpg",
+      "name": "Name Among Stars Personalised Luxury Notebook Journal",
+      "seller_name": "Betsy Benn",
+      "review_count_month": 26,
+      "product_url": "https://www.notonthehighstreet.com/betsybenn/product/name-among-stars-personalised-luxury-notebook-journal"
+    },
+    {
+      "rank": 7,
+      "sku": "1178765",
+      "image_file": "07_1178765.jpg",
+      "name": "Steak And Chips Trio",
+      "seller_name": "Ross & Ross Gifts",
+      "review_count_month": 25,
+      "product_url": "https://www.notonthehighstreet.com/rossandross/product/steak-chips-trio"
+    },
+    {
+      "rank": 7,
+      "sku": "1238199",
+      "image_file": "07_1238199.jpg",
+      "name": "Christmas Luxury Hamper",
+      "seller_name": "LOTTIE SHAW'S",
+      "review_count_month": 25,
+      "product_url": "https://www.notonthehighstreet.com/lottieshaws/product/christmas-indugence-hamper"
+    },
+    {
+      "rank": 9,
+      "sku": "742167",
+      "image_file": "09_742167.jpg",
+      "name": "Award Winning Global Curries Recipe Kit Gift Set",
+      "seller_name": "Tyga",
+      "review_count_month": 24,
+      "product_url": "https://www.notonthehighstreet.com/tyga/product/the-christmas-curry-kit"
+    },
+    {
+      "rank": 9,
+      "sku": "469358",
+      "image_file": "09_469358.jpg",
+      "name": "Family Birthstone Link Bracelet",
+      "seller_name": "Joy by Corrine Smith",
+      "review_count_month": 24,
+      "product_url": "https://www.notonthehighstreet.com/joybycorrinesmith/product/family-birthstone-link-bracelet"
+    }
+  ]
+}
