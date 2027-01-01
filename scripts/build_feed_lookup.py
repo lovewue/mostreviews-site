@@ -82,6 +82,11 @@ SUSPECT_ROW_MULTIPLE = 50_000
 # Set FEED_ACCEPT_SHORT=1 to accept a short feed on purpose (e.g. NOTHS really
 # did shrink the catalogue).
 ACCEPT_SHORT_ENV = "FEED_ACCEPT_SHORT"
+# A short feed still updates every product it contains; products missing from
+# it keep their previous entry untouched, because missing may only mean cut
+# off. If a later feed (at least this many hours on) is short by about the same
+# amount, the catalogue really has shrunk and that feed is accepted in full.
+SHORT_CONFIRM_HOURS = 20
 
 # Fallback images from NOTHS product pages, for rendered products that have
 # never appeared in the feed. Capped per run; found images are kept, so the
@@ -221,12 +226,29 @@ def short_feed_reason(rows: int, previous: dict) -> str | None:
     """Why this feed looks truncated, or None if it looks complete."""
     if os.environ.get(ACCEPT_SHORT_ENV, "").strip() in ("1", "true", "yes"):
         return None
-    prev_rows = int(previous.get("feed_rows") or 0)
-    if prev_rows and rows < prev_rows * MIN_SHARE_OF_PREVIOUS:
-        return f"{rows:,} rows vs {prev_rows:,} last time (under {MIN_SHARE_OF_PREVIOUS:.0%})"
     if rows % SUSPECT_ROW_MULTIPLE == 0:
         return f"exactly {rows:,} rows — looks like a cap was hit"
+    prev_rows = int(previous.get("feed_rows") or 0)
+    if prev_rows and rows < prev_rows * MIN_SHARE_OF_PREVIOUS:
+        if short_feed_confirmed(rows, previous.get("short_feed") or {}):
+            print(f"✅ {rows:,} rows matches the earlier short feed — accepting the smaller catalogue")
+            return None
+        return f"{rows:,} rows vs {prev_rows:,} last time (under {MIN_SHARE_OF_PREVIOUS:.0%})"
     return None
+
+
+def short_feed_confirmed(rows: int, earlier: dict) -> bool:
+    """True if an earlier short feed had about the same number of rows."""
+    earlier_rows = int(earlier.get("rows") or 0)
+    try:
+        seen = datetime.fromisoformat(earlier.get("seen_at"))
+    except (TypeError, ValueError):
+        return False
+    hours = (datetime.now(timezone.utc) - seen).total_seconds() / 3600
+    return (
+        hours >= SHORT_CONFIRM_HOURS
+        and abs(rows - earlier_rows) <= earlier_rows * (1 - MIN_SHARE_OF_PREVIOUS)
+    )
 
 
 _OG_IMAGE = re.compile(
@@ -479,9 +501,8 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
     previous = _load(OUT_PATH) or {}
     reason = short_feed_reason(rows, previous)
     if reason:
-        print(f"⚠️  feed looks truncated: {reason} — keeping existing lookup "
-              f"(set {ACCEPT_SHORT_ENV}=1 to accept it)")
-        return 0
+        print(f"⚠️  feed looks truncated: {reason} — updating the products it has, "
+              f"keeping the rest as they were (set {ACCEPT_SHORT_ENV}=1 to accept it in full)")
 
     # Products that dropped out of the feed (sold out, or delisted) keep their
     # last known image, marked in_feed: false. Entries from before this field
@@ -494,6 +515,10 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
         old = prev_products.get(sku)
         if old and (old.get("thumb") or old.get("image")):
             entry = dict(old)
+            if reason:
+                products[sku] = entry
+                carried += 1
+                continue
             if entry.get("in_feed", True):
                 entry["last_in_feed"] = previous.get("generated_at")
             entry["in_feed"] = False
@@ -508,6 +533,12 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
         key=lambda s: -int(s) if s.isdigit() else 0,
     )
     noths_images = noths_fallback_images(never_seen)
+    if reason:
+        # A cut-off feed can't show that a product is sold out. None means not
+        # known, and render_site.py only tags False as "Currently unavailable"
+        # (1 Jan 2027: 1580765 was tagged while on sale).
+        for entry in noths_images.values():
+            entry["in_feed"] = None
     products.update(noths_images)
 
     # Bestsellers: a failed or missing download keeps the previous list (and
@@ -523,11 +554,26 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
             entry["in_feed"] = True
             products.setdefault(s, entry)
 
+    # Same rule for brand pages, and keep the last full row count so the next
+    # feed is still compared with a complete one.
+    short_feed = None
+    if reason:
+        for sku, thumb in (_load(BRAND_THUMBS_PATH) or {}).items():
+            if sku in brand_skus:
+                brand_thumbs.setdefault(sku, thumb)
+        # Keep the first sighting's date while the size stays about the same,
+        # so repeat builds on one day do not keep restarting the clock.
+        earlier = previous.get("short_feed") or {}
+        earlier_rows = int(earlier.get("rows") or 0)
+        same = abs(rows - earlier_rows) <= earlier_rows * (1 - MIN_SHARE_OF_PREVIOUS)
+        short_feed = earlier if earlier_rows and same else {"rows": rows, "seen_at": now_iso()}
+
     in_feed_count = sum(1 for e in products.values() if e.get("in_feed", True))
     payload = {
         "generated_at": now_iso(),
         "source": "awin:18484:37219",
-        "feed_rows": rows,
+        "feed_rows": previous.get("feed_rows") or rows if reason else rows,
+        **({"short_feed": short_feed} if short_feed else {}),
         "skus_wanted": len(skus),
         "skus_matched": in_feed_count,
         "skus_carried_over": carried,
@@ -547,7 +593,7 @@ def build(feed_path: str | None, bestsellers_path: str | None = None) -> int:
     )
 
     print(f"🖼️  {in_feed_count:,} of {len(skus):,} SKUs matched in a {rows:,}-row feed → {OUT_PATH.relative_to(PROJECT_ROOT)}")
-    print(f"   ↳ {carried:,} out of the feed kept their last known image")
+    print(f"   ↳ {carried:,} not in this feed kept their previous entry")
     print(f"   ↳ brand pages: {len(brand_thumbs):,} of {len(brand_skus):,} extra SKUs → {BRAND_THUMBS_PATH.relative_to(PROJECT_ROOT)}")
     if legacy_fixed:
         print(f"   ↳ {legacy_fixed:,} used NOTHS's retired S3 image host — switched to the CDN original")

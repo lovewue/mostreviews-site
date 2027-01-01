@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
+import requests
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException, WebDriverException
 from selenium.webdriver.chrome.options import Options
@@ -142,10 +143,11 @@ def is_placeholder(value) -> bool:
 
 def is_error_page_name(value) -> bool:
     """
-    True if a "product name" is really the heading of a browser error page.
+    True if a "product name" is really the heading of an error or block page.
 
-    When Chrome cannot load Feefo, its error page's <h1> is the host name, and
-    that was being cached as the product's name ("www.feefo.com").
+    When Feefo's page does not load properly the <h1> is just the host name,
+    and that was being cached as the product's name. On 1 Jan 2027 it happened
+    to all 96 lookups in the run, and none counted as a failure.
     """
     s = str(value or "").strip().lower().replace("\u2019", "'")
     return s in {"www.feefo.com", "feefo.com"} or s.startswith("this site can't be reached")
@@ -218,7 +220,7 @@ def load_cache() -> dict:
             r = {k: normalise_placeholder(v) for k, v in r.items()}
             r["sku"] = sku
 
-            # Undo names saved from a browser error page. Feefo was never
+            # Undo names saved from an error or block page. Feefo was never
             # really checked for these, so the attempts do not count either.
             if is_error_page_name(r.get("name")):
                 r["name"] = None
@@ -383,7 +385,7 @@ def get_feefo_data_selenium(driver: webdriver.Chrome, sku: str) -> dict:
             product_name = clean_text(h1_elements[0].text)
 
         if is_error_page_name(product_name):
-            print(f"   ↳ {sku}: Feefo did not load (browser error page)")
+            print(f"   ↳ {sku}: Feefo page did not load properly")
             return {
                 "status": "error",
                 "source": "feefo_selenium",
@@ -601,6 +603,72 @@ def build_meta_with_selenium(
 
 
 # -----------------------------------------------------------------------------
+# Names from Feefo's reviews API, for anything the page lookup missed
+# -----------------------------------------------------------------------------
+# Same public endpoint build_leaderboards.py uses. It gives a name, no seller.
+FEEFO_REVIEWS_URL = "https://api.feefo.com/api/20/reviews/product"
+MAX_API_NAMES = 300
+MAX_CONSECUTIVE_API_ERRORS = 5
+
+
+def fetch_name_from_feefo_api(sku: str) -> str | None:
+    """Product title, or None if Feefo has none. Raises if Feefo won't answer."""
+    params = {
+        "merchant_identifier": "notonthehighstreet-com",
+        "product_sku": sku,
+        "page_size": 1,
+        "since_period": "all",
+    }
+    for attempt in range(4):
+        r = requests.get(FEEFO_REVIEWS_URL, params=params, timeout=20)
+        if r.status_code == 429 or r.text.startswith("Rate"):
+            time.sleep(3 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        for review in r.json().get("reviews") or []:
+            for p in review.get("products") or []:
+                title = clean_text((p.get("product") or {}).get("title"))
+                if title:
+                    return title
+        return None
+    raise RuntimeError("rate limited")
+
+
+def fill_names_from_feefo_api() -> None:
+    cache = load_cache()
+    unnamed = sorted(
+        (sku for sku, r in cache.items() if is_placeholder(r.get("name"))),
+        key=lambda sku: str(cache[sku].get("last_seen_month") or ""),
+        reverse=True,
+    )[:MAX_API_NAMES]
+    if not unnamed:
+        return
+
+    filled = errors = 0
+    for sku in unnamed:
+        try:
+            name = fetch_name_from_feefo_api(sku)
+            errors = 0
+        except Exception as e:
+            errors += 1
+            print(f"   ↳ {sku}: Feefo API {type(e).__name__}: {e}")
+            if errors >= MAX_CONSECUTIVE_API_ERRORS:
+                print("🛑 Feefo API not answering, stopping early")
+                break
+            continue
+        if name:
+            cache[sku]["name"] = name
+            cache[sku]["lookup_method"] = "feefo_api"
+            cache[sku]["lookup_status"] = "partial_feefo_api"
+            filled += 1
+        time.sleep(0.7)
+
+    if filled:
+        save_cache(cache)
+    print(f"🏷️ Names from Feefo API: {filled} of {len(unnamed)}")
+
+
+# -----------------------------------------------------------------------------
 # Last resort: seller from the saved NOTHS sitemap product list
 # -----------------------------------------------------------------------------
 # Feefo knows a delisted product's name but not its seller. The sitemap list
@@ -778,8 +846,10 @@ if __name__ == "__main__":
         print(f"⚠️ Feefo recovery aborted: {type(e).__name__}: {e}")
         print("⚠️ Continuing — the build will use existing cached metadata.")
 
-    # Separate from main() so it still runs if Chrome or Feefo is down.
-    try:
-        fill_sellers_from_sitemap()
-    except Exception as e:
-        print(f"⚠️ Sitemap seller match skipped: {type(e).__name__}: {e}")
+    # Separate from main() so they still run if Chrome or Feefo's site is down.
+    # Names first: the seller match needs them.
+    for step in (fill_names_from_feefo_api, fill_sellers_from_sitemap):
+        try:
+            step()
+        except Exception as e:
+            print(f"⚠️ {step.__name__} skipped: {type(e).__name__}: {e}")
