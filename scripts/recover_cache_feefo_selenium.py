@@ -2,6 +2,7 @@ import json
 import random
 import re
 import time
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -26,6 +27,7 @@ CACHE_FILE = DATA_DIR / "cache" / "products_cache.json"
 # file lives in data/. The lookup silently loaded zero partners, so recovered
 # products fell back to a title-cased slug instead of the real brand name.
 PARTNERS_JSON = DATA_DIR / "partners_search.json"  # optional helper file
+SITEMAP_PRODUCTS_FILE = DATA_DIR / "source" / "all_products_from_sitemap.json"
 MONTHLY_ROOT = DATA_DIR / "monthly"
 MONTHLY_INDEX_FILE = MONTHLY_ROOT / "index.json"
 
@@ -138,6 +140,17 @@ def is_placeholder(value) -> bool:
     }
 
 
+def is_error_page_name(value) -> bool:
+    """
+    True if a "product name" is really the heading of a browser error page.
+
+    When Chrome cannot load Feefo, its error page's <h1> is the host name, and
+    that was being cached as the product's name ("www.feefo.com").
+    """
+    s = str(value or "").strip().lower().replace("\u2019", "'")
+    return s in {"www.feefo.com", "feefo.com"} or s.startswith("this site can't be reached")
+
+
 def normalise_placeholder(value):
     if is_placeholder(value):
         return None
@@ -204,6 +217,13 @@ def load_cache() -> dict:
 
             r = {k: normalise_placeholder(v) for k, v in r.items()}
             r["sku"] = sku
+
+            # Undo names saved from a browser error page. Feefo was never
+            # really checked for these, so the attempts do not count either.
+            if is_error_page_name(r.get("name")):
+                r["name"] = None
+                r["lookup_attempts"] = 0
+
             cleaned[sku] = r
 
         return cleaned
@@ -361,6 +381,16 @@ def get_feefo_data_selenium(driver: webdriver.Chrome, sku: str) -> dict:
         h1_elements = driver.find_elements(By.TAG_NAME, "h1")
         if h1_elements:
             product_name = clean_text(h1_elements[0].text)
+
+        if is_error_page_name(product_name):
+            print(f"   ↳ {sku}: Feefo did not load (browser error page)")
+            return {
+                "status": "error",
+                "source": "feefo_selenium",
+                "name": None,
+                "product_url": None,
+                "seller_slug": None,
+            }
 
         anchors = driver.find_elements(By.TAG_NAME, "a")
         for a in anchors:
@@ -571,6 +601,72 @@ def build_meta_with_selenium(
 
 
 # -----------------------------------------------------------------------------
+# Last resort: seller from the saved NOTHS sitemap product list
+# -----------------------------------------------------------------------------
+# Feefo knows a delisted product's name but not its seller. The sitemap list
+# holds /{seller}/product/{product-name} for everything on sale when it was
+# saved, so a name that belongs to exactly one seller there identifies it.
+# One-off listings are skipped: their names say nothing about who sold them.
+ONE_OFF_LISTING_RE = re.compile(
+    r"\b(custom|bespoke) (order|listing)\b|\badditional payment\b", re.IGNORECASE
+)
+MIN_MATCH_WORDS = 3
+
+
+def name_key(value: str | None) -> str:
+    """Reduce a product name or URL slug to one comparable form."""
+    s = unicodedata.normalize("NFKD", str(value or ""))
+    s = re.sub("['\u2018\u2019]", "", s).replace("&", "and")
+    s = s.encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def fill_sellers_from_sitemap() -> None:
+    cache = load_cache()
+
+    wanted = {}
+    for sku, record in cache.items():
+        name = record.get("name")
+        if is_placeholder(name) or not is_placeholder(record.get("seller_slug")):
+            continue
+        key = name_key(name)
+        if ONE_OFF_LISTING_RE.search(name) or key.count("-") + 1 < MIN_MATCH_WORDS:
+            continue
+        wanted[sku] = key
+
+    if not wanted:
+        return
+    if not SITEMAP_PRODUCTS_FILE.exists():
+        print(f"⚠️ {SITEMAP_PRODUCTS_FILE.name} not found, skipping sitemap seller match")
+        return
+
+    keys = set(wanted.values())
+    sellers_by_key = {}
+    for product in load_json(SITEMAP_PRODUCTS_FILE):
+        key = name_key(product.get("product_slug"))
+        seller = product.get("seller_slug")
+        if key in keys and seller:
+            sellers_by_key.setdefault(key, set()).add(seller)
+
+    filled = 0
+    for sku, key in wanted.items():
+        sellers = sellers_by_key.get(key, set())
+        if len(sellers) != 1:
+            continue
+        slug = next(iter(sellers))
+        record = cache[sku]
+        record["seller_slug"] = slug
+        record["seller_name"] = get_seller_name(slug)
+        record["seller_source"] = "sitemap_name_match"
+        filled += 1
+        print(f"🗺️ {sku} – {record['name']} → {record['seller_name']} ({slug})")
+
+    if filled:
+        save_cache(cache)
+    print(f"🗺️ Sellers matched from sitemap list: {filled} of {len(wanted)}")
+
+
+# -----------------------------------------------------------------------------
 # Main
 # -----------------------------------------------------------------------------
 def main() -> None:
@@ -681,3 +777,9 @@ if __name__ == "__main__":
         print()
         print(f"⚠️ Feefo recovery aborted: {type(e).__name__}: {e}")
         print("⚠️ Continuing — the build will use existing cached metadata.")
+
+    # Separate from main() so it still runs if Chrome or Feefo is down.
+    try:
+        fill_sellers_from_sitemap()
+    except Exception as e:
+        print(f"⚠️ Sitemap seller match skipped: {type(e).__name__}: {e}")
