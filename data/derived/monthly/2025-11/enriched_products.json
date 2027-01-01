@@ -8451,11 +8451,11 @@
   },
   {
     "sku": "1421261",
-    "name": "Scarf Ring In Silver, Gold Or Rosegold",
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_url": "https://www.notonthehighstreet.com/graceandvalour/product/scarf-ring-in-silver-gold-or-rosegold",
-    "available": false,
+    "name": "Personalised Croissant Birthday Card",
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_url": "https://www.notonthehighstreet.com/thealphabetgiftshop/product/personalised-croissant-birthday-card",
+    "available": true,
     "review_count_month": 2,
     "rating_month": 3.0
   },
@@ -8945,7 +8945,7 @@
     "seller_slug": "silkpursesowsear",
     "seller_name": "Silk Purse, Sow's Ear",
     "product_url": "https://www.notonthehighstreet.com/silkpursesowsear/product/silver-horse-head-locket",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },
@@ -10262,9 +10262,9 @@
   {
     "sku": "1086040",
     "name": "Personalised Spotify Mug",
-    "seller_slug": "mixpixie",
+    "seller_slug": "thegiftedit",
     "seller_name": "The Gift Edit",
-    "product_url": "https://www.notonthehighstreet.com/mixpixie/product/personalised-spotify-mug",
+    "product_url": "https://www.notonthehighstreet.com/thegiftedit/product/personalised-spotify-mug",
     "available": true,
     "review_count_month": 1,
     "rating_month": 5.0

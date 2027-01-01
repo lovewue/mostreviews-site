@@ -204,6 +204,12 @@
     "total_reviews_month": 21
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 19,
+    "total_reviews_month": 21
+  },
+  {
     "seller_slug": "twentyseven",
     "seller_name": "Twenty-Seven",
     "product_count_month": 12,
@@ -237,12 +243,6 @@
     "seller_slug": "tinit",
     "seller_name": "TINIT",
     "product_count_month": 7,
-    "total_reviews_month": 19
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 18,
     "total_reviews_month": 19
   },
   {
@@ -342,12 +342,6 @@
     "total_reviews_month": 14
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 13,
-    "total_reviews_month": 14
-  },
-  {
     "seller_slug": "mirrorin",
     "seller_name": "Mirrorin",
     "product_count_month": 10,
@@ -423,6 +417,12 @@
     "seller_slug": "dynastylondon",
     "seller_name": "Brand X",
     "product_count_month": 11,
+    "total_reviews_month": 12
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 12,
     "total_reviews_month": 12
   },
   {
@@ -2076,12 +2076,6 @@
     "total_reviews_month": 3
   },
   {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
     "seller_slug": "snugglefeet",
     "seller_name": "The Laser Engraving Company",
     "product_count_month": 3,
@@ -2937,6 +2931,12 @@
     "seller_slug": "thefizzbizz",
     "seller_name": "The Fizz Bizz",
     "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "mixpixie",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 2,
     "total_reviews_month": 2
   },
   {
@@ -5054,6 +5054,12 @@
   {
     "seller_slug": "sparkmorejoy",
     "seller_name": "Spark More Joy",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "sperolondon",
+    "seller_name": "Spero London",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

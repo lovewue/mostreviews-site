@@ -60,15 +60,15 @@
     "total_reviews_month": 26
   },
   {
+    "seller_slug": "looppa",
+    "seller_name": "Pomchick",
+    "product_count_month": 21,
+    "total_reviews_month": 26
+  },
+  {
     "seller_slug": "paperscene",
     "seller_name": "Paper Scene",
     "product_count_month": 25,
-    "total_reviews_month": 25
-  },
-  {
-    "seller_slug": "looppa",
-    "seller_name": "Pomchick",
-    "product_count_month": 20,
     "total_reviews_month": 25
   },
   {
@@ -264,6 +264,12 @@
     "total_reviews_month": 13
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 12,
+    "total_reviews_month": 13
+  },
+  {
     "seller_slug": "chocolateonchocolate",
     "seller_name": "Choc on Choc",
     "product_count_month": 10,
@@ -330,12 +336,6 @@
     "total_reviews_month": 11
   },
   {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 11,
-    "total_reviews_month": 11
-  },
-  {
     "seller_slug": "thedogscollarsuk",
     "seller_name": "The Dogs Collars UK",
     "product_count_month": 11,
@@ -351,12 +351,6 @@
     "seller_slug": "acdxlimited",
     "seller_name": "AikaPortraits",
     "product_count_month": 7,
-    "total_reviews_month": 10
-  },
-  {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 9,
     "total_reviews_month": 10
   },
   {
@@ -519,6 +513,12 @@
     "seller_slug": "giftspersonalised",
     "seller_name": "Gifts Personalised",
     "product_count_month": 5,
+    "total_reviews_month": 8
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 8,
     "total_reviews_month": 8
   },
   {
@@ -1026,12 +1026,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "igstudioceramics",
-    "seller_name": "IGstudio Ceramics",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "jacksposters",
     "seller_name": "Jack's Posters",
     "product_count_month": 4,
@@ -1286,6 +1280,12 @@
   {
     "seller_slug": "iamnat",
     "seller_name": "I am Nat",
+    "product_count_month": 3,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "igstudioceramics",
+    "seller_name": "IGstudio Ceramics",
     "product_count_month": 3,
     "total_reviews_month": 3
   },

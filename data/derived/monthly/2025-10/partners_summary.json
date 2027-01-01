@@ -150,6 +150,12 @@
     "total_reviews_month": 32
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 29,
+    "total_reviews_month": 32
+  },
+  {
     "seller_slug": "andreafays",
     "seller_name": "Andrea Fays",
     "product_count_month": 22,
@@ -159,12 +165,6 @@
     "seller_slug": "ladedaliving",
     "seller_name": "La de da! Living",
     "product_count_month": 16,
-    "total_reviews_month": 31
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 28,
     "total_reviews_month": 31
   },
   {
@@ -792,6 +792,12 @@
     "total_reviews_month": 9
   },
   {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 7,
+    "total_reviews_month": 9
+  },
+  {
     "seller_slug": "thelittlekeepsakecompany",
     "seller_name": "The Little Keepsake Company",
     "product_count_month": 9,
@@ -852,12 +858,6 @@
     "total_reviews_month": 8
   },
   {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 6,
-    "total_reviews_month": 8
-  },
-  {
     "seller_slug": "thegluttonousgardener",
     "seller_name": "The Gluttonous Gardener",
     "product_count_month": 7,
@@ -915,12 +915,6 @@
     "seller_slug": "teetotalgifts",
     "seller_name": "Good Time Gifts",
     "product_count_month": 5,
-    "total_reviews_month": 7
-  },
-  {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 7,
     "total_reviews_month": 7
   },
   {
@@ -1070,6 +1064,12 @@
   {
     "seller_slug": "giftspersonalised",
     "seller_name": "Gifts Personalised",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
     "product_count_month": 6,
     "total_reviews_month": 6
   },
@@ -2364,12 +2364,6 @@
     "total_reviews_month": 3
   },
   {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
     "seller_slug": "thelittlepicturecompany",
     "seller_name": "The Little Picture Company",
     "product_count_month": 3,
@@ -3315,6 +3309,12 @@
     "seller_slug": "thefizzbizz",
     "seller_name": "The Fizz Bizz",
     "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "mixpixie",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 2,
     "total_reviews_month": 2
   },
   {

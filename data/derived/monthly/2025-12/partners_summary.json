@@ -62,8 +62,8 @@
   {
     "seller_slug": "thealphabetgiftshop",
     "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 108,
-    "total_reviews_month": 178
+    "product_count_month": 109,
+    "total_reviews_month": 180
   },
   {
     "seller_slug": "lottieshaws",
@@ -582,12 +582,6 @@
     "total_reviews_month": 36
   },
   {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 10,
-    "total_reviews_month": 36
-  },
-  {
     "seller_slug": "thisisnessie",
     "seller_name": "This Is Nessie",
     "product_count_month": 17,
@@ -612,12 +606,6 @@
     "total_reviews_month": 34
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 25,
-    "total_reviews_month": 34
-  },
-  {
     "seller_slug": "nest",
     "seller_name": "Nest Gifts",
     "product_count_month": 28,
@@ -627,6 +615,12 @@
     "seller_slug": "claireclose",
     "seller_name": "So Close",
     "product_count_month": 30,
+    "total_reviews_month": 34
+  },
+  {
+    "seller_slug": "mixpixie",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 9,
     "total_reviews_month": 34
   },
   {
@@ -663,6 +657,12 @@
     "seller_slug": "diamondrosegifts",
     "seller_name": "Diamond Rose Gifts",
     "product_count_month": 22,
+    "total_reviews_month": 32
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 24,
     "total_reviews_month": 32
   },
   {
@@ -2346,6 +2346,12 @@
     "total_reviews_month": 7
   },
   {
+    "seller_slug": "sperolondon",
+    "seller_name": "Spero London",
+    "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
     "seller_slug": "storyteller",
     "seller_name": "Storyteller",
     "product_count_month": 3,
@@ -3098,12 +3104,6 @@
   {
     "seller_slug": "sosilver",
     "seller_name": "So Silver",
-    "product_count_month": 5,
-    "total_reviews_month": 5
-  },
-  {
-    "seller_slug": "sperolondon",
-    "seller_name": "Spero London",
     "product_count_month": 5,
     "total_reviews_month": 5
   },

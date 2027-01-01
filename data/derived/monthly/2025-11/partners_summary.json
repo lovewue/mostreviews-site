@@ -74,8 +74,8 @@
   {
     "seller_slug": "thealphabetgiftshop",
     "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 52,
-    "total_reviews_month": 69
+    "product_count_month": 53,
+    "total_reviews_month": 71
   },
   {
     "seller_slug": "paperhigh",
@@ -252,6 +252,12 @@
     "total_reviews_month": 33
   },
   {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 17,
+    "total_reviews_month": 33
+  },
+  {
     "seller_slug": "letterfest",
     "seller_name": "Letterfest",
     "product_count_month": 23,
@@ -261,12 +267,6 @@
     "seller_slug": "showstoppersupplies",
     "seller_name": "Showstopper Supplies",
     "product_count_month": 14,
-    "total_reviews_month": 32
-  },
-  {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 16,
     "total_reviews_month": 32
   },
   {
@@ -984,12 +984,6 @@
     "total_reviews_month": 9
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 8,
-    "total_reviews_month": 9
-  },
-  {
     "seller_slug": "handbagsdirect2u",
     "seller_name": "Holly Rose",
     "product_count_month": 9,
@@ -1281,6 +1275,12 @@
     "seller_slug": "forgeandfoundry",
     "seller_name": "FORGE & FOUNDRY",
     "product_count_month": 6,
+    "total_reviews_month": 7
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 7,
     "total_reviews_month": 7
   },
   {
@@ -2154,12 +2154,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "snugglefeet",
     "seller_name": "The Laser Engraving Company",
     "product_count_month": 4,
@@ -2865,6 +2859,12 @@
     "seller_slug": "thefizzbizz",
     "seller_name": "The Fizz Bizz",
     "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "mixpixie",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 3,
     "total_reviews_month": 3
   },
   {

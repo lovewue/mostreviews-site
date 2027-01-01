@@ -50,8 +50,8 @@
   {
     "seller_slug": "thealphabetgiftshop",
     "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 28,
-    "total_reviews_month": 28
+    "product_count_month": 29,
+    "total_reviews_month": 29
   },
   {
     "seller_slug": "gaamaa",
@@ -216,12 +216,6 @@
     "total_reviews_month": 13
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 13,
-    "total_reviews_month": 13
-  },
-  {
     "seller_slug": "letterfest",
     "seller_name": "Letterfest",
     "product_count_month": 5,
@@ -232,6 +226,12 @@
     "seller_name": "MY MAGIC NAME",
     "product_count_month": 11,
     "total_reviews_month": 13
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 12,
+    "total_reviews_month": 12
   },
   {
     "seller_slug": "ladedaliving",

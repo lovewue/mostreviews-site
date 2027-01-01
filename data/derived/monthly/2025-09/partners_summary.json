@@ -186,6 +186,12 @@
     "total_reviews_month": 27
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 25,
+    "total_reviews_month": 27
+  },
+  {
     "seller_slug": "ladedaliving",
     "seller_name": "La de da! Living",
     "product_count_month": 16,
@@ -207,12 +213,6 @@
     "seller_slug": "claireclose",
     "seller_name": "So Close",
     "product_count_month": 22,
-    "total_reviews_month": 26
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 24,
     "total_reviews_month": 26
   },
   {
@@ -360,12 +360,6 @@
     "total_reviews_month": 18
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 15,
-    "total_reviews_month": 18
-  },
-  {
     "seller_slug": "hopeandlove",
     "seller_name": "Hope and Love",
     "product_count_month": 15,
@@ -374,6 +368,12 @@
   {
     "seller_slug": "giftsonline4u",
     "seller_name": "GiftsOnline4U",
+    "product_count_month": 14,
+    "total_reviews_month": 17
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
     "product_count_month": 14,
     "total_reviews_month": 17
   },

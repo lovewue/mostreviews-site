@@ -144,6 +144,12 @@
     "total_reviews_month": 28
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 25,
+    "total_reviews_month": 27
+  },
+  {
     "seller_slug": "gaamaa",
     "seller_name": "Gaamaa",
     "product_count_month": 20,
@@ -152,12 +158,6 @@
   {
     "seller_slug": "lovethelinks",
     "seller_name": "Lovethelinks",
-    "product_count_month": 24,
-    "total_reviews_month": 26
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
     "product_count_month": 24,
     "total_reviews_month": 26
   },
@@ -1704,12 +1704,6 @@
     "total_reviews_month": 3
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
     "seller_slug": "hanmadedesigns",
     "seller_name": "Hanmade Designs",
     "product_count_month": 2,
@@ -2271,6 +2265,12 @@
     "seller_slug": "glowgalaxyart",
     "seller_name": "Glow Galaxy",
     "product_count_month": 1,
+    "total_reviews_month": 2
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 2,
     "total_reviews_month": 2
   },
   {

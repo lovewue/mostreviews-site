@@ -126,6 +126,12 @@
     "total_reviews_month": 18
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 17,
+    "total_reviews_month": 18
+  },
+  {
     "seller_slug": "thewordshack",
     "seller_name": "The Word Shack",
     "product_count_month": 14,
@@ -140,12 +146,6 @@
   {
     "seller_slug": "gaamaa",
     "seller_name": "Gaamaa",
-    "product_count_month": 16,
-    "total_reviews_month": 17
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
     "product_count_month": 16,
     "total_reviews_month": 17
   },
@@ -354,12 +354,6 @@
     "total_reviews_month": 10
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 8,
-    "total_reviews_month": 10
-  },
-  {
     "seller_slug": "hurleyburley",
     "seller_name": "Hurleyburley",
     "product_count_month": 10,
@@ -388,6 +382,12 @@
     "seller_name": "Secret Creation",
     "product_count_month": 7,
     "total_reviews_month": 10
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 7,
+    "total_reviews_month": 9
   },
   {
     "seller_slug": "hallby",

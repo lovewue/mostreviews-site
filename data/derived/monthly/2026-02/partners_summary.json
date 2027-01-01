@@ -222,6 +222,12 @@
     "total_reviews_month": 22
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 21,
+    "total_reviews_month": 22
+  },
+  {
     "seller_slug": "helloruth",
     "seller_name": "Hello Ruth",
     "product_count_month": 12,
@@ -237,12 +243,6 @@
     "seller_slug": "sascreative",
     "seller_name": "SAS Creative",
     "product_count_month": 14,
-    "total_reviews_month": 21
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 20,
     "total_reviews_month": 21
   },
   {
@@ -474,12 +474,6 @@
     "total_reviews_month": 14
   },
   {
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 5,
-    "total_reviews_month": 14
-  },
-  {
     "seller_slug": "therusticdish",
     "seller_name": "The Rustic Dish®",
     "product_count_month": 10,
@@ -606,6 +600,12 @@
     "total_reviews_month": 12
   },
   {
+    "seller_slug": "mixpixie",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 4,
+    "total_reviews_month": 12
+  },
+  {
     "seller_slug": "momoandboo",
     "seller_name": "momo+boo",
     "product_count_month": 10,
@@ -657,6 +657,12 @@
     "seller_slug": "stephieann",
     "seller_name": "StephieAnn",
     "product_count_month": 10,
+    "total_reviews_month": 11
+  },
+  {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 6,
     "total_reviews_month": 11
   },
   {
@@ -837,12 +843,6 @@
     "seller_slug": "sparksanddaughters",
     "seller_name": "Sparks And Daughters",
     "product_count_month": 9,
-    "total_reviews_month": 9
-  },
-  {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 5,
     "total_reviews_month": 9
   },
   {
@@ -1554,12 +1554,6 @@
     "total_reviews_month": 4
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
     "seller_slug": "guesswhatidid",
     "seller_name": "Guess What I Did! Experience Days",
     "product_count_month": 4,
@@ -1881,6 +1875,12 @@
     "seller_slug": "goodteamonpaper",
     "seller_name": "Good Team On Paper",
     "product_count_month": 2,
+    "total_reviews_month": 3
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 3,
     "total_reviews_month": 3
   },
   {

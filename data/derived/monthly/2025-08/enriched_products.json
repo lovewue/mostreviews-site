@@ -9455,7 +9455,7 @@
     "seller_slug": "barnbydesign",
     "seller_name": "Barnby Design",
     "product_url": "https://www.notonthehighstreet.com/barnbydesign/product/wooden-door-stop",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

@@ -120,6 +120,12 @@
     "total_reviews_month": 36
   },
   {
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_count_month": 30,
+    "total_reviews_month": 36
+  },
+  {
     "seller_slug": "ellieellie",
     "seller_name": "Ellie Ellie",
     "product_count_month": 26,
@@ -135,12 +141,6 @@
     "seller_slug": "minilunn",
     "seller_name": "Mini Lunn",
     "product_count_month": 17,
-    "total_reviews_month": 35
-  },
-  {
-    "seller_slug": "thealphabetgiftshop",
-    "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 29,
     "total_reviews_month": 35
   },
   {
@@ -420,12 +420,6 @@
     "total_reviews_month": 17
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 16,
-    "total_reviews_month": 17
-  },
-  {
     "seller_slug": "jungley",
     "seller_name": "JUNGLEY",
     "product_count_month": 11,
@@ -459,6 +453,12 @@
     "seller_slug": "daisymaison",
     "seller_name": "Daisy Maison",
     "product_count_month": 9,
+    "total_reviews_month": 16
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 15,
     "total_reviews_month": 16
   },
   {

@@ -24,15 +24,15 @@
     "total_reviews_month": 43
   },
   {
+    "seller_slug": "lisaangeljewellery",
+    "seller_name": "Lisa Angel",
+    "product_count_month": 33,
+    "total_reviews_month": 42
+  },
+  {
     "seller_slug": "joybycorrinesmith",
     "seller_name": "Joy by Corrine Smith",
     "product_count_month": 25,
-    "total_reviews_month": 41
-  },
-  {
-    "seller_slug": "lisaangeljewellery",
-    "seller_name": "Lisa Angel",
-    "product_count_month": 32,
     "total_reviews_month": 41
   },
   {
@@ -60,15 +60,15 @@
     "total_reviews_month": 33
   },
   {
+    "seller_slug": "looppa",
+    "seller_name": "Pomchick",
+    "product_count_month": 21,
+    "total_reviews_month": 31
+  },
+  {
     "seller_slug": "lovethelinks",
     "seller_name": "Lovethelinks",
     "product_count_month": 24,
-    "total_reviews_month": 30
-  },
-  {
-    "seller_slug": "looppa",
-    "seller_name": "Pomchick",
-    "product_count_month": 20,
     "total_reviews_month": 30
   },
   {
@@ -80,8 +80,8 @@
   {
     "seller_slug": "thealphabetgiftshop",
     "seller_name": "The Alphabet Gift Shop",
-    "product_count_month": 23,
-    "total_reviews_month": 27
+    "product_count_month": 24,
+    "total_reviews_month": 28
   },
   {
     "seller_slug": "minilunn",
@@ -450,12 +450,6 @@
     "total_reviews_month": 10
   },
   {
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_count_month": 9,
-    "total_reviews_month": 10
-  },
-  {
     "seller_slug": "jomanda",
     "seller_name": "Jomanda Soft Plush Toys, Gifts & Accessories #SofterThanASoftThing CE/UKCA",
     "product_count_month": 10,
@@ -513,6 +507,12 @@
     "seller_slug": "coingiftshop",
     "seller_name": "Coin Gift Shop",
     "product_count_month": 9,
+    "total_reviews_month": 9
+  },
+  {
+    "seller_slug": "graceandvalour",
+    "seller_name": "Grace & Valour",
+    "product_count_month": 8,
     "total_reviews_month": 9
   },
   {
@@ -780,12 +780,6 @@
     "total_reviews_month": 6
   },
   {
-    "seller_slug": "beadlet",
-    "seller_name": "Beadlet",
-    "product_count_month": 4,
-    "total_reviews_month": 6
-  },
-  {
     "seller_slug": "blushandgold",
     "seller_name": "Blush and Gold",
     "product_count_month": 5,
@@ -798,9 +792,21 @@
     "total_reviews_month": 6
   },
   {
+    "seller_slug": "cgbgiftware",
+    "seller_name": "CGB Giftware",
+    "product_count_month": 6,
+    "total_reviews_month": 6
+  },
+  {
     "seller_slug": "clothncard",
     "seller_name": "Cloth N Card",
     "product_count_month": 4,
+    "total_reviews_month": 6
+  },
+  {
+    "seller_slug": "doodlecardsboutique",
+    "seller_name": "DoodlecardsBoutique",
+    "product_count_month": 5,
     "total_reviews_month": 6
   },
   {
@@ -930,9 +936,9 @@
     "total_reviews_month": 5
   },
   {
-    "seller_slug": "cgbgiftware",
-    "seller_name": "CGB Giftware",
-    "product_count_month": 5,
+    "seller_slug": "beadlet",
+    "seller_name": "Beadlet",
+    "product_count_month": 3,
     "total_reviews_month": 5
   },
   {
@@ -944,12 +950,6 @@
   {
     "seller_slug": "coulsonmacleod",
     "seller_name": "Coulson Macleod",
-    "product_count_month": 4,
-    "total_reviews_month": 5
-  },
-  {
-    "seller_slug": "doodlecardsboutique",
-    "seller_name": "DoodlecardsBoutique",
     "product_count_month": 4,
     "total_reviews_month": 5
   },
@@ -1638,12 +1638,6 @@
     "total_reviews_month": 3
   },
   {
-    "seller_slug": "igstudioceramics",
-    "seller_name": "IGstudio Ceramics",
-    "product_count_month": 3,
-    "total_reviews_month": 3
-  },
-  {
     "seller_slug": "jolly",
     "seller_name": "Jolly",
     "product_count_month": 3,
@@ -2250,6 +2244,12 @@
     "total_reviews_month": 2
   },
   {
+    "seller_slug": "igstudioceramics",
+    "seller_name": "IGstudio Ceramics",
+    "product_count_month": 2,
+    "total_reviews_month": 2
+  },
+  {
     "seller_slug": "ingravia",
     "seller_name": "Ingravia",
     "product_count_month": 2,
@@ -2562,12 +2562,6 @@
     "total_reviews_month": 2
   },
   {
-    "seller_slug": "stitchandsmile",
-    "seller_name": "Stitchandsmile",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
     "seller_slug": "strikingimage",
     "seller_name": "Striking Image",
     "product_count_month": 2,
@@ -2750,12 +2744,6 @@
   {
     "seller_slug": "joclarkdesign",
     "seller_name": "jo clark design",
-    "product_count_month": 2,
-    "total_reviews_month": 2
-  },
-  {
-    "seller_slug": "morganicsbeauty",
-    "seller_name": "mOrganics Beauty",
     "product_count_month": 2,
     "total_reviews_month": 2
   },
@@ -4332,6 +4320,12 @@
     "total_reviews_month": 1
   },
   {
+    "seller_slug": "stitchandsmile",
+    "seller_name": "Stitchandsmile",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
     "seller_slug": "storyteller",
     "seller_name": "Storyteller",
     "product_count_month": 1,
@@ -4850,6 +4844,12 @@
   {
     "seller_slug": "littlebirdydesigns",
     "seller_name": "littlebirdydesigns",
+    "product_count_month": 1,
+    "total_reviews_month": 1
+  },
+  {
+    "seller_slug": "morganicsbeauty",
+    "seller_name": "mOrganics Beauty",
     "product_count_month": 1,
     "total_reviews_month": 1
   },

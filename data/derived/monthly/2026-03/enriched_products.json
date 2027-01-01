@@ -1705,7 +1705,7 @@
     "seller_slug": "butlersfarmhousecheeses",
     "seller_name": "Butlers Farmhouse Cheeses",
     "product_url": "https://www.notonthehighstreet.com/butlersfarmhousecheeses/product/perfect-british-cheeseboard-mini-letterbox-gift",
-    "available": false,
+    "available": true,
     "review_count_month": 2,
     "rating_month": 5.0
   },
@@ -2281,11 +2281,11 @@
   },
   {
     "sku": "1421261",
-    "name": "Scarf Ring In Silver, Gold Or Rosegold",
-    "seller_slug": "graceandvalour",
-    "seller_name": "Grace & Valour",
-    "product_url": "https://www.notonthehighstreet.com/graceandvalour/product/scarf-ring-in-silver-gold-or-rosegold",
-    "available": false,
+    "name": "Personalised Croissant Birthday Card",
+    "seller_slug": "thealphabetgiftshop",
+    "seller_name": "The Alphabet Gift Shop",
+    "product_url": "https://www.notonthehighstreet.com/thealphabetgiftshop/product/personalised-croissant-birthday-card",
+    "available": true,
     "review_count_month": 2,
     "rating_month": 5.0
   },
@@ -7451,11 +7451,11 @@
   },
   {
     "sku": "1195593",
-    "name": "Well Behaved Women Seldom Make History Print",
-    "seller_slug": "mixpixie",
-    "seller_name": "The Gift Edit",
-    "product_url": "https://www.notonthehighstreet.com/mixpixie/product/well-behaved-women-seldom-make-history-print",
-    "available": false,
+    "name": "Half Twisted Sterling Silver Necklace Singapore Silver",
+    "seller_slug": "sperolondon",
+    "seller_name": "Spero London",
+    "product_url": "https://www.notonthehighstreet.com/sperolondon/product/twisted-chain-necklace-in-sterling-silver",
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

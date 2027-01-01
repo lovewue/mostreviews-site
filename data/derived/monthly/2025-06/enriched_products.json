@@ -5185,7 +5185,7 @@
     "seller_slug": "silkpursesowsear",
     "seller_name": "Silk Purse, Sow's Ear",
     "product_url": "https://www.notonthehighstreet.com/silkpursesowsear/product/silver-horse-head-locket",
-    "available": false,
+    "available": true,
     "review_count_month": 1,
     "rating_month": 5.0
   },

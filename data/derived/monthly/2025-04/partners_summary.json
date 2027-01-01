@@ -44,8 +44,8 @@
   {
     "seller_slug": "mixpixie",
     "seller_name": "The Gift Edit",
-    "product_count_month": 23,
-    "total_reviews_month": 32
+    "product_count_month": 22,
+    "total_reviews_month": 31
   },
   {
     "seller_slug": "sophiejonesjewellery",
@@ -756,6 +756,12 @@
     "total_reviews_month": 5
   },
   {
+    "seller_slug": "thegiftedit",
+    "seller_name": "The Gift Edit",
+    "product_count_month": 3,
+    "total_reviews_month": 5
+  },
+  {
     "seller_slug": "thehummingbirdcardcompany",
     "seller_name": "The Hummingbird Card Company",
     "product_count_month": 5,
@@ -963,12 +969,6 @@
     "seller_slug": "thebestroom",
     "seller_name": "The Best Room",
     "product_count_month": 4,
-    "total_reviews_month": 4
-  },
-  {
-    "seller_slug": "thegiftedit",
-    "seller_name": "The Gift Edit",
-    "product_count_month": 2,
     "total_reviews_month": 4
   },
   {
